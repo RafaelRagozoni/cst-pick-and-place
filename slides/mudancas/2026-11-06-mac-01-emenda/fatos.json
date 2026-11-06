@@ -1,0 +1,371 @@
+{
+ "gerado_por": "python3 slides/mudancas/2026-11-06-mac-01-emenda/fatos.py",
+ "fatos": {
+  "em1.garra_ticks": {
+   "valor": null,
+   "texto": "74–80%",
+   "fonte": "code_notes entrada 42, \"Em 30 segundos\" (soma s1 e s3)",
+   "manual": true
+  },
+  "em1.travou_eps": {
+   "valor": null,
+   "texto": "478",
+   "fonte": "code_notes entrada 42 (cópia s1)",
+   "manual": true
+  },
+  "em1.reach_soma": {
+   "valor": null,
+   "texto": "407 / 173 / 356",
+   "fonte": "code_notes entrada 42; macro_report, eps. 400–499",
+   "manual": true
+  },
+  "em1.reach_c4": {
+   "valor": null,
+   "texto": "93 / 95 / 100",
+   "fonte": "code_notes entrada 42; macro_report, eps. 400–499",
+   "manual": true
+  },
+  "em1.e1_passos": {
+   "valor": null,
+   "texto": "19",
+   "fonte": "spec MAC-01 (vault Rafael/Specs), emenda 1, E1 (macro_reach_8, soma s1, checkpoint)",
+   "manual": true
+  },
+  "em1.e1_trocas": {
+   "valor": null,
+   "texto": "9",
+   "fonte": "spec MAC-01 (vault Rafael/Specs), emenda 1, E1 (macro_reach_8: comandos da garra)",
+   "manual": true
+  },
+  "em1.e1_ticks_hoje": {
+   "valor": null,
+   "texto": "~440",
+   "fonte": "spec MAC-01 (vault Rafael/Specs), emenda 1, E1 (estimativa pelos comandos)",
+   "manual": true
+  },
+  "em1.e1_ticks_garra": {
+   "valor": null,
+   "texto": "~390",
+   "fonte": "spec MAC-01 (vault Rafael/Specs), emenda 1, E1 (estimativa pelos comandos)",
+   "manual": true
+  },
+  "em1.e1_ticks_depois": {
+   "valor": null,
+   "texto": "~27",
+   "fonte": "spec MAC-01 (vault Rafael/Specs), emenda 1, E1 (giro líquido de 31° a 0,4 rad/s)",
+   "manual": true
+  },
+  "em1.e1_garra_tick": {
+   "valor": null,
+   "texto": "~43",
+   "fonte": "code_notes entrada 42",
+   "manual": true
+  },
+  "em1.e1_grasp_hoje": {
+   "valor": null,
+   "texto": "~89",
+   "fonte": "spec MAC-01 (vault Rafael/Specs), emenda 1, E1 (macro_grasp_5, soma s1)",
+   "manual": true
+  },
+  "em1.e1_grasp_depois": {
+   "valor": null,
+   "texto": "~87",
+   "fonte": "spec MAC-01 (vault Rafael/Specs), emenda 1, E1 (macro_grasp_5 com a garra pelo efeito)",
+   "manual": true
+  },
+  "em1.e1_paralelo": {
+   "valor": null,
+   "texto": "~390",
+   "fonte": "spec MAC-01 (vault Rafael/Specs), emenda 1, E1 (as 9 trocas, cada uma junto do giro vizinho)",
+   "manual": true
+  },
+  "em1.e1_previsao": {
+   "valor": null,
+   "texto": "menos de ~50",
+   "fonte": "spec MAC-01 (vault Rafael/Specs), emenda 1, E8, previsões",
+   "manual": true
+  },
+  "em1.e2_macro": {
+   "valor": null,
+   "texto": "0,325",
+   "fonte": "spec MAC-01 (vault Rafael/Specs), emenda 1, E2 (macro_reach_8, Task por execução, soma s1)",
+   "manual": true
+  },
+  "em1.e2_macro_ticks": {
+   "valor": null,
+   "texto": "~408",
+   "fonte": "spec MAC-01 (vault Rafael/Specs), emenda 1, E2 (ticks por execução, eps. 400–499)",
+   "manual": true
+  },
+  "em1.e2_primitivo": {
+   "valor": null,
+   "texto": "0,003",
+   "fonte": "spec MAC-01 (vault Rafael/Specs), emenda 1, E2 (move_j1_neg, contexto inicial do reach)",
+   "manual": true
+  },
+  "em1.e2_copia": {
+   "valor": null,
+   "texto": "0,112",
+   "fonte": "spec MAC-01 (vault Rafael/Specs), emenda 1, E2 (cópia s1, macro_reach_1)",
+   "manual": true
+  },
+  "em1.e2_grasp_exec": {
+   "valor": null,
+   "texto": "0,045",
+   "fonte": "spec MAC-01 (vault Rafael/Specs), emenda 1, E2 (macro_grasp_3, soma s1)",
+   "manual": true
+  },
+  "em1.e2_grasp_tick": {
+   "valor": null,
+   "texto": "0,0010",
+   "fonte": "spec MAC-01 (vault Rafael/Specs), emenda 1, E2 (0,045 ÷ ~45 ticks)",
+   "manual": true
+  },
+  "em1.e2_grasp_unidade": {
+   "valor": null,
+   "texto": "0,022",
+   "fonte": "spec MAC-01 (vault Rafael/Specs), emenda 1, E2 (0,045 ÷ 2 unidades)",
+   "manual": true
+  },
+  "em1.e2_giro": {
+   "valor": null,
+   "texto": "0,005",
+   "fonte": "spec MAC-01 (vault Rafael/Specs), emenda 1, E2 (move_j1_neg, contexto do macro_grasp_3)",
+   "manual": true
+  },
+  "em1.e2_copia_unidade": {
+   "valor": null,
+   "texto": "0,0004",
+   "fonte": "spec MAC-01 (vault Rafael/Specs), emenda 1, E2 (cópia s1: 0,112 ÷ 314 unidades)",
+   "manual": true
+  },
+  "em1.e2_origem_ticks": {
+   "valor": null,
+   "texto": "498",
+   "fonte": "spec MAC-01 (vault Rafael/Specs), emenda 1, E2 / R9 (trecho de origem da cópia s1)",
+   "manual": true
+  },
+  "em1.e3_antes": {
+   "valor": null,
+   "texto": "26,00°",
+   "fonte": "spec MAC-01 (vault Rafael/Specs), emenda 1, E3 (macro_transport_1, j0)",
+   "manual": true
+  },
+  "em1.e3_depois": {
+   "valor": null,
+   "texto": "25,92°",
+   "fonte": "spec MAC-01 (vault Rafael/Specs), emenda 1, E3 (macro_transport_2, j0)",
+   "manual": true
+  },
+  "em1.e3_trocas": {
+   "valor": null,
+   "texto": "4",
+   "fonte": "spec MAC-01 (vault Rafael/Specs), emenda 1, E3 (soma s1)",
+   "manual": true
+  },
+  "em1.e3_ran": {
+   "valor": null,
+   "texto": "2.204",
+   "fonte": "spec MAC-01 (vault Rafael/Specs), emenda 1, E3 (exists + repeated de execuções completas, soma, 3 seeds)",
+   "manual": true
+  },
+  "em1.e3_tolerancia": {
+   "valor": null,
+   "texto": "0,1°",
+   "fonte": "spec MAC-01 (vault Rafael/Specs), emenda 1, E3 (alternativa descartada)",
+   "manual": true
+  },
+  "em1.e3_corte": {
+   "valor": null,
+   "texto": "0,5°",
+   "fonte": "spec MAC-01 (vault Rafael/Specs), emenda 1, E3 (ilustrativo)",
+   "manual": true
+  },
+  "em1.e4_a": {
+   "valor": null,
+   "texto": "5 passos e 119 ticks → 9 passos e 9 ticks",
+   "fonte": "spec MAC-01 (vault Rafael/Specs), emenda 1, E4 (macro_reach_7, ep. 24)",
+   "manual": true
+  },
+  "em1.e4_b": {
+   "valor": null,
+   "texto": "11 passos e 12 ticks → 8 passos e 65 ticks",
+   "fonte": "spec MAC-01 (vault Rafael/Specs), emenda 1, E4 (macro_reach_3, ep. 23)",
+   "manual": true
+  },
+  "em1.e4_c": {
+   "valor": null,
+   "texto": "24 ticks → 23 ticks",
+   "fonte": "spec MAC-01 (vault Rafael/Specs), emenda 1, E4 (macro_grasp_3)",
+   "manual": true
+  },
+  "em1.e4_c_vezes": {
+   "valor": null,
+   "texto": "233",
+   "fonte": "spec MAC-01 (vault Rafael/Specs), emenda 1, E4 (soma s1)",
+   "manual": true
+  },
+  "em1.e4_discordam": {
+   "valor": null,
+   "texto": "~10%",
+   "fonte": "spec MAC-01 (vault Rafael/Specs), emenda 1, E4 (272 de 2.673 decisões, 6 corridas)",
+   "manual": true
+  },
+  "em1.e5_exists": {
+   "valor": null,
+   "texto": "7",
+   "fonte": "spec MAC-01 (vault Rafael/Specs), emenda 1, E5 (6 corridas, fora das execuções completas)",
+   "manual": true
+  },
+  "em1.e6_raro": {
+   "valor": null,
+   "texto": "0,04%",
+   "fonte": "spec MAC-01 (vault Rafael/Specs), emenda 1, E6 (passos de 1° que travam)",
+   "manual": true
+  },
+  "em1.e6_seguidos": {
+   "valor": null,
+   "texto": "45",
+   "fonte": "spec MAC-01 (vault Rafael/Specs), emenda 1, E6 (C4 do P1, seed 1, ep. 1512, j2)",
+   "manual": true
+  },
+  "em1.e6_normal": {
+   "valor": null,
+   "texto": "0,95°",
+   "fonte": "spec MAC-01 (vault Rafael/Specs), emenda 1, E6 (ilustrativo)",
+   "manual": true
+  },
+  "em1.e6_zero": {
+   "valor": null,
+   "texto": "0°",
+   "fonte": "spec MAC-01 (vault Rafael/Specs), emenda 1, E6 (ilustrativo)",
+   "manual": true
+  },
+  "em1.e6_meio": {
+   "valor": null,
+   "texto": "0,5°",
+   "fonte": "spec MAC-01 (vault Rafael/Specs), emenda 1, E6 (ilustrativo)",
+   "manual": true
+  },
+  "em1.e6_pedido": {
+   "valor": null,
+   "texto": "1°",
+   "fonte": "spec MAC-01 (vault Rafael/Specs), emenda 1, E6 (ilustrativo)",
+   "manual": true
+  },
+  "em1.e6_soma_hoje": {
+   "valor": null,
+   "texto": "3°",
+   "fonte": "spec MAC-01 (vault Rafael/Specs), emenda 1, E6 (ilustrativo)",
+   "manual": true
+  },
+  "em1.e6_soma_1": {
+   "valor": null,
+   "texto": "1,45°",
+   "fonte": "spec MAC-01 (vault Rafael/Specs), emenda 1, E6 (ilustrativo)",
+   "manual": true
+  },
+  "em1.e6_soma_2": {
+   "valor": null,
+   "texto": "1,5°",
+   "fonte": "spec MAC-01 (vault Rafael/Specs), emenda 1, E6 (ilustrativo)",
+   "manual": true
+  },
+  "em1.e6_soma_3": {
+   "valor": null,
+   "texto": "1°",
+   "fonte": "spec MAC-01 (vault Rafael/Specs), emenda 1, E6 (ilustrativo)",
+   "manual": true
+  },
+  "em1.e7_fio": {
+   "valor": null,
+   "texto": "0,18°",
+   "fonte": "code_notes entrada 45 (cópia s2, j0)",
+   "manual": true
+  },
+  "em1.e7_copia_s2": {
+   "valor": null,
+   "texto": "483",
+   "fonte": "spec MAC-01 (vault Rafael/Specs), emenda 1, E7 (cópia s2, reach: cumpriu logo depois)",
+   "manual": true
+  },
+  "em1.e7_soma_s3": {
+   "valor": null,
+   "texto": "483",
+   "fonte": "spec MAC-01 (vault Rafael/Specs), emenda 1, E7 (soma s3, reach: cumpriu logo depois)",
+   "manual": true
+  },
+  "em1.e7_ticks": {
+   "valor": null,
+   "texto": "1",
+   "fonte": "spec MAC-01 (vault Rafael/Specs), emenda 1, E7 (mediana dos ticks até cumprir, nos quatro casos medidos)",
+   "manual": true
+  },
+  "em1.e8_reach": {
+   "valor": null,
+   "texto": "407 / 173 / 356",
+   "fonte": "macro_report e995493, soma, eps. 400–499",
+   "manual": true
+  },
+  "em1.e8_grasps": {
+   "valor": null,
+   "texto": "100 / 0 / 100",
+   "fonte": "macro_report e995493, soma, eps. 400–499",
+   "manual": true
+  },
+  "em1.e8_transp": {
+   "valor": null,
+   "texto": "98 / 0 / 0",
+   "fonte": "macro_report e995493, soma, eps. 400–499",
+   "manual": true
+  },
+  "em1.e8_colisoes": {
+   "valor": null,
+   "texto": "13 / 0 / 296",
+   "fonte": "macro_report e995493, soma, eps. 400–499",
+   "manual": true
+  },
+  "em1.e8_lim_grasps": {
+   "valor": null,
+   "texto": "48",
+   "fonte": "spec MAC-01 (vault Rafael/Specs), emenda 1, E8 (o pior dos 3 seeds do C4)",
+   "manual": true
+  },
+  "em1.e8_lim_transp": {
+   "valor": null,
+   "texto": "8",
+   "fonte": "spec MAC-01 (vault Rafael/Specs), emenda 1, E8 (o pior dos 3 seeds do C4)",
+   "manual": true
+  },
+  "em1.e8_lim_colisoes": {
+   "valor": null,
+   "texto": "535",
+   "fonte": "spec MAC-01 (vault Rafael/Specs), emenda 1, E8 (o pior dos 3 seeds do C4; entrada 46)",
+   "manual": true
+  },
+  "em1.e8_n_seeds": {
+   "valor": null,
+   "texto": "3",
+   "fonte": "spec MAC-01 (vault Rafael/Specs), emenda 1, E8 (seeds 1–3)",
+   "manual": true
+  },
+  "em1.e8_episodios": {
+   "valor": null,
+   "texto": "500",
+   "fonte": "spec MAC-01 (vault Rafael/Specs), emenda 1, E8 (--emax 500 --eref 500)",
+   "manual": true
+  },
+  "em1.janela": {
+   "valor": null,
+   "texto": "400–499",
+   "fonte": "spec MAC-01 (vault Rafael/Specs), emenda 1, E8 (a janela do critério)",
+   "manual": true
+  },
+  "em1.e8_custo": {
+   "valor": null,
+   "texto": "~70%",
+   "fonte": "spec MAC-01 (vault Rafael/Specs), emenda 1, E8 (seeds 1–5 em vez de 1–3)",
+   "manual": true
+  }
+ }
+}

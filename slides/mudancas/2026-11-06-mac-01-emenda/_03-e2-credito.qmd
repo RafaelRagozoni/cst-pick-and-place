@@ -1,0 +1,37 @@
+## O crédito de um macro passa a ser por unidade de tempo, com cada abrir ou fechar da garra valendo um {.sol fonte="spec MAC-01, emenda 1, E2 · crédito da Task nos checkpoints de 03/11 (soma e cópia, seed 1)"}
+
+::: eb
+E2 · o crédito de um macro
+:::
+
+<div class="cause compacta"><b class="k">?</b><div><b>Problema:</b> o crédito soma o progresso da execução inteira. O reach da soma s1 leva {{< fato em1.e2_macro_ticks >}} ticks e vale {{< fato em1.e2_macro >}}, contra {{< fato em1.e2_primitivo >}} do melhor giro: ganha sempre, mesmo lento. A cópia s1 ficou {{< fato em1.travou_eps >}} episódios presa num macro que nunca chegava.</div></div>
+
+<div class="alts compacta" style="margin-top:14px">
+<div class="alt pick"><span class="badge">escolhida</span>
+<h3>Por unidade, garra vale um</h3><div class="tech">recompensa média em SMDPs (Mahadevan 1996)</div>
+<div class="hw">Crédito ÷ (ticks de giro, mais um por abrir ou fechar). Os primitivos não mudam.</div>
+<div class="tgt">grasp que pega: {{< fato em1.e2_grasp_unidade >}} contra o giro, {{< fato em1.e2_giro >}} · cópia s1: {{< fato em1.e2_copia_unidade >}} contra {{< fato em1.e2_primitivo >}}, destrava</div></div>
+<div class="alt fragment riscar" data-fragment-index="1">
+<h3>Por tick, só nos macros</h3><div class="tech">crédito ÷ ticks</div>
+<div class="hw">Divide o macro pelo tempo real.</div>
+<div class="why"><b>Por que não:</b> o grasp que pega cai para {{< fato em1.e2_grasp_tick >}} e perde para um giro que só aproxima ({{< fato em1.e2_giro >}}).</div></div>
+<div class="alt fragment riscar" data-fragment-index="2">
+<h3>Por tick, em todos</h3><div class="tech">também nos primitivos</div>
+<div class="hw">Divide todo hábito pelo tempo real.</div>
+<div class="why"><b>Por que não:</b> o mesmo problema, e muda o agente sem macros: precisaria de um C4 novo.</div></div>
+<div class="alt fragment riscar" data-fragment-index="3">
+<h3>Limite de tempo</h3><div class="tech">corte pelo trecho de origem</div>
+<div class="hw">Corta o macro que passa do tempo do trecho de onde veio.</div>
+<div class="why"><b>Por que não:</b> não destrava a cópia s1: o trecho de origem já tinha {{< fato em1.e2_origem_ticks >}} ticks.</div></div>
+<div class="alt fragment riscar" data-fragment-index="4">
+<h3>Desconto pela duração</h3><div class="tech">options / SMDP com bootstrapping</div>
+<div class="hw">Compara o macro com o que o agente faria depois dele.</div>
+<div class="why"><b>Por que não agora:</b> precisa do valor do estado seguinte, que só vem depois do WP4.</div></div>
+</div>
+<div class="plan fragment" data-fragment-index="5"><b>Esperamos:</b> a cópia s1 volta a ter reach nos episódios {{< fato em1.janela >}}, e o grasp que pega continua sendo escolhido.</div>
+
+::: notes
+**Por que contar a garra como um, se ela leva vários ticks?** O primitivo de garra já tem o crédito por execução, isto é, vale um. Medir o macro na mesma unidade deixa os primitivos como estão e não pune o fechar, que é o próprio pegar. → spec MAC-01, E2.
+
+**O que se perde?** O tempo real da garra sai de graça no crédito (R11). Depois da E1 a soma só guarda o pegar e o soltar, então pesa pouco.
+:::

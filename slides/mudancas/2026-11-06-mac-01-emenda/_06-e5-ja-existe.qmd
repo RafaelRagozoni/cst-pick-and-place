@@ -1,0 +1,28 @@
+## O “já existe” passa a procurar só entre os macros do mesmo contexto {.sol fonte="spec MAC-01, emenda 1, E5 · exemplo ilustrativo; contagem nas exploratórias de 03/11"}
+
+::: eb
+E5 · onde procurar o “já existe”
+:::
+
+<div class="cause compacta"><b class="k">?</b><div><b>Problema:</b> depois de montar um macro, o HabitLearner não o cria se já existir um idêntico, e hoje procura no pool inteiro. Mas um macro só pode ser escolhido no contexto dele.</div></div>
+
+<div class="body" style="flex:none;gap:14px;margin-top:14px;font-size:18px">
+<div class="row" style="flex:1;margin:0;padding:10px 16px"><h3>Contexto A</h3><div style="margin-top:6px">tem o macro <span class="chipj">gira j0 +10°</span></div></div> <!-- número digitado: exemplo ilustrativo -->
+<div class="row" style="flex:1;margin:0;padding:10px 16px"><h3>Contexto B</h3><div style="margin-top:6px">o trecho dá <span class="chipj">gira j0 +10°</span> → “já existe”: B fica <b>sem macro</b>, sem aviso</div></div> <!-- número digitado: exemplo ilustrativo -->
+</div>
+
+<div class="alts compacta" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px">
+<div class="alt pick"><span class="badge">escolhida</span>
+<h3>Só no contexto</h3><div class="tech">cada macro vale no seu contexto (D1)</div>
+<div class="hw">Não cria se houver um idêntico no mesmo contexto, ou se o resultado for um primitivo só.</div>
+<div class="tgt">cada contexto pode ter o seu macro</div></div>
+<div class="alt fragment riscar" data-fragment-index="1">
+<h3>O pool inteiro (hoje)</h3><div class="tech">sem olhar o contexto</div>
+<div class="hw">Não cria se houver um idêntico em qualquer lugar.</div>
+<div class="why"><b>Por que não:</b> deixaria um contexto sem macro, em silêncio. Nunca aconteceu: os {{< fato em1.e5_exists >}} “já existe” fora da E3 foram todos por um primitivo.</div></div>
+</div>
+<div class="plan fragment" data-fragment-index="2"><b>Esperamos:</b> nenhuma mudança nos números; é proteção contra uma falha que ninguém veria.</div>
+
+::: notes
+**Se nunca aconteceu, por que mudar?** Porque, se acontecer, nada avisa: o contexto só fica sem macro. É a falha silenciosa que vale prevenir. → spec MAC-01, E5.
+:::

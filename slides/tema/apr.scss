@@ -160,6 +160,12 @@ $presentation-heading-margin-bottom: 0;
   /* steps of a habit, as chips: a joint step and a gripper step */
   .chipj, .chipg { display: inline-block; padding: 3px 10px; border-radius: 6px; font-size: 16px; font-weight: 600; }
   .chipj { background: #eef0f4; color: var(--ink2); } .chipg { background: #fff3ec; color: var(--prob); }
+  /* denser slides (one decision per slide, MAC-01 amendment): smaller cards, cause box and table */
+  .compacta .alt { font-size: 15px; padding: 11px 12px 9px; }
+  .compacta .alt h3 { font-size: 17px; }
+  .compacta .alt .why { font-size: 14px; }
+  .cause.compacta { font-size: 19px; padding: 9px 14px; margin-top: 4px; }
+  table.compacta { font-size: 15px; } table.compacta td, table.compacta th { padding: 5px 8px; }
 
   
 /* fragment "riscar": visible from the start; when reveal marks it .visible it greys out, the h3 is

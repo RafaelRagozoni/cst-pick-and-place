@@ -1,0 +1,31 @@
+## O macro que para a um fio do goal passa a ser medido, sem mudar o agente {.sol fonte="spec MAC-01, emenda 1, E7 · entrada 45 · quase acertos nas exploratórias de 03/11"}
+
+::: eb
+E7 · o quase acerto
+:::
+
+<div class="cause compacta"><b class="k">?</b><div><b>Problema:</b> a cópia s2 repete o reach e para a {{< fato em1.e7_fio >}} do ponto onde o trecho original cumpriu, e o hábito seguinte cumpre logo depois ({{< fato em1.e7_copia_s2 >}} execuções; na soma s3, {{< fato em1.e7_soma_s3 >}}). Mas custa pouco: na mediana, {{< fato em1.e7_ticks >}} tick; cumprir o goal não dá bônus a ninguém, e o macro leva metade do crédito do tick final.</div></div>
+
+<div class="alts compacta" style="grid-template-columns:repeat(4,minmax(0,1fr));margin-top:20px">
+<div class="alt pick"><span class="badge">escolhida</span>
+<h3>Só medir</h3><div class="tech">uma coluna nova no relatório</div>
+<div class="hw">O agente não muda; o relatório mostra quantas execuções cumpriram logo depois do macro.</div>
+<div class="tgt">na soma, a troca (E3 + E4) já inclui o giro que faltava</div></div>
+<div class="alt fragment riscar" data-fragment-index="1">
+<h3>Mirar para dentro do goal</h3><div class="tech">esticar o último giro</div>
+<div class="hw">Passar um pouco do ponto de chegada.</div>
+<div class="why"><b>Por que não:</b> margem sem critério; no reach e no grasp pode empurrar o cubo.</div></div>
+<div class="alt fragment riscar" data-fragment-index="2">
+<h3>Terminar pelo goal</h3><div class="tech">término pelo subobjetivo (options)</div>
+<div class="hw">Se acabar sem o goal, repete o último giro até cumprir.</div>
+<div class="why"><b>Por que não:</b> mais código e muda a regra de término (D14) por um tick.</div></div>
+<div class="alt fragment riscar" data-fragment-index="3">
+<h3>Pose final</h3><div class="tech">a variante da D13</div>
+<div class="hw">Mandar a pose de chegada em vez do giro relativo.</div>
+<div class="why"><b>Por que não agora:</b> corrige o erro acumulado, não o da beirada; já é a próxima variante da soma.</div></div>
+</div>
+<div class="plan fragment" data-fragment-index="4"><b>Esperamos:</b> na soma, os quase acertos somem depois da primeira troca; na cópia, continuam, a cerca de {{< fato em1.e7_ticks >}} tick.</div>
+
+::: notes
+**Por que a soma se corrigiria sozinha?** O trecho "macro + o primitivo que fechou" não é o macro sozinho (E3) e, em unidades, é mais curto que o trecho bagunçado de onde o macro veio (E4): troca, e o macro novo já inclui o giro que faltava. Na cópia, o trecho novo é mais longo que o de origem, então não troca. → spec MAC-01, E7.
+:::

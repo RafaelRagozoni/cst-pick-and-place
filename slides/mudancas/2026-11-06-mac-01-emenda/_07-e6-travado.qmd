@@ -1,0 +1,23 @@
+## Um passo travado entra no macro pelo que a junta girou de fato {.sol fonte="spec MAC-01, emenda 1, E6 · tabela ilustrativa · sequência real: C4 do P1, seed 1, ep. 1512"}
+
+::: eb
+E6 · o passo travado
+:::
+
+<div class="cause compacta"><b class="k">?</b><div><b>Problema:</b> quando a junta não obedece (encostada na mesa), o passo termina “travado”, e hoje entra no macro com o giro <b>pedido</b>. Raro ({{< fato em1.e6_raro >}} dos passos), mas no C4 do P1 foram {{< fato em1.e6_seguidos >}} pedidos seguidos de “j2 +1°” com a junta parada.</div></div>
+
+<table class="compacta" style="margin-top:10px">
+<tr><th>o que entra no macro</th><th>hoje: o pedido</th><th>o feito, em todos</th><th style="background:#eaf2fc;color:var(--sol)">o feito, só nos travados (escolhida)</th><th>descarta os travados</th></tr>
+<tr><td>passo normal (girou {{< fato em1.e6_normal >}})</td><td>{{< fato em1.e6_pedido >}}</td><td>{{< fato em1.e6_normal >}}</td><td style="background:#eaf2fc">{{< fato em1.e6_pedido >}}</td><td>{{< fato em1.e6_pedido >}}</td></tr>
+<tr><td>travou sem girar</td><td>{{< fato em1.e6_pedido >}}</td><td>{{< fato em1.e6_zero >}}</td><td style="background:#eaf2fc">{{< fato em1.e6_zero >}}</td><td>—</td></tr>
+<tr><td>girou {{< fato em1.e6_meio >}} e travou</td><td>{{< fato em1.e6_pedido >}}</td><td>{{< fato em1.e6_meio >}}</td><td style="background:#eaf2fc">{{< fato em1.e6_meio >}}</td><td>—</td></tr>
+<tr><td><b>soma</b> (o braço girou {{< fato em1.e6_soma_1 >}})</td><td><b>{{< fato em1.e6_soma_hoje >}}</b></td><td>{{< fato em1.e6_soma_1 >}}</td><td style="background:#eaf2fc"><b>{{< fato em1.e6_soma_2 >}}</b></td><td>{{< fato em1.e6_soma_3 >}}</td></tr>
+<tr class="fragment" data-fragment-index="1"><td><b>por que não</b></td><td>o giro fantasma</td><td>muda também os passos normais (contra a D8)</td><td style="background:#eaf2fc">—</td><td>perde o que a junta girou antes de travar</td></tr>
+</table>
+<div class="plan fragment" data-fragment-index="2"><b>Esperamos:</b> nenhum giro fantasma; os passos normais continuam com o pedido, como a D8 decidiu.</div>
+
+::: notes
+**O agente espera a junta destravar?** Não: o PlanTracker desiste do passo quando a junta fica parada e segue. A escolha é só o que o HabitLearner anota ao montar o macro. → spec MAC-01, E6.
+
+**Custa caro?** Não: cada passo já guarda o giro feito; é deixar de tratar "travado" como "terminou".
+:::

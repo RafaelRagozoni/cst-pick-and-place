@@ -1,0 +1,34 @@
+## Quando quem cumpriu o goal foi o próprio macro, ele só anota “rodou” {.sol fonte="spec MAC-01, emenda 1, E3 · eventos de macro das exploratórias de 03/11 (soma, seeds 1, 2 e 3)"}
+
+::: eb
+E3 · o próprio macro rodando não é trecho novo
+:::
+
+<div class="cause compacta"><b class="k">?</b><div><b>Problema:</b> o HabitLearner montava um macro a partir do macro que acabara de cumprir o goal. Se o goal vinha um pouco antes do fim do último giro (<code>macro_transport_1</code>: j0 {{< fato em1.e3_antes >}} → {{< fato em1.e3_depois >}}), o macro era trocado por um quase igual, com crédito zero: {{< fato em1.e3_trocas >}} vezes na soma s1.</div></div>
+
+<div class="body" style="flex:none;gap:14px;margin-top:8px;font-size:16px">
+<div class="row" style="flex:1;margin:0;padding:6px 14px"><h3 style="font-size:15px">Trecho só do macro</h3><div style="margin-top:4px"><span class="chipj">macro_transport_1, do primeiro ao último passo</span> → <b>“rodou”</b></div></div>
+<div class="row" style="flex:1;margin:0;padding:6px 14px"><h3 style="font-size:15px">Macro + outro hábito</h3><div style="margin-top:4px"><span class="chipj">macro_reach_1 …</span><span class="chipg">move_j3_pos</span> → caminho normal</div></div>
+</div>
+
+<div class="alts compacta" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px">
+<div class="alt pick"><span class="badge">escolhida</span>
+<h3>Reconhecer pelo crachá</h3><div class="tech">identidade, não igualdade (cf. Macro-FF, Botea et al. 2005)</div>
+<div class="hw">Cada passo já diz qual hábito e qual execução o rodou. Se o trecho é só uma execução completa do macro ativo, anota “rodou” e não monta nada.</div>
+<div class="tgt">o macro e o crédito ficam; macros continuam entrando em macros novos</div></div>
+<div class="alt fragment riscar" data-fragment-index="1">
+<h3>Tolerância na comparação</h3><div class="tech">“igual” até um limite</div>
+<div class="hw">Igual se os giros diferirem menos que, por exemplo, {{< fato em1.e3_tolerancia >}}.</div>
+<div class="why"><b>Por que não:</b> o corte pode ter qualquer tamanho; com {{< fato em1.e3_corte >}}, troca de novo. E o limite não tem critério.</div></div>
+<div class="alt fragment riscar" data-fragment-index="2">
+<h3>Como hoje</h3><div class="tech">igualdade exata dos números</div>
+<div class="hw">Monta e compara toda vez.</div>
+<div class="why"><b>Por que não:</b> troca um macro conhecido por uma cópia com crédito zero, sem ganhar nada.</div></div>
+</div>
+<div class="plan fragment" data-fragment-index="3"><b>Esperamos:</b> nenhum macro trocado por uma execução completa de si mesmo.</div>
+
+::: notes
+**Um macro novo, quase igual, feito de primitivos, também seria pulado?** Não: os passos dele têm o crachá dos primitivos, não o do macro. Só o trecho que o próprio macro executou, inteiro, é pulado. → spec MAC-01, E3.
+
+**E se o goal se cumprir no meio do macro?** Não é a execução completa: segue o caminho normal e vira um macro mais curto, com só os passos que bastaram. Isso é uma melhora de verdade.
+:::
