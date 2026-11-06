@@ -129,15 +129,23 @@ exactly.
 - **Macros** (since 2026-11-03, vault spec MAC-01, decisions D1–D14 there; `--macro`, default none).
   At each Task goal mark the HabitLearner takes the steps since the previous Task mark of the
   episode, Curiosity's and Safety's detours included (D2, D3), and a `MacroRule` turns them into
-  commands: `copy` keeps every step (the control), `sum` adds up each joint's turn between gripper
-  events into one parallel step whose joints end together, none slower than 0.02 rad/s (D7–D9). A
-  step that ran to its end enters as commanded (D8); one cut short as far as it ran
-  (`Step.executedCommands`). The macro may be chosen only in its initiation, the goal met plus the
-  state bin its stretch started in (D1); it starts with empty credit (D5), so UCB tries it the next
-  time that context comes. A shorter stretch from the same initiation retires it (it stays in the
-  pool with its credit, never chosen again) and builds another (D4); nothing is built from a result
-  equal to a habit already in the pool, or a macro that ran alone and met its goal would retire
-  itself for its own copy. At most `maxActiveMacros` = 100 active (D10). **A macro in execution
+  commands: `copy` keeps every step (the control), `sum` adds up each joint's turn into one
+  parallel step whose joints end together, none slower than 0.02 rad/s (D8, D9), and keeps the
+  gripper by its effect (emenda 1, E1): only a gripper command in a step during which the hand
+  grasped or let go of the cube cuts the stretch, and every other one only sets the gripper state
+  that goes beside the turn (`Step.holdingBefore`/`holdingAfter`, observed by the PlanTracker). A
+  step whose commands were done enters as commanded (D8); one cut short, timed out or stalled (E6)
+  as far as it ran (`Step.executedCommands`). The macro may be chosen only in its initiation, the
+  goal met plus the state bin its stretch started in (D1); it starts with empty credit (D5), so UCB
+  tries it the next time that context comes. A stretch that is one whole execution of the context's
+  active macro is that macro having run: the event `ran`, nothing built (E3; told by who ran each
+  step, no command compared). A stretch shorter in units (`Step.units`: ticks turning + 1 per gripper
+  command; E4) retires the macro (it stays in the pool with its credit, never chosen again) and
+  builds another (D4); nothing is built from a result equal to a primitive or to a macro of the same
+  initiation (E5). At most `maxActiveMacros` = 100 active (D10). **A macro's credit is per unit**
+  (E2): `CreditTable` keeps, beside each cell's executions (what UCB's bonus weighs), the units they
+  took, and the mean divides by those; a primitive's execution is one unit, so for primitives
+  nothing changes. **A macro in execution
   follows TROCA's rule** (D14, Gudwin et al. 2020): nothing else is chosen while it runs under the
   goal it was chosen for, not even a habit never tried in the bin the arm reached; when the goal
   changes the choice is made again. The reference spread is computed over the candidates of the
@@ -413,14 +421,19 @@ diffing the logs, and held since by every older test passing unchanged. **Not ru
   last plan and goal numbers were left out because doing so failed nothing: they only compare
   against numberings that continue.
 
-- Macros (vault spec MAC-01): `MacroRulesTest` (copy flattens and keeps order; sum cancels, cuts
-  at a gripper change and drops a repeated one, makes joints end together, floors a tiny turn's
-  speed, builds nothing from a stretch that cancels out; C2, C4 and C6 refuse a rule).
-  `CodeletsTest`: the stretch and its initiation, detours in, Curiosity's and Safety's marks
-  building nothing, a new episode starting over, repetition, retirement, a macro that ran alone not
-  retiring itself, a step cut short entering as far as it ran, the cap, `none`, and the learner's
-  state round trip; the Behavior Generator choosing a macro only in its context and never once
-  retired, and keeping one in execution beside an untried habit until the goal changes.
+- Macros (vault spec MAC-01): `MacroRulesTest` (copy flattens and keeps order; sum cancels, makes
+  joints end together, floors a tiny turn's speed, builds nothing from a stretch that cancels out;
+  the gripper by effect: where nothing is grasped only its last state, beside the turn; a cut where
+  the cube is grasped, with the state before it beside the turn; a cut where it is let go; C2, C4
+  and C6 refuse a rule). `CodeletsTest`: the stretch and its initiation, detours in, Curiosity's and
+  Safety's marks building nothing, a new episode starting over, repetition, retirement, a whole run
+  of the active macro being `ran` even with its last turn cut by the goal, a run stopped before its
+  last step replaced by its shorter prefix, shorter in units not steps, a macro of another context
+  not standing in, a stalled step entering with the turn it made, the holding flags reaching the
+  rule, a step cut short entering as far as it ran, the cap, `none`, and the learner's state round
+  trip; a macro's mean per unit with its execution counted once, saved through a checkpoint; the
+  Behavior Generator choosing a macro only in its context and never once retired, and keeping one
+  in execution beside an untried habit until the goal changes.
   `MacroIntegrationTest`: copy and sum closed-loop over the cube, macros built, chosen and run, the
   retired ones outside the repertoire's size; the macro events of an episode's terminal cycle on its
   `end` (mutation-checked: an `end` without them fails). `CheckpointTest` adds a resume with macros (format 3).

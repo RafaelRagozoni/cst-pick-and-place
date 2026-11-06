@@ -12,10 +12,14 @@ import java.util.TreeMap;
  * parallel step.
  *
  * <p>It adds up each joint's angle over the steps (D8: the commanded angle; the HabitLearner hands
- * a step cut short as far as it ran). At every GRAB that changes what the gripper was last told
- * (D7), it closes one parallel step with the joints whose net turn is not zero, puts the GRAB as
- * the next step and starts over. A GRAB that repeats the last one kept is dropped; the first one is
- * kept, because the gripper's state when the stretch began is not in the ExecutionBuffer.
+ * a step that did not run to its end as far as it ran). The gripper is kept by its effect (emenda 1,
+ * E1): only a GRAB in a step during which the hand grasped or let go of the cube cuts the stretch.
+ * There it closes one parallel step -- the joints whose net turn is not zero, and with them the last
+ * GRAB of the segment, the state the gripper was in before the cut -- and puts the cutting GRAB as
+ * the next step. Every other GRAB only updates that state: the open/close of exploration that held
+ * nothing does not survive. The last segment ends the same way, with the gripper's last state.
+ * (Plan justification, Fink and Yang 1992, restricted to the gripper; the cuts are the keyframes of
+ * Akgun et al. 2012.)
  *
  * <p>Speeds (D9) make every joint of a parallel step finish together, the synchronous
  * point-to-point move of industrial controllers: the joint that turns most goes at the fastest speed
@@ -34,46 +38,56 @@ public final class SumRule implements MacroRule {
     public static final double MINIMUM_JOINT_SPEED = 0.02;
 
     @Override
-    public List<Command> build(List<List<Command>> executedSteps) {
+    public List<Command> build(List<ExecutedStep> executedSteps) {
         List<Command> macroCommands = new ArrayList<>();
         Map<Integer, Double> netTurnByJoint = new TreeMap<>();
         Map<Integer, Command> lastMoveByJoint = new TreeMap<>();
         double fastestSpeed = 0.0;
-        Boolean lastGripperOpening = null;
-        for (List<Command> step : executedSteps) {
-            for (Command command : step) {
+        Command gripperStateOfSegment = null;
+        for (ExecutedStep step : executedSteps) {
+            Command cuttingGrab = null;
+            for (Command command : step.commands()) {
                 if (command.isMove()) {
                     netTurnByJoint.merge(command.joint(), command.angle(), Double::sum);
                     lastMoveByJoint.put(command.joint(), command);
                     fastestSpeed = Math.max(fastestSpeed, Math.abs(command.speed()));
                 } else if (command.isGrab()) {
-                    boolean opening = command.force() < 0;
-                    if (lastGripperOpening != null && lastGripperOpening == opening) {
-                        continue;
+                    if (step.holdingChanged()) {
+                        cuttingGrab = command;
+                    } else {
+                        gripperStateOfSegment = command;
                     }
-                    addParallelStep(macroCommands, netTurnByJoint, lastMoveByJoint, fastestSpeed);
-                    macroCommands.add(command.withStep(nextStepIndex(macroCommands)));
-                    lastGripperOpening = opening;
-                    netTurnByJoint.clear();
-                    lastMoveByJoint.clear();
-                    fastestSpeed = 0.0;
                 }
                 // HOLD turns nothing and changes nothing: it adds nothing to the sum.
             }
+            if (cuttingGrab != null) {
+                addSegment(macroCommands, netTurnByJoint, lastMoveByJoint, fastestSpeed,
+                        gripperStateOfSegment);
+                macroCommands.add(cuttingGrab.withStep(nextStepIndex(macroCommands)));
+                netTurnByJoint.clear();
+                lastMoveByJoint.clear();
+                fastestSpeed = 0.0;
+                gripperStateOfSegment = null;
+            }
         }
-        addParallelStep(macroCommands, netTurnByJoint, lastMoveByJoint, fastestSpeed);
+        addSegment(macroCommands, netTurnByJoint, lastMoveByJoint, fastestSpeed, gripperStateOfSegment);
         return macroCommands;
     }
 
-    private static void addParallelStep(List<Command> macroCommands, Map<Integer, Double> netTurnByJoint,
-                                        Map<Integer, Command> lastMoveByJoint, double fastestSpeed) {
+    /**
+     * One parallel step: the joints whose net turn is not zero and, with them, the gripper's state
+     * for the segment (null: no GRAB in it). Nothing when neither is left.
+     */
+    private static void addSegment(List<Command> macroCommands, Map<Integer, Double> netTurnByJoint,
+                                   Map<Integer, Command> lastMoveByJoint, double fastestSpeed,
+                                   Command gripperState) {
         double largestTurn = 0.0;
         for (double netTurn : netTurnByJoint.values()) {
             if (Math.abs(netTurn) > StepCompletion.ANGLE_TOL) {
                 largestTurn = Math.max(largestTurn, Math.abs(netTurn));
             }
         }
-        if (largestTurn == 0.0) {
+        if (largestTurn == 0.0 && gripperState == null) {
             return;
         }
         int stepIndex = nextStepIndex(macroCommands);
@@ -85,6 +99,9 @@ public final class SumRule implements MacroRule {
             double speed = Math.max(MINIMUM_JOINT_SPEED, fastestSpeed * Math.abs(netTurn) / largestTurn);
             macroCommands.add(lastMoveByJoint.get(joint.getKey()).withAngle(netTurn).withSpeed(speed)
                     .withStep(stepIndex));
+        }
+        if (gripperState != null) {
+            macroCommands.add(gripperState.withStep(stepIndex));
         }
     }
 

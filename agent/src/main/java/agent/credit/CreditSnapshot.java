@@ -19,29 +19,34 @@ public final class CreditSnapshot {
 
     /** How the stored sums are read at selection. See Config.creditRead. */
     public enum Read {
-        /** Credit per execution: sum / executions. */
+        /**
+         * Credit per execution: sum / executions, where a macro's execution weighs its units (vault
+         * spec MAC-01, emenda 1, E2), so it reads as credit per unit, as a primitive's does.
+         */
         MEAN,
         /** The accumulated sum, as cap4 4.3.4 words it. */
         SUM
     }
 
-    public static final CreditSnapshot EMPTY = new CreditSnapshot(new double[Drives.N], 0,
+    public static final CreditSnapshot EMPTY = new CreditSnapshot(new double[Drives.N], 0, 0.0,
             Collections.emptyMap(), Collections.emptyMap(), 0, new double[Drives.N],
             new double[Drives.N][Drives.N]);
 
     private final double[] totalSum;
     private final long totalCount;
+    private final double totalUnits;
     private final Map<String, CreditTable.Cell> byContext;
     private final Map<String, CreditTable.Cell> byMiddle;
     private final long samples;
     private final double[] sampleMean;
     private final double[][] scatter;
 
-    CreditSnapshot(double[] totalSum, long totalCount, Map<String, CreditTable.Cell> byContext,
-                   Map<String, CreditTable.Cell> byMiddle, long samples, double[] sampleMean,
-                   double[][] scatter) {
+    CreditSnapshot(double[] totalSum, long totalCount, double totalUnits,
+                   Map<String, CreditTable.Cell> byContext, Map<String, CreditTable.Cell> byMiddle,
+                   long samples, double[] sampleMean, double[][] scatter) {
         this.totalSum = totalSum;
         this.totalCount = totalCount;
+        this.totalUnits = totalUnits;
         this.byContext = byContext;
         this.byMiddle = byMiddle;
         this.samples = samples;
@@ -142,7 +147,7 @@ public final class CreditSnapshot {
     /** c(h | context) per drive, or the total when the context has no record. */
     public double[] value(String context, Read read) {
         CreditTable.Cell c = byContext.get(context);
-        return c != null ? read(c.sum, c.count, read) : total(read);
+        return c != null ? read(c.sum, c.denominator(), read) : total(read);
     }
 
     /**
@@ -165,13 +170,13 @@ public final class CreditSnapshot {
         }
         CreditTable.Cell middle = byMiddle.get(CreditTable.middleContext(context));
         double[] priorMean = middle != null && middle.count > 0
-                ? read(middle.sum, middle.count, Read.MEAN) : total(Read.MEAN);
+                ? read(middle.sum, middle.denominator(), Read.MEAN) : total(Read.MEAN);
         CreditTable.Cell here = byContext.get(context);
         double[] v = new double[Drives.N];
         for (int d = 0; d < Drives.N; d++) {
             double sumHere = here != null ? here.sum[d] : 0.0;
-            long countHere = here != null ? here.count : 0;
-            v[d] = (sumHere + priorWeight * priorMean[d]) / (countHere + priorWeight);
+            double unitsHere = here != null ? here.denominator() : 0.0;
+            v[d] = (sumHere + priorWeight * priorMean[d]) / (unitsHere + priorWeight);
         }
         return v;
     }
@@ -189,16 +194,21 @@ public final class CreditSnapshot {
     }
 
     public double[] total(Read read) {
-        return read(totalSum, totalCount, read);
+        return read(totalSum, totalUnits > 0.0 ? totalUnits : totalCount, read);
     }
 
-    private static double[] read(double[] sum, long count, Read read) {
-        if (read == Read.SUM || count <= 1) {
+    /**
+     * {@code sum} read as {@code read}: as is, or divided by {@code denominator} -- executions, which
+     * for a macro weigh their units (CreditTable.Cell#denominator). A denominator of one or less
+     * leaves the sum as is.
+     */
+    private static double[] read(double[] sum, double denominator, Read read) {
+        if (read == Read.SUM || denominator <= 1.0) {
             return sum.clone();
         }
         double[] v = new double[sum.length];
         for (int d = 0; d < v.length; d++) {
-            v[d] = sum[d] / count;
+            v[d] = sum[d] / denominator;
         }
         return v;
     }

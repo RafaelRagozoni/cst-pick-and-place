@@ -7,7 +7,7 @@ One row per seed of each batch. A batch without macros (the C4 it is compared wi
 row, its macro columns empty. Over the whole run:
 
   events          the HabitLearner's macro events: created / replaced / repeated / exists / empty /
-                  refused (HabitLearnerCodelet.MacroEvent, logged as `macro` on the step they
+                  refused / ran (HabitLearnerCodelet.MacroEvent, logged as `macro` on the step they
                   happened in, or on the terminal record for the episode's last cycle; logs from
                   before bridge protocol 3 lack those, the release's among them)
   active, retired at the end (the last logged repertoire)
@@ -19,6 +19,9 @@ row, its macro columns empty. Over the whole run:
                   belongs to the next habit, not to the macro
   by stage        the same, per stage the macros were built for (R7: macros leaving from a pose
                   that varies inside the bin should fail more)
+  right after     per stage, % of the runs that did not meet their goal but whose goal was met
+                  within RIGHT_AFTER_TICKS records after them, by whatever ran next: the macro that
+                  stops a hair short of its goal (vault spec MAC-01, emenda 1, E7)
   ticks/run       median steps a macro run lasted
 
 Over the last --last episodes (default 100) of each seed, or the episodes --window FIRST LAST of
@@ -43,7 +46,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import runlog                                   # noqa: E402
 
-KINDS = ('created', 'replaced', 'repeated', 'exists', 'empty', 'refused')
+KINDS = ('created', 'replaced', 'repeated', 'exists', 'empty', 'refused', 'ran')
+RIGHT_AFTER_TICKS = 2
 
 
 def macro_goal(habit_id):
@@ -69,7 +73,8 @@ class Seed:
         self.chosen = set()
         self.runs = 0
         self.runs_met = 0
-        self.runs_by_goal = collections.defaultdict(lambda: [0, 0])     # goal -> [runs, met]
+        # goal -> [runs, met, met right after]
+        self.runs_by_goal = collections.defaultdict(lambda: [0, 0, 0])
         self.run_ticks = []
         self.repertoire = None
         self.episodes = []
@@ -78,9 +83,23 @@ class Seed:
 
 
 def close(s, run):
-    """Counts a finished macro run as met or not, in total and by stage."""
+    """Counts a finished macro run as met or not, in total and by stage. Returns what a run that
+    did not meet its goal waits for: [goal, records left] (E7), or None."""
     s.runs_met += run[3]
     s.runs_by_goal[macro_goal(run[0])][1] += run[3]
+    return None if run[3] else [macro_goal(run[0]), RIGHT_AFTER_TICKS]
+
+
+def watch_right_after(s, waiting, record):
+    """One record after a run that missed its goal: counts the goal met right after, and returns
+    what is still waited for (None once met or out of records)."""
+    if waiting is None:
+        return None
+    if record.get('goal_fired') == waiting[0]:
+        s.runs_by_goal[waiting[0]][2] += 1
+        return None
+    waiting[1] -= 1
+    return waiting if waiting[1] > 0 else None
 
 
 def count_collision_onset(episode_row, record, previous):
@@ -106,6 +125,7 @@ def count_macro_events(s, record):
 def scan(label, path):
     s = Seed(label)
     run = None                                  # [habit, plan, records so far, met]
+    waiting = None                              # [goal, records left] after a run that missed it
     previous = None
     for r in runlog.records(path):
         if r.get('done') and 'episode_summary' in r:
@@ -115,6 +135,7 @@ def scan(label, path):
             if run is not None:
                 close(s, run)
                 run = None
+            waiting = None
             previous = None
             continue
         ep = r['episode']
@@ -134,9 +155,11 @@ def scan(label, path):
             s.repertoire = r['repertoire']
 
         habit = r.get('habit_id')
+        waiting = watch_right_after(s, waiting, r)
         if run is not None and (habit != run[0] or r.get('plan') != run[1]):
-            close(s, run)
+            waiting = close(s, run)
             run = None
+            waiting = watch_right_after(s, waiting, r)
         if is_macro(habit) and run is None:
             run = [habit, r.get('plan'), 0, 0]
             s.runs += 1
@@ -171,12 +194,13 @@ def fmt(v, digits=0):
     return ('%%.%df' % digits) % v
 
 
-def by_stage(s):
-    """'grasp 100 · reach 50': % of the runs that met their goal, per stage."""
+def by_stage(s, column=1):
+    """'grasp 100 · reach 50': % of the runs that met their goal (column 1), or that missed it
+    and saw it met right after (column 2), per stage."""
     if not s.runs:
         return '-'
-    return ' · '.join('%s %s' % (goal, fmt(100.0 * met / runs))
-                      for goal, (runs, met) in sorted(s.runs_by_goal.items()))
+    return ' · '.join('%s %s' % (goal, fmt(100.0 * counts[column] / counts[0]))
+                      for goal, counts in sorted(s.runs_by_goal.items()))
 
 
 def row(batch, s, last, window=None):
@@ -196,6 +220,7 @@ def row(batch, s, last, window=None):
              str(s.runs) if has_macros else '-',
              fmt(100.0 * s.runs_met / s.runs) if s.runs else '-',
              by_stage(s),
+             by_stage(s, 2),
              fmt(statistics.median(s.run_ticks)) if s.run_ticks else '-',
              fmt(statistics.median(reach)) if reach else '-',
              fmt(100.0 * sum(r['grasp'] for r in rows) / n, 1) if n else '-',
@@ -206,10 +231,10 @@ def row(batch, s, last, window=None):
 
 
 def report(paths, last, window=None, seeds=None):
-    lines = ['| batch | seed | episodes | events c / rp / rep / ex / em / ref | active / retired '
-             '| never ran | runs | goal met % | by stage % | ticks/run | reach ticks | grasps/100 '
-             '| transports/100 | collisions/100 | in macro % |',
-             '|' + '---|' * 15]
+    lines = ['| batch | seed | episodes | events c / rp / rep / ex / em / ref / ran | active / retired '
+             '| never ran | runs | goal met % | by stage % | right after by stage % | ticks/run '
+             '| reach ticks | grasps/100 | transports/100 | collisions/100 | in macro % |',
+             '|' + '---|' * 16]
     for path in paths:
         batch = os.path.basename(os.path.normpath(path))
         for label, log, _ in runlog.find_logs([path]):
@@ -220,7 +245,8 @@ def report(paths, last, window=None, seeds=None):
     covered = ('episodes %d-%d of each seed' % tuple(window) if window
                else 'the last %d episodes of each seed' % last)
     lines.append('_Columns after "ticks/run" cover %s. Events: created, replaced, repeated, exists, '
-                 'empty, refused._' % covered)
+                 'empty, refused, ran. Right after: the goal met within %d records after a run that '
+                 'missed it._' % (covered, RIGHT_AFTER_TICKS))
     return '\n'.join(lines) + '\n'
 
 

@@ -30,7 +30,7 @@ class MacroRulesTest {
         Command first = move(0, 1);
         Command parallelA = move(1, 5).withStep(3);     // a macro's step: its own step index
         Command parallelB = move(2, -2).withStep(3);
-        List<Command> macro = new CopyRule().build(List.of(List.of(first),
+        List<Command> macro = new CopyRule().build(stretch(List.of(first),
                 List.of(parallelA, parallelB), List.of(grab(false))));
         assertEquals(List.of(first.withStep(0), parallelA.withStep(1), parallelB.withStep(1),
                 grab(false).withStep(2)), macro);
@@ -38,7 +38,7 @@ class MacroRulesTest {
 
     @Test
     void sumCancelsOppositeTurnsAndMakesOneParallelStep() {
-        List<Command> macro = new SumRule().build(List.of(List.of(move(0, 1)), List.of(move(1, 1)),
+        List<Command> macro = new SumRule().build(stretch(List.of(move(0, 1)), List.of(move(1, 1)),
                 List.of(move(0, 1)), List.of(move(0, -1)), List.of(move(2, -1)), List.of(move(0, 1))));
         assertEquals(3, macro.size(), macro.toString());
         for (Command command : macro) {
@@ -51,7 +51,7 @@ class MacroRulesTest {
 
     @Test
     void sumSpeedsMakeEveryJointFinishTogether() {
-        List<Command> macro = new SumRule().build(List.of(List.of(move(0, 10)),
+        List<Command> macro = new SumRule().build(stretch(List.of(move(0, 10)),
                 List.of(move(2, 20)), List.of(move(2, 20)), List.of(move(1, -10))));
         assertEquals(0.4, speedOf(macro, 2), 1e-12, "the joint that turns most at full speed");
         assertEquals(0.1, speedOf(macro, 0), 1e-12);
@@ -64,27 +64,55 @@ class MacroRulesTest {
 
     @Test
     void aTinyTurnGetsTheFloorSpeedNotOneTheTrackerWouldCallBlocked() {
-        List<Command> macro = new SumRule().build(List.of(List.of(move(0, 40)), List.of(move(1, 0.3))));
+        List<Command> macro = new SumRule().build(stretch(List.of(move(0, 40)), List.of(move(1, 0.3))));
         assertEquals(SumRule.MINIMUM_JOINT_SPEED, speedOf(macro, 1), 1e-12);
         assertTrue(0.4 * 0.3 / 40 < SumRule.MINIMUM_JOINT_SPEED, "the proportional speed was below it");
     }
 
     @Test
-    void sumCutsAtTheGripperAndDropsAGripperCommandThatRepeatsTheLastOne() {
-        List<Command> macro = new SumRule().build(List.of(List.of(move(0, 1)), List.of(move(0, 1)),
-                List.of(grab(false)), List.of(move(1, 2)), List.of(grab(false)), List.of(move(1, 1)),
-                List.of(grab(true))));
+    void whereNothingIsGraspedOrLetGoTheSumKeepsOnlyTheGrippersLastStateBesideTheTurn() {
+        // a reach: the open/close of exploration held nothing (emenda 1, E1)
+        List<Command> macro = new SumRule().build(stretch(List.of(move(0, 1)), List.of(grab(true)),
+                List.of(move(0, 1)), List.of(grab(false)), List.of(move(1, 2)), List.of(grab(true))));
         assertEquals(List.of(
                 move(0, 2).withStep(0),
+                move(1, 2).withStep(0),
+                grab(true).withStep(0)), rounded(macro), "one parallel step, the gripper in it");
+    }
+
+    @Test
+    void theSumCutsWhereTheCubeWasGraspedWithTheGripperStateBeforeItBesideTheTurn() {
+        // a grasp: arrived closed, opened, turned, closed on the cube, turned on
+        List<Command> macro = new SumRule().build(List.of(
+                new MacroRule.ExecutedStep(List.of(grab(true)), false, false),
+                new MacroRule.ExecutedStep(List.of(move(1, 2)), false, false),
+                new MacroRule.ExecutedStep(List.of(grab(false)), false, true),
+                new MacroRule.ExecutedStep(List.of(move(1, 1)), true, true)));
+        assertEquals(List.of(
+                move(1, 2).withStep(0),
+                grab(true).withStep(0),
                 grab(false).withStep(1),
-                move(1, 3).withStep(2),
-                grab(true).withStep(3)), rounded(macro));
+                move(1, 1).withStep(2)), rounded(macro));
+    }
+
+    @Test
+    void theSumCutsWhereTheCubeWasLetGoAndAStepThatGraspedWhileTurningGivesItsTurnFirst() {
+        List<Command> release = new SumRule().build(List.of(
+                new MacroRule.ExecutedStep(List.of(move(0, 3)), true, true),
+                new MacroRule.ExecutedStep(List.of(grab(true)), true, false)));
+        assertEquals(List.of(move(0, 3).withStep(0), grab(true).withStep(1)), rounded(release));
+
+        Command turnInAMacroStep = move(2, 5).withStep(4);
+        Command graspInTheSameStep = grab(false).withStep(4);
+        List<Command> grasped = new SumRule().build(List.of(
+                new MacroRule.ExecutedStep(List.of(turnInAMacroStep, graspInTheSameStep), false, true)));
+        assertEquals(List.of(move(2, 5).withStep(0), grab(false).withStep(1)), rounded(grasped));
     }
 
     @Test
     void aStretchThatCancelsOutBuildsNothing() {
-        assertEquals(List.of(), new SumRule().build(List.of(List.of(move(3, 1)), List.of(move(3, -1)))));
-        assertEquals(List.of(), new SumRule().build(List.of()));
+        assertEquals(List.of(), new SumRule().build(stretch(List.of(move(3, 1)), List.of(move(3, -1)))));
+        assertEquals(List.of(), new SumRule().build(stretch()));
     }
 
     @Test
@@ -104,6 +132,12 @@ class MacroRulesTest {
         }
         Config.forCondition("C0").withMacroRule("sum").validate();
         Config.forCondition("C4").withMacroRule("none").validate();
+    }
+
+    /** A stretch of steps during which the hand held nothing. */
+    @SafeVarargs
+    private static List<MacroRule.ExecutedStep> stretch(List<Command>... steps) {
+        return java.util.Arrays.stream(steps).map(MacroRule.ExecutedStep::of).toList();
     }
 
     private static double angleOf(List<Command> macro, int joint) {

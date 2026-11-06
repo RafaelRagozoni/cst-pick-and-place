@@ -41,13 +41,18 @@ import java.util.Set;
  *       steps in between stay in.</li>
  *   <li>At a Task goal mark (D3), the stretch's initiation is the goal met plus the state bin of its
  *       first step: the context the macro may be chosen in (D1).</li>
- *   <li>If that context has an active macro, and the stretch is not shorter in steps, it is a
- *       repetition. A shorter one retires the active macro -- it stays in the pool with its credit,
- *       never chosen again -- and builds another (D4).</li>
- *   <li>The rule builds the macro's commands from the steps, a step that ran to its end as commanded
- *       (D8), one cut short as far as it ran. Nothing is built from an empty result or one equal to
- *       a habit already in the pool: a macro that ran alone and met its goal rebuilds itself, and
- *       retiring it for its own copy would throw its credit away.</li>
+ *   <li>A stretch that is one whole execution of that context's active macro, first step to last
+ *       (the last may be cut by the goal), is that macro having run: an event "ran", nothing built
+ *       (emenda 1, E3). Who ran each step is on the step, so no command is compared.</li>
+ *   <li>If that context has an active macro, and the stretch is not shorter in units
+ *       (Step#units: ticks turning + one per gripper command; emenda 1, E4) than the one the macro
+ *       came from, it is a repetition. A shorter one retires the active macro -- it stays in the
+ *       pool with its credit, never chosen again -- and builds another (D4).</li>
+ *   <li>The rule builds the macro's commands from the steps, a step whose commands were done as
+ *       commanded (D8), any other -- cut short, timed out or stalled (E6) -- as far as it ran.
+ *       Nothing is built from an empty result, one equal to a primitive, or one equal to a macro of
+ *       the same initiation (E5): a macro is chosen only there, so one elsewhere does not stand in
+ *       for it.</li>
  *   <li>A new context finds the pool at {@code maxActiveMacros} active macros: refused (D10).
  *       Otherwise the macro {@code macro_<goal>_<n>} joins the pool with empty credit (D5).</li>
  * </ol>
@@ -65,14 +70,15 @@ public final class HabitLearnerCodelet extends AgentCodelet {
     public static final String EXISTS = "exists";
     public static final String EMPTY = "empty";
     public static final String REFUSED = "refused";
+    public static final String RAN = "ran";
 
     /**
      * What happened at one Task goal mark. {@code macro} is the macro created, or the habit already
-     * there for a repetition or an equal result (null when none); {@code retired} the macro a shorter
-     * stretch replaced.
+     * there for a repetition, a run of it or an equal result (null when none); {@code retired} the
+     * macro a shorter stretch replaced.
      */
     public record MacroEvent(String kind, String goal, String initiation, int stretchSteps,
-                             String macro, String retired) {
+                             double stretchUnits, String macro, String retired) {
 
         public JsonObject toJson() {
             JsonObject event = new JsonObject();
@@ -80,6 +86,7 @@ public final class HabitLearnerCodelet extends AgentCodelet {
             event.addProperty("goal", goal);
             event.addProperty("initiation", initiation);
             event.addProperty("stretchSteps", stretchSteps);
+            event.addProperty("stretchUnits", stretchUnits);
             event.addProperty("macro", macro);
             event.addProperty("retired", retired);
             return event;
@@ -200,49 +207,87 @@ public final class HabitLearnerCodelet extends AgentCodelet {
         String initiation = CreditTable.context(goal,
                 firstContext.substring(firstContext.indexOf('|') + 1));
         int stretchSteps = stretch.size();
+        double stretchUnits = 0.0;
+        for (ExecutionBuffer.Step step : stretch) {
+            stretchUnits += step.units();
+        }
         Idea activeMacro = activeMacroByInitiation.get(initiation);
-        if (activeMacro != null && stretchSteps >= HabitIdeas.stretchSteps(activeMacro)) {
-            macroEvents.add(new MacroEvent(REPEATED, goal, initiation, stretchSteps,
+        if (activeMacro != null && isOneWholeExecutionOf(activeMacro)) {
+            macroEvents.add(new MacroEvent(RAN, goal, initiation, stretchSteps, stretchUnits,
                     HabitIdeas.id(activeMacro), null));
             return;
         }
-        List<List<Command>> executedSteps = new ArrayList<>();
+        if (activeMacro != null && stretchUnits >= HabitIdeas.stretchUnits(activeMacro)) {
+            macroEvents.add(new MacroEvent(REPEATED, goal, initiation, stretchSteps, stretchUnits,
+                    HabitIdeas.id(activeMacro), null));
+            return;
+        }
+        List<MacroRule.ExecutedStep> executedSteps = new ArrayList<>();
         Set<String> parents = new LinkedHashSet<>();
         for (ExecutionBuffer.Step step : stretch) {
-            executedSteps.add(step.ranToItsEnd() ? step.commands() : step.executedCommands());
+            executedSteps.add(new MacroRule.ExecutedStep(
+                    step.ranToItsEnd() ? step.commands() : step.executedCommands(),
+                    step.holdingBefore(), step.holdingAfter()));
             parents.add(step.habit());
         }
         List<Command> macroCommands = macroRule.build(executedSteps);
         if (macroCommands.isEmpty()) {
-            macroEvents.add(new MacroEvent(EMPTY, goal, initiation, stretchSteps, null, null));
+            macroEvents.add(new MacroEvent(EMPTY, goal, initiation, stretchSteps, stretchUnits, null,
+                    null));
             return;
         }
-        Idea sameHabit = habitWithCommands(macroCommands);
+        Idea sameHabit = habitWithCommands(macroCommands, initiation);
         if (sameHabit != null) {
-            macroEvents.add(new MacroEvent(EXISTS, goal, initiation, stretchSteps,
+            macroEvents.add(new MacroEvent(EXISTS, goal, initiation, stretchSteps, stretchUnits,
                     HabitIdeas.id(sameHabit), null));
             return;
         }
         if (activeMacro == null && activeMacroByInitiation.size() >= cfg.maxActiveMacros) {
-            macroEvents.add(new MacroEvent(REFUSED, goal, initiation, stretchSteps, null, null));
+            macroEvents.add(new MacroEvent(REFUSED, goal, initiation, stretchSteps, stretchUnits, null,
+                    null));
             return;
         }
         int number = macrosBuiltByGoal.merge(goal, 1, Integer::sum);
-        Idea macro = HabitIdeas.createMacro("macro_" + goal + "_" + number, new ArrayList<>(parents),
-                macroCommands, initiation, stretchSteps);
+        Idea macro = HabitIdeas.createMacro(HabitIdeas.MACRO_ID_PREFIX + goal + "_" + number,
+                new ArrayList<>(parents), macroCommands, initiation, stretchSteps, stretchUnits);
         if (activeMacro != null) {
             HabitIdeas.retire(activeMacro);
         }
         add(macro);
         activeMacroByInitiation.put(initiation, macro);
         macroEvents.add(new MacroEvent(activeMacro == null ? CREATED : REPLACED, goal, initiation,
-                stretchSteps, HabitIdeas.id(macro),
+                stretchSteps, stretchUnits, HabitIdeas.id(macro),
                 activeMacro == null ? null : HabitIdeas.id(activeMacro)));
     }
 
-    /** A habit in the pool, retired or not, with exactly these commands; null if none. */
-    private Idea habitWithCommands(List<Command> commands) {
+    /**
+     * Whether the stretch is one whole execution of {@code macro}: every step its, of the same
+     * execution, from the first to the last in order (emenda 1, E3). The last may have been cut by
+     * the goal; a run that stopped before its last step is not whole, and goes on to the length test.
+     */
+    private boolean isOneWholeExecutionOf(Idea macro) {
+        String macroId = HabitIdeas.id(macro);
+        long execution = stretch.get(0).instance();
+        for (int position = 0; position < stretch.size(); position++) {
+            ExecutionBuffer.Step step = stretch.get(position);
+            if (!macroId.equals(step.habit()) || step.instance() != execution
+                    || step.stepIndex() != position) {
+                return false;
+            }
+        }
+        return stretch.size() == stretch.get(0).nSteps();
+    }
+
+    /**
+     * A habit with exactly these commands that would stand in for the macro in {@code initiation}:
+     * a primitive (chosen anywhere), or a macro of that same initiation, retired or not (emenda 1,
+     * E5). A macro of another initiation is never chosen here, so it does not count. Null if none.
+     */
+    private Idea habitWithCommands(List<Command> commands, String initiation) {
         for (Idea habit : habitsById.values()) {
+            if (HabitIdeas.isMacro(habit) && !initiation.equals(HabitIdeas.initiation(habit))) {
+                continue;
+            }
             if (HabitIdeas.commands(habit).equals(commands)) {
                 return habit;
             }
@@ -268,6 +313,7 @@ public final class HabitLearnerCodelet extends AgentCodelet {
             habitJson.add("commands", HabitIdeas.toJson(HabitIdeas.commands(habit)));
             habitJson.addProperty("initiation", HabitIdeas.initiation(habit));
             habitJson.addProperty("stretchSteps", HabitIdeas.stretchSteps(habit));
+            habitJson.addProperty("stretchUnits", HabitIdeas.stretchUnits(habit));
             habitJson.addProperty("retired", HabitIdeas.isRetired(habit));
             built.add(habitJson);
         }
@@ -299,7 +345,9 @@ public final class HabitLearnerCodelet extends AgentCodelet {
             habitJson.getAsJsonArray("parents").forEach(parent -> parents.add(parent.getAsString()));
             Idea macro = HabitIdeas.createMacro(habitJson.get("id").getAsString(), parents, commands,
                     habitJson.get("initiation").getAsString(),
-                    habitJson.get("stretchSteps").getAsInt());
+                    habitJson.get("stretchSteps").getAsInt(),
+                    habitJson.has("stretchUnits") ? habitJson.get("stretchUnits").getAsDouble()
+                            : habitJson.get("stretchSteps").getAsInt());
             if (habitJson.get("retired").getAsBoolean()) {
                 HabitIdeas.retire(macro);
             } else {

@@ -76,8 +76,9 @@ def main():
         check('three macro runs, one per plan', s.runs == 3)
         check('goal met by the run\'s own actions: one of three', s.runs_met == 1)
         check('ticks per run', sorted(s.run_ticks) == [1, 2, 2])
-        check('goal met by stage: reach one of two, grasp none of one',
-              {g: tuple(v) for g, v in s.runs_by_goal.items()} == {'reach': (2, 1), 'grasp': (1, 0)})
+        check('goal met by stage: reach one of two, grasp none of one, the grasp right after',
+              {g: tuple(v) for g, v in s.runs_by_goal.items()}
+              == {'reach': (2, 1, 0), 'grasp': (1, 0, 1)})
         check('a goal the habit after the run completes is not the macro\'s',
               s.runs_by_goal['grasp'][1] == 0)
         check('never ran: the active macro never chosen',
@@ -89,9 +90,10 @@ def main():
               (rows[0]['onsets'], rows[0]['onsets_in_macro']) == (1, 1))
         line = macro_report.row('b', s, 100)
         cells = [c.strip() for c in line.strip('|').split('|')]
-        check('row: runs, goal met, by stage, ticks, reach, grasps, collisions, in macro',
-              cells[6:] == ['3', '33', 'grasp 0 · reach 50', '2', '2', '50.0', '0.0', '50.0', '100'])
-        check('row: last episodes only', macro_report.row('b', s, 1).split('|')[11].strip() == '-')
+        check('row: runs, goal met, by stage, right after, ticks, reach, grasps, collisions, in macro',
+              cells[6:] == ['3', '33', 'grasp 0 · reach 50', 'grasp 100 · reach 0', '2', '2', '50.0',
+                            '0.0', '50.0', '100'])
+        check('row: last episodes only', macro_report.row('b', s, 1).split('|')[12].strip() == '-')
         check('header and separator have the same columns',
               text_columns(macro_report.report([tmp], 100)))
         check('a window picks episodes by index',
@@ -116,6 +118,8 @@ def main():
               (rows[0]['onsets'], rows[0]['onsets_in_macro']) == (1, 1))
         check('macro events on the terminal record count',
               scanned.events['created'] == 2 and 'macro_release_1' in scanned.built)
+        check('a run that misses its goal with no goal after it is not right after',
+              scanned.runs_by_goal['reach'][2] == 0)
     print('\nmacro report: %s' % ('PASS' if not FAILS else 'FAIL: %s' % FAILS))
     sys.exit(1 if FAILS else 0)
 

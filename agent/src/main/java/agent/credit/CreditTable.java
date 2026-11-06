@@ -22,21 +22,34 @@ import java.util.Set;
  */
 public final class CreditTable {
 
+    /**
+     * Credit under one key: the sum per drive, the executions ({@code count}, what UCB's bonus
+     * weighs) and the units they took ({@code units}, what the per-execution mean divides by; vault
+     * spec MAC-01, emenda 1, E2). A primitive's execution is one unit, so for it the two agree; a
+     * macro's is the ticks its joints turned plus one per gripper command (ExecutionBuffer.Step#units),
+     * so its mean is credit per unit, comparable with a primitive's.
+     */
     static final class Cell {
         final double[] sum = new double[Drives.N];
         long count;
+        double units;
 
         Cell copy() {
             Cell c = new Cell();
             System.arraycopy(sum, 0, c.sum, 0, sum.length);
             c.count = count;
+            c.units = units;
             return c;
         }
 
+        /** {@code units} only where it differs from {@code count}: a run without macros saves as before. */
         JsonObject state() {
             JsonObject s = new JsonObject();
             s.add("sum", Checkpoint.array(sum));
             s.addProperty("count", count);
+            if (units != count) {
+                s.addProperty("units", units);
+            }
             return s;
         }
 
@@ -44,7 +57,13 @@ public final class CreditTable {
             Cell c = new Cell();
             System.arraycopy(Checkpoint.doubles(s.get("sum")), 0, c.sum, 0, Drives.N);
             c.count = s.get("count").getAsLong();
+            c.units = s.has("units") ? s.get("units").getAsDouble() : c.count;
             return c;
+        }
+
+        /** What a mean divides by: the units, or the executions where none were recorded. */
+        double denominator() {
+            return units > 0.0 ? units : count;
         }
     }
 
@@ -91,6 +110,8 @@ public final class CreditTable {
         final Samples samples = new Samples();
         /** Credit of the execution still receiving it, or null. */
         double[] open;
+        /** Units of that execution so far: its sample is credit per unit. */
+        double openUnits;
     }
 
     private final Map<String, Row> rows = new LinkedHashMap<>();
@@ -135,9 +156,19 @@ public final class CreditTable {
 
     /**
      * Credit {@code weight * delta} to the habit under {@code context}. {@code execution} marks the
-     * start of one execution of the habit, which is what the per-execution mean divides by.
+     * start of one execution of the habit, which UCB counts; it is one unit, as a primitive's is.
      */
     public void add(String habit, String context, double[] delta, double weight, boolean execution) {
+        add(habit, context, delta, weight, execution, execution ? 1.0 : 0.0);
+    }
+
+    /**
+     * As {@link #add(String, String, double[], double, boolean)}, adding {@code units} to what the
+     * mean divides by: a macro's own steps bring their units as they arrive (vault spec MAC-01,
+     * emenda 1, E2); credit reaching a habit through its trace brings none.
+     */
+    public void add(String habit, String context, double[] delta, double weight, boolean execution,
+                    double units) {
         Row r = rows.computeIfAbsent(habit, h -> new Row());
         Cell c = r.byContext.computeIfAbsent(context, k -> new Cell());
         Cell middle = r.byMiddle.computeIfAbsent(middleContext(context), k -> new Cell());
@@ -152,6 +183,15 @@ public final class CreditTable {
             middle.count++;
             close(r);
             r.open = new double[Drives.N];
+            r.openUnits = 0.0;
+        }
+        if (units > 0.0) {
+            r.total.units += units;
+            c.units += units;
+            middle.units += units;
+            if (r.open != null) {
+                r.openUnits += units;
+            }
         }
         if (r.open != null) {
             for (int d = 0; d < Drives.N; d++) {
@@ -173,10 +213,19 @@ public final class CreditTable {
         }
     }
 
+    /** One finished execution becomes one sample: its credit per unit (one unit for a primitive). */
     private static void close(Row r) {
         if (r.open != null) {
-            r.samples.add(r.open);
+            double[] sample = r.open;
+            if (r.openUnits > 0.0 && r.openUnits != 1.0) {
+                sample = new double[Drives.N];
+                for (int d = 0; d < Drives.N; d++) {
+                    sample[d] = r.open[d] / r.openUnits;
+                }
+            }
+            r.samples.add(sample);
             r.open = null;
+            r.openUnits = 0.0;
         }
     }
 
@@ -185,7 +234,7 @@ public final class CreditTable {
         if (r == null) {
             return CreditSnapshot.EMPTY;
         }
-        return new CreditSnapshot(r.total.sum.clone(), r.total.count, copy(r.byContext),
+        return new CreditSnapshot(r.total.sum.clone(), r.total.count, r.total.units, copy(r.byContext),
                 copy(r.byMiddle), r.samples.n, r.samples.mean.clone(), r.samples.scatterCopy());
     }
 
@@ -261,6 +310,7 @@ public final class CreditTable {
             Cell total = Cell.of(row.getAsJsonObject("total"));
             System.arraycopy(total.sum, 0, r.total.sum, 0, Drives.N);
             r.total.count = total.count;
+            r.total.units = total.units;
             for (Map.Entry<String, JsonElement> c : row.getAsJsonObject("contexts").entrySet()) {
                 r.byContext.put(c.getKey(), Cell.of(c.getValue().getAsJsonObject()));
             }

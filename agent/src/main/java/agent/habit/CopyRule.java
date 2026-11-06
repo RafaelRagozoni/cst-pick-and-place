@@ -11,10 +11,10 @@ import java.util.List;
 public final class CopyRule implements MacroRule {
 
     @Override
-    public List<Command> build(List<List<Command>> executedSteps) {
+    public List<Command> build(List<ExecutedStep> executedSteps) {
         List<Command> macroCommands = new ArrayList<>();
         for (int stepIndex = 0; stepIndex < executedSteps.size(); stepIndex++) {
-            for (Command command : executedSteps.get(stepIndex)) {
+            for (Command command : executedSteps.get(stepIndex).commands()) {
                 macroCommands.add(command.withStep(stepIndex));
             }
         }

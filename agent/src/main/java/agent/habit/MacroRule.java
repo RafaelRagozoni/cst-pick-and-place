@@ -12,11 +12,28 @@ import java.util.List;
 public interface MacroRule {
 
     /**
-     * @param executedSteps each executed step's commands, in the order they ran; the HabitLearner
-     *                      gives a step cut short as far as it ran (Step#executedCommands)
+     * One executed step of the stretch: its commands (the HabitLearner gives a step that did not run
+     * to its end as far as it ran, Step#executedCommands) and whether the hand held the cube when the
+     * step started and when it ended.
+     */
+    record ExecutedStep(List<Command> commands, boolean holdingBefore, boolean holdingAfter) {
+
+        /** A step during which the hand held nothing. */
+        public static ExecutedStep of(List<Command> commands) {
+            return new ExecutedStep(commands, false, false);
+        }
+
+        /** Whether the cube was grasped or let go during the step. */
+        public boolean holdingChanged() {
+            return holdingBefore != holdingAfter;
+        }
+    }
+
+    /**
+     * @param executedSteps the stretch's steps, in the order they ran
      * @return the macro's commands, steps numbered from 0; empty for no macro
      */
-    List<Command> build(List<List<Command>> executedSteps);
+    List<Command> build(List<ExecutedStep> executedSteps);
 
     /** The rules by name; "none" has none. */
     static MacroRule byName(String name) {

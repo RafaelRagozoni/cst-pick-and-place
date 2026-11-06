@@ -21,6 +21,12 @@ public final class StepCompletion {
     public static final double GRIP_SETTLED = 0.0005;
     public static final int GRIP_MIN_TICKS = 3;
     public static final int STEP_TICK_CAP = 400;
+    /**
+     * One control cycle of the simulation, seconds: the bridge advances the scene by 50 ms per step.
+     * STALL_ANGLE and SumRule's speed floor are already reasoned per such tick; a macro's duration in
+     * units (ExecutionBuffer.Step#units) turns a joint's commanded turn into ticks with it.
+     */
+    public static final double TICK_SECONDS = 0.05;
 
     public static final String DONE = "done";
     public static final String STALLED = "stalled";

@@ -20,6 +20,7 @@ import agent.motivation.Characterization;
 import agent.motivation.Drives;
 import agent.sim.Environment;
 import agent.sim.Observation;
+import agent.sim.StepCompletion;
 import agent.sim.SimLink;
 import agent.task.Carry;
 import agent.task.TaskStages;
@@ -488,6 +489,30 @@ class CodeletsTest {
     }
 
     @Test
+    void aMacrosMeanIsCreditPerUnitAndItsExecutionStillCountsOnce() {
+        CreditTable t = new CreditTable();
+        t.add("macro_reach_1", "x", new double[]{0, 0.3, 0, 0}, 1.0, true, 10.0);   // emenda 1, E2
+        t.add("macro_reach_1", "x", new double[]{0, 0.2, 0, 0}, 1.0, false, 15.0);
+        t.add("move_j0_pos", "x", new double[]{0, 0.01, 0, 0}, 1.0, true);
+        t.add("move_j0_pos", "x", new double[]{0, 0.03, 0, 0}, 1.0, true);
+        t.closeExecutions();
+        CreditSnapshot macro = t.snapshot("macro_reach_1");
+        assertEquals(0.5 / 25, macro.value("x", CreditSnapshot.Read.MEAN)[1], 1e-12, "per unit");
+        assertEquals(1, macro.count("x"), "one execution for UCB's bonus");
+        assertEquals(0.5, macro.value("x", CreditSnapshot.Read.SUM)[1], 1e-12);
+        CreditSnapshot primitive = t.snapshot("move_j0_pos");
+        assertEquals(0.02, primitive.value("x", CreditSnapshot.Read.MEAN)[1], 1e-12, "as before");
+        assertEquals(2, primitive.count("x"));
+
+        com.google.gson.JsonObject saved = t.state();
+        CreditTable restored = new CreditTable();
+        restored.restore(saved);
+        assertEquals(0.5 / 25, restored.snapshot("macro_reach_1").value("x", CreditSnapshot.Read.MEAN)[1],
+                1e-12, "the units survive a checkpoint");
+        assertFalse(saved.toString().contains("\"units\":2.0"), "a primitive's cell saves as before");
+    }
+
+    @Test
     void behaviorPicksTheBestAndKeepsAPlanUnlessBeaten() {
         MemoryContainer pool = pool("a", "b", "c");
         CreditTable t = new CreditTable();
@@ -918,21 +943,131 @@ class CodeletsTest {
     }
 
     @Test
-    void aMacroThatRanAloneAndMetItsGoalDoesNotRetireItself() {
+    void aWholeRunOfTheActiveMacroIsARunEvenWithItsLastTurnCutByTheGoal() {
         MemoryContainer pool = mind.createMemoryContainer("HabitPoolMC");
         HabitLearnerCodelet learner = learner("sum", pool);
-        ran("move_j0_pos", turn(0, 1), "reach|home", 0);
-        ran("move_j1_pos", turn(1, 1), "reach|home", 0);
-        buffer().addGoalMark("reach", 1, Goal.TASK, cycle, 0);
+        for (int i = 0; i < 26; i++) {
+            ran("move_j0_pos", turn(0, 1), "transport|home", 0);
+        }
+        buffer().addGoalMark("transport", 1, Goal.TASK, cycle, 0);
         Idea macro = learner.habits().get(after(learner).get(0).macro());
 
-        buffer().addStep(HabitIdeas.id(macro), cycle, 0, 1, HabitIdeas.commands(macro), cycle,
-                cycle + 20, "done", "reach", 2, "reach|home", 1);
+        // the goal comes just before the turn ends: 25.92 of 26 degrees (emenda 1, E3)
+        buffer().addStep(HabitIdeas.id(macro), cycle, 0, 1, HabitIdeas.commands(macro),
+                List.of(turn(0, 25.92)), cycle, cycle + 20, PlanTrackerCodelet.CLOSED, "transport", 2,
+                "transport|home", 1);
         cycle += 20;
-        buffer().addGoalMark("reach", 2, Goal.TASK, cycle, 1);
+        buffer().addGoalMark("transport", 2, Goal.TASK, cycle, 1);
         HabitLearnerCodelet.MacroEvent event = after(learner).get(0);
-        assertEquals(HabitLearnerCodelet.EXISTS, event.kind(), "one step is shorter, but the same");
-        assertFalse(HabitIdeas.isRetired(macro));
+        assertEquals(HabitLearnerCodelet.RAN, event.kind(), "the macro ran: nothing to build");
+        assertEquals(HabitIdeas.id(macro), event.macro());
+        assertFalse(HabitIdeas.isRetired(macro), "not traded for a near copy with empty credit");
+        assertEquals(4, pool.getAllMemories().size());
+    }
+
+    @Test
+    void aMacroThatStoppedBeforeItsLastStepIsAStretchAndItsShorterPrefixReplacesIt() {
+        MemoryContainer pool = mind.createMemoryContainer("HabitPoolMC");
+        HabitLearnerCodelet learner = learner("copy", pool);
+        for (int i = 0; i < 4; i++) {
+            ran("move_j0_pos", turn(0, 1), "grasp|near", 0);
+        }
+        buffer().addGoalMark("grasp", 1, Goal.TASK, cycle, 0);
+        Idea macro = learner.habits().get(after(learner).get(0).macro());
+        List<List<Command>> steps = HabitIdeas.steps(macro);
+        for (int stepIndex = 0; stepIndex < 2; stepIndex++) {       // the goal at its 2nd of 4 steps
+            buffer().addStep(HabitIdeas.id(macro), 77, stepIndex, steps.size(), steps.get(stepIndex),
+                    cycle, cycle + 1, stepIndex == 1 ? PlanTrackerCodelet.CLOSED : "done", "grasp", 2,
+                    "grasp|near", 1);
+            cycle++;
+        }
+        buffer().addGoalMark("grasp", 2, Goal.TASK, cycle, 1);
+        HabitLearnerCodelet.MacroEvent event = after(learner).get(0);
+        assertEquals(HabitLearnerCodelet.REPLACED, event.kind(), "the two steps that sufficed");
+        assertEquals(2, HabitIdeas.steps(learner.habits().get(event.macro())).size());
+    }
+
+    @Test
+    void shorterIsInUnitsSoFewerStepsThatTakeLongerDoNotReplaceAndMoreQuickerStepsDo() {
+        MemoryContainer pool = mind.createMemoryContainer("HabitPoolMC");
+        HabitLearnerCodelet learner = learner("sum", pool);
+        // one step of another macro: a 30-degree turn at 0.4 rad/s, 27 ticks: 27 units (E4)
+        buffer().addStep("macro_other_9", cycle, 0, 1, List.of(turn(2, 30)), cycle, cycle + 27, "done",
+                "reach", 1, "reach|home", 0);
+        cycle += 27;
+        buffer().addGoalMark("reach", 1, Goal.TASK, cycle, 0);
+        HabitLearnerCodelet.MacroEvent created = after(learner).get(0);
+        assertEquals(HabitLearnerCodelet.CREATED, created.kind());
+        assertEquals(27.0, created.stretchUnits(), 1e-12);
+
+        buffer().addStep("macro_other_9", cycle, 0, 1, List.of(turn(1, 30)), cycle, cycle + 27, "done",
+                "reach", 2, "reach|home", 1);
+        cycle += 27;
+        buffer().addGoalMark("reach", 2, Goal.TASK, cycle, 1);
+        assertEquals(HabitLearnerCodelet.REPEATED, after(learner).get(0).kind(), "as long: a repetition");
+
+        for (int i = 0; i < 3; i++) {                                // 3 steps, but 3 units
+            ran("move_j0_pos", turn(0, 1), "reach|home", 2);
+        }
+        buffer().addGoalMark("reach", 3, Goal.TASK, cycle, 2);
+        HabitLearnerCodelet.MacroEvent replaced = after(learner).get(0);
+        assertEquals(HabitLearnerCodelet.REPLACED, replaced.kind(), "more steps, fewer units");
+        assertEquals(3.0, HabitIdeas.stretchUnits(learner.habits().get(replaced.macro())), 1e-12);
+    }
+
+    @Test
+    void aMacroOfAnotherContextWithTheSameCommandsDoesNotStandInForThisOnes() {
+        MemoryContainer pool = mind.createMemoryContainer("HabitPoolMC");
+        HabitLearnerCodelet learner = learner("sum", pool);
+        ran("move_j0_pos", turn(0, 1), "transport|a", 0);
+        ran("move_j1_pos", turn(1, 1), "transport|a", 0);
+        buffer().addGoalMark("transport", 1, Goal.TASK, cycle, 0);
+        assertEquals(HabitLearnerCodelet.CREATED, after(learner).get(0).kind());
+
+        ran("move_j0_pos", turn(0, 1), "transport|b", 1);
+        ran("move_j1_pos", turn(1, 1), "transport|b", 1);
+        buffer().addGoalMark("transport", 2, Goal.TASK, cycle, 1);
+        HabitLearnerCodelet.MacroEvent event = after(learner).get(0);
+        assertEquals(HabitLearnerCodelet.CREATED, event.kind(), "only chosen in b, so b gets its own (E5)");
+        assertEquals("transport|b", event.initiation());
+    }
+
+    @Test
+    void aStalledStepEntersWithTheTurnItMadeNotTheOneAsked() {
+        MemoryContainer pool = mind.createMemoryContainer("HabitPoolMC");
+        HabitLearnerCodelet learner = learner("sum", pool);
+        for (int i = 0; i < 3; i++) {                               // joint 1 against the table
+            buffer().addStep("move_j1_pos", cycle, 0, 1, List.of(turn(1, 1)), List.of(turn(1, 0)),
+                    cycle, cycle + 2, StepCompletion.STALLED, "reach", 1, "reach|home", 0);
+            cycle += 2;
+        }
+        ran("move_j0_pos", turn(0, 1), "reach|home", 0);
+        ran("move_j0_pos", turn(0, 1), "reach|home", 0);
+        buffer().addGoalMark("reach", 1, Goal.TASK, cycle, 0);
+        Idea macro = learner.habits().get(after(learner).get(0).macro());
+        assertEquals(List.of(turn(0, 2)), HabitIdeas.commands(macro),
+                "no phantom 3 degrees on joint 1 (E6)");
+    }
+
+    @Test
+    void theLearnerHandsTheRuleWhereTheCubeWasGrasped() {
+        MemoryContainer pool = mind.createMemoryContainer("HabitPoolMC");
+        HabitLearnerCodelet learner = learner("sum", pool);
+        Command open = new Command(Command.GRAB, -1, 0.0, 0.0, -20.0, 0);
+        Command close = new Command(Command.GRAB, -1, 0.0, 0.0, 20.0, 0);
+        buffer().addStep("grab_close", cycle, 0, 1, List.of(close), List.of(close), cycle, cycle + 40,
+                "done", "grasp", 1, "grasp|near", 0, false, false);       // closed on nothing
+        buffer().addStep("grab_open", cycle + 40, 0, 1, List.of(open), List.of(open), cycle + 40,
+                cycle + 80, "done", "grasp", 1, "grasp|near", 0, false, false);
+        buffer().addStep("move_j0_pos", cycle + 80, 0, 1, List.of(turn(0, 1)), List.of(turn(0, 1)),
+                cycle + 80, cycle + 81, "done", "grasp", 1, "grasp|near", 0, false, false);
+        buffer().addStep("grab_close", cycle + 81, 0, 1, List.of(close), List.of(close), cycle + 81,
+                cycle + 121, "done", "grasp", 1, "grasp|near", 0, false, true);  // the grasp
+        cycle += 121;
+        buffer().addGoalMark("grasp", 1, Goal.TASK, cycle, 0);
+        Idea macro = learner.habits().get(after(learner).get(0).macro());
+        assertEquals(List.of(turn(0, 1), open, close.withStep(1)), HabitIdeas.commands(macro),
+                "turn with the gripper open, then the close that grasped (E1)");
     }
 
     @Test
@@ -1015,7 +1150,7 @@ class CodeletsTest {
 
     // --- Behavior Generator and macros (MAC-01 D1, D4, D14) ---------------------------------------
     private Idea macroIn(MemoryContainer pool, String id, String initiation) {
-        Idea macro = HabitIdeas.createMacro(id, List.of(), List.of(turn(0, 5)), initiation, 10);
+        Idea macro = HabitIdeas.createMacro(id, List.of(), List.of(turn(0, 5)), initiation, 10, 10.0);
         pool.add(mind.createMemoryObject(id, macro));
         return macro;
     }
@@ -1028,17 +1163,17 @@ class CodeletsTest {
         sensoryMO.setI(at(0, Traj.obs(0).q(), false));
         trackerMO.setI(TrackerState.idle(0));
         String here = CreditTable.context("reach", Characterization.key(Observation.of(sensoryMO)));
-        Idea macroHere = macroIn(pool, "m_here", here);
-        Idea macroElsewhere = macroIn(pool, "m_elsewhere", "reach|far");
+        Idea macroHere = macroIn(pool, "macro_here_1", here);
+        Idea macroElsewhere = macroIn(pool, "macro_elsewhere_1", "reach|far");
         CreditTable t = new CreditTable();
-        t.add("m_here", here, new double[]{0, 1.0, 0, 0}, 1.0, true);
-        t.add("m_elsewhere", here, new double[]{0, 5.0, 0, 0}, 1.0, true);   // would win here
+        t.add("macro_here_1", here, new double[]{0, 1.0, 0, 0}, 1.0, true);
+        t.add("macro_elsewhere_1", here, new double[]{0, 5.0, 0, 0}, 1.0, true);   // would win here
         t.closeExecutions();
-        HabitIdeas.setCredit(macroHere, t.snapshot("m_here"));
-        HabitIdeas.setCredit(macroElsewhere, t.snapshot("m_elsewhere"));
+        HabitIdeas.setCredit(macroHere, t.snapshot("macro_here_1"));
+        HabitIdeas.setCredit(macroElsewhere, t.snapshot("macro_elsewhere_1"));
 
         behavior(new Config(), pool, 1).notifyCodelet();
-        assertEquals("m_here", HabitIdeas.id(((Plan) planMO.getI()).habit()));
+        assertEquals("macro_here_1", HabitIdeas.id(((Plan) planMO.getI()).habit()));
         HabitIdeas.retire(macroHere);
         behavior(new Config(), pool, 1).notifyCodelet();
         assertEquals("p", HabitIdeas.id(((Plan) planMO.getI()).habit()), "retired: never again");
@@ -1052,7 +1187,7 @@ class CodeletsTest {
         sensoryMO.setI(at(0, Traj.obs(0).q(), false));
         trackerMO.setI(TrackerState.idle(0));
         String here = CreditTable.context("reach", Characterization.key(Observation.of(sensoryMO)));
-        Idea macro = macroIn(pool, "m", here);
+        Idea macro = macroIn(pool, "macro_m_1", here);
         BehaviorGeneratorCodelet b = behavior(new Config().withSelection("ucb"), pool, 1);
         CreditTable t = new CreditTable();
         t.add("p", here, new double[]{0, 0.1, 0, 0}, 1.0, true);
@@ -1060,14 +1195,14 @@ class CodeletsTest {
         HabitIdeas.setCredit(habit(pool, "p"), t.snapshot("p"));
         b.notifyCodelet();
         Plan chosen = (Plan) planMO.getI();
-        assertEquals("m", HabitIdeas.id(chosen.habit()), "never run here: UCB tries it");
+        assertEquals("macro_m_1", HabitIdeas.id(chosen.habit()), "never run here: UCB tries it");
 
         int later = 1;                                              // the expert arm, in another bin
         while (Characterization.key(Traj.obs(later)).equals(Characterization.key(Traj.obs(0)))) {
             later++;
         }
         sensoryMO.setI(Traj.obs(later).idea());
-        trackerMO.setI(new TrackerState(true, "m", chosen.serial(), 0, 1, List.of(), 1));
+        trackerMO.setI(new TrackerState(true, "macro_m_1", chosen.serial(), 0, 1, List.of(), 1));
         String there = CreditTable.context("reach", Characterization.key(Observation.of(sensoryMO)));
         assertNotEquals(here, there, "the arm moved to another bin");
         b.notifyCodelet();
