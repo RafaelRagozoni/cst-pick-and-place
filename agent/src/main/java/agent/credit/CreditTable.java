@@ -31,24 +31,44 @@ public final class CreditTable {
      */
     static final class Cell {
         final double[] sum = new double[Drives.N];
+        /** Executions ever, never faded: whether the habit ran here at all, and the run log's count. */
         long count;
         double units;
+        /**
+         * Executions with each old one weighing what is left of it (vault spec ENV-01): what UCB's
+         * count and the borrowed weight read while forgetting is on. Equal to {@code count} while it
+         * is off, and then never saved.
+         */
+        double agedCount;
+        /** The episode this cell's memory was last brought up to date in; -1 while forgetting is off. */
+        int lastUseEpisode = -1;
 
         Cell copy() {
             Cell c = new Cell();
             System.arraycopy(sum, 0, c.sum, 0, sum.length);
             c.count = count;
             c.units = units;
+            c.agedCount = agedCount;
+            c.lastUseEpisode = lastUseEpisode;
             return c;
         }
 
-        /** {@code units} only where it differs from {@code count}: a run without macros saves as before. */
+        /**
+         * {@code units} only where it differs from {@code count}, and ENV-01's two fields only while
+         * forgetting is on: a run without macros and without forgetting saves as before.
+         */
         JsonObject state() {
             JsonObject s = new JsonObject();
             s.add("sum", Checkpoint.array(sum));
             s.addProperty("count", count);
             if (units != count) {
                 s.addProperty("units", units);
+            }
+            if (agedCount != count) {
+                s.addProperty("agedCount", agedCount);
+            }
+            if (lastUseEpisode >= 0) {
+                s.addProperty("lastUseEpisode", lastUseEpisode);
             }
             return s;
         }
@@ -58,7 +78,37 @@ public final class CreditTable {
             System.arraycopy(Checkpoint.doubles(s.get("sum")), 0, c.sum, 0, Drives.N);
             c.count = s.get("count").getAsLong();
             c.units = s.has("units") ? s.get("units").getAsDouble() : c.count;
+            c.agedCount = s.has("agedCount") ? s.get("agedCount").getAsDouble() : c.count;
+            c.lastUseEpisode = s.has("lastUseEpisode") ? s.get("lastUseEpisode").getAsInt() : -1;
             return c;
+        }
+
+        /**
+         * Bring the memory up to {@code episode} (vault spec ENV-01): after a episodes without use,
+         * the sum, units and aged executions weigh W(a), so what arrives now weighs 1 beside them.
+         * Executions ever ({@code count}) do not fade. Nothing happens while forgetting is off.
+         */
+        void bringUpTo(int episode, Forgetting forgetting) {
+            if (forgetting.isOff()) {
+                return;
+            }
+            if (lastUseEpisode >= 0 && lastUseEpisode < episode) {
+                double weightLeft = forgetting.weightAfter(episode - lastUseEpisode);
+                for (int d = 0; d < Drives.N; d++) {
+                    sum[d] *= weightLeft;
+                }
+                units *= weightLeft;
+                agedCount *= weightLeft;
+            }
+            lastUseEpisode = Math.max(lastUseEpisode, episode);
+        }
+
+        /** What is left of this cell's memory at {@code episode}: W(episodes since its last use). */
+        double weightLeftAt(int episode, Forgetting forgetting) {
+            if (forgetting.isOff() || lastUseEpisode < 0) {
+                return 1.0;
+            }
+            return forgetting.weightAfter(episode - lastUseEpisode);
         }
 
         /** What a mean divides by: the units, or the executions where none were recorded. */
@@ -117,6 +167,24 @@ public final class CreditTable {
     private final Map<String, Row> rows = new LinkedHashMap<>();
     private final Set<String> dirty = new LinkedHashSet<>();
     private long version;
+    /** How an unused habit's memory fades (vault spec ENV-01); NONE, the agent before it. */
+    private final Forgetting forgetting;
+    /** The episode credit arrives in now, which a cell's memory is brought up to (ENV-01). */
+    private int currentEpisode;
+
+    /** A table whose memory never fades: the agent before ENV-01. */
+    public CreditTable() {
+        this(Forgetting.NONE);
+    }
+
+    public CreditTable(Forgetting forgetting) {
+        this.forgetting = forgetting;
+    }
+
+    /** The episode the credit that follows belongs to (CreditAssignmentCodelet, every cycle). */
+    public void setCurrentEpisode(int episode) {
+        currentEpisode = episode;
+    }
 
     /** The context key credit is recorded under: goal g and state bin s. */
     public static String context(String goal, String stateKey) {
@@ -172,6 +240,9 @@ public final class CreditTable {
         Row r = rows.computeIfAbsent(habit, h -> new Row());
         Cell c = r.byContext.computeIfAbsent(context, k -> new Cell());
         Cell middle = r.byMiddle.computeIfAbsent(middleContext(context), k -> new Cell());
+        r.total.bringUpTo(currentEpisode, forgetting);
+        c.bringUpTo(currentEpisode, forgetting);
+        middle.bringUpTo(currentEpisode, forgetting);
         for (int d = 0; d < Drives.N; d++) {
             r.total.sum[d] += weight * delta[d];
             c.sum[d] += weight * delta[d];
@@ -181,6 +252,9 @@ public final class CreditTable {
             r.total.count++;
             c.count++;
             middle.count++;
+            r.total.agedCount++;
+            c.agedCount++;
+            middle.agedCount++;
             close(r);
             r.open = new double[Drives.N];
             r.openUnits = 0.0;
@@ -234,8 +308,8 @@ public final class CreditTable {
         if (r == null) {
             return CreditSnapshot.EMPTY;
         }
-        return new CreditSnapshot(r.total.sum.clone(), r.total.count, r.total.units, copy(r.byContext),
-                copy(r.byMiddle), r.samples.n, r.samples.mean.clone(), r.samples.scatterCopy());
+        return new CreditSnapshot(r.total.copy(), copy(r.byContext), copy(r.byMiddle), r.samples.n,
+                r.samples.mean.clone(), r.samples.scatterCopy(), forgetting);
     }
 
     private static Map<String, Cell> copy(Map<String, Cell> cells) {
@@ -311,6 +385,8 @@ public final class CreditTable {
             System.arraycopy(total.sum, 0, r.total.sum, 0, Drives.N);
             r.total.count = total.count;
             r.total.units = total.units;
+            r.total.agedCount = total.agedCount;
+            r.total.lastUseEpisode = total.lastUseEpisode;
             for (Map.Entry<String, JsonElement> c : row.getAsJsonObject("contexts").entrySet()) {
                 r.byContext.put(c.getKey(), Cell.of(c.getValue().getAsJsonObject()));
             }

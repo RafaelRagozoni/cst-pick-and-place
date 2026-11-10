@@ -3,6 +3,7 @@ package agent.codelets;
 import agent.Checkpoint;
 import agent.Config;
 import agent.credit.CreditTable;
+import agent.credit.Forgetting;
 import agent.habit.HabitIdeas;
 import agent.memory.CreditUpdate;
 import agent.memory.ExecutionBuffer;
@@ -54,7 +55,7 @@ public final class CreditAssignmentCodelet extends AgentCodelet {
     }
 
     private final Config cfg;
-    private final CreditTable creditTable = new CreditTable();
+    private final CreditTable creditTable;
     private final Map<String, Trace> eligibilityTraces = new LinkedHashMap<>();
     private final Map<Long, double[]> driveChangeByCycle = new LinkedHashMap<>() {
         @Override
@@ -78,6 +79,7 @@ public final class CreditAssignmentCodelet extends AgentCodelet {
     public CreditAssignmentCodelet(Config cfg) {
         super("CreditAssignment");
         this.cfg = cfg;
+        this.creditTable = new CreditTable(Forgetting.byName(cfg.forgetting));
     }
 
     public CreditTable table() {
@@ -124,6 +126,7 @@ public final class CreditAssignmentCodelet extends AgentCodelet {
         Observation observation = Observation.of(sensoryMO);
         Drives drives = Drives.of(driveMO);
         double[] driveLevels = drives.levels();
+        creditTable.setCurrentEpisode(observation.episode());
         if (observation.episodeStart() || previousDriveLevels == null) {
             eligibilityTraces.clear();
             creditTable.closeExecutions();

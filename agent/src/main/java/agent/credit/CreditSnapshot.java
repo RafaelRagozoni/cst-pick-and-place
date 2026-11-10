@@ -28,10 +28,11 @@ public final class CreditSnapshot {
         SUM
     }
 
-    public static final CreditSnapshot EMPTY = new CreditSnapshot(new double[Drives.N], 0, 0.0,
+    public static final CreditSnapshot EMPTY = new CreditSnapshot(new CreditTable.Cell(),
             Collections.emptyMap(), Collections.emptyMap(), 0, new double[Drives.N],
-            new double[Drives.N][Drives.N]);
+            new double[Drives.N][Drives.N], Forgetting.NONE);
 
+    private final CreditTable.Cell total;
     private final double[] totalSum;
     private final long totalCount;
     private final double totalUnits;
@@ -40,18 +41,22 @@ public final class CreditSnapshot {
     private final long samples;
     private final double[] sampleMean;
     private final double[][] scatter;
+    /** How an unused habit's memory fades (vault spec ENV-01): the table's, NONE before it. */
+    private final Forgetting forgetting;
 
-    CreditSnapshot(double[] totalSum, long totalCount, double totalUnits,
-                   Map<String, CreditTable.Cell> byContext, Map<String, CreditTable.Cell> byMiddle,
-                   long samples, double[] sampleMean, double[][] scatter) {
-        this.totalSum = totalSum;
-        this.totalCount = totalCount;
-        this.totalUnits = totalUnits;
+    CreditSnapshot(CreditTable.Cell total, Map<String, CreditTable.Cell> byContext,
+                   Map<String, CreditTable.Cell> byMiddle, long samples, double[] sampleMean,
+                   double[][] scatter, Forgetting forgetting) {
+        this.total = total;
+        this.totalSum = total.sum;
+        this.totalCount = total.count;
+        this.totalUnits = total.units;
         this.byContext = byContext;
         this.byMiddle = byMiddle;
         this.samples = samples;
         this.sampleMean = sampleMean;
         this.scatter = scatter;
+        this.forgetting = forgetting;
     }
 
     public long executions() {
@@ -195,6 +200,114 @@ public final class CreditSnapshot {
 
     public double[] total(Read read) {
         return read(totalSum, totalUnits > 0.0 ? totalUnits : totalCount, read);
+    }
+
+    // --- read at an episode: vault spec ENV-01 ----------------------------------------------------
+
+    /**
+     * Whether reading at an episode changes anything: forgetting on, or the borrowed weight capped
+     * by what the lender knows (ENV-01 D2). Neither: every method below returns exactly what the one
+     * without an episode returns, through it, so the agent before ENV-01 runs the same arithmetic.
+     */
+    private boolean readsAsBefore(boolean borrowedWeightCapped) {
+        return forgetting.isOff() && !borrowedWeightCapped;
+    }
+
+    /**
+     * Executions under this context, each weighing what is left of it at {@code episode} (ENV-01):
+     * what UCB and Thompson weigh. Forgetting off, {@link #count(String)}.
+     */
+    public double executionsHereAt(String context, int episode) {
+        CreditTable.Cell here = byContext.get(context);
+        if (here == null) {
+            return 0.0;
+        }
+        if (forgetting.isOff()) {
+            return here.count;
+        }
+        return here.agedCount * here.weightLeftAt(episode, forgetting);
+    }
+
+    /**
+     * {@link #value(String, Read, double)} at {@code episode} (vault spec ENV-01). Every cell's mean
+     * is read times what is left of its memory, W(episodes since its last use), so a habit left
+     * unused shrinks toward 0. Where the context borrows (the cube in the hand), the context's
+     * shrunk mean, weighing its units times W, is mixed with the lender's shrunk mean -- the middle
+     * context's, or the total's where the middle has no execution -- weighing priorWeight, or, with
+     * {@code borrowedWeightCapped} (D2), the lesser of priorWeight and the lender's aged executions:
+     * a lender that has forgotten lends with the weight of what it still knows. Read as before when
+     * neither is on.
+     */
+    public double[] valueAt(String context, Read read, double priorWeight, boolean borrowedWeightCapped,
+                            int episode) {
+        if (readsAsBefore(borrowedWeightCapped)) {
+            return value(context, read, priorWeight);
+        }
+        if (read != Read.MEAN) {
+            throw new IllegalArgumentException("forgetting shrinks a mean: read " + read);
+        }
+        CreditTable.Cell here = byContext.get(context);
+        boolean borrows = priorWeight > 0.0 && totalCount > 0 && CreditTable.holdsTheCube(context);
+        if (!borrows) {
+            CreditTable.Cell ownRecordOrTotal = here != null ? here : total;
+            return shrunkMean(ownRecordOrTotal, episode);
+        }
+        CreditTable.Cell lender = lender(context);
+        double[] lenderValue = shrunkMean(lender, episode);
+        double lenderWeight = borrowedWeight(lender, priorWeight, borrowedWeightCapped, episode);
+        double[] hereValue = here != null ? shrunkMean(here, episode) : new double[Drives.N];
+        double hereWeight = here != null ? here.denominator() * here.weightLeftAt(episode, forgetting)
+                : 0.0;
+        double[] v = new double[Drives.N];
+        if (hereWeight + lenderWeight <= 0.0) {
+            return v;
+        }
+        for (int d = 0; d < Drives.N; d++) {
+            v[d] = (hereWeight * hereValue[d] + lenderWeight * lenderValue[d])
+                    / (hereWeight + lenderWeight);
+        }
+        return v;
+    }
+
+    /**
+     * {@link #priorCount(String, double)} at {@code episode}: the borrowed weight UCB and Thompson
+     * add to the context's executions, capped by the lender's aged executions with
+     * {@code borrowedWeightCapped} (vault spec ENV-01, D2). As before when neither is on.
+     */
+    public double priorCountAt(String context, double priorWeight, boolean borrowedWeightCapped,
+                               int episode) {
+        if (readsAsBefore(borrowedWeightCapped)) {
+            return priorCount(context, priorWeight);
+        }
+        if (!(priorWeight > 0.0 && totalCount > 0 && CreditTable.holdsTheCube(context))) {
+            return 0.0;
+        }
+        return borrowedWeight(lender(context), priorWeight, borrowedWeightCapped, episode);
+    }
+
+    /** Whom a context with the cube borrows from: its middle context, or the total where that has none. */
+    private CreditTable.Cell lender(String context) {
+        CreditTable.Cell middle = byMiddle.get(CreditTable.middleContext(context));
+        return middle != null && middle.count > 0 ? middle : total;
+    }
+
+    /** priorWeight, or with D2 the lesser of it and the lender's executions left at {@code episode}. */
+    private double borrowedWeight(CreditTable.Cell lender, double priorWeight, boolean capped,
+                                  int episode) {
+        if (!capped) {
+            return priorWeight;
+        }
+        return Math.min(priorWeight, lender.agedCount * lender.weightLeftAt(episode, forgetting));
+    }
+
+    /** The cell's mean per drive times what is left of its memory at {@code episode}. */
+    private double[] shrunkMean(CreditTable.Cell cell, int episode) {
+        double[] mean = read(cell.sum, cell.denominator(), Read.MEAN);
+        double weightLeft = cell.weightLeftAt(episode, forgetting);
+        for (int d = 0; d < Drives.N; d++) {
+            mean[d] *= weightLeft;
+        }
+        return mean;
     }
 
     /**

@@ -28,7 +28,7 @@ public interface Selector {
      *                   ({@link agent.credit.CreditSnapshot#spread}): the repertoire's reference, shrunk
      *                   toward the habit's own as its executions accumulate; 0 until it can be estimated
      */
-    record Candidate(Idea habit, double score, long count, double priorCount, double spread) {
+    record Candidate(Idea habit, double score, double count, double priorCount, double spread) {
 
         /** A candidate whose score borrows nothing: priorCount 0. */
         public Candidate(Idea habit, double score, long count, double spread) {

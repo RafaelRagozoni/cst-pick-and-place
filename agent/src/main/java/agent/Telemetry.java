@@ -103,7 +103,14 @@ public final class Telemetry {
         BehaviorGeneratorCodelet.Choice choice = lastChoice.get();
         if (running && choice != null && choice.planSerial() == ts.planSerial()) {
             JsonObject c = new JsonObject();
-            c.addProperty("executionsHere", choice.executionsHere());
+            // A whole number as before ENV-01 (executions ever, or aged ones that happen to be
+            // whole), so a run without forgetting logs what it logged.
+            double executionsHere = choice.executionsHere();
+            if (executionsHere == Math.rint(executionsHere)) {
+                c.addProperty("executionsHere", (long) executionsHere);
+            } else {
+                c.addProperty("executionsHere", executionsHere);
+            }
             c.addProperty("priorCount", choice.priorCount());
             c.addProperty("untried", choice.untried());
             c.addProperty("candidates", choice.candidates());

@@ -1,5 +1,6 @@
 package agent;
 
+import agent.credit.Forgetting;
 import agent.sim.BridgeClient;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
@@ -36,7 +37,10 @@ import java.util.Set;
  * spec CRE-01 (Config.taskStageWeight, contextPriorWeight; 0 turns each off), for the runs that
  * test one change without the other; agent.json records them either way. {@code --macro} (none, copy,
  * sum; default none) picks how a Task goal's steps become a macro (vault spec MAC-01,
- * Config.macroRule); C2, C4 and C6 refuse any but none.
+ * Config.macroRule); C2, C4 and C6 refuse any but none. {@code --forgetting START,STEP,EVERY} (or
+ * none, the default) makes the memory of an unused habit fade, and {@code --borrowed-weight-capped
+ * true} caps the borrowed weight by what the lender knows (vault spec ENV-01, Config.forgetting and
+ * borrowedWeightCapped).
  *
  * <p>Checkpoints ({@link Checkpoint}): {@code --checkpoint FILE} saves the agent after every
  * episode, overwriting; {@code --keep-every N} also keeps a copy every N episodes beside it, in
@@ -70,6 +74,13 @@ public final class AgentMain {
         if (a.containsKey("macro")) {
             cfg.withMacroRule(a.get("macro"));
         }
+        if (a.containsKey("forgetting")) {
+            Forgetting.byName(a.get("forgetting"));
+            cfg.forgetting = a.get("forgetting");
+        }
+        if (a.containsKey("borrowed-weight-capped")) {
+            cfg.borrowedWeightCapped = parseBoolean(a.get("borrowed-weight-capped"));
+        }
         cfg.validate();
         int seed = Integer.parseInt(a.getOrDefault("seed", "1"));
         int emax = Integer.parseInt(a.getOrDefault("emax", "50"));
@@ -86,9 +97,10 @@ public final class AgentMain {
                 write(Path.of(a.get("describe")), describe(cfg, info));
             }
             AgentMind m = new AgentMind(cfg, bridge, seed);
-            System.out.printf("agent %s seed %d selection %s curiosity %s macro %s: %d habits, "
-                    + "step limit %d, log %s%n", cfg.condition, seed, cfg.selection, cfg.curiosityYield,
-                    cfg.macroRule,
+            System.out.printf("agent %s seed %d selection %s curiosity %s macro %s forgetting %s "
+                    + "borrowed weight capped %s: %d habits, step limit %d, log %s%n", cfg.condition, seed,
+                    cfg.selection, cfg.curiosityYield, cfg.macroRule, cfg.forgetting,
+                    cfg.borrowedWeightCapped,
                     m.pool.getAllMemories().size(),
                     info.get("stepLimit").getAsInt(), str(info.get("log")));
 
@@ -199,8 +211,17 @@ public final class AgentMain {
 
     /** Every flag main() reads. A name outside it is a typo, refused rather than ignored. */
     static final Set<String> FLAGS = Set.of("host", "port", "condition", "selection", "curiosity",
-            "task-stage-weight", "context-prior-weight", "macro", "seed", "emax", "eref", "checkpoint",
+            "task-stage-weight", "context-prior-weight", "macro", "forgetting", "borrowed-weight-capped",
+            "seed", "emax", "eref", "checkpoint",
             "keep-every", "describe", "resume", "shutdown");
+
+    /** "true" or "false", refusing anything else rather than reading it as false. */
+    static boolean parseBoolean(String text) {
+        if (!text.equals("true") && !text.equals("false")) {
+            throw new IllegalArgumentException("expected true or false, got " + text);
+        }
+        return Boolean.parseBoolean(text);
+    }
 
     static Map<String, String> parse(String[] args) {
         Map<String, String> m = new HashMap<>();

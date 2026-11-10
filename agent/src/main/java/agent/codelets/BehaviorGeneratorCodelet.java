@@ -72,7 +72,7 @@ public final class BehaviorGeneratorCodelet extends AgentCodelet {
      * many of the candidates had neither -- untried, which UCB ranks above any score, so a choice
      * made while untried > 0 was one of them, drawn at random.
      */
-    public record Choice(long planSerial, long executionsHere, double priorCount, int untried,
+    public record Choice(long planSerial, double executionsHere, double priorCount, int untried,
                          int candidates) {
     }
 
@@ -125,9 +125,11 @@ public final class BehaviorGeneratorCodelet extends AgentCodelet {
         for (int i = 0; i < habits.size(); i++) {
             Idea habit = habits.get(i);
             CreditSnapshot habitCredit = habitCredits.get(i);
-            Candidate candidate = new Candidate(habit, score(habitCredit, creditContext, driveLevels),
-                    habitCredit.count(creditContext),
-                    habitCredit.priorCount(creditContext, cfg.contextPriorWeight),
+            Candidate candidate = new Candidate(habit,
+                    score(habitCredit, creditContext, driveLevels, observation.episode()),
+                    habitCredit.executionsHereAt(creditContext, observation.episode()),
+                    habitCredit.priorCountAt(creditContext, cfg.contextPriorWeight,
+                            cfg.borrowedWeightCapped, observation.episode()),
                     habitCredit.spread(referenceSpread, driveLevels, cfg.spreadPriorWeight));
             if (planRunning && HabitIdeas.id(habit).equals(trackerState.habit())) {
                 runningCandidate = candidate;
@@ -211,9 +213,9 @@ public final class BehaviorGeneratorCodelet extends AgentCodelet {
      * E(h), eq. (4.1): each drive's level times the habit's credit for that drive, summed. The
      * credit borrows from the middle context where the habit has few executions here (CRE-01).
      */
-    double score(CreditSnapshot habitCredit, String creditContext, double[] driveLevels) {
-        double[] creditByDrive = habitCredit.value(creditContext, cfg.creditRead,
-                cfg.contextPriorWeight);
+    double score(CreditSnapshot habitCredit, String creditContext, double[] driveLevels, int episode) {
+        double[] creditByDrive = habitCredit.valueAt(creditContext, cfg.creditRead,
+                cfg.contextPriorWeight, cfg.borrowedWeightCapped, episode);
         double score = 0.0;
         for (int drive = 0; drive < Drives.N; drive++) {
             score += driveLevels[drive] * creditByDrive[drive];

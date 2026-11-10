@@ -84,7 +84,7 @@ public final class Selectors {
      */
     public static Selector ucb(double c) {
         return (candidates, running, rng) -> {
-            long total = 0;
+            double total = 0;
             for (Candidate k : candidates) {
                 total += k.count();
             }

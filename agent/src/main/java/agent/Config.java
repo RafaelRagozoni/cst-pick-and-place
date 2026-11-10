@@ -1,6 +1,7 @@
 package agent;
 
 import agent.credit.CreditSnapshot;
+import agent.credit.Forgetting;
 import agent.habit.MacroRule;
 import agent.motivation.Drives;
 import agent.motivation.Yields;
@@ -153,6 +154,25 @@ public final class Config {
      * P1 seeds never reached a first success (spec amendment, 2026-10-28). Needs creditRead MEAN.
      */
     public double contextPriorWeight = 2.0;
+    /**
+     * How the memory of a habit left unused fades (vault spec ENV-01, D1), as "START,STEP,EVERY" or
+     * "none" (Forgetting.byName; the table of what is left is in Forgetting): every episode a credit
+     * cell goes without an execution multiplies its memory by a factor that starts at START and drops
+     * by STEP every EVERY such episodes. The value read shrinks toward 0 and UCB's count fades, so the
+     * agent comes back to what it gave up -- in C4's P1, one early failure of grab_open in release
+     * with the cube held, and it never opened there again (code_notes entry 52). "none", the agent
+     * before ENV-01; --forgetting on the command line (D4: off by default). Needs creditRead MEAN.
+     */
+    public String forgetting = "none";
+    /**
+     * D2 of vault spec ENV-01: the borrowed weight (contextPriorWeight) is capped by what the lender
+     * -- the middle context, or the total -- knows: its executions, aged when forgetting is on. With
+     * the fixed weight a lender that has forgotten still lends as two executions, and the count UCB
+     * sees with the cube held never falls below it. Its own switch, off by default (D3): even without
+     * forgetting it changes the agent, a lender with one execution lending with weight 1, not 2.
+     * --borrowed-weight-capped true on the command line.
+     */
+    public boolean borrowedWeightCapped = false;
 
     // --- HabitLearner (cap4 4.4) -------------------------------------------------
     /** False in C4 and C6: the pool stays the primitives. Credit is still copied in (C4). */
@@ -194,6 +214,10 @@ public final class Config {
         }
         if (maxActiveMacros < 0) {
             throw new IllegalArgumentException("maxActiveMacros needs >= 0, got " + maxActiveMacros);
+        }
+        if (!Forgetting.byName(forgetting).isOff() && creditRead == CreditSnapshot.Read.SUM) {
+            throw new IllegalArgumentException("forgetting " + forgetting + " shrinks a mean toward 0,"
+                    + " and creditRead SUM reads none: set it to none");
         }
         if (contextPriorWeight > 0 && creditRead == CreditSnapshot.Read.SUM) {
             throw new IllegalArgumentException("contextPriorWeight " + contextPriorWeight
