@@ -113,6 +113,10 @@ def main():
         check('first_drop_away: rule text', drop.rule == 'o 1º episódio a partir do 5 em que o cubo '
               'é pego e largado longe do pad')
         check('first_drop_away from 0 -> 3', ep_pick.first_drop_away(log, 0).episode == 3)
+        miss = ep_pick.first_release_miss(log, 0)
+        check('first_release_miss from 0 -> 5 (3 lets go away from the pad)', miss.episode == 5)
+        check('first_release_miss: rule text', miss.rule == 'o 1º episódio a partir do 0 em que o '
+              'cubo é solto sobre o pad e o episódio não acerta')
 
         print('no match raises')
         failures_only = [s for s in summaries if not s['success']]
@@ -126,6 +130,8 @@ def main():
                                                             ep_pick.first_success, failures_only))
         check('first_drop_away with none raises', raises_with(LookupError, 'a partir do 8',
                                                               ep_pick.first_drop_away, log, 8))
+        check('first_release_miss with none raises (7 lets go away)',
+              raises_with(LookupError, 'a partir do 6', ep_pick.first_release_miss, log, 6))
         check('unknown stage raises ValueError', raises_with(ValueError, 'lift',
                                                              ep_pick.last_with_stage, summaries,
                                                              'lift'))

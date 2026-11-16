@@ -1,0 +1,29 @@
+## A tensão passa se cumprir quatro condições, fixadas antes de rodar {.res fonte="spec TEN-01, Testing e D8 · corridas: D6 e D12"}
+
+::: eb
+O teste · decidido antes de rodar
+:::
+
+<div class="small muted" style="margin-bottom:8px">agente base (C4), sem macros · {{< fato ten.n_seeds >}} seeds × {{< fato ten.n_eps >}} episódios · condições lidas nos episódios {{< fato ten.janela2 >}} · cada braço com tensão contra o seu <b>gêmeo</b> sem tensão: "os dois" × só esquecimento; "só tensão" × base</div>
+
+<table class="compacta" style="font-size:16px;margin:0">
+<tr><th style="width:21%">condição</th><th style="width:43%">o que se mede, em cada seed</th><th>passa se</th></tr>
+<tr><td><b>1. Funciona?</b><br><span class="muted">só "os dois"</span></td><td>sucessos</td><td>"os dois" acerta mais que o só esquecimento <b>na mesma seed</b> em pelo menos {{< fato ten.cond1_seeds >}} seeds</td></tr> <!-- número digitado: número da condição -->
+<tr><td><b>2. Não farma?</b><br><span class="muted">os dois braços com tensão</span></td><td>quedas no meio do transporte, a cada 100 episódios: o cubo sai da garra antes de chegar sobre o pad</td><td>nenhuma seed <b>acima</b> da pior seed do gêmeo</td></tr> <!-- número digitado: número da condição; unidade da métrica -->
+<tr><td><b>3. Não piora o começo?</b><br><span class="muted">os dois braços com tensão</span></td><td>tempo até chegar ao cubo (ticks por episódio); pegas e transportes a cada 100 episódios</td><td>nenhuma seed <b>pior</b> que a pior seed do gêmeo, em nenhuma das três medidas</td></tr> <!-- número digitado: número da condição; unidade da métrica -->
+<tr><td><b>4. Não é silenciosa?</b><br><span class="muted">os dois braços com tensão</span></td><td>o crédito de tensão do abrir no release, no fim da corrida</td><td><b>maior que zero</b> em toda seed que acertou pelo menos uma vez depois de abrir</td></tr> <!-- número digitado: número da condição -->
+</table>
+
+<div class="legend" style="font-size:15px;margin-top:8px"><b>O limite é a pior seed do gêmeo:</b> o valor mais desfavorável entre as {{< fato ten.n_seeds >}} seeds do braço sem tensão. A média das seeds é mostrada, mas não decide. O "só tensão" não passa pela condição 1: a previsão é que ele mude no máximo {{< fato ten.base_max_seeds >}} seeds (próximo slide).</div> <!-- número digitado: número da condição -->
+
+<div class="small" style="margin-top:8px"><b>Se falhar:</b> na 1, olhar a altura do abrir antes de mexer em mais nada; na 2, achar o laço nos logs; na 3, ver quem recebe a descarga; na 4, é bug.</div> <!-- número digitado: números das condições -->
+
+::: notes
+**Por que a pior seed do gêmeo, e não a média?** Para as três condições de "não piorar" terem uma regra só, que uma seed ruim não esconde. A média vai junto no resultado, mas não decide. → spec TEN-01, D8.
+
+**Por que só os episódios {{< fato ten.janela2 >}}?** A tensão só age depois do 1º sucesso de cada seed; antes disso o braço é igual ao gêmeo. Os episódios {{< fato ten.janela1 >}} ficam descritivos. → spec TEN-01, D8 e R4.
+
+**De onde vêm as corridas?** Base e só esquecimento são as do ENV-01, se o golden master provar que a regra desligada não muda nada. Faltam {{< fato ten.n_corridas_novas >}} corridas novas, em {{< fato ten.n_lotes >}} lotes: primeiro "os dois", lido antes de rodar o "só tensão". → spec TEN-01, D6 e D12.
+
+**Por que a condição 4?** É a falha que ninguém vê: se a tensão nunca zerar no sucesso por um bug, ela nunca dá crédito, e o braço vira uma cópia do gêmeo que parece saudável. → spec TEN-01, R3. <!-- número digitado: número da condição -->
+:::

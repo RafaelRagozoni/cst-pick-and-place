@@ -3,6 +3,7 @@
     python3 tools/episode_pick.py runs/<batch>[/sN] --rule <rule> [--cache DIR]
 
     rules: every:N | first-success | last-with-stage:STAGE | min-energy-success | first-drop-away:START
+           | first-release-miss:START
     prints: seed <tab> episode <tab> the rule in Portuguese, which goes into the video's caption
 
 A slide's video is only as honest as the reason it shows that episode, so every pick carries the
@@ -148,6 +149,23 @@ def drop_away_step(records):
     return None
 
 
+def release_over_pad_step(records):
+    """Step of the first record where the cube, held at the observation before, is let go within
+    carry_report.NEAR_PAD_XY of the pad (over it, where opening is the task's last move); None if
+    never."""
+    was_holding = False
+    for record in records:
+        observation = record.get('obs')
+        if observation is None:
+            continue
+        holding = carry_report.holding(observation)
+        if (was_holding and not holding
+                and observation['derived']['cubeToPadXY'] <= carry_report.NEAR_PAD_XY):
+            return record['step']
+        was_holding = holding
+    return None
+
+
 # --- rules ------------------------------------------------------------------------------------
 def every(summaries, n):
     if n <= 0:
@@ -224,8 +242,31 @@ def first_drop_away(log, start):
     raise no_match(rule, log)
 
 
+def first_release_miss(log, start):
+    """The first episode from `start` where the cube is let go over the pad and the episode does
+    not succeed: the open that bounces or rolls off (code_notes entry 52)."""
+    rule = ('o 1º episódio a partir do %d em que o cubo é solto sobre o pad e o episódio não '
+            'acerta' % start)
+    current, records = None, []
+    for episode, line in lines_with_episode(log):
+        if episode is None or episode < start:
+            continue
+        if episode != current:
+            current, records = episode, []
+        try:
+            record = json.loads(line)
+        except json.JSONDecodeError:
+            break
+        records.append(record)
+        if record.get('done'):
+            succeeded = bool((record.get('episode_summary') or {}).get('success'))
+            if not succeeded and release_over_pad_step(records) is not None:
+                return Pick(episode, rule)
+    raise no_match(rule, log)
+
+
 RULE_NAMES = ('every:N', 'first-success', 'last-with-stage:STAGE', 'min-energy-success',
-              'first-drop-away:START')
+              'first-drop-away:START', 'first-release-miss:START')
 
 
 def picks_for_rule(log, rule_spec, cache_dir=None):
@@ -241,6 +282,8 @@ def picks_for_rule(log, rule_spec, cache_dir=None):
         return [min_energy_success(episode_summaries(log, cache_dir))]
     if name == 'first-drop-away':
         return [first_drop_away(log, int(argument))]
+    if name == 'first-release-miss':
+        return [first_release_miss(log, int(argument))]
     raise ValueError('unknown rule %r; rules: %s' % (rule_spec, ' | '.join(RULE_NAMES)))
 
 

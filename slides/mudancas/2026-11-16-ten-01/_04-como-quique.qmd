@@ -1,0 +1,36 @@
+## Largar o cubo não baixa a tensão, então não dá para farmar pontos {.sol fonte="spec TEN-01, D2 e D5 · só esquecimento, seed 1, {{< fato ten.qui_ep >}}, {{< fato ten.qui_regra >}} · tensão calculada do log"}
+
+::: eb
+Como funciona · o quique, antes e depois
+:::
+
+<div class="body" style="gap:30px">
+<div class="col" style="flex:.9">
+<div class="small muted" style="margin-bottom:26px">o quique do problema: o nível de cada impulso antes de abrir e quando a etapa volta ao começo</div>
+<div class="gchart" style="height:230px">
+<div class="grp"><div class="b" style="height:{{< fato ten.qui_antes_htask >}};background:#b9b8b2"><span class="v">{{< fato ten.qui_antes_task >}}</span></div><div class="b fragment" data-fragment-index="3" style="height:{{< fato ten.qui_antes_hten >}};background:#2a78d6"><span class="v">{{< fato ten.qui_antes_ten >}}</span></div></div>
+<div class="grp"><div class="b" style="height:{{< fato ten.qui_depois_htask >}};background:#b9b8b2"><span class="v">{{< fato ten.qui_depois_task >}}</span></div><div class="b fragment" data-fragment-index="3" style="height:{{< fato ten.qui_depois_hten >}};background:#2a78d6"><span class="v">{{< fato ten.qui_depois_ten >}}</span></div></div>
+</div>
+<div class="gxl"><span>sobre o pad, antes de abrir</span><span>o cubo quicou</span></div>
+<div class="leg"><span><i style="background:#b9b8b2"></i>tarefa (Task)</span><span class="fragment" data-fragment-index="3"><i style="background:#2a78d6"></i>tensão: não cai</span></div>
+</div>
+<div class="col" style="flex:1.1">
+<table class="compacta" style="font-size:18px">
+<tr><th>o que o abrir ganha no quique</th><th>pela Task</th><th>pelo impulso novo</th><th>nota do abrir</th></tr>
+<tr class="fragment" data-fragment-index="1"><td><b>hoje</b></td><td>{{< fato ten.qui_custo >}}</td><td>—</td><td>{{< fato ten.v_hoje_quique >}}</td></tr>
+<tr class="fragment" data-fragment-index="2"><td><b>fração feita</b> <span class="muted">(cai junto)</span></td><td>{{< fato ten.qui_custo >}}</td><td style="color:var(--prob);font-weight:700">+{{< fato ten.tensao_fim >}}</td><td style="color:var(--prob);font-weight:700">{{< fato ten.v_ingenua_quique >}}</td></tr>
+<tr class="fragment" data-fragment-index="3"><td><b style="color:var(--sol)">tensão</b> <span class="muted">(até o momento)</span></td><td>{{< fato ten.qui_custo >}}</td><td style="color:var(--sol);font-weight:700">{{< fato ten.qui_credito_ten >}}</td><td style="color:var(--sol);font-weight:700">{{< fato ten.v_tensao_quique >}}</td></tr>
+</table>
+<div class="small muted" style="margin:4px 0 12px">nota = nível de cada impulso × o que ele ganha, somados (Task em {{< fato ten.task_fim >}}, impulso novo em {{< fato ten.tensao_fim >}})</div>
+<div class="cause compacta fragment" data-fragment-index="2"><b class="k">!</b><div><b>Fração feita:</b> o quique derruba o impulso, e cair é o que paga. Largar e pegar de novo vira um jeito de ganhar pontos.</div></div>
+<div class="cause compacta good fragment" data-fragment-index="3"><b class="k">✓</b><div><b>Até o momento:</b> a tensão guarda o recorde do episódio. Largar não a baixa; pegar de novo não bate o recorde. Ela só paga uma vez, no fim.</div></div>
+</div>
+</div>
+
+::: notes
+**É o "pulo do gato"?** É: a tensão é o melhor ponto **até o momento**, e não o ponto atual. Com o ponto atual, ela seria o espelho da Task e pagaria toda regressão. → spec TEN-01, D2; alternativa "fração feita".
+
+**Existe algum laço que ainda pague?** Nenhum que eu tenha previsto: a tensão só cai no sucesso, e o episódio acaba ali. Mas ela não é uma diferença de potencial, então nenhuma garantia teórica cobre isso. O teste conta as quedas no meio do transporte para procurar um laço. → spec TEN-01, R1 e condição 2. <!-- número digitado: nomes do risco e da condição -->
+
+**O quique continua custando o mesmo?** Sim: pela Task, {{< fato ten.qui_custo >}}, como hoje. A tensão não aumenta nenhuma penalidade; ela só aumenta o prêmio por terminar, e o prêmio fica esperando enquanto o agente tenta de novo.
+:::

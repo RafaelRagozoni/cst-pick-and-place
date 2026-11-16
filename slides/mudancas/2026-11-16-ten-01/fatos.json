@@ -1,0 +1,813 @@
+{
+ "gerado_por": "python3 slides/mudancas/2026-11-16-ten-01/fatos.py",
+ "fatos": {
+  "ten.ganho": {
+   "valor": null,
+   "texto": "+0,22",
+   "fonte": "code_notes entrada 52 (soma: +0,218 e +0,220 nos acertos)",
+   "manual": true
+  },
+  "ten.perda": {
+   "valor": null,
+   "texto": "−0,78",
+   "fonte": "code_notes entrada 52 (o cubo quica para fora: −0,772 a −0,783)",
+   "manual": true
+  },
+  "ten.com_valor_pos": {
+   "valor": null,
+   "texto": "13,7",
+   "fonte": "code_notes entrada 59: sucessos a cada 100 eps seguintes, com o valor do abrir positivo",
+   "manual": true
+  },
+  "ten.com_valor_neg": {
+   "valor": null,
+   "texto": "1,7",
+   "fonte": "code_notes entrada 59: o mesmo, com o valor negativo",
+   "manual": true
+  },
+  "ten.base_1exec": {
+   "valor": null,
+   "texto": "6",
+   "fonte": "code_notes entrada 59, item 2: seeds da base com 1 execução do abrir no grupo do release em 2000 eps",
+   "manual": true
+  },
+  "ten.base_1exec_val": {
+   "valor": null,
+   "texto": "−0,64 a −0,78",
+   "fonte": "code_notes entrada 59, item 2: o valor dessas seeds (quicou)",
+   "manual": true
+  },
+  "ten.base_2exec": {
+   "valor": null,
+   "texto": "2",
+   "fonte": "code_notes entrada 59, item 2: seeds da base com 2 execuções",
+   "manual": true
+  },
+  "ten.base_2exec_val": {
+   "valor": null,
+   "texto": "−0,24 e −0,33",
+   "fonte": "code_notes entrada 59, item 2: o valor dessas duas seeds",
+   "manual": true
+  },
+  "ten.base_s5_aberturas": {
+   "valor": null,
+   "texto": "23",
+   "fonte": "code_notes entrada 59, item 2: aberturas da s5 na base até o ep. ~1300",
+   "manual": true
+  },
+  "ten.base_s5_val": {
+   "valor": null,
+   "texto": "−0,08",
+   "fonte": "code_notes entrada 59, item 2: o valor do abrir da s5 na base",
+   "manual": true
+  },
+  "ten.explore_pct": {
+   "valor": null,
+   "texto": "0,1%",
+   "fonte": "spec TEN-01 (vault Rafael/Specs), D4: ticks com o goal explore, s1 do só esquecimento, eps. 300–700 (contagem de 16/11)",
+   "manual": true
+  },
+  "ten.recover_pct": {
+   "valor": null,
+   "texto": "~8%",
+   "fonte": "spec TEN-01 (vault Rafael/Specs), D4: ticks com o goal recover, mesma contagem",
+   "manual": true
+  },
+  "ten.n_seeds": {
+   "valor": null,
+   "texto": "9",
+   "fonte": "spec TEN-01 (vault Rafael/Specs), Testing (seeds 1–9)",
+   "manual": true
+  },
+  "ten.n_eps": {
+   "valor": null,
+   "texto": "2000",
+   "fonte": "spec TEN-01 (vault Rafael/Specs), Testing (até o ep. 2000)",
+   "manual": true
+  },
+  "ten.n_corridas_novas": {
+   "valor": null,
+   "texto": "18",
+   "fonte": "spec TEN-01 (vault Rafael/Specs), Testing (2 braços novos × 9 seeds)",
+   "manual": true
+  },
+  "ten.n_lotes": {
+   "valor": null,
+   "texto": "2",
+   "fonte": "spec TEN-01 (vault Rafael/Specs), Testing (lotes de 9, pela memória da máquina)",
+   "manual": true
+  },
+  "ten.cond1_seeds": {
+   "valor": null,
+   "texto": "6 de 9",
+   "fonte": "spec TEN-01 (vault Rafael/Specs), D8, condição 1",
+   "manual": true
+  },
+  "ten.janela1": {
+   "valor": null,
+   "texto": "500–999",
+   "fonte": "spec TEN-01 (vault Rafael/Specs), Testing (janelas do ENV-01)",
+   "manual": true
+  },
+  "ten.janela2": {
+   "valor": null,
+   "texto": "1000–1999",
+   "fonte": "spec TEN-01 (vault Rafael/Specs), Testing (janelas do ENV-01)",
+   "manual": true
+  },
+  "ten.suc_ep": {
+   "valor": 1938,
+   "texto": "ep. 1938",
+   "fonte": "media/esq_s1_sucesso.mp4.json (midia.sh)",
+   "manual": false
+  },
+  "ten.suc_regra": {
+   "valor": "o sucesso de menor energia depois do 1º acerto",
+   "texto": "o sucesso de menor energia depois do 1º acerto",
+   "fonte": "media/esq_s1_sucesso.mp4.json (midia.sh)",
+   "manual": false
+  },
+  "ten.suc_inicio_task": {
+   "valor": 0.9432149424391113,
+   "texto": "0,94",
+   "fonte": "runs/2026-11-10_2342_C4_ucb-0.1_lp_forget0.999-0.001-10_env01-so-esquecimento/s1, ep. 1938 (o sucesso de menor energia depois do 1º acerto): nível da Task do log; tensão pela regra da D2, passo 0",
+   "manual": false
+  },
+  "ten.suc_inicio_ten": {
+   "valor": 0.056785057560888696,
+   "texto": "0,06",
+   "fonte": "runs/2026-11-10_2342_C4_ucb-0.1_lp_forget0.999-0.001-10_env01-so-esquecimento/s1, ep. 1938 (o sucesso de menor energia depois do 1º acerto): nível da Task do log; tensão pela regra da D2, passo 0",
+   "manual": false
+  },
+  "ten.suc_inicio_htask": {
+   "valor": 0.9432149424391113,
+   "texto": "94.3%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "ten.suc_inicio_hten": {
+   "valor": 0.056785057560888696,
+   "texto": "5.7%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "ten.suc_reach_task": {
+   "valor": 0.6199176854516837,
+   "texto": "0,62",
+   "fonte": "runs/2026-11-10_2342_C4_ucb-0.1_lp_forget0.999-0.001-10_env01-so-esquecimento/s1, ep. 1938 (o sucesso de menor energia depois do 1º acerto): nível da Task do log; tensão pela regra da D2, passo 98",
+   "manual": false
+  },
+  "ten.suc_reach_ten": {
+   "valor": 0.3800823145483163,
+   "texto": "0,38",
+   "fonte": "runs/2026-11-10_2342_C4_ucb-0.1_lp_forget0.999-0.001-10_env01-so-esquecimento/s1, ep. 1938 (o sucesso de menor energia depois do 1º acerto): nível da Task do log; tensão pela regra da D2, passo 98",
+   "manual": false
+  },
+  "ten.suc_reach_htask": {
+   "valor": 0.6199176854516837,
+   "texto": "62.0%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "ten.suc_reach_hten": {
+   "valor": 0.3800823145483163,
+   "texto": "38.0%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "ten.suc_pega_task": {
+   "valor": 0.582965939367545,
+   "texto": "0,58",
+   "fonte": "runs/2026-11-10_2342_C4_ucb-0.1_lp_forget0.999-0.001-10_env01-so-esquecimento/s1, ep. 1938 (o sucesso de menor energia depois do 1º acerto): nível da Task do log; tensão pela regra da D2, passo 117",
+   "manual": false
+  },
+  "ten.suc_pega_ten": {
+   "valor": 0.41703406063245496,
+   "texto": "0,42",
+   "fonte": "runs/2026-11-10_2342_C4_ucb-0.1_lp_forget0.999-0.001-10_env01-so-esquecimento/s1, ep. 1938 (o sucesso de menor energia depois do 1º acerto): nível da Task do log; tensão pela regra da D2, passo 117",
+   "manual": false
+  },
+  "ten.suc_pega_htask": {
+   "valor": 0.582965939367545,
+   "texto": "58.3%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "ten.suc_pega_hten": {
+   "valor": 0.41703406063245496,
+   "texto": "41.7%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "ten.suc_alvo_task": {
+   "valor": 0.21904735634530131,
+   "texto": "0,22",
+   "fonte": "runs/2026-11-10_2342_C4_ucb-0.1_lp_forget0.999-0.001-10_env01-so-esquecimento/s1, ep. 1938 (o sucesso de menor energia depois do 1º acerto): nível da Task do log; tensão pela regra da D2, passo 189",
+   "manual": false
+  },
+  "ten.suc_alvo_ten": {
+   "valor": 0.7809526436546987,
+   "texto": "0,78",
+   "fonte": "runs/2026-11-10_2342_C4_ucb-0.1_lp_forget0.999-0.001-10_env01-so-esquecimento/s1, ep. 1938 (o sucesso de menor energia depois do 1º acerto): nível da Task do log; tensão pela regra da D2, passo 189",
+   "manual": false
+  },
+  "ten.suc_alvo_htask": {
+   "valor": 0.21904735634530131,
+   "texto": "21.9%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "ten.suc_alvo_hten": {
+   "valor": 0.7809526436546987,
+   "texto": "78.1%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "ten.suc_fim_task": {
+   "valor": 0.0,
+   "texto": "0,00",
+   "fonte": "runs/2026-11-10_2342_C4_ucb-0.1_lp_forget0.999-0.001-10_env01-so-esquecimento/s1, ep. 1938 (o sucesso de menor energia depois do 1º acerto): nível da Task do log; tensão pela regra da D2, passo 204",
+   "manual": false
+  },
+  "ten.suc_fim_ten": {
+   "valor": 0.0,
+   "texto": "0,00",
+   "fonte": "runs/2026-11-10_2342_C4_ucb-0.1_lp_forget0.999-0.001-10_env01-so-esquecimento/s1, ep. 1938 (o sucesso de menor energia depois do 1º acerto): nível da Task do log; tensão pela regra da D2, passo 204",
+   "manual": false
+  },
+  "ten.suc_fim_htask": {
+   "valor": 0.0,
+   "texto": "0.0%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "ten.suc_fim_hten": {
+   "valor": 0.0,
+   "texto": "0.0%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "ten.suc_descarga": {
+   "valor": 0.7811646404413614,
+   "texto": "+0,78",
+   "fonte": "runs/2026-11-10_2342_C4_ucb-0.1_lp_forget0.999-0.001-10_env01-so-esquecimento/s1, ep. 1938 (o sucesso de menor energia depois do 1º acerto): nível da Task do log; tensão pela regra da D2: o nível da tensão antes do sucesso, a descarga (D5)",
+   "manual": false
+  },
+  "ten.suc_altura": {
+   "valor": 0.07372496173570187,
+   "texto": "7 cm",
+   "fonte": "runs/2026-11-10_2342_C4_ucb-0.1_lp_forget0.999-0.001-10_env01-so-esquecimento/s1, ep. 1938 (o sucesso de menor energia depois do 1º acerto): nível da Task do log; tensão pela regra da D2, altura do cubo sobre a mesa quando a garra o solta",
+   "manual": false
+  },
+  "ten.qui_ep": {
+   "valor": 75,
+   "texto": "ep. 75",
+   "fonte": "media/esq_s1_quique.mp4.json (midia.sh)",
+   "manual": false
+  },
+  "ten.qui_regra": {
+   "valor": "o 1º episódio a partir do 0 em que o cubo é solto sobre o pad e o episódio não acerta",
+   "texto": "o 1º episódio a partir do 0 em que o cubo é solto sobre o pad e o episódio não acerta",
+   "fonte": "media/esq_s1_quique.mp4.json (midia.sh)",
+   "manual": false
+  },
+  "ten.qui_antes_task": {
+   "valor": 0.2170869957397988,
+   "texto": "0,22",
+   "fonte": "runs/2026-11-10_2342_C4_ucb-0.1_lp_forget0.999-0.001-10_env01-so-esquecimento/s1, ep. 75 (o 1º episódio a partir do 0 em que o cubo é solto sobre o pad e o episódio não acerta): nível da Task do log; tensão pela regra da D2, passo 405 (antes de abrir)",
+   "manual": false
+  },
+  "ten.qui_antes_ten": {
+   "valor": 0.7911624734235924,
+   "texto": "0,79",
+   "fonte": "runs/2026-11-10_2342_C4_ucb-0.1_lp_forget0.999-0.001-10_env01-so-esquecimento/s1, ep. 75 (o 1º episódio a partir do 0 em que o cubo é solto sobre o pad e o episódio não acerta): nível da Task do log; tensão pela regra da D2, passo 405",
+   "manual": false
+  },
+  "ten.qui_depois_task": {
+   "valor": 1.0,
+   "texto": "1,00",
+   "fonte": "runs/2026-11-10_2342_C4_ucb-0.1_lp_forget0.999-0.001-10_env01-so-esquecimento/s1, ep. 75 (o 1º episódio a partir do 0 em que o cubo é solto sobre o pad e o episódio não acerta): nível da Task do log; tensão pela regra da D2, passo 414 (a etapa voltou ao reach)",
+   "manual": false
+  },
+  "ten.qui_depois_ten": {
+   "valor": 0.7911624734235924,
+   "texto": "0,79",
+   "fonte": "runs/2026-11-10_2342_C4_ucb-0.1_lp_forget0.999-0.001-10_env01-so-esquecimento/s1, ep. 75 (o 1º episódio a partir do 0 em que o cubo é solto sobre o pad e o episódio não acerta): nível da Task do log; tensão pela regra da D2, passo 414",
+   "manual": false
+  },
+  "ten.qui_antes_htask": {
+   "valor": 0.2170869957397988,
+   "texto": "21.7%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "ten.qui_antes_hten": {
+   "valor": 0.7911624734235924,
+   "texto": "79.1%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "ten.qui_depois_htask": {
+   "valor": 1.0,
+   "texto": "100.0%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "ten.qui_depois_hten": {
+   "valor": 0.7911624734235924,
+   "texto": "79.1%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "ten.qui_custo": {
+   "valor": -0.7829130042602012,
+   "texto": "−0,78",
+   "fonte": "runs/2026-11-10_2342_C4_ucb-0.1_lp_forget0.999-0.001-10_env01-so-esquecimento/s1, ep. 75 (o 1º episódio a partir do 0 em que o cubo é solto sobre o pad e o episódio não acerta): nível da Task do log; tensão pela regra da D2: crédito da Task do abrir (nível antes − depois)",
+   "manual": false
+  },
+  "ten.qui_credito_ten": {
+   "valor": 0.0,
+   "texto": "0",
+   "fonte": "runs/2026-11-10_2342_C4_ucb-0.1_lp_forget0.999-0.001-10_env01-so-esquecimento/s1, ep. 75 (o 1º episódio a partir do 0 em que o cubo é solto sobre o pad e o episódio não acerta): nível da Task do log; tensão pela regra da D2: crédito da tensão, max(0, antes − depois) (D5)",
+   "manual": false
+  },
+  "ten.qui_altura": {
+   "valor": 0.5644686992306693,
+   "texto": "56 cm",
+   "fonte": "runs/2026-11-10_2342_C4_ucb-0.1_lp_forget0.999-0.001-10_env01-so-esquecimento/s1, ep. 75 (o 1º episódio a partir do 0 em que o cubo é solto sobre o pad e o episódio não acerta): nível da Task do log; tensão pela regra da D2, altura do cubo sobre a mesa quando a garra o solta",
+   "manual": false
+  },
+  "ten.empate_hoje": {
+   "valor": 0.78,
+   "texto": "78%",
+   "fonte": "perda / (ganho + perda), code_notes entrada 52",
+   "manual": false
+  },
+  "ten.task_fim": {
+   "valor": 0.22,
+   "texto": "0,22",
+   "fonte": "o nível da Task no release: code_notes entrada 52",
+   "manual": false
+  },
+  "ten.tensao_fim": {
+   "valor": 0.78,
+   "texto": "0,78",
+   "fonte": "1 − o nível da Task no release (D2)",
+   "manual": false
+  },
+  "ten.v_hoje_acerto": {
+   "valor": 0.0484,
+   "texto": "+0,05",
+   "fonte": "spec TEN-01 (vault Rafael/Specs), As contas: nível 0,22 × crédito da Task (+0,22 / −0,78)",
+   "manual": false
+  },
+  "ten.v_hoje_quique": {
+   "valor": -0.1716,
+   "texto": "−0,17",
+   "fonte": "spec TEN-01 (vault Rafael/Specs), As contas: nível 0,22 × crédito da Task (+0,22 / −0,78)",
+   "manual": false
+  },
+  "ten.v_hoje_empate": {
+   "valor": 0.78,
+   "texto": "78%",
+   "fonte": "spec TEN-01 (vault Rafael/Specs), As contas: p acerto + (1 − p) quique = 0",
+   "manual": false
+  },
+  "ten.v_ingenua_acerto": {
+   "valor": 0.6568,
+   "texto": "+0,66",
+   "fonte": "spec TEN-01 (vault Rafael/Specs), As contas: fração feita = 1 − Task: o quique também a faz cair (0,78 → 0)",
+   "manual": false
+  },
+  "ten.v_ingenua_quique": {
+   "valor": 0.4368000000000001,
+   "texto": "+0,44",
+   "fonte": "spec TEN-01 (vault Rafael/Specs), As contas: fração feita = 1 − Task: o quique também a faz cair (0,78 → 0)",
+   "manual": false
+  },
+  "ten.v_ingenua_empate": {
+   "valor": 0.0,
+   "texto": "0%",
+   "fonte": "spec TEN-01 (vault Rafael/Specs), As contas: p acerto + (1 − p) quique = 0",
+   "manual": false
+  },
+  "ten.v_remendo_acerto": {
+   "valor": 0.0484,
+   "texto": "+0,05",
+   "fonte": "spec TEN-01 (vault Rafael/Specs), As contas: robosuite: sobre o pad, abrir não perde a etapa (o quique não custa)",
+   "manual": false
+  },
+  "ten.v_remendo_quique": {
+   "valor": 0.0,
+   "texto": "0,00",
+   "fonte": "spec TEN-01 (vault Rafael/Specs), As contas: robosuite: sobre o pad, abrir não perde a etapa (o quique não custa)",
+   "manual": false
+  },
+  "ten.v_remendo_empate": {
+   "valor": 0.0,
+   "texto": "0%",
+   "fonte": "spec TEN-01 (vault Rafael/Specs), As contas: p acerto + (1 − p) quique = 0",
+   "manual": false
+  },
+  "ten.v_modif_acerto": {
+   "valor": 0.22,
+   "texto": "+0,22",
+   "fonte": "spec TEN-01 (vault Rafael/Specs), As contas: peso da Task 0,22 + 0,78 = 1 × crédito da Task",
+   "manual": false
+  },
+  "ten.v_modif_quique": {
+   "valor": -0.78,
+   "texto": "−0,78",
+   "fonte": "spec TEN-01 (vault Rafael/Specs), As contas: peso da Task 0,22 + 0,78 = 1 × crédito da Task",
+   "manual": false
+  },
+  "ten.v_modif_empate": {
+   "valor": 0.78,
+   "texto": "78%",
+   "fonte": "spec TEN-01 (vault Rafael/Specs), As contas: p acerto + (1 − p) quique = 0",
+   "manual": false
+  },
+  "ten.v_reeq_acerto": {
+   "valor": 0.26265625,
+   "texto": "+0,26",
+   "fonte": "spec TEN-01 (vault Rafael/Specs), As contas: pesos 1/1/1/4 por etapa: nível no release (4 + d) / 8, quique volta a 1",
+   "manual": false
+  },
+  "ten.v_reeq_quique": {
+   "valor": -0.24984375,
+   "texto": "−0,25",
+   "fonte": "spec TEN-01 (vault Rafael/Specs), As contas: pesos 1/1/1/4 por etapa: nível no release (4 + d) / 8, quique volta a 1",
+   "manual": false
+  },
+  "ten.v_reeq_empate": {
+   "valor": 0.48750000000000004,
+   "texto": "49%",
+   "fonte": "spec TEN-01 (vault Rafael/Specs), As contas: p acerto + (1 − p) quique = 0",
+   "manual": false
+  },
+  "ten.v_tensao_acerto": {
+   "valor": 0.6568,
+   "texto": "+0,66",
+   "fonte": "spec TEN-01 (vault Rafael/Specs), As contas: Task 0,22 e tensão 0,78; o quique não baixa a tensão (crédito 0)",
+   "manual": false
+  },
+  "ten.v_tensao_quique": {
+   "valor": -0.1716,
+   "texto": "−0,17",
+   "fonte": "spec TEN-01 (vault Rafael/Specs), As contas: Task 0,22 e tensão 0,78; o quique não baixa a tensão (crédito 0)",
+   "manual": false
+  },
+  "ten.v_tensao_empate": {
+   "valor": 0.20714630613230323,
+   "texto": "21%",
+   "fonte": "spec TEN-01 (vault Rafael/Specs), As contas: p acerto + (1 − p) quique = 0",
+   "manual": false
+  },
+  "ten.reeq_reach": {
+   "valor": 0.125,
+   "texto": "0,125",
+   "fonte": "spec TEN-01 (vault Rafael/Specs), As contas: o que completar o reach passa a valer com os pesos 1/1/1/4",
+   "manual": false
+  },
+  "ten.reach_hoje": {
+   "valor": 0.2,
+   "texto": "0,2",
+   "fonte": "TaskStages.taskLevel: w / (4w + 1), w = 1",
+   "manual": false
+  },
+  "ten.quiques_por_acerto": {
+   "valor": 3.827505827505828,
+   "texto": "~4",
+   "fonte": "spec TEN-01 (vault Rafael/Specs), As contas: (1 − empate) / empate, quiques aceitos por acerto",
+   "manual": false
+  },
+  "ten.p_s1": {
+   "valor": 0.76,
+   "texto": "76%",
+   "fonte": "code_notes entrada 59, tabela 4 (aproximação: aberturas em episódios de sucesso)",
+   "manual": true
+  },
+  "ten.h_s1": {
+   "valor": 0.76,
+   "texto": "76.0%",
+   "fonte": "altura da barra: ten.p_s1",
+   "manual": false
+  },
+  "ten.hoje_s1": {
+   "valor": -0.004399999999999998,
+   "texto": "−0,004",
+   "fonte": "spec TEN-01 (vault Rafael/Specs), As contas: 0,22 × [p × 0,22 − (1 − p) × 0,78]",
+   "manual": false
+  },
+  "ten.depois_s1": {
+   "valor": 0.457984,
+   "texto": "+0,46",
+   "fonte": "spec TEN-01 (vault Rafael/Specs), As contas: o de hoje + 0,78 × p × 0,78",
+   "manual": false
+  },
+  "ten.p_s2": {
+   "valor": 0.74,
+   "texto": "74%",
+   "fonte": "code_notes entrada 59, tabela 4 (aproximação: aberturas em episódios de sucesso)",
+   "manual": true
+  },
+  "ten.h_s2": {
+   "valor": 0.74,
+   "texto": "74.0%",
+   "fonte": "altura da barra: ten.p_s2",
+   "manual": false
+  },
+  "ten.hoje_s2": {
+   "valor": -0.008800000000000002,
+   "texto": "−0,009",
+   "fonte": "spec TEN-01 (vault Rafael/Specs), As contas: 0,22 × [p × 0,22 − (1 − p) × 0,78]",
+   "manual": false
+  },
+  "ten.depois_s2": {
+   "valor": 0.44141600000000003,
+   "texto": "+0,44",
+   "fonte": "spec TEN-01 (vault Rafael/Specs), As contas: o de hoje + 0,78 × p × 0,78",
+   "manual": false
+  },
+  "ten.p_s3": {
+   "valor": 0.79,
+   "texto": "79%",
+   "fonte": "code_notes entrada 59, tabela 4 (aproximação: aberturas em episódios de sucesso)",
+   "manual": true
+  },
+  "ten.h_s3": {
+   "valor": 0.79,
+   "texto": "79.0%",
+   "fonte": "altura da barra: ten.p_s3",
+   "manual": false
+  },
+  "ten.hoje_s3": {
+   "valor": 0.002200000000000008,
+   "texto": "+0,002",
+   "fonte": "spec TEN-01 (vault Rafael/Specs), As contas: 0,22 × [p × 0,22 − (1 − p) × 0,78]",
+   "manual": false
+  },
+  "ten.depois_s3": {
+   "valor": 0.4828360000000001,
+   "texto": "+0,48",
+   "fonte": "spec TEN-01 (vault Rafael/Specs), As contas: o de hoje + 0,78 × p × 0,78",
+   "manual": false
+  },
+  "ten.p_s4": {
+   "valor": 0.76,
+   "texto": "76%",
+   "fonte": "code_notes entrada 59, tabela 4 (aproximação: aberturas em episódios de sucesso)",
+   "manual": true
+  },
+  "ten.h_s4": {
+   "valor": 0.76,
+   "texto": "76.0%",
+   "fonte": "altura da barra: ten.p_s4",
+   "manual": false
+  },
+  "ten.hoje_s4": {
+   "valor": -0.004399999999999998,
+   "texto": "−0,004",
+   "fonte": "spec TEN-01 (vault Rafael/Specs), As contas: 0,22 × [p × 0,22 − (1 − p) × 0,78]",
+   "manual": false
+  },
+  "ten.depois_s4": {
+   "valor": 0.457984,
+   "texto": "+0,46",
+   "fonte": "spec TEN-01 (vault Rafael/Specs), As contas: o de hoje + 0,78 × p × 0,78",
+   "manual": false
+  },
+  "ten.p_s5": {
+   "valor": 0.87,
+   "texto": "87%",
+   "fonte": "code_notes entrada 59, tabela 4 (aproximação: aberturas em episódios de sucesso)",
+   "manual": true
+  },
+  "ten.h_s5": {
+   "valor": 0.87,
+   "texto": "87.0%",
+   "fonte": "altura da barra: ten.p_s5",
+   "manual": false
+  },
+  "ten.hoje_s5": {
+   "valor": 0.019799999999999995,
+   "texto": "+0,020",
+   "fonte": "spec TEN-01 (vault Rafael/Specs), As contas: 0,22 × [p × 0,22 − (1 − p) × 0,78]",
+   "manual": false
+  },
+  "ten.depois_s5": {
+   "valor": 0.549108,
+   "texto": "+0,55",
+   "fonte": "spec TEN-01 (vault Rafael/Specs), As contas: o de hoje + 0,78 × p × 0,78",
+   "manual": false
+  },
+  "ten.p_s6": {
+   "valor": 0.63,
+   "texto": "63%",
+   "fonte": "code_notes entrada 59, tabela 4 (aproximação: aberturas em episódios de sucesso)",
+   "manual": true
+  },
+  "ten.h_s6": {
+   "valor": 0.63,
+   "texto": "63.0%",
+   "fonte": "altura da barra: ten.p_s6",
+   "manual": false
+  },
+  "ten.hoje_s6": {
+   "valor": -0.03300000000000001,
+   "texto": "−0,033",
+   "fonte": "spec TEN-01 (vault Rafael/Specs), As contas: 0,22 × [p × 0,22 − (1 − p) × 0,78]",
+   "manual": false
+  },
+  "ten.depois_s6": {
+   "valor": 0.350292,
+   "texto": "+0,35",
+   "fonte": "spec TEN-01 (vault Rafael/Specs), As contas: o de hoje + 0,78 × p × 0,78",
+   "manual": false
+  },
+  "ten.p_s7": {
+   "valor": 0.85,
+   "texto": "85%",
+   "fonte": "code_notes entrada 59, tabela 4 (aproximação: aberturas em episódios de sucesso)",
+   "manual": true
+  },
+  "ten.h_s7": {
+   "valor": 0.85,
+   "texto": "85.0%",
+   "fonte": "altura da barra: ten.p_s7",
+   "manual": false
+  },
+  "ten.hoje_s7": {
+   "valor": 0.015399999999999995,
+   "texto": "+0,015",
+   "fonte": "spec TEN-01 (vault Rafael/Specs), As contas: 0,22 × [p × 0,22 − (1 − p) × 0,78]",
+   "manual": false
+  },
+  "ten.depois_s7": {
+   "valor": 0.53254,
+   "texto": "+0,53",
+   "fonte": "spec TEN-01 (vault Rafael/Specs), As contas: o de hoje + 0,78 × p × 0,78",
+   "manual": false
+  },
+  "ten.p_s8": {
+   "valor": 0.8,
+   "texto": "80%",
+   "fonte": "code_notes entrada 59, tabela 4 (aproximação: aberturas em episódios de sucesso)",
+   "manual": true
+  },
+  "ten.h_s8": {
+   "valor": 0.8,
+   "texto": "80.0%",
+   "fonte": "altura da barra: ten.p_s8",
+   "manual": false
+  },
+  "ten.hoje_s8": {
+   "valor": 0.00440000000000001,
+   "texto": "+0,004",
+   "fonte": "spec TEN-01 (vault Rafael/Specs), As contas: 0,22 × [p × 0,22 − (1 − p) × 0,78]",
+   "manual": false
+  },
+  "ten.depois_s8": {
+   "valor": 0.4911200000000001,
+   "texto": "+0,49",
+   "fonte": "spec TEN-01 (vault Rafael/Specs), As contas: o de hoje + 0,78 × p × 0,78",
+   "manual": false
+  },
+  "ten.p_s9": {
+   "valor": 0.69,
+   "texto": "69%",
+   "fonte": "code_notes entrada 59, tabela 4 (aproximação: aberturas em episódios de sucesso)",
+   "manual": true
+  },
+  "ten.h_s9": {
+   "valor": 0.69,
+   "texto": "69.0%",
+   "fonte": "altura da barra: ten.p_s9",
+   "manual": false
+  },
+  "ten.hoje_s9": {
+   "valor": -0.019800000000000012,
+   "texto": "−0,020",
+   "fonte": "spec TEN-01 (vault Rafael/Specs), As contas: 0,22 × [p × 0,22 − (1 − p) × 0,78]",
+   "manual": false
+  },
+  "ten.depois_s9": {
+   "valor": 0.399996,
+   "texto": "+0,40",
+   "fonte": "spec TEN-01 (vault Rafael/Specs), As contas: o de hoje + 0,78 × p × 0,78",
+   "manual": false
+  },
+  "ten.abaixo_hoje": {
+   "valor": [
+    1,
+    2,
+    4,
+    6,
+    9
+   ],
+   "texto": "5 de 9",
+   "fonte": "code_notes entrada 59, tabela 4: seeds com acerto abaixo do empate de hoje",
+   "manual": false
+  },
+  "ten.abaixo_hoje_lista": {
+   "valor": [
+    1,
+    2,
+    4,
+    6,
+    9
+   ],
+   "texto": "s1, s2, s4, s6, s9",
+   "fonte": "as mesmas",
+   "manual": false
+  },
+  "ten.acima_tensao": {
+   "valor": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "texto": "9 de 9",
+   "fonte": "code_notes entrada 59, tabela 4: seeds com acerto acima do empate com a tensão",
+   "manual": false
+  },
+  "ten.ref_hoje": {
+   "valor": 0.78,
+   "texto": "78.0%",
+   "fonte": "altura da linha: ten.empate_hoje",
+   "manual": false
+  },
+  "ten.ref_tensao": {
+   "valor": 0.20714630613230323,
+   "texto": "20.7%",
+   "fonte": "altura da linha: ten.v_tensao_empate",
+   "manual": false
+  },
+  "ten.suc_s6": {
+   "valor": 25,
+   "texto": "25",
+   "fonte": "code_notes entrada 59, tabela 4: sucessos nos eps. 500–1999",
+   "manual": true
+  },
+  "ten.suc_s9": {
+   "valor": 27,
+   "texto": "27",
+   "fonte": "code_notes entrada 59, tabela 4: sucessos nos eps. 500–1999",
+   "manual": true
+  },
+  "ten.suc_s5": {
+   "valor": 147,
+   "texto": "147",
+   "fonte": "code_notes entrada 59, tabela 4: sucessos nos eps. 500–1999",
+   "manual": true
+  },
+  "ten.suc_s7": {
+   "valor": 209,
+   "texto": "209",
+   "fonte": "code_notes entrada 59, tabela 4: sucessos nos eps. 500–1999",
+   "manual": true
+  },
+  "ten.base_1e1_task": {
+   "valor": -0.06160000000000001,
+   "texto": "−0,06",
+   "fonte": "spec TEN-01 (vault Rafael/Specs), As contas: 0,22 × (0,22 − 0,78) / 2",
+   "manual": false
+  },
+  "ten.base_1e1_ten": {
+   "valor": 0.3042,
+   "texto": "+0,30",
+   "fonte": "spec TEN-01 (vault Rafael/Specs), As contas: 0,78 × 0,78 / 2",
+   "manual": false
+  },
+  "ten.base_s5_p": {
+   "valor": 0.7000000000000001,
+   "texto": "~70%",
+   "fonte": "spec TEN-01 (vault Rafael/Specs), As contas: p × 0,22 − (1 − p) × 0,78 = −0,08",
+   "manual": false
+  },
+  "ten.base_s5_score": {
+   "valor": 0.40828000000000003,
+   "texto": "+0,41",
+   "fonte": "spec TEN-01 (vault Rafael/Specs), As contas: 0,22 × (−0,08) + 0,78 × p × 0,78",
+   "manual": false
+  },
+  "ten.base_max_seeds": {
+   "valor": 3,
+   "texto": "3 de 9",
+   "fonte": "spec TEN-01 (vault Rafael/Specs), As contas: a s5 e as 2 seeds com 2 tentativas",
+   "manual": false
+  },
+  "ten.traco_ciclos": {
+   "valor": 7,
+   "texto": "7",
+   "fonte": "Config.lambda 0.5, traceFloor 0.01: o 1º n com λ^n abaixo do piso",
+   "manual": false
+  }
+ }
+}
