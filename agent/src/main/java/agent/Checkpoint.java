@@ -60,9 +60,11 @@ public final class Checkpoint {
      * 2 since CRE-01: the credit table keeps each habit's middle contexts too. 3 since MAC-01: the
      * HabitLearner's built habits. 4 since ENV-01: the Config's forgetting and borrowedWeightCapped
      * (the Config check would refuse a format-3 checkpoint anyway), and, with forgetting on, each
-     * credit cell's aged executions and episode of last use.
+     * credit cell's aged executions and episode of last use. 5 since TEN-01: every drive vector has
+     * five entries, the tension last, and the Config has tension and tensionGain; a format-4
+     * checkpoint is refused, not padded (spec TEN-01, D11).
      */
-    public static final int FORMAT = 4;
+    public static final int FORMAT = 5;
     private static final Gson GSON = new GsonBuilder().serializeNulls()
             .serializeSpecialFloatingPointValues().create();
 

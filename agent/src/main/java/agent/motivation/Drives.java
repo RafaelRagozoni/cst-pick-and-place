@@ -4,13 +4,16 @@ import br.unicamp.cst.core.entities.Memory;
 import br.unicamp.cst.representation.idea.Idea;
 
 /**
- * The drive set D = {Curiosity, Task, Safety, Effort} of cap4 4.3.2, and the DriveMO Idea.
+ * The drive set D = {Curiosity, Task, Safety, Effort} of cap4 4.3.2, plus the Tension of finishing
+ * of vault spec TEN-01 ({@link FinishingTension}; its gain is 0 unless Config.tension), and the
+ * DriveMO Idea.
  *
  * <pre>
  *   Idea DriveMO
  *     cycle
- *     curiosity, task, safety, effort   levels after the Drive Generator's gains -- what D_d means
- *     raw       curiosity, task, safety, effort   the same before the gains
+ *     curiosity, task, safety, effort, tension   levels after the Drive Generator's gains -- what
+ *                                                D_d means
+ *     raw       curiosity, task, safety, effort, tension   the same before the gains
  *     taskStage        the stage the Task drive inferred (at Config.taskStageWeight 0, Credit
  *                      Assignment ignores Task's change across a stage switch: a new target, not
  *                      the habit's doing; above 0 the change counts, CRE-01)
@@ -28,8 +31,9 @@ public final class Drives {
     public static final int TASK = 1;
     public static final int SAFETY = 2;
     public static final int EFFORT = 3;
-    public static final int N = 4;
-    public static final String[] NAMES = {"curiosity", "task", "safety", "effort"};
+    public static final int TENSION = 4;
+    public static final int N = 5;
+    public static final String[] NAMES = {"curiosity", "task", "safety", "effort", "tension"};
 
     private final Idea idea;
 

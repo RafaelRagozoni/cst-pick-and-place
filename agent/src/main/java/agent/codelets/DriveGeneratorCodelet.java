@@ -6,6 +6,7 @@ import agent.memory.TrackerState;
 import agent.motivation.Characterization;
 import agent.motivation.CuriosityYield;
 import agent.motivation.Drives;
+import agent.motivation.FinishingTension;
 import agent.motivation.NoveltyArchive;
 import agent.motivation.Yields;
 import agent.sim.Observation;
@@ -14,7 +15,7 @@ import br.unicamp.cst.core.entities.Memory;
 import com.google.gson.JsonObject;
 
 /**
- * Drive Generator (cap4 4.3.2): computes the four drive levels from SensoryMO and writes them,
+ * Drive Generator (cap4 4.3.2): computes the five drive levels from SensoryMO and writes them,
  * multiplied by their gains, as one Idea to DriveMO.
  *
  * <p>Each level rises with the need it represents and is in [0, 1] before its gain, except Effort,
@@ -29,6 +30,8 @@ import com.google.gson.JsonObject;
  *   <li>Safety = 1 on any collision, else how far the closest joint has come into the margin before
  *       its limit.</li>
  *   <li>Effort = cycles since the current goal was set / scale.</li>
+ *   <li>Tension = 1 minus the lowest raw Task level so far in the episode, 0 once the task is done
+ *       ({@link FinishingTension}, vault spec TEN-01). Its gain is 0 unless Config.tension.</li>
  * </ul>
  *
  * <p>Inputs: SensoryMO, GoalMO (Effort restarts when the goal changes; the GoalMO read is the
@@ -42,6 +45,7 @@ public final class DriveGeneratorCodelet extends AgentCodelet {
     private final double[] gains;
     private final NoveltyArchive archive;
     private final CuriosityYield yield;
+    private final FinishingTension finishingTension = new FinishingTension();
     private Memory sensoryMO;
     private Memory goalMO;
     private Memory trackerMO;
@@ -53,6 +57,9 @@ public final class DriveGeneratorCodelet extends AgentCodelet {
         super("DriveGenerator");
         this.cfg = cfg;
         this.gains = cfg.gains.clone();
+        if (cfg.tension) {
+            gains[Drives.TENSION] = cfg.tensionGain;            // TEN-01 D9; off, it stays 0 (D10)
+        }
         this.archive = new NoveltyArchive(cfg.noveltyK, cfg.archiveAddThreshold, cfg.archiveCap,
                 cfg.visitDecay);
         this.yield = Yields.byName(cfg.curiosityYield);
@@ -132,6 +139,9 @@ public final class DriveGeneratorCodelet extends AgentCodelet {
             cyclesOnGoal++;
         }
         rawDriveLevels[Drives.EFFORT] = cyclesOnGoal / cfg.effortScale;
+
+        rawDriveLevels[Drives.TENSION] = finishingTension.level(rawDriveLevels[Drives.TASK], stage,
+                observation.episodeStart());
 
         double[] gainedDriveLevels = new double[Drives.N];
         for (int drive = 0; drive < Drives.N; drive++) {

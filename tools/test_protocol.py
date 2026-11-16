@@ -119,6 +119,9 @@ def main():
         check('MAC-01\'s --macro is the protocol\'s too (the agent\'s default)',
               'macro' in protocol.FIXED
               and refused(protocol.check_start, good, p, 'C4', ['macro'], [], 'S3', says='--macro'))
+        check('TEN-01\'s --tension is the protocol\'s too (the agent\'s default, off)',
+              'tension' in protocol.FIXED
+              and refused(protocol.check_start, good, p, 'C4', ['tension'], [], 'S3', says='--tension'))
         check('a condition the protocol does not list is refused',
               refused(protocol.check_start, good, p, 'C6', [], [], 'S3', says='C0 or C4'))
         check('no --condition is refused', refused(protocol.check_start, good, p, None, [], [], 'S3'))

@@ -7,6 +7,7 @@ import agent.habit.HabitIdeas;
 import agent.memory.ExecutionBuffer;
 import agent.motivation.Characterization;
 import agent.motivation.CuriosityYield;
+import agent.motivation.Drives;
 import agent.motivation.NoveltyArchive;
 import agent.motivation.Yields;
 import agent.selection.Selector;
@@ -234,25 +235,25 @@ class UnitsTest {
     @Test
     void creditReadsPerExecutionOrSummedAndFallsBackToTotal() {
         CreditTable t = new CreditTable();
-        t.add("h", "reach|s1", new double[]{1, 0, 0, 0}, 1.0, true);
-        t.add("h", "reach|s1", new double[]{3, 0, 0, 0}, 1.0, true);
-        t.add("h", "reach|s2", new double[]{0, 2, 0, 0}, 0.5, false);
+        t.add("h", "reach|s1", new double[]{1, 0, 0, 0, 0}, 1.0, true);
+        t.add("h", "reach|s1", new double[]{3, 0, 0, 0, 0}, 1.0, true);
+        t.add("h", "reach|s2", new double[]{0, 2, 0, 0, 0}, 0.5, false);
         CreditSnapshot s = t.snapshot("h");
-        assertArrayEquals(new double[]{2, 0, 0, 0}, s.value("reach|s1", CreditSnapshot.Read.MEAN));
-        assertArrayEquals(new double[]{4, 0, 0, 0}, s.value("reach|s1", CreditSnapshot.Read.SUM));
-        assertArrayEquals(new double[]{2, 0.5, 0, 0}, s.value("grasp|s9", CreditSnapshot.Read.MEAN));
+        assertArrayEquals(new double[]{2, 0, 0, 0, 0}, s.value("reach|s1", CreditSnapshot.Read.MEAN));
+        assertArrayEquals(new double[]{4, 0, 0, 0, 0}, s.value("reach|s1", CreditSnapshot.Read.SUM));
+        assertArrayEquals(new double[]{2, 0.5, 0, 0, 0}, s.value("grasp|s9", CreditSnapshot.Read.MEAN));
         assertEquals(2, s.executions());
         assertEquals(List.of("h"), new ArrayList<>(t.drainDirty()));
         assertTrue(t.drainDirty().isEmpty());
-        assertArrayEquals(new double[4], CreditSnapshot.EMPTY.value("x", CreditSnapshot.Read.MEAN));
+        assertArrayEquals(new double[Drives.N], CreditSnapshot.EMPTY.value("x", CreditSnapshot.Read.MEAN));
     }
 
     @Test
     void snapshotsDoNotChangeWhenTheTableDoes() {
         CreditTable t = new CreditTable();
-        t.add("h", "c", new double[]{1, 0, 0, 0}, 1.0, true);
+        t.add("h", "c", new double[]{1, 0, 0, 0, 0}, 1.0, true);
         CreditSnapshot s = t.snapshot("h");
-        t.add("h", "c", new double[]{5, 0, 0, 0}, 1.0, false);
+        t.add("h", "c", new double[]{5, 0, 0, 0, 0}, 1.0, false);
         assertEquals(1.0, s.value("c", CreditSnapshot.Read.SUM)[0]);
     }
 
@@ -286,23 +287,23 @@ class UnitsTest {
     @Test
     void anExecutionIsOneSampleOnceItsCreditStopsArriving() {
         CreditTable t = new CreditTable();
-        t.add("a", "ctx", new double[]{1, 0, 0, 0}, 1.0, true);
-        t.add("a", "ctx", new double[]{1, 0, 0, 0}, 0.5, false);   // later credit, same execution
+        t.add("a", "ctx", new double[]{1, 0, 0, 0, 0}, 1.0, true);
+        t.add("a", "ctx", new double[]{1, 0, 0, 0, 0}, 0.5, false);   // later credit, same execution
         assertEquals(0, t.snapshot("a").samples(), "still receiving credit: not a sample yet");
-        t.add("a", "ctx", new double[]{2, 0, 0, 0}, 1.0, true);    // runs again: 1.5 is closed
+        t.add("a", "ctx", new double[]{2, 0, 0, 0, 0}, 1.0, true);    // runs again: 1.5 is closed
         assertEquals(1, t.snapshot("a").samples());
         t.closeExecutions();                                        // episode ends: 2.0 is closed
         CreditSnapshot s = t.snapshot("a");
         assertEquals(2, s.samples());
         // samples 1.5 and 2.0: sample variance 0.125, population variance 0.0625
-        double[] w = {1, 0, 0, 0};
+        double[] w = {1, 0, 0, 0, 0};
         assertEquals(Math.sqrt(0.125), s.spread(0.0, w, 0.0), 1e-12, "no prior: its own");
         assertEquals(Math.sqrt((2 * 0.04 + 0.125) / 3), s.spread(0.2, w, 2.0), 1e-12,
                 "two pseudo-executions of the reference, one degree of freedom of its own");
         assertEquals(0.25, CreditSnapshot.reference(List.of(s), w), 1e-12, "one habit: its own");
-        assertEquals(0.0, CreditSnapshot.reference(List.of(s), new double[]{0, 1, 1, 1}), 1e-12);
+        assertEquals(0.0, CreditSnapshot.reference(List.of(s), new double[]{0, 1, 1, 1, 0}), 1e-12);
         CreditTable u = new CreditTable();
-        u.add("b", "ctx", new double[]{3, 0, 0, 0}, 1.0, true);
+        u.add("b", "ctx", new double[]{3, 0, 0, 0, 0}, 1.0, true);
         u.closeExecutions();
         // a at 1.75 +- 0.25, b at 3 once: mixture variance ((1.75-2.375)^2 + (3-2.375)^2) / 2 + 0.0625 / 2
         assertEquals(Math.sqrt(0.390625 + 0.03125),
@@ -477,7 +478,7 @@ class UnitsTest {
         for (int i = 0; i < 2000; i++) {
             String context = CreditTable.context(goals[rng.nextInt(2)],
                     "e" + rng.nextInt(4) + ",0,0c0,0,0h" + rng.nextInt(2) + "k0d0");
-            double[] delta = {rng.nextGaussian(), rng.nextGaussian(), 0, rng.nextGaussian()};
+            double[] delta = {rng.nextGaussian(), rng.nextGaussian(), 0, rng.nextGaussian(), 0};
             t.add("h" + rng.nextInt(3), context, delta, rng.nextDouble(), rng.nextBoolean());
         }
         t.closeExecutions();
@@ -489,7 +490,7 @@ class UnitsTest {
             Map<String, Long> counted = new java.util.HashMap<>();
             for (Map.Entry<String, JsonElement> cell : contexts.entrySet()) {
                 String middle = CreditTable.middleContext(cell.getKey());
-                double[] sum = summed.computeIfAbsent(middle, k -> new double[4]);
+                double[] sum = summed.computeIfAbsent(middle, k -> new double[Drives.N]);
                 JsonObject c = cell.getValue().getAsJsonObject();
                 for (int d = 0; d < 4; d++) {
                     sum[d] += c.getAsJsonArray("sum").get(d).getAsDouble();
@@ -514,9 +515,9 @@ class UnitsTest {
     /** One habit's record: twice with the cube in the hand (0.5 and -0.1), once without (-0.6). */
     private static CreditSnapshot carriedTwiceReachedOnce() {
         CreditTable t = new CreditTable();
-        t.add("h", "transport|e1c1h1k0d0", new double[]{0.5, 0, 0, 0}, 1.0, true);
-        t.add("h", "transport|e2c2h1k0d0", new double[]{-0.1, 0, 0, 0}, 1.0, true);
-        t.add("h", "transport|e9c9h0k0d0", new double[]{-0.6, 0, 0, 0}, 1.0, true);
+        t.add("h", "transport|e1c1h1k0d0", new double[]{0.5, 0, 0, 0, 0}, 1.0, true);
+        t.add("h", "transport|e2c2h1k0d0", new double[]{-0.1, 0, 0, 0, 0}, 1.0, true);
+        t.add("h", "transport|e9c9h0k0d0", new double[]{-0.6, 0, 0, 0, 0}, 1.0, true);
         t.closeExecutions();
         return t.snapshot("h");
     }
@@ -542,7 +543,7 @@ class UnitsTest {
                 s.value("transport|e1c1h1k0d0", mean, 0.0));
         assertEquals(2.0, s.priorCount("transport|e5c5h1k0d0", 2.0));
         assertEquals(0.0, s.priorCount("transport|e5c5h1k0d0", 0.0));
-        assertArrayEquals(new double[4], CreditSnapshot.EMPTY.value("transport|e1c1h1k0d0", mean, 2.0));
+        assertArrayEquals(new double[Drives.N], CreditSnapshot.EMPTY.value("transport|e1c1h1k0d0", mean, 2.0));
         assertEquals(0.0, CreditSnapshot.EMPTY.priorCount("transport|e1c1h1k0d0", 2.0),
                 "never run: still untried");
         assertThrows(IllegalArgumentException.class,

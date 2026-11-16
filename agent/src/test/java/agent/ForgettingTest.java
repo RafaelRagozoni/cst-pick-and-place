@@ -24,7 +24,7 @@ class ForgettingTest {
     private static final Forgetting GRADIENT = new Forgetting(0.999, 0.001, 10);
     /** A context in release with the cube held: it borrows (CRE-01). */
     private static final String RELEASE_HOLDING = "release|e4,3,20c4,4,20h1k1d0";
-    private static final double[] DRIVE_LEVELS = {0.26, 0.22, 0.0, 0.0};   // C4 s1, episode 203
+    private static final double[] DRIVE_LEVELS = {0.26, 0.22, 0.0, 0.0, 0.0};   // C4 s1, episode 203
 
     private static double[] credit(double curiosity, double task) {
         double[] change = new double[Drives.N];

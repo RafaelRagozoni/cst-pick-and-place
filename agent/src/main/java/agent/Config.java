@@ -18,8 +18,11 @@ public final class Config {
     public String condition = "C0";
 
     // --- Drive Generator (cap4 4.3.2) -----------------------------------------
-    /** Per-drive gain applied before DriveMO, indexed by Drives.*. Effort starts at 0 (bootstrap). */
-    public double[] gains = {1.0, 1.0, 1.0, 0.0};
+    /**
+     * Per-drive gain applied before DriveMO, indexed by Drives.*. Effort starts at 0 (bootstrap); the
+     * Tension is 0 here and set to tensionGain by the Drive Generator when {@link #tension} is on.
+     */
+    public double[] gains = {1.0, 1.0, 1.0, 0.0, 0.0};
     /** Effort's gain in Phase 2 (refinement), cap4 4.6.2. */
     public double effortRefineGain = 1.0;
     /** Task level = target distance / this, capped at 1. Meters; ~ the arm's reach across the table. */
@@ -173,6 +176,18 @@ public final class Config {
      * --borrowed-weight-capped true on the command line.
      */
     public boolean borrowedWeightCapped = false;
+    /**
+     * The tension of finishing (vault spec TEN-01): a fifth drive, 1 minus the lowest Task level so
+     * far in the episode, 0 at success (FinishingTension), credited only when it falls -- which only
+     * success does. It pays the habit that finishes the task the part already done, while a drop
+     * pays nothing through it: the tension does not fall when the stage regresses. At release with
+     * the cube, opening breaks even at ~21% of hits instead of ~78% (spec TEN-01, "As contas").
+     * Off by default (D10): its gain stays 0 and the agent is the one before TEN-01. Needs the Task
+     * (C5 has none). --tension true on the command line.
+     */
+    public boolean tension = false;
+    /** The tension's gain when it is on (TEN-01 D9: 1, the Task's). */
+    public double tensionGain = 1.0;
 
     // --- HabitLearner (cap4 4.4) -------------------------------------------------
     /** False in C4 and C6: the pool stays the primitives. Credit is still copied in (C4). */
@@ -214,6 +229,14 @@ public final class Config {
         }
         if (maxActiveMacros < 0) {
             throw new IllegalArgumentException("maxActiveMacros needs >= 0, got " + maxActiveMacros);
+        }
+        if (tension && gains[Drives.TASK] == 0.0) {
+            throw new IllegalArgumentException("tension is 1 minus the Task's lowest level, and "
+                    + condition + " has no Task (its gain is 0): set tension off");
+        }
+        if (tension && !(tensionGain > 0)) {
+            throw new IllegalArgumentException("tensionGain needs > 0 with tension on, got "
+                    + tensionGain);
         }
         if (!Forgetting.byName(forgetting).isOff() && creditRead == CreditSnapshot.Read.SUM) {
             throw new IllegalArgumentException("forgetting " + forgetting + " shrinks a mean toward 0,"

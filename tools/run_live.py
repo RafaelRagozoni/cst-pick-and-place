@@ -10,14 +10,17 @@
         --emax 500 --macro sum                       # MAC-01: macros by the sum rule
     python3 tools/run_live.py --condition C4 --selection ucb:0.1 --curiosity lp --seeds 1 2 3 \
         --emax 1000 --eref 1000 --forgetting 0.999,0.001,10 --borrowed-weight-capped   # ENV-01
+    python3 tools/run_live.py --condition C4 --selection ucb:0.1 --curiosity lp --seeds 1 2 3 \
+        --emax 2000 --eref 2000 --forgetting 0.999,0.001,10 --tension   # TEN-01, "both"
 
 Each seed gets its own CoppeliaSim (bridge.py --launch headless), its own bridge and its own agent:
 nothing is shared, so the seeds are independent samples. Seeds beyond --jobs wait their turn.
 
 Everything lands in runs/<date>_<condition>_<selection>[_<curiosity>][_stage<w>][_prior<n0>][_macro-<rule>]
-[_forget<start-step-every>][_capped][_<tag>]/ (the curiosity yield named only when it is not none;
---task-stage-weight and --context-prior-weight, vault spec CRE-01, --macro, vault spec MAC-01, and
---forgetting and --borrowed-weight-capped, vault spec ENV-01, only when given):
+[_forget<start-step-every>][_capped][_tension][_<tag>]/ (the curiosity yield named only when it is not
+none; --task-stage-weight and --context-prior-weight, vault spec CRE-01, --macro, vault spec MAC-01,
+--forgetting and --borrowed-weight-capped, vault spec ENV-01, and --tension, vault spec TEN-01, only
+when given):
     agent/                 the compiled agent this batch ran -- a snapshot, so editing or
                            rebuilding the code while a run goes cannot change it halfway
     s<seed>/log.jsonl.gz   the bridge's run log (metrics.py, summarize_run.py, replay.py read it)
@@ -131,7 +134,7 @@ def run_seed(a, seed, batch, agent_bin, fp, lock, resume):
         os.makedirs(d)
         meta = {'condition': a.condition, 'selection': a.selection, 'curiosity': a.curiosity,
                 **cre01_weights_given(a), **({'macro': a.macro} if a.macro else {}),
-                **env01_given(a),
+                **env01_given(a), **ten01_given(a),
                 'seed': seed, 'emax': a.emax,
                 'eref': a.eref, 'stepLimit': a.step_limit, 'commit': git_commit(fp),
                 'protocol': fp['protocol'] and fp['protocol']['name'], 'fingerprint': fp,
@@ -160,6 +163,8 @@ def run_seed(a, seed, batch, agent_bin, fp, lock, resume):
             # Only batches that set them (ENV-01's exploratory runs) have these keys.
             + (['--forgetting', meta['forgetting']] if 'forgetting' in meta else [])
             + (['--borrowed-weight-capped', 'true'] if meta.get('borrowedWeightCapped') else [])
+            # Only batches that set it (TEN-01's) have this key.
+            + (['--tension', 'true'] if meta.get('tension') else [])
             + (['--resume', ckpt] if resume else ['--describe', os.path.join(d, 'agent.json')]),
             stdout=aout, stderr=subprocess.STDOUT)
         CHILDREN.append(agent)
@@ -193,6 +198,11 @@ def env01_given(a):
     if a.borrowed_weight_capped:
         given['borrowedWeightCapped'] = True
     return given
+
+
+def ten01_given(a):
+    """Vault spec TEN-01's switch, as a batch records it: only when given."""
+    return {'tension': True} if a.tension else {}
 
 
 def cre01_weights_given(a):
@@ -256,6 +266,9 @@ def main():
     ap.add_argument('--borrowed-weight-capped', action='store_const', const=True, default=None,
                     help='cap the borrowed weight by what the lender knows (vault spec ENV-01, D2); '
                          'default the agent\'s, off')
+    ap.add_argument('--tension', action='store_const', const=True, default=None,
+                    help='the tension of finishing, a fifth drive paid only at success (vault spec '
+                         'TEN-01); default the agent\'s, off')
     ap.add_argument('--seeds', type=int, nargs='+', help='default 1; with --resume, every seed')
     ap.add_argument('--emax', type=int, help='Phase 1 episodes at most, in total; default 1000, '
                                              'or with --resume the batch\'s own')
@@ -275,9 +288,10 @@ def main():
     try:
         if a.resume:
             if (a.condition or a.selection or a.curiosity or a.step_limit or a.tag or a.protocol
-                    or cre01_weights_given(a) or a.macro or env01_given(a)):
+                    or cre01_weights_given(a) or a.macro or env01_given(a) or ten01_given(a)):
                 ap.error('--resume continues a batch with its own condition, selection, curiosity, '
-                         'CRE-01 weights, macro rule, ENV-01 switches, step limit and protocol')
+                         'CRE-01 weights, macro rule, ENV-01 switches, TEN-01 tension, step limit '
+                         'and protocol')
             batch = os.path.abspath(a.resume)
             agent_bin = os.path.join(batch, 'agent', 'bin', 'agent')
             p_file = os.path.join(batch, 'protocol.json')
@@ -317,7 +331,8 @@ def main():
                           (('stage', a.task_stage_weight), ('prior', a.context_prior_weight))
                           if v is not None) + ('_macro-' + a.macro if a.macro else '') \
             + ('_forget' + a.forgetting.replace(',', '-') if a.forgetting else '') \
-            + ('_capped' if a.borrowed_weight_capped else '')
+            + ('_capped' if a.borrowed_weight_capped else '') \
+            + ('_tension' if a.tension else '')
         name = '%s_%s_%s%s%s%s' % (datetime.datetime.now().strftime('%Y-%m-%d_%H%M'), a.condition,
                                    a.selection, '' if a.curiosity == 'none' else '_' + a.curiosity,
                                    weights, '_' + a.tag if a.tag else '')

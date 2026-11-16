@@ -40,7 +40,9 @@ import java.util.Set;
  * Config.macroRule); C2, C4 and C6 refuse any but none. {@code --forgetting START,STEP,EVERY} (or
  * none, the default) makes the memory of an unused habit fade, and {@code --borrowed-weight-capped
  * true} caps the borrowed weight by what the lender knows (vault spec ENV-01, Config.forgetting and
- * borrowedWeightCapped).
+ * borrowedWeightCapped). {@code --tension true} turns on the tension of finishing, a fifth drive
+ * that pays the habit that finishes the task the part already done (vault spec TEN-01,
+ * Config.tension; off by default).
  *
  * <p>Checkpoints ({@link Checkpoint}): {@code --checkpoint FILE} saves the agent after every
  * episode, overwriting; {@code --keep-every N} also keeps a copy every N episodes beside it, in
@@ -81,6 +83,9 @@ public final class AgentMain {
         if (a.containsKey("borrowed-weight-capped")) {
             cfg.borrowedWeightCapped = parseBoolean(a.get("borrowed-weight-capped"));
         }
+        if (a.containsKey("tension")) {
+            cfg.tension = parseBoolean(a.get("tension"));
+        }
         cfg.validate();
         int seed = Integer.parseInt(a.getOrDefault("seed", "1"));
         int emax = Integer.parseInt(a.getOrDefault("emax", "50"));
@@ -98,9 +103,9 @@ public final class AgentMain {
             }
             AgentMind m = new AgentMind(cfg, bridge, seed);
             System.out.printf("agent %s seed %d selection %s curiosity %s macro %s forgetting %s "
-                    + "borrowed weight capped %s: %d habits, step limit %d, log %s%n", cfg.condition, seed,
-                    cfg.selection, cfg.curiosityYield, cfg.macroRule, cfg.forgetting,
-                    cfg.borrowedWeightCapped,
+                    + "borrowed weight capped %s tension %s: %d habits, step limit %d, log %s%n",
+                    cfg.condition, seed, cfg.selection, cfg.curiosityYield, cfg.macroRule,
+                    cfg.forgetting, cfg.borrowedWeightCapped, cfg.tension,
                     m.pool.getAllMemories().size(),
                     info.get("stepLimit").getAsInt(), str(info.get("log")));
 
@@ -212,7 +217,7 @@ public final class AgentMain {
     /** Every flag main() reads. A name outside it is a typo, refused rather than ignored. */
     static final Set<String> FLAGS = Set.of("host", "port", "condition", "selection", "curiosity",
             "task-stage-weight", "context-prior-weight", "macro", "forgetting", "borrowed-weight-capped",
-            "seed", "emax", "eref", "checkpoint",
+            "tension", "seed", "emax", "eref", "checkpoint",
             "keep-every", "describe", "resume", "shutdown");
 
     /** "true" or "false", refusing anything else rather than reading it as false. */

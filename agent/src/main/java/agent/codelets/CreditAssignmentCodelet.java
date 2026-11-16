@@ -140,6 +140,10 @@ public final class CreditAssignmentCodelet extends AgentCodelet {
             if (drives.effortRestarted()) {
                 driveChange[Drives.EFFORT] = 0.0;
             }
+            // The tension of finishing is credited only when it falls (vault spec TEN-01, D5), and
+            // it falls only at success: its rises, as the task gets further than ever this episode,
+            // cost nothing. Off, its level is 0 and so is this.
+            driveChange[Drives.TENSION] = Math.max(0.0, driveChange[Drives.TENSION]);
             double yieldFactor = drives.curiosityYield();
             if (yieldFactor != previousYieldFactor) {
                 // gain * y * (boredom before - boredom now): the yield's own drift is no habit's doing.

@@ -1,6 +1,7 @@
 package agent;
 
 import agent.credit.CreditSnapshot;
+import agent.motivation.Drives;
 import agent.habit.HabitIdeas;
 import br.unicamp.cst.representation.idea.Idea;
 import com.google.gson.JsonObject;
@@ -55,33 +56,37 @@ class GoldenTrajectoryTest {
     @CsvSource({
             // the P1 baseline (bench/P1.json): pool frozen, UCB 0.1, lp; CRE-01 off, parts 1 and 2:
             // the agent the file recorded
-            "c4-ucb0.1-lp, C4, ucb:0.1, lp, 7, 8, 300, 0, 0, none",
+            "c4-ucb0.1-lp, C4, ucb:0.1, lp, 7, 8, 300, 0, 0, none, false",
             // macros, Thompson and the count yield: the paths P1 does not take
-            "c0-thompson-count, C0, thompson, count:200, 3, 6, 300, 0, 0, none",
+            "c0-thompson-count, C0, thompson, count:200, 3, 6, 300, 0, 0, none, false",
             // the agent's defaults since CRE-01 (stage weight 1, borrowing 2), as ENV-01's control
             // batch runs it: recorded at d1b4c3d, before ENV-01, so that ENV-01 switched off is shown
             // to be that agent where the cube is held and credit is borrowed
-            "c4-ucb0.1-lp-cre01, C4, ucb:0.1, lp, 7, 8, 300, 1, 2, none",
+            "c4-ucb0.1-lp-cre01, C4, ucb:0.1, lp, 7, 8, 300, 1, 2, none, false",
             // ENV-01's forgetting as frozen by its D13 (0.999,0.001,10, the borrowed weight not
             // capped): the "forgetting only" arm, twin of TEN-01's "both". Recorded at 5e7d22d, before
             // TEN-01, so that the tension switched off is shown to be that agent
-            "c4-ucb0.1-lp-cre01-forget, C4, ucb:0.1, lp, 7, 8, 300, 1, 2, '0.999,0.001,10'",
+            "c4-ucb0.1-lp-cre01-forget, C4, ucb:0.1, lp, 7, 8, 300, 1, 2, '0.999,0.001,10', false",
+            // TEN-01's "both" arm: the same with the tension of finishing on. Its step lines and
+            // credit lines carry the tension; the files above, with it off, do not
+            "c4-ucb0.1-lp-cre01-forget-tension, C4, ucb:0.1, lp, 7, 8, 300, 1, 2, '0.999,0.001,10', true",
     })
     void theMindReproducesItsRecordedTrajectory(String name, String condition, String selection,
                                                 String curiosity, int seed, int episodes,
                                                 int stepLimit, double taskStageWeight,
-                                                double contextPriorWeight, String forgetting)
-            throws IOException {
+                                                double contextPriorWeight, String forgetting,
+                                                boolean tension) throws IOException {
         Config config = Config.forCondition(condition).withSelection(selection).withCuriosity(curiosity);
         config.taskStageWeight = taskStageWeight;
         config.contextPriorWeight = contextPriorWeight;
         config.forgetting = forgetting;
+        config.tension = tension;
         FakeEnvironment environment = FakeEnvironment.startingOverTheCube(stepLimit);
         AgentMind mind = new AgentMind(config, environment, seed);
         for (int episode = 0; episode < episodes; episode++) {
             mind.runEpisode(seed, episode);
         }
-        List<String> trajectory = trajectoryLines(environment, mind);
+        List<String> trajectory = trajectoryLines(environment, mind, tension);
         assertTheRunReachesTheCube(environment);
 
         Path goldenFile = Path.of(System.getProperty("golden.dir"), name + ".txt");
@@ -106,10 +111,18 @@ class GoldenTrajectoryTest {
         }
     }
 
-    private static List<String> trajectoryLines(FakeEnvironment environment, AgentMind mind) {
+    /**
+     * With the tension off, the lines are the ones recorded before TEN-01: its drive and its credit
+     * column (always 0 then) are left out, so the files pin that agent unchanged.
+     */
+    private static List<String> trajectoryLines(FakeEnvironment environment, AgentMind mind,
+                                                boolean tension) {
+        String[] printedDrives = tension
+                ? new String[]{"task", "curiosity", "safety", "effort", "tension"}
+                : new String[]{"task", "curiosity", "safety", "effort"};
         List<String> lines = new ArrayList<>();
-        lines.add("# step: habit goal goalSource task curiosity safety effort novelty yield spread"
-                + " | holding success");
+        lines.add("# step: habit goal goalSource " + String.join(" ", printedDrives)
+                + " novelty yield spread | holding success");
         for (int step = 0; step < environment.annotations.size(); step++) {
             JsonObject annotation = environment.annotations.get(step);
             JsonObject reply = environment.stepReplies.get(step);
@@ -118,7 +131,7 @@ class GoldenTrajectoryTest {
             line.append(' ').append(text(annotation, "goal"));
             line.append(' ').append(text(annotation, "goalSource"));
             JsonObject drives = annotation.getAsJsonObject("drives");
-            for (String drive : new String[]{"task", "curiosity", "safety", "effort"}) {
+            for (String drive : printedDrives) {
                 line.append(' ').append(drives == null ? "-" : drives.get(drive).getAsDouble());
             }
             for (String field : new String[]{"novelty", "yield", "spread"}) {
@@ -136,8 +149,11 @@ class GoldenTrajectoryTest {
             StringBuilder line = new StringBuilder(habit.getKey());
             line.append(' ').append(credit.executions()).append(' ').append(credit.samples())
                     .append(' ').append(credit.contexts());
-            for (double value : credit.total(CreditSnapshot.Read.MEAN)) {
-                line.append(' ').append(value);
+            double[] totalByDrive = credit.total(CreditSnapshot.Read.MEAN);
+            for (int drive = 0; drive < totalByDrive.length; drive++) {
+                if (drive != Drives.TENSION || tension) {
+                    line.append(' ').append(totalByDrive[drive]);
+                }
             }
             lines.add(line.toString());
         }

@@ -67,13 +67,13 @@ class CodeletsTest {
 
     private void drives(long cycle, double c, double t, double s, double e, int stage,
                         boolean restarted) {
-        double[] v = {c, t, s, e};
+        double[] v = {c, t, s, e, 0};
         driveMO.setI(Drives.toIdea(cycle, v, v, stage, restarted, 0.0));
     }
 
     /** Curiosity as boredom * yield (gain 1), Task as given, the rest 0. */
     private void curiosity(long cycle, double boredom, double yield, double task) {
-        double[] v = {boredom * yield, task, 0, 0};
+        double[] v = {boredom * yield, task, 0, 0, 0};
         driveMO.setI(Drives.toIdea(cycle, v, v, 0, false, 0.0, boredom, yield));
     }
 
@@ -491,10 +491,10 @@ class CodeletsTest {
     @Test
     void aMacrosMeanIsCreditPerUnitAndItsExecutionStillCountsOnce() {
         CreditTable t = new CreditTable();
-        t.add("macro_reach_1", "x", new double[]{0, 0.3, 0, 0}, 1.0, true, 10.0);   // emenda 1, E2
-        t.add("macro_reach_1", "x", new double[]{0, 0.2, 0, 0}, 1.0, false, 15.0);
-        t.add("move_j0_pos", "x", new double[]{0, 0.01, 0, 0}, 1.0, true);
-        t.add("move_j0_pos", "x", new double[]{0, 0.03, 0, 0}, 1.0, true);
+        t.add("macro_reach_1", "x", new double[]{0, 0.3, 0, 0, 0}, 1.0, true, 10.0);   // emenda 1, E2
+        t.add("macro_reach_1", "x", new double[]{0, 0.2, 0, 0, 0}, 1.0, false, 15.0);
+        t.add("move_j0_pos", "x", new double[]{0, 0.01, 0, 0, 0}, 1.0, true);
+        t.add("move_j0_pos", "x", new double[]{0, 0.03, 0, 0, 0}, 1.0, true);
         t.closeExecutions();
         CreditSnapshot macro = t.snapshot("macro_reach_1");
         assertEquals(0.5 / 25, macro.value("x", CreditSnapshot.Read.MEAN)[1], 1e-12, "per unit");
@@ -516,8 +516,8 @@ class CodeletsTest {
     void behaviorPicksTheBestAndKeepsAPlanUnlessBeaten() {
         MemoryContainer pool = pool("a", "b", "c");
         CreditTable t = new CreditTable();
-        t.add("b", "x", new double[]{0, 1.0, 0, 0}, 1.0, true);     // b lowers Task
-        t.add("c", "x", new double[]{2.0, 0, 0, 0}, 1.0, true);     // c lowers Curiosity
+        t.add("b", "x", new double[]{0, 1.0, 0, 0, 0}, 1.0, true);     // b lowers Task
+        t.add("c", "x", new double[]{2.0, 0, 0, 0, 0}, 1.0, true);     // c lowers Curiosity
         HabitIdeas.setCredit(habit(pool, "b"), t.snapshot("b"));
         HabitIdeas.setCredit(habit(pool, "c"), t.snapshot("c"));
         BehaviorGeneratorCodelet b = behavior(new Config(), pool, 1);
@@ -580,9 +580,9 @@ class CodeletsTest {
         trackerMO.setI(TrackerState.idle(0));
         String here = CreditTable.context("reach", Characterization.key(Observation.of(sensoryMO)));
         CreditTable t = new CreditTable();
-        t.add("here", here, new double[]{0.1, 0, 0, 0}, 1.0, true);
+        t.add("here", here, new double[]{0.1, 0, 0, 0, 0}, 1.0, true);
         for (int i = 0; i < 50; i++) {                  // results that vary: a spread to weigh
-            t.add("elsewhere", "reach|far", new double[]{i % 2 == 0 ? 0.1 : -0.1, 0, 0, 0}, 1.0,
+            t.add("elsewhere", "reach|far", new double[]{i % 2 == 0 ? 0.1 : -0.1, 0, 0, 0, 0}, 1.0,
                     true);
         }
         t.closeExecutions();
@@ -615,9 +615,9 @@ class CodeletsTest {
         String here = CreditTable.context("reach", Characterization.key(Observation.of(sensoryMO)));
         CreditTable t = new CreditTable();
         for (int i = 0; i < 50; i++) {
-            t.add("noop", here, new double[]{0, 0, 0, 0}, 1.0, true);
+            t.add("noop", here, new double[]{0, 0, 0, 0, 0}, 1.0, true);
         }
-        t.add("move", here, new double[]{-0.001, 0, 0, 0}, 1.0, true);
+        t.add("move", here, new double[]{-0.001, 0, 0, 0, 0}, 1.0, true);
         t.closeExecutions();
         HabitIdeas.setCredit(habit(pool, "noop"), t.snapshot("noop"));
         HabitIdeas.setCredit(habit(pool, "move"), t.snapshot("move"));
@@ -664,10 +664,10 @@ class CodeletsTest {
         String carryingElsewhere = "transport|e0,0,0c0,0,0h1k1d0";
         CreditTable t = new CreditTable();
         for (int i = 0; i < 4; i++) {
-            t.add("letGo", carryingElsewhere, new double[]{0, -0.2, 0, 0}, 1.0, true);
-            t.add("carryOn", carryingElsewhere, new double[]{0, 0.01 * (i % 2), 0, 0}, 1.0, true);
+            t.add("letGo", carryingElsewhere, new double[]{0, -0.2, 0, 0, 0}, 1.0, true);
+            t.add("carryOn", carryingElsewhere, new double[]{0, 0.01 * (i % 2), 0, 0, 0}, 1.0, true);
         }
-        t.add("letGo", "reach|e0,0,0c0,0,0h0k0d0", new double[]{0, 0.3, 0, 0}, 1.0, true);
+        t.add("letGo", "reach|e0,0,0c0,0,0h0k0d0", new double[]{0, 0.3, 0, 0, 0}, 1.0, true);
         t.closeExecutions();
         HabitIdeas.setCredit(habit(pool, "letGo"), t.snapshot("letGo"));
         HabitIdeas.setCredit(habit(pool, "carryOn"), t.snapshot("carryOn"));
@@ -1166,8 +1166,8 @@ class CodeletsTest {
         Idea macroHere = macroIn(pool, "macro_here_1", here);
         Idea macroElsewhere = macroIn(pool, "macro_elsewhere_1", "reach|far");
         CreditTable t = new CreditTable();
-        t.add("macro_here_1", here, new double[]{0, 1.0, 0, 0}, 1.0, true);
-        t.add("macro_elsewhere_1", here, new double[]{0, 5.0, 0, 0}, 1.0, true);   // would win here
+        t.add("macro_here_1", here, new double[]{0, 1.0, 0, 0, 0}, 1.0, true);
+        t.add("macro_elsewhere_1", here, new double[]{0, 5.0, 0, 0, 0}, 1.0, true);   // would win here
         t.closeExecutions();
         HabitIdeas.setCredit(macroHere, t.snapshot("macro_here_1"));
         HabitIdeas.setCredit(macroElsewhere, t.snapshot("macro_elsewhere_1"));
@@ -1190,7 +1190,7 @@ class CodeletsTest {
         Idea macro = macroIn(pool, "macro_m_1", here);
         BehaviorGeneratorCodelet b = behavior(new Config().withSelection("ucb"), pool, 1);
         CreditTable t = new CreditTable();
-        t.add("p", here, new double[]{0, 0.1, 0, 0}, 1.0, true);
+        t.add("p", here, new double[]{0, 0.1, 0, 0, 0}, 1.0, true);
         t.closeExecutions();
         HabitIdeas.setCredit(habit(pool, "p"), t.snapshot("p"));
         b.notifyCodelet();

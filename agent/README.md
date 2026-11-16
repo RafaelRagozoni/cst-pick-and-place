@@ -373,6 +373,25 @@ With `none` every command and logged decision is the code before this change, bi
 once on the fake environment (C0 ucb:0.1, C0 greedy, C3 thompson, C1 ucb; 8 × 150 steps each) by
 diffing the logs, and held since by every older test passing unchanged. **Not run live yet.**
 
+## The tension of finishing (2026-11-16, vault spec TEN-01)
+
+At release with the cube, opening pays the Task +0.22 on a hit and costs it −0.78 on a bounce (the
+stage goes back to reach), so it breaks even at ~78% of hits, and ENV-01's seeds hit 63–87% (vault
+code_notes entries 52 and 59). `--tension true` adds a fifth drive (`Drives.TENSION`,
+`FinishingTension`): 1 minus the lowest raw Task level so far in the episode, 0 once the task is
+done. It does not fall when the stage regresses, so a dropped cube pays nothing through it; Credit
+Assignment counts only its falls (`max(0, before − after)`), and only success makes it fall. The
+habit that finishes is paid the part of the task already done, and the open breaks even at ~21%.
+It does not take part in choosing the goal; it only weighs in each habit's score. Off by default
+(gain 0, `Config.tension`); C5, which has no Task, refuses it.
+
+With it off the agent is the one before: the four older golden files pass unchanged, among them
+`c4-ucb0.1-lp-cre01-forget` (ENV-01's forgetting, recorded before this change). With it on and no
+success, nothing changes either, since every tension credit is 0 until the first discharge: in the
+fake's 8 episodes (no success) `c4-ucb0.1-lp-cre01-forget-tension` is that file step for step, with
+the tension column added. `TensionTest` covers the level, the credit and the decision that motivated
+it (an open hitting 63%: −0.033 without, +0.35 with). **Not run live yet.**
+
 ## Testing
 
 `./gradlew test`: 108 tests, ~10 s, no simulator.
@@ -402,9 +421,10 @@ diffing the logs, and held since by every older test passing unchanged. **Not ru
   seed, logging their name and σ, and with σ > 0 — at σ = 0 both silently rank by score alone, like GREEDY. Mutation-checked:
   dropping the sample recording fails three tests.
 - `GoldenTrajectoryTest` — golden master: a fixed seed reproduces, step for step, the trajectory in
-  `src/test/resources/golden` (habit, goal, the four drives, novelty, yield, σ, holding, success,
-  then every habit's credit), for the P1 setting (C4, `ucb:0.1`, `lp`) and for C0 with Thompson and
-  `count:200`. It pins today's behaviour before a change meant to leave it alone at some setting
+  `src/test/resources/golden` (habit, goal, the four drives -- five with TEN-01's tension on --,
+  novelty, yield, σ, holding, success, then every habit's credit), for the P1 setting (C4,
+  `ucb:0.1`, `lp`), for C0 with Thompson and `count:200`, for CRE-01's defaults, for ENV-01's
+  forgetting and for that with the tension on. It pins today's behaviour before a change meant to leave it alone at some setting
   (vault spec CRE-01). The fake starts each episode with the gripper over the cube
   (`FakeEnvironment.startingOverTheCube`): from its usual start a short run never grasps, and the pin
   would guard the reach stage only; the test fails if a pinned run grasps fewer than 3 times or holds
