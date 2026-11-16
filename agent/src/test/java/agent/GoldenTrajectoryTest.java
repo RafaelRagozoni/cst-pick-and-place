@@ -55,21 +55,27 @@ class GoldenTrajectoryTest {
     @CsvSource({
             // the P1 baseline (bench/P1.json): pool frozen, UCB 0.1, lp; CRE-01 off, parts 1 and 2:
             // the agent the file recorded
-            "c4-ucb0.1-lp, C4, ucb:0.1, lp, 7, 8, 300, 0, 0",
+            "c4-ucb0.1-lp, C4, ucb:0.1, lp, 7, 8, 300, 0, 0, none",
             // macros, Thompson and the count yield: the paths P1 does not take
-            "c0-thompson-count, C0, thompson, count:200, 3, 6, 300, 0, 0",
+            "c0-thompson-count, C0, thompson, count:200, 3, 6, 300, 0, 0, none",
             // the agent's defaults since CRE-01 (stage weight 1, borrowing 2), as ENV-01's control
             // batch runs it: recorded at d1b4c3d, before ENV-01, so that ENV-01 switched off is shown
             // to be that agent where the cube is held and credit is borrowed
-            "c4-ucb0.1-lp-cre01, C4, ucb:0.1, lp, 7, 8, 300, 1, 2",
+            "c4-ucb0.1-lp-cre01, C4, ucb:0.1, lp, 7, 8, 300, 1, 2, none",
+            // ENV-01's forgetting as frozen by its D13 (0.999,0.001,10, the borrowed weight not
+            // capped): the "forgetting only" arm, twin of TEN-01's "both". Recorded at 5e7d22d, before
+            // TEN-01, so that the tension switched off is shown to be that agent
+            "c4-ucb0.1-lp-cre01-forget, C4, ucb:0.1, lp, 7, 8, 300, 1, 2, '0.999,0.001,10'",
     })
     void theMindReproducesItsRecordedTrajectory(String name, String condition, String selection,
                                                 String curiosity, int seed, int episodes,
                                                 int stepLimit, double taskStageWeight,
-                                                double contextPriorWeight) throws IOException {
+                                                double contextPriorWeight, String forgetting)
+            throws IOException {
         Config config = Config.forCondition(condition).withSelection(selection).withCuriosity(curiosity);
         config.taskStageWeight = taskStageWeight;
         config.contextPriorWeight = contextPriorWeight;
+        config.forgetting = forgetting;
         FakeEnvironment environment = FakeEnvironment.startingOverTheCube(stepLimit);
         AgentMind mind = new AgentMind(config, environment, seed);
         for (int episode = 0; episode < episodes; episode++) {
