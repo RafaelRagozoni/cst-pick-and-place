@@ -210,7 +210,6 @@ public final class Config {
     public int maxActiveMacros = 100;
 
     // --- buffers -------------------------------------------------------------------
-    public int sensoryBufferSize = 64;
     public int executionBufferSize = 4096;
 
     /** Refuse settings that mean nothing, when a mind starts rather than at its first cycle. */

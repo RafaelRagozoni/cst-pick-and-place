@@ -32,8 +32,8 @@ import java.util.Map;
  * rescaled to it -- and only boredom's change counts. Task's
  * change counts only as progress beyond the lowest Task level of the last {@code progressWindow}
  * cycles of the stage: returning to where the arm had been earns nothing and moving away is not
- * charged, so going back and forth pays nothing. The levels come from DriveMO, kept here; reading
- * SensoryBuffer instead would recompute the same distance with a second copy of the formula. For each
+ * charged, so going back and forth pays nothing. The levels come from DriveMO, kept here; recomputing
+ * them from perception would need a second copy of the formula. For each
  * newly executed step it sums those changes over the step's cycles, subtracts what a step in its
  * context changes whatever runs there (a running mean per context, {@code baselineRate}; the
  * advantage of policy-gradient methods), and distributes the rest through
@@ -42,9 +42,8 @@ import java.util.Map;
  * habit's credit goes to the (goal, state) it was selected under. No credit crosses an episode
  * boundary.
  *
- * <p>Inputs: ExecutionBuffer, DriveMO, SensoryMO (cycle and episode boundaries). SensoryBuffer is
- * an input in cap4's figure and is wired here, but nothing reads it yet: changes in perception enter
- * only through the drives. Output: CreditMO.
+ * <p>Inputs: ExecutionBuffer, DriveMO, SensoryMO (cycle and episode boundaries); changes in
+ * perception enter only through the drives. Output: CreditMO.
  */
 public final class CreditAssignmentCodelet extends AgentCodelet {
 

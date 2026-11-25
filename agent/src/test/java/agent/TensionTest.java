@@ -33,7 +33,6 @@ class TensionTest {
     private final MemoryObject executionMO =
             mind.createMemoryObject("ExecutionBuffer", new ExecutionBuffer(1000));
     private final MemoryObject creditMO = mind.createMemoryObject("CreditMO");
-    private final MemoryObject sensoryBufferMO = mind.createMemoryObject("SensoryBuffer");
 
     // --- the level (D2) ------------------------------------------------------------------------------
     /** The episode's record of the task done: kept through a bounce, zeroed by success, restarted. */
@@ -57,7 +56,6 @@ class TensionTest {
         config.lambda = 0.0;                        // each step its own change: no trace
         CreditAssignmentCodelet codelet = new CreditAssignmentCodelet(config);
         codelet.addInput(executionMO);
-        codelet.addInput(sensoryBufferMO);
         codelet.addInput(driveMO);
         codelet.addInput(sensoryMO);
         codelet.addOutput(creditMO);

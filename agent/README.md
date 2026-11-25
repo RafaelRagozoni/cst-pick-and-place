@@ -61,20 +61,21 @@ is not here yet.
 
 | cap4 | class | reads | writes |
 |---|---|---|---|
-| Sensory | `SensoryCodelet` | the bridge (`SimLink`) | SensoryMO (Idea), SensoryBuffer |
+| Sensory | `SensoryCodelet` | the bridge (`SimLink`) | SensoryMO (Idea) |
 | Drive Generator | `DriveGeneratorCodelet` | SensoryMO, GoalMO, PlanTrackerMO | DriveMO (Idea) |
 | Goal Generator | `GoalGeneratorCodelet` | SensoryMO, DriveMO | GoalMO (Idea) |
 | PlanTracker | `PlanTrackerCodelet` | SensoryMO, GoalMO, DriveMO, PlanMO | PlanTrackerMO, ExecutionBuffer |
 | Credit Assignment | `CreditAssignmentCodelet` | ExecutionBuffer, DriveMO, SensoryMO | CreditMO |
-| HabitLearner | `HabitLearnerCodelet` | CreditMO | HabitPoolMC |
+| HabitLearner | `HabitLearnerCodelet` | CreditMO, ExecutionBuffer | HabitPoolMC |
 | Behavior Generator | `BehaviorGeneratorCodelet` | HabitPoolMC, GoalMO, SensoryMO, DriveMO, PlanTrackerMO | PlanMO |
-| Motor | `MotorCodelet` | PlanTrackerMO | the bridge |
+| Motor | `MotorCodelet` | PlanTrackerMO, SensoryMO | the bridge |
 
 Lines the cap4 figure may not have yet: **Drive ← GoalMO** (Effort restarts on a new goal),
 **Drive ← PlanTrackerMO** (the habit whose commands produced this observation; only the `lp`
 Curiosity yield reads it), **PlanTracker ← DriveMO** (the Curiosity and Safety goals are met by a
-drive level), **Credit ← SensoryMO** (cycle and episode boundaries). SensoryBuffer is wired into Credit Assignment as in the
-figure, but nothing reads it yet.
+drive level), **Credit ← SensoryMO** (cycle and episode boundaries), **Motor ← SensoryMO** (the
+episode's last observation, on which the Motor ends the episode instead of stepping). The figure's
+SensoryBuffer is gone: nothing read it.
 
 The Behavior Generator scores; a `Selector` decides. Selection is one function,
 `(candidates, running, rng) -> habit to start, or null to keep the running plan`, and the mechanism

@@ -10,7 +10,6 @@ import agent.codelets.PlanTrackerCodelet;
 import agent.codelets.SensoryCodelet;
 import agent.habit.HabitIdeas;
 import agent.memory.ExecutionBuffer;
-import agent.memory.SensoryBuffer;
 import agent.motivation.Drives;
 import agent.sim.Environment;
 import agent.sim.SimLink;
@@ -61,7 +60,6 @@ public final class AgentMind {
     public final Telemetry telemetry;
 
     public final MemoryObject sensoryMO;
-    public final MemoryObject sensoryBufferMO;
     public final MemoryObject driveMO;
     public final MemoryObject goalMO;
     public final MemoryObject planMO;
@@ -87,8 +85,6 @@ public final class AgentMind {
         this.link = new SimLink(env);
 
         sensoryMO = mind.createMemoryObject("SensoryMO");
-        sensoryBufferMO = mind.createMemoryObject("SensoryBuffer",
-                new SensoryBuffer(cfg.sensoryBufferSize));
         driveMO = mind.createMemoryObject("DriveMO");
         goalMO = mind.createMemoryObject("GoalMO");
         planMO = mind.createMemoryObject("PlanMO");
@@ -100,7 +96,6 @@ public final class AgentMind {
 
         sensory = new SensoryCodelet(link);
         sensory.addOutput(sensoryMO);
-        sensory.addOutput(sensoryBufferMO);
 
         drive = new DriveGeneratorCodelet(cfg);
         drive.addInput(sensoryMO);
@@ -123,7 +118,6 @@ public final class AgentMind {
 
         credit = new CreditAssignmentCodelet(cfg);
         credit.addInput(executionMO);
-        credit.addInput(sensoryBufferMO);
         credit.addInput(driveMO);
         credit.addInput(sensoryMO);
         credit.addOutput(creditMO);

@@ -14,7 +14,6 @@ import agent.memory.CreditUpdate;
 import agent.memory.ExecutionBuffer;
 import agent.memory.Goal;
 import agent.memory.Plan;
-import agent.memory.SensoryBuffer;
 import agent.memory.TrackerState;
 import agent.motivation.Characterization;
 import agent.motivation.Drives;
@@ -53,7 +52,6 @@ class CodeletsTest {
     private final MemoryObject executionMO =
             mind.createMemoryObject("ExecutionBuffer", new ExecutionBuffer(100));
     private final MemoryObject creditMO = mind.createMemoryObject("CreditMO");
-    private final MemoryObject sensoryBufferMO = mind.createMemoryObject("SensoryBuffer");
 
     /** Observation 0 of the expert trajectory with the arm at q, gripper at its recorded width. */
     private static Idea at(long cycle, double[] q, boolean terminal) {
@@ -201,7 +199,6 @@ class CodeletsTest {
     private CreditAssignmentCodelet credit(Config cfg) {
         CreditAssignmentCodelet c = new CreditAssignmentCodelet(cfg);
         c.addInput(executionMO);
-        c.addInput(sensoryBufferMO);
         c.addInput(driveMO);
         c.addInput(sensoryMO);
         c.addOutput(creditMO);
@@ -724,8 +721,6 @@ class CodeletsTest {
         SimLink link = new SimLink(new Replay());
         SensoryCodelet s = new SensoryCodelet(link);
         s.addOutput(sensoryMO);
-        s.addOutput(sensoryBufferMO);
-        sensoryBufferMO.setI(new SensoryBuffer(5));
         link.reset(1, 0);
         s.notifyCodelet();
         for (int i = 1; i < Traj.json().size(); i++) {
