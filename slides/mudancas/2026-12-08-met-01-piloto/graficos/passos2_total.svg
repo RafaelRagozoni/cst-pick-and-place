@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="cmp-svg" width="352" height="138" viewBox="0 0 352 138" font-family="Inter, system-ui, sans-serif">
+<g class="bar arm-base">
+<text x="110" y="16.0" font-size="13.5" fill="#4d5260" text-anchor="end" dominant-baseline="middle">base</text>
+<path d="M118,6.0 h152.2 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-152.2 z" fill="#f47230"/>
+<text x="280.2" y="16.0" font-size="13.5" font-weight="700" fill="#141a26" dominant-baseline="middle">103</text>
+</g>
+<g class="bar arm-so_esquecimento">
+<text x="110" y="50.0" font-size="13.5" fill="#4d5260" text-anchor="end" dominant-baseline="middle">só esquecimento</text>
+<path d="M118,40.0 h100.7 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-100.7 z" fill="#519ced"/>
+<text x="228.7" y="50.0" font-size="13.5" font-weight="700" fill="#141a26" dominant-baseline="middle">69</text>
+</g>
+<g class="bar arm-so_tensao">
+<text x="110" y="84.0" font-size="13.5" fill="#4d5260" text-anchor="end" dominant-baseline="middle">só tensão</text>
+<path d="M118,74.0 h52.1 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-52.1 z" fill="#006c10"/>
+<text x="180.1" y="84.0" font-size="13.5" font-weight="700" fill="#141a26" dominant-baseline="middle">37</text>
+</g>
+<g class="bar arm-os_dois">
+<text x="110" y="118.0" font-size="13.5" fill="#4d5260" text-anchor="end" dominant-baseline="middle">os dois</text>
+<path d="M118,108.0 h170.4 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-170.4 z" fill="#3b2390"/>
+<text x="298.4" y="118.0" font-size="13.5" font-weight="700" fill="#141a26" dominant-baseline="middle">115</text>
+</g>
+</svg>

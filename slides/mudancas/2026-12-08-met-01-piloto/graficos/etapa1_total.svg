@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="cmp-svg" width="352" height="138" viewBox="0 0 352 138" font-family="Inter, system-ui, sans-serif">
+<g class="bar arm-base">
+<text x="110" y="16.0" font-size="13.5" fill="#4d5260" text-anchor="end" dominant-baseline="middle">base</text>
+<path d="M118,6.0 h98.3 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-98.3 z" fill="#f47230"/>
+<text x="226.3" y="16.0" font-size="13.5" font-weight="700" fill="#141a26" dominant-baseline="middle">16.777<tspan fill="#7b7f8a" font-weight="500"> / 18.000</tspan></text>
+</g>
+<g class="bar arm-so_esquecimento">
+<text x="110" y="50.0" font-size="13.5" fill="#4d5260" text-anchor="end" dominant-baseline="middle">só esquecimento</text>
+<path d="M118,40.0 h97.6 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-97.6 z" fill="#519ced"/>
+<text x="225.6" y="50.0" font-size="13.5" font-weight="700" fill="#141a26" dominant-baseline="middle">16.653<tspan fill="#7b7f8a" font-weight="500"> / 18.000</tspan></text>
+</g>
+<g class="bar arm-so_tensao">
+<text x="110" y="84.0" font-size="13.5" fill="#4d5260" text-anchor="end" dominant-baseline="middle">só tensão</text>
+<path d="M118,74.0 h94.7 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-94.7 z" fill="#006c10"/>
+<text x="222.7" y="84.0" font-size="13.5" font-weight="700" fill="#141a26" dominant-baseline="middle">16.181<tspan fill="#7b7f8a" font-weight="500"> / 18.000</tspan></text>
+</g>
+<g class="bar arm-os_dois">
+<text x="110" y="118.0" font-size="13.5" fill="#4d5260" text-anchor="end" dominant-baseline="middle">os dois</text>
+<path d="M118,108.0 h96.4 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-96.4 z" fill="#3b2390"/>
+<text x="224.4" y="118.0" font-size="13.5" font-weight="700" fill="#141a26" dominant-baseline="middle">16.456<tspan fill="#7b7f8a" font-weight="500"> / 18.000</tspan></text>
+</g>
+</svg>
