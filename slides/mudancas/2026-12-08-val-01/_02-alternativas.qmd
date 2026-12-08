@@ -1,0 +1,52 @@
+## Duas peças: o agente passa a ver a garra, e cada situação guarda o que costuma vir depois dela {.sol fonte="spec VAL-01, prior art e decisões D1–D4 · entrada 65"}
+
+::: eb
+Alternativas · da mais simples à mais elaborada
+:::
+
+<div class="small muted" style="margin:-6px 0 6px"><b>Como o fechar recebe a pegada</b> (causas 1 e 3)</div> <!-- número digitado: números das causas -->
+<div class="alts compacta" style="grid-template-columns:repeat(4,minmax(0,1fr));gap:10px">
+<div class="alt fragment riscar" data-fragment-index="1">
+<h3>O fechar dura até os dedos pararem</h3><div class="tech">ação estendida (options) · a mais forte</div>
+<div class="hw">A pegada cai dentro do próprio passo de fechar.</div>
+<div class="why"><b>Por que não:</b> regra fixa (o braço não mexe enquanto fecha), e a pegada segue valendo {{< fato val.pegada_task >}}.</div></div>
+<div class="alt fragment riscar" data-fragment-index="2">
+<h3>Rastro mais longo</h3><div class="tech">λ = {{< fato val.v0_lambda >}}, sem valor</div>
+<div class="hw">O crédito da pegada volta mais ticks.</div>
+<div class="why"><b>Por que não:</b> o fechar recebe {{< fato val.v0_fracao >}} da pegada; os hábitos do meio, mais.</div></div>
+<div class="alt fragment riscar" data-fragment-index="3">
+<h3>Macro "fechar e esperar"</h3><div class="tech">geração de hábitos</div>
+<div class="hw">Um hábito composto que fecha e espera.</div>
+<div class="why"><b>Por que não:</b> até o macro surgir, o crédito segue no lugar errado.</div></div>
+<div class="alt pick"><span class="badge">✓</span>
+<h3>Valor de cada situação</h3><div class="tech">TD (o "crítico" do actor-critic)</div>
+<div class="hw">O crédito de um passo soma o que costuma vir depois de onde ele terminou.</div>
+<div class="tgt">leva a pegada, e o acerto, até o fechar</div></div>
+</div>
+
+<div class="small muted" style="margin:12px 0 6px"><b>O que o agente vê da garra</b> (causa 2)</div> <!-- número digitado: número da causa -->
+<div class="alts compacta" style="grid-template-columns:repeat(4,minmax(0,1fr));gap:10px">
+<div class="alt fragment riscar" data-fragment-index="4">
+<h3>Aberta ou fechada</h3><div class="tech">um bit</div>
+<div class="hw">O comando da garra entra na situação.</div>
+<div class="why"><b>Por que não:</b> junta "fechando no cubo" e "fechada no vazio" ({{< fato val.fecha_vazio >}} dos fechamentos).</div></div>
+<div class="alt pick"><span class="badge">✓</span>
+<h3>Aberta, fechando, fechada no vazio</h3><div class="tech">três estados, do próprio corpo</div>
+<div class="hw">Comando + abertura dos dedos.</div>
+<div class="tgt">separa esperar fechando de girar com a garra aberta</div></div>
+<div class="alt fragment" data-fragment-index="5" style="opacity:.75">
+<h3>A abertura em faixas</h3><div class="tech">mais detalhe</div>
+<div class="hw">Fechar enquanto chega, como um especialista.</div>
+<div class="why"><b>Depois:</b> talvez no WP5.</div></div>
+<div class="plan fragment" data-fragment-index="6" style="margin:0;font-size:17px"><b>Plano:</b> as duas peças juntas, desligadas por padrão, sobre o "os dois" (esquecimento + tensão). Duas baterias: a garra só no crédito; no crédito e na novidade.</div>
+</div>
+
+::: notes
+**Qual era a alternativa mais forte?** O fechar durar até os dedos pararem: resolve sozinha e é uma regra do corpo, não da tarefa. Perdeu porque é fixa (o braço não mexe enquanto fecha) e porque não leva o valor do acerto até a pegada. A escolhida aprende mais devagar e acrescenta uma tabela. → spec VAL-01, prior art e D4.
+
+**Por que não Q-learning?** Também usa o que vem depois, mas pela nota do melhor hábito seguinte. Com crédito ruidoso, esse máximo superestima, e com um valor por impulso (drive) ele erra a soma. → spec VAL-01, prior art.
+
+**Isso não era para depois do WP4?** Era: o bootstrapping estava no item 7 da Fila. Veio para antes porque é o elo que trava a etapa 2. A invariância e a generalização continuam para depois. → spec VAL-01, D2. <!-- número digitado: número do item da Fila -->
+
+**"Desligadas por padrão" quer dizer o quê?** Sem as opções novas, o agente é o de hoje, bit a bit (golden master). → spec VAL-01, Testing.
+:::

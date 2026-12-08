@@ -107,7 +107,7 @@ mudancas/<data>-<id>/
 | Ferramenta | Para quê |
 |---|---|
 | `tools/slide_facts.py` | formato pt-BR (`fmt_percent`, `fmt_number_range`…), `FactSheet`, leitores do ledger, scorecard, `carry_ranges` (linhas "all" do `carry_report`), `success_after_first` |
-| `tools/episode_pick.py` | escolhe o episódio por regra: `every:N`, `first-success`, `last-with-stage:STAGE`, `min-energy-success`, `first-drop-away:START` |
+| `tools/episode_pick.py` | escolhe o episódio por regra: `every:N`, `first-success`, `last-with-stage:STAGE`, `min-energy-success`, `first-drop-away:START`, `first-release-miss:START`, `first-reach-not-grasped:START` |
 | `tools/video.py episode` | vídeo legendado de um episódio + quadros: `--stills grasp-40,drop+40,last` (âncoras, nada de número de passo digitado) |
 | `tools/video.py learning` | um episódio a cada N com as taxas do bloco ao lado; `--epilogue first-success`; `--estimate` |
 | `tools/slides.py` | `review`, `build`, `capture`, `send`, `archive` |

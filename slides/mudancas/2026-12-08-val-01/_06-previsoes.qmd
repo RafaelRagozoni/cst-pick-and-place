@@ -1,0 +1,32 @@
+## Espero a pegada fora da faixa de hoje e o fechar como a escolha mais comum perto do cubo {.res fonte="spec VAL-01, Testing (previsões) e Risks R2, R4, R6, R7 · números de hoje: entrada 65"}
+
+::: eb
+O teste · previsões, escritas antes de rodar
+:::
+
+<div class="body" style="gap:24px">
+<div class="col" style="flex:1.1;gap:8px">
+<div class="small"><b>O que espero ver</b> (previsões, não critério), nas duas baterias novas</div>
+<table class="compacta" style="font-size:16px;margin:0">
+<tr><th>medida</th><th>hoje</th><th>previsão</th></tr>
+<tr><td>pegada (% dos episódios)</td><td>{{< fato val.pegada >}}</td><td>sai dessa faixa na segunda metade da corrida</td></tr>
+<tr><td>giros de pulso no goal de pegar, nos episódios que chegam e não pegam</td><td>{{< fato val.pulso_escolhas >}}</td><td>bem abaixo disso</td></tr>
+<tr><td>escolha mais comum com a garra aberta perto do cubo</td><td>girar o pulso</td><td>fechar</td></tr>
+<tr><td>acerto</td><td></td><td>sobe junto com a pegada</td></tr>
+</table>
+</div>
+<div class="col" style="gap:8px">
+<div class="small"><b>O que pode dar errado</b></div>
+<div class="cause compacta"><b class="k">1</b><div><b>Aprender mais devagar:</b> até três vezes mais situações sem o cubo, cada uma começando do zero.</div></div> <!-- número digitado: os três estados da garra -->
+<div class="cause compacta"><b class="k">2</b><div><b>A pegada vale o que vale o acerto depois dela:</b> no "os dois", {{< fato val.acerta_depois >}} dos que pegam acertam; na base, {{< fato val.acerta_depois_base >}}.</div></div>
+<div class="cause compacta"><b class="k">3</b><div><b>O relógio que o agente não vê:</b> {{< fato val.timeout >}} dos episódios acabam no limite; situações visitadas tarde podem valer um pouco menos.</div></div>
+</div>
+</div>
+
+::: notes
+**Por que não um critério de "passou"?** O padrão de comparação, adotado em 08/12, mostra as estratégias juntas e a leitura é sua; as previsões servem para conferir depois o que eu esperava. → entrada 64. <!-- número digitado: data da decisão -->
+
+**Se a pegada subir e o acerto não?** É o risco 2: o valor da pegada depende do que vem depois dela. Aí o próximo elo é o transporte e o soltar, que o valor também alcança (o soltar muda junto, sem previsão). → spec VAL-01, R4 e R8. <!-- número digitado: número do risco -->
+
+**E se nada mudar?** Olhar primeiro se o valor de "fechando" sobe no log (fumaça); depois, se o fechar chega a ser tentado perto do cubo. → spec VAL-01, R1 e R3.
+:::

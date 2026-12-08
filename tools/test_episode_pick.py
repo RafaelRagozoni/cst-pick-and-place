@@ -118,6 +118,12 @@ def main():
         check('first_release_miss: rule text', miss.rule == 'o 1º episódio a partir do 0 em que o '
               'cubo é solto sobre o pad e o episódio não acerta')
 
+        reached = ep_pick.first_reach_not_grasped(summaries, 0)
+        check('first_reach_not_grasped from 0 -> 1 (reached, no grasp)', reached.episode == 1)
+        check('first_reach_not_grasped from 2 -> 9', ep_pick.first_reach_not_grasped(summaries, 2).episode == 9)
+        check('first_reach_not_grasped: rule text', reached.rule == 'o 1º episódio a partir do 0 em '
+              'que a mão chega ao cubo e não o pega')
+
         print('no match raises')
         failures_only = [s for s in summaries if not s['success']]
         check('rule with no match raises (names the rule)',
@@ -132,6 +138,8 @@ def main():
                                                               ep_pick.first_drop_away, log, 8))
         check('first_release_miss with none raises (7 lets go away)',
               raises_with(LookupError, 'a partir do 6', ep_pick.first_release_miss, log, 6))
+        check('first_reach_not_grasped with none raises',
+              raises_with(LookupError, 'a partir do 10', ep_pick.first_reach_not_grasped, summaries, 10))
         check('unknown stage raises ValueError', raises_with(ValueError, 'lift',
                                                              ep_pick.last_with_stage, summaries,
                                                              'lift'))
