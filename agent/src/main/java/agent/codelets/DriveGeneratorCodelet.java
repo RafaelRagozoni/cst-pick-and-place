@@ -109,8 +109,11 @@ public final class DriveGeneratorCodelet extends AgentCodelet {
         Observation observation = Observation.of(sensoryMO);
         double[] rawDriveLevels = new double[Drives.N];
 
-        String binKey = Characterization.key(observation);
-        double[] characterizationVector = Characterization.vector(observation, cfg.salience);   // b, cap4 4.3.1
+        // With the gripper in the novelty too (vault spec VAL-01, D3), closing near the cube is a
+        // new region to explore.
+        String binKey = Characterization.key(observation, cfg.gripperInNovelty());
+        double[] characterizationVector = Characterization.vector(observation, cfg.salience,
+                cfg.gripperInNovelty());   // b, cap4 4.3.1
         double novelty = archive.visit(characterizationVector, binKey, observation.cycle());
         double boredom = 1.0 / (1.0 + novelty / cfg.noveltyScale);
         double yieldFactor = yield.recordCycleAndGetYield(observation, binKey, characterizationVector,   // y, CUR-01

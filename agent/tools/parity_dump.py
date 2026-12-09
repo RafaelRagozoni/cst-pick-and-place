@@ -21,7 +21,7 @@ sys.path.insert(0, SIM)
 
 from actions import HOLD, StepCompletion, grab, move  # noqa: E402
 from goals import GoalTracker, grasped, on_pad, placed, reached, transported  # noqa: E402
-from metrics import characterise  # noqa: E402
+from metrics import characterise, gripper_state  # noqa: E402
 import test_success  # noqa: E402
 
 
@@ -86,11 +86,13 @@ def full(template, partial):
 
 def main():
     traj = [json.loads(l) for l in open(os.path.join(SIM, 'traj.jsonl'))]
-    dump = {'predicates': [], 'bins': [], 'completion': [], 'carry': carries(traj), 'cases': []}
+    dump = {'predicates': [], 'bins': [], 'gripper': [], 'completion': [], 'carry': carries(traj),
+            'cases': []}
     for o in traj:
         dump['predicates'].append([reached(o), grasped(o), transported(o), on_pad(o), placed(o)])
         e, c, h, k, d = characterise(o)
         dump['bins'].append(list(e) + list(c) + [int(h), int(k), d])
+        dump['gripper'].append(gripper_state(o))
     for name, start, records in scenarios(traj):
         sc = StepCompletion(records, traj[start])
         ticks = [{'result': None, 'commands': sc.commands(traj[start])}]

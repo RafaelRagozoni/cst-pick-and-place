@@ -30,7 +30,17 @@ class CheckpointTest {
      * outlives an episode.
      */
     private static Config cfg(String condition, String selection, boolean offCredit, String curiosity) {
+        return cfg(condition, selection, offCredit, curiosity, false);
+    }
+
+    /** With {@code valueAndGripper}, VAL-01 on: the gripper in credit and novelty, the context value. */
+    private static Config cfg(String condition, String selection, boolean offCredit, String curiosity,
+                              boolean valueAndGripper) {
         Config c = Config.forCondition(condition).withCuriosity(curiosity);
+        if (valueAndGripper) {
+            c.gripperInContext = "credit-and-novelty";
+            c.contextValueDiscount = 1.0;
+        }
         if (offCredit) {
             c.progressWindow = 20;
             c.baselineRate = 0.1;       // per-context state that outlives an episode
@@ -53,26 +63,28 @@ class CheckpointTest {
     }
 
     @ParameterizedTest
-    @CsvSource({"C0, greedy, -1, false, none", "C0, ucb, -1, false, none",
-            "C0, thompson, -1, false, none", "C0, ucb, 1, false, none", "C3, ucb, -1, false, none",
-            "C6, -, -1, false, none", "C0, ucb, -1, true, none", "C0, ucb, -1, false, count:50",
-            "C0, ucb, 1, false, lp:50"})
+    @CsvSource({"C0, greedy, -1, false, none, false", "C0, ucb, -1, false, none, false",
+            "C0, thompson, -1, false, none, false", "C0, ucb, 1, false, none, false",
+            "C3, ucb, -1, false, none, false", "C6, -, -1, false, none, false",
+            "C0, ucb, -1, true, none, false", "C0, ucb, -1, false, count:50, false",
+            "C0, ucb, 1, false, lp:50, false", "C4, ucb, 1, false, lp:50, true"})
     void aResumedRunIsTheRunThatNeverStopped(String condition, String selection, int refineAfter,
-                                             boolean offCredit, String curiosity, @TempDir Path dir) {
+                                             boolean offCredit, String curiosity,
+                                             boolean valueAndGripper, @TempDir Path dir) {
         int pause = 3;
         FakeEnvironment straightEnv = new FakeEnvironment(STEPS);
-        AgentMind straight = new AgentMind(cfg(condition, selection, offCredit, curiosity), straightEnv, SEED);
+        AgentMind straight = new AgentMind(cfg(condition, selection, offCredit, curiosity, valueAndGripper), straightEnv, SEED);
         run(straight, 0, EPISODES, refineAfter);
 
         FakeEnvironment beforeEnv = new FakeEnvironment(STEPS);
-        AgentMind before = new AgentMind(cfg(condition, selection, offCredit, curiosity), beforeEnv, SEED);
+        AgentMind before = new AgentMind(cfg(condition, selection, offCredit, curiosity, valueAndGripper), beforeEnv, SEED);
         run(before, 0, pause, refineAfter);
         Path file = dir.resolve("checkpoint.json.gz");
         Checkpoint.write(Checkpoint.of(before, new Checkpoint.Progress(SEED, pause,
                 first(refineAfter, pause))), file);
 
         FakeEnvironment afterEnv = new FakeEnvironment(STEPS);
-        AgentMind after = new AgentMind(cfg(condition, selection, offCredit, curiosity), afterEnv, SEED);
+        AgentMind after = new AgentMind(cfg(condition, selection, offCredit, curiosity, valueAndGripper), afterEnv, SEED);
         Checkpoint.Progress p = Checkpoint.restore(after, Checkpoint.read(file));
         assertEquals(pause, p.nextEpisode());
         assertEquals(first(refineAfter, pause), p.firstSuccess());
@@ -89,6 +101,11 @@ class CheckpointTest {
         assertEquals(straightEnv.records.size(), cut + afterEnv.records.size());
         Checkpoint.Progress end = new Checkpoint.Progress(SEED, EPISODES, first(refineAfter, EPISODES));
         assertEquals(Checkpoint.of(straight, end), Checkpoint.of(after, end), "same state at the end");
+        if (valueAndGripper) {
+            String credit = Checkpoint.of(after, end).getAsJsonObject("credit").toString();
+            assertTrue(credit.contains("\"values\""), "the context value was learned and saved");
+            assertTrue(credit.matches(".*g[afv]\\\".*"), "the contexts carry the gripper's state");
+        }
     }
 
     /**

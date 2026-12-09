@@ -136,7 +136,8 @@ public final class AgentMind {
         behavior.addOutput(planMO);
 
         telemetry = new Telemetry(trackerMO, goalMO, driveMO, pool, cfg.selection, cfg.curiosityYield,
-                behavior::spread, behavior::lastChoice, learner::macroEvents);
+                behavior::spread, behavior::lastChoice, learner::macroEvents,
+                cfg.contextValueOn() ? credit.table()::contextValue : null, cfg.gripperInCredit());
         motor = new MotorCodelet(link, telemetry);
         motor.addInput(trackerMO);
         motor.addInput(sensoryMO);

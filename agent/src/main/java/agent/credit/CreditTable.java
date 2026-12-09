@@ -165,6 +165,13 @@ public final class CreditTable {
     }
 
     private final Map<String, Row> rows = new LinkedHashMap<>();
+    /**
+     * The value of each context (vault spec VAL-01, V1): the mean of what followed the steps chosen
+     * there until their episode ended, whatever the habit (D12). Kept as credit cells, so it ages with
+     * forgetting like the credit does and adds no rate to tune (D9). Empty while the context value is
+     * off.
+     */
+    private final Map<String, Cell> contextValues = new LinkedHashMap<>();
     private final Set<String> dirty = new LinkedHashSet<>();
     private long version;
     /** How an unused habit's memory fades (vault spec ENV-01); NONE, the agent before it. */
@@ -276,6 +283,40 @@ public final class CreditTable {
         version++;
     }
 
+    /**
+     * The value of {@code context} per drive (vault spec VAL-01): the mean of the samples recorded
+     * there, zero where none was. Forgetting scales a cell's sum and units alike, so the mean reads
+     * the same whatever episode it is read in.
+     */
+    public double[] contextValue(String context) {
+        double[] value = new double[Drives.N];
+        Cell cell = contextValues.get(context);
+        if (cell == null || cell.denominator() <= 0.0) {
+            return value;
+        }
+        for (int d = 0; d < Drives.N; d++) {
+            value[d] = cell.sum[d] / cell.denominator();
+        }
+        return value;
+    }
+
+    /** What followed one step joins the value of the context it was chosen in (VAL-01, D12). */
+    public void addContextValueSample(String context, double[] target) {
+        Cell cell = contextValues.computeIfAbsent(context, k -> new Cell());
+        cell.bringUpTo(currentEpisode, forgetting);
+        for (int d = 0; d < Drives.N; d++) {
+            cell.sum[d] += target[d];
+        }
+        cell.count++;
+        cell.agedCount++;
+        cell.units += 1.0;
+    }
+
+    /** The contexts that have a value, for tests and the run log. */
+    public Set<String> valuedContexts() {
+        return contextValues.keySet();
+    }
+
     /** The episode ended: no more credit reaches any execution in it, so each one is a sample. */
     public void closeExecutions() {
         for (Map.Entry<String, Row> e : rows.entrySet()) {
@@ -372,12 +413,26 @@ public final class CreditTable {
         JsonObject s = new JsonObject();
         s.addProperty("version", version);
         s.add("rows", out);
+        if (!contextValues.isEmpty()) {
+            // Only with the context value on (VAL-01): a run without it saves what it saved.
+            JsonObject values = new JsonObject();
+            for (Map.Entry<String, Cell> c : contextValues.entrySet()) {
+                values.add(c.getKey(), c.getValue().state());
+            }
+            s.add("values", values);
+        }
         return s;
     }
 
     public void restore(JsonObject s) {
         rows.clear();
         dirty.clear();
+        contextValues.clear();
+        if (s.has("values")) {
+            for (Map.Entry<String, JsonElement> c : s.getAsJsonObject("values").entrySet()) {
+                contextValues.put(c.getKey(), Cell.of(c.getValue().getAsJsonObject()));
+            }
+        }
         for (Map.Entry<String, JsonElement> e : s.getAsJsonObject("rows").entrySet()) {
             JsonObject row = e.getValue().getAsJsonObject();
             Row r = new Row();

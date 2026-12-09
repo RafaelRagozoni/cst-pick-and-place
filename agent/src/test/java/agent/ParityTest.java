@@ -118,6 +118,25 @@ class ParityTest {
         }
     }
 
+    /** Vault spec VAL-01: the gripper's state the agent's context and novelty read. */
+    @Test
+    void gripperStateMatchesMetricsGripperState() {
+        JsonArray states = dump.getAsJsonArray("gripper");
+        assertEquals(bins().size(), states.size());
+        java.util.Set<String> seen = new java.util.TreeSet<>();
+        for (int i = 0; i < states.size(); i++) {
+            String want = states.get(i).getAsString();
+            seen.add(want);
+            assertEquals(want, String.valueOf(Characterization.gripperState(Traj.obs(i))),
+                    "observation " + i);
+        }
+        assertTrue(seen.containsAll(java.util.List.of("a", "f", "v")), "the expert trajectory has all three: " + seen);
+    }
+
+    private JsonArray bins() {
+        return dump.getAsJsonArray("bins");
+    }
+
     @Test
     void stepCompletionMatchesActionsPy() {
         JsonArray scenarios = dump.getAsJsonArray("completion");

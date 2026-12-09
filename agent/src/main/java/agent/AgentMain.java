@@ -42,7 +42,12 @@ import java.util.Set;
  * true} caps the borrowed weight by what the lender knows (vault spec ENV-01, Config.forgetting and
  * borrowedWeightCapped). {@code --tension true} turns on the tension of finishing, a fifth drive
  * that pays the habit that finishes the task the part already done (vault spec TEN-01,
- * Config.tension; off by default).
+ * Config.tension; off by default). {@code --gripper-in-context} (none, credit, credit-and-novelty;
+ * default none) puts the gripper's state -- open, closing, closed on nothing -- in the credit
+ * context, and with credit-and-novelty in the Curiosity's bins too; {@code --context-value-discount
+ * G} turns on the value of each context, a step's credit adding the value of where it ended, each
+ * cycle discounted by G (1 for none); without it the value is off (vault spec VAL-01,
+ * Config.gripperInContext and contextValueDiscount).
  *
  * <p>Checkpoints ({@link Checkpoint}): {@code --checkpoint FILE} saves the agent after every
  * episode, overwriting; {@code --keep-every N} also keeps a copy every N episodes beside it, in
@@ -86,6 +91,12 @@ public final class AgentMain {
         if (a.containsKey("tension")) {
             cfg.tension = parseBoolean(a.get("tension"));
         }
+        if (a.containsKey("gripper-in-context")) {
+            cfg.gripperInContext = a.get("gripper-in-context");
+        }
+        if (a.containsKey("context-value-discount")) {
+            cfg.contextValueDiscount = Double.parseDouble(a.get("context-value-discount"));
+        }
         cfg.validate();
         int seed = Integer.parseInt(a.getOrDefault("seed", "1"));
         int emax = Integer.parseInt(a.getOrDefault("emax", "50"));
@@ -103,9 +114,11 @@ public final class AgentMain {
             }
             AgentMind m = new AgentMind(cfg, bridge, seed);
             System.out.printf("agent %s seed %d selection %s curiosity %s macro %s forgetting %s "
-                    + "borrowed weight capped %s tension %s: %d habits, step limit %d, log %s%n",
+                    + "borrowed weight capped %s tension %s gripper in context %s context value "
+                    + "discount %s: %d habits, step limit %d, log %s%n",
                     cfg.condition, seed, cfg.selection, cfg.curiosityYield, cfg.macroRule,
-                    cfg.forgetting, cfg.borrowedWeightCapped, cfg.tension,
+                    cfg.forgetting, cfg.borrowedWeightCapped, cfg.tension, cfg.gripperInContext,
+                    cfg.contextValueOn() ? cfg.contextValueDiscount : "off",
                     m.pool.getAllMemories().size(),
                     info.get("stepLimit").getAsInt(), str(info.get("log")));
 
@@ -217,7 +230,8 @@ public final class AgentMain {
     /** Every flag main() reads. A name outside it is a typo, refused rather than ignored. */
     static final Set<String> FLAGS = Set.of("host", "port", "condition", "selection", "curiosity",
             "task-stage-weight", "context-prior-weight", "macro", "forgetting", "borrowed-weight-capped",
-            "tension", "seed", "emax", "eref", "checkpoint",
+            "tension", "gripper-in-context", "context-value-discount", "seed", "emax", "eref",
+            "checkpoint",
             "keep-every", "describe", "resume", "shutdown");
 
     /** "true" or "false", refusing anything else rather than reading it as false. */

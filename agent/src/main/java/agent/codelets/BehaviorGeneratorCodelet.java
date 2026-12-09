@@ -70,10 +70,11 @@ public final class BehaviorGeneratorCodelet extends AgentCodelet {
      * What was known when a plan was chosen, for the run log (vault spec CRE-01): the chosen habit's
      * executions under its context, the pseudo-executions its score borrowed (priorCount), and how
      * many of the candidates had neither -- untried, which UCB ranks above any score, so a choice
-     * made while untried > 0 was one of them, drawn at random.
+     * made while untried > 0 was one of them, drawn at random. {@code context}: the credit context
+     * it was chosen in, whose value and gripper state the run log shows (vault spec VAL-01).
      */
     public record Choice(long planSerial, double executionsHere, double priorCount, int untried,
-                         int candidates) {
+                         int candidates, String context) {
     }
 
     public BehaviorGeneratorCodelet(Config cfg, long seed) {
@@ -107,7 +108,8 @@ public final class BehaviorGeneratorCodelet extends AgentCodelet {
         if (planRunning && aMacroRunsForThisGoal(trackerState, goal)) {
             return;
         }
-        String creditContext = CreditTable.context(goal.name(), Characterization.key(observation));
+        String creditContext = CreditTable.context(goal.name(),
+                Characterization.key(observation, cfg.gripperInCredit()));
         double[] driveLevels = Drives.of(driveMO).levels();
         List<Idea> habits = new ArrayList<>();
         List<CreditSnapshot> habitCredits = new ArrayList<>();
@@ -147,7 +149,7 @@ public final class BehaviorGeneratorCodelet extends AgentCodelet {
                 }
             }
             lastChoice = new Choice(planSerial, chosen.count(), chosen.priorCount(), untried,
-                    candidates.size());
+                    candidates.size(), creditContext);
         }
     }
 

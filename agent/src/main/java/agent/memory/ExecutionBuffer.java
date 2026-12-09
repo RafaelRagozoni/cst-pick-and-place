@@ -38,11 +38,17 @@ public final class ExecutionBuffer {
      * step started and when it ended, as observed. The sum rule keeps a gripper command only where
      * they differ (vault spec MAC-01, emenda 1, E1). The context cannot tell: every step of a macro
      * carries the context its plan was chosen in.
+     *
+     * <p>{@code endContext}: the context the next choice is made in -- the goal then and the state
+     * bin of the observation that ended the step -- or null when that observation ended the episode.
+     * Credit adds its value (vault spec VAL-01, V1); after the last step of an episode nothing is
+     * added (D11).
      */
     public record Step(long seq, String habit, long instance, int stepIndex, int nSteps,
                        List<Command> commands, List<Command> executedCommands, long startCycle,
                        long endCycle, String outcome, String goal, long goalId, String context,
-                       int episode, boolean holdingBefore, boolean holdingAfter) implements Entry {
+                       int episode, boolean holdingBefore, boolean holdingAfter, String endContext)
+            implements Entry {
 
         /**
          * Whether the step ran until its commands were done, so a macro may repeat them as commanded
@@ -98,12 +104,21 @@ public final class ExecutionBuffer {
     public Step addStep(String habit, long instance, int stepIndex, int nSteps, List<Command> commands,
                         List<Command> executedCommands, long startCycle, long endCycle,
                         String outcome, String goal, long goalId, String context, int episode,
-                        boolean holdingBefore, boolean holdingAfter) {
+                        boolean holdingBefore, boolean holdingAfter, String endContext) {
         Step s = new Step(nextSeq++, habit, instance, stepIndex, nSteps, List.copyOf(commands),
                 List.copyOf(executedCommands), startCycle, endCycle, outcome, goal, goalId, context,
-                episode, holdingBefore, holdingAfter);
+                episode, holdingBefore, holdingAfter, endContext);
         push(s);
         return s;
+    }
+
+    /** A step whose end context is not known: what tests that build a buffer by hand need. */
+    public Step addStep(String habit, long instance, int stepIndex, int nSteps, List<Command> commands,
+                        List<Command> executedCommands, long startCycle, long endCycle,
+                        String outcome, String goal, long goalId, String context, int episode,
+                        boolean holdingBefore, boolean holdingAfter) {
+        return addStep(habit, instance, stepIndex, nSteps, commands, executedCommands, startCycle,
+                endCycle, outcome, goal, goalId, context, episode, holdingBefore, holdingAfter, null);
     }
 
     /** A step during which the hand held nothing: what tests that build a buffer by hand need. */

@@ -62,9 +62,11 @@ public final class Checkpoint {
      * (the Config check would refuse a format-3 checkpoint anyway), and, with forgetting on, each
      * credit cell's aged executions and episode of last use. 5 since TEN-01: every drive vector has
      * five entries, the tension last, and the Config has tension and tensionGain; a format-4
-     * checkpoint is refused, not padded (spec TEN-01, D11).
+     * checkpoint is refused, not padded (spec TEN-01, D11). 6 since VAL-01: the Config has
+     * gripperInContext and contextValueDiscount, and, with the context value on, the credit table
+     * keeps each context's value ("values").
      */
-    public static final int FORMAT = 5;
+    public static final int FORMAT = 6;
     private static final Gson GSON = new GsonBuilder().serializeNulls()
             .serializeSpecialFloatingPointValues().create();
 

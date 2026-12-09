@@ -14,10 +14,12 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 
 import java.util.ArrayDeque;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -42,6 +44,20 @@ import java.util.Map;
  * habit's credit goes to the (goal, state) it was selected under. No credit crosses an episode
  * boundary.
  *
+ * <p>With the context value on (vault spec VAL-01, V1), each context also keeps a value: what usually
+ * followed a step chosen there, until the episode ended. A step's target is its change plus
+ * discount^cycles times the value of the context it ended in (zero after the episode's last step,
+ * D11); the habit that ran receives the target, and the habits before it their trace weight times
+ * the target minus the value of the context the step was chosen in (the TD error). The value itself
+ * is learned from what really followed (D12, Monte Carlo): when the episode ends, each of its steps
+ * adds to the value of its context the change of that step and of every later one, each discounted
+ * by the cycles before it. A target built from a value would feed the value on itself: in "closing",
+ * 15 of every 16 steps end in "closing" again, and a mean of such samples keeps its early zeros --
+ * 0.05 of the right 0.2 after 50 grasps, 0.087 after 5000. Only the Task and the tension have a
+ * value (D5); the other drives are credited as without it. With every value zero this is the rule
+ * above, exactly, as it is in a run's first episode. It is how closing the gripper, whose grasp comes
+ * ~16 ticks after its step ends, gets the grasp's worth: through the value of "closing".
+ *
  * <p>Inputs: ExecutionBuffer, DriveMO, SensoryMO (cycle and episode boundaries); changes in
  * perception enter only through the drives. Output: CreditMO.
  */
@@ -49,8 +65,21 @@ public final class CreditAssignmentCodelet extends AgentCodelet {
 
     /** Cycles of per-cycle drive changes kept; a step longer than this is credited partially. */
     private static final int DRIVE_CHANGE_WINDOW = 1024;
+    /** The drives a context value is kept for (vault spec VAL-01, D5): the Task and the tension. */
+    private static final boolean[] HAS_CONTEXT_VALUE = hasContextValue();
+
+    private static boolean[] hasContextValue() {
+        boolean[] hasValue = new boolean[Drives.N];
+        hasValue[Drives.TASK] = true;
+        hasValue[Drives.TENSION] = true;
+        return hasValue;
+    }
 
     private record Trace(long lastEndCycle, String context) {
+    }
+
+    /** One step of this episode, for its context's value when the episode ends (VAL-01, D12). */
+    private record StepForValue(String context, double[] change, long cycles) {
     }
 
     private final Config cfg;
@@ -68,6 +97,8 @@ public final class CreditAssignmentCodelet extends AgentCodelet {
     private Memory creditMO;
     /** Per context (goal, state bin): the running mean change of each drive per step, any habit. */
     private final Map<String, double[]> contextBaselines = new HashMap<>();
+    /** This episode's steps, oldest first, while the context value is on. */
+    private final List<StepForValue> episodeSteps = new ArrayList<>();
     /** Task levels of the last progressWindow cycles of this stage, this episode. */
     private final ArrayDeque<Double> recentTaskLevels = new ArrayDeque<>();
     private double[] previousDriveLevels;
@@ -131,6 +162,7 @@ public final class CreditAssignmentCodelet extends AgentCodelet {
             creditTable.closeExecutions();
             driveChangeByCycle.clear();
             recentTaskLevels.clear();
+            episodeSteps.clear();
         } else {
             double[] driveChange = new double[Drives.N];
             for (int drive = 0; drive < Drives.N; drive++) {
@@ -187,8 +219,29 @@ public final class CreditAssignmentCodelet extends AgentCodelet {
         if (observation.terminal()) {
             eligibilityTraces.clear();
             creditTable.closeExecutions();
+            valuesFromWhatFollowed();
         }
         creditMO.setI(new CreditUpdate(creditTable, creditTable.drainDirty(), observation.cycle()));
+    }
+
+    /**
+     * The episode ended: each step's context takes, as one sample, what followed it until the end --
+     * its own change and every later step's, each discounted by the cycles of the steps before it
+     * (VAL-01, D12). Nothing follows the last step (D11).
+     */
+    private void valuesFromWhatFollowed() {
+        double[] followed = new double[Drives.N];
+        for (int i = episodeSteps.size() - 1; i >= 0; i--) {
+            StepForValue stepForValue = episodeSteps.get(i);
+            double discount = Math.pow(cfg.contextValueDiscount, stepForValue.cycles());
+            double[] sample = new double[Drives.N];
+            for (int drive = 0; drive < Drives.N; drive++) {
+                sample[drive] = stepForValue.change()[drive] + discount * followed[drive];
+            }
+            creditTable.addContextValueSample(stepForValue.context(), sample);
+            followed = sample;
+        }
+        episodeSteps.clear();
     }
 
     private void credit(ExecutionBuffer.Step step) {
@@ -214,6 +267,31 @@ public final class CreditAssignmentCodelet extends AgentCodelet {
                 contextBaseline[drive] += cfg.baselineRate * (rawChange - contextBaseline[drive]);
             }
         }
+        // What the habit that ran receives, and what the habits before it are weighed against:
+        // without the context value both are the step's change.
+        double[] ownTarget = stepChange;
+        double[] tracedChange = stepChange;
+        if (cfg.contextValueOn()) {
+            ownTarget = new double[Drives.N];
+            tracedChange = new double[Drives.N];
+            double[] changeForValue = new double[Drives.N];   // valued drives only (D5)
+            double[] valueWhereChosen = creditTable.contextValue(step.context());
+            double[] valueWhereEnded = step.endContext() == null ? new double[Drives.N]
+                    : creditTable.contextValue(step.endContext());
+            double discount = Math.pow(cfg.contextValueDiscount, step.endCycle() - step.startCycle());
+            for (int drive = 0; drive < Drives.N; drive++) {
+                if (HAS_CONTEXT_VALUE[drive]) {
+                    ownTarget[drive] = stepChange[drive] + discount * valueWhereEnded[drive];
+                    tracedChange[drive] = ownTarget[drive] - valueWhereChosen[drive];   // TD error
+                    changeForValue[drive] = stepChange[drive];
+                } else {
+                    ownTarget[drive] = stepChange[drive];
+                    tracedChange[drive] = stepChange[drive];
+                }
+            }
+            episodeSteps.add(new StepForValue(step.context(), changeForValue,
+                    step.endCycle() - step.startCycle()));
+        }
         eligibilityTraces.remove(step.habit());
         eligibilityTraces.put(step.habit(), new Trace(step.endCycle(), step.context()));
         Iterator<Map.Entry<String, Trace>> traceIterator = eligibilityTraces.entrySet().iterator();
@@ -232,8 +310,8 @@ public final class CreditAssignmentCodelet extends AgentCodelet {
             // emenda 1, E2); a primitive's execution is one unit, as before.
             double units = !ownStep ? 0.0
                     : HabitIdeas.isMacroId(step.habit()) ? step.units() : countsAsExecution ? 1.0 : 0.0;
-            creditTable.add(tracedHabit, trace.context(), stepChange, traceWeight, countsAsExecution,
-                    units);
+            creditTable.add(tracedHabit, trace.context(), ownStep ? ownTarget : tracedChange,
+                    traceWeight, countsAsExecution, units);
         }
     }
 }

@@ -188,6 +188,46 @@ public final class Config {
     public boolean tension = false;
     /** The tension's gain when it is on (TEN-01 D9: 1, the Task's). */
     public double tensionGain = 1.0;
+    /**
+     * Where the gripper's state enters (vault spec VAL-01, G2): "none", the agent before VAL-01;
+     * "credit", the context credit is recorded under gains a "g" field -- open, closing, closed on
+     * nothing (Characterization.gripperState) -- so turning the wrist with the gripper open and
+     * waiting while it closes stop sharing one credit; "credit-and-novelty", the Curiosity's bin and
+     * novelty vector gain it too. --gripper-in-context on the command line (D8: none by default).
+     */
+    public String gripperInContext = GRIPPER_NONE;
+    /**
+     * The value of a context (vault spec VAL-01, V1): with it, a step's credit is what the drives did
+     * during it plus this discount to the power of the step's cycles times the value of the context
+     * it ended in -- what usually followed being there until the episode ended, a memory of past
+     * episodes, not a prediction (D12) -- and the habits before it get the difference to what was
+     * expected (TD). Null, the agent before VAL-01. Only
+     * the Task and the tension use it (D5). The batches run 1, no discount (D10): speed is not a goal,
+     * and the episode's time limit already makes a slow path worth less. A discount below 1 makes a
+     * change k ticks later count discount^k -- faster success worth more; kept for when speed
+     * matters (spec Deferred). --context-value-discount on the command line.
+     */
+    public Double contextValueDiscount = null;
+
+    // Not public: Config.class.getFields() is what a checkpoint and agent.json are checked against.
+    static final String GRIPPER_NONE = "none";
+    static final String GRIPPER_IN_CREDIT = "credit";
+    static final String GRIPPER_IN_CREDIT_AND_NOVELTY = "credit-and-novelty";
+
+    /** Whether the credit context carries the gripper's state (VAL-01 G2, both variants). */
+    public boolean gripperInCredit() {
+        return !gripperInContext.equals(GRIPPER_NONE);
+    }
+
+    /** Whether the Curiosity's bin and novelty vector carry it too (VAL-01 D3, second variant). */
+    public boolean gripperInNovelty() {
+        return gripperInContext.equals(GRIPPER_IN_CREDIT_AND_NOVELTY);
+    }
+
+    /** Whether a step's credit adds the value of the context it ended in (VAL-01 V1). */
+    public boolean contextValueOn() {
+        return contextValueDiscount != null;
+    }
 
     // --- HabitLearner (cap4 4.4) -------------------------------------------------
     /** False in C4 and C6: the pool stays the primitives. Credit is still copied in (C4). */
@@ -240,6 +280,31 @@ public final class Config {
         if (!Forgetting.byName(forgetting).isOff() && creditRead == CreditSnapshot.Read.SUM) {
             throw new IllegalArgumentException("forgetting " + forgetting + " shrinks a mean toward 0,"
                     + " and creditRead SUM reads none: set it to none");
+        }
+        if (!gripperInContext.equals(GRIPPER_NONE) && !gripperInContext.equals(GRIPPER_IN_CREDIT)
+                && !gripperInContext.equals(GRIPPER_IN_CREDIT_AND_NOVELTY)) {
+            throw new IllegalArgumentException("gripperInContext is " + GRIPPER_NONE + ", "
+                    + GRIPPER_IN_CREDIT + " or " + GRIPPER_IN_CREDIT_AND_NOVELTY + ", got "
+                    + gripperInContext);
+        }
+        if (contextValueOn() && !(contextValueDiscount >= 0.0 && contextValueDiscount <= 1.0)) {
+            throw new IllegalArgumentException("contextValueDiscount needs 0..1, got "
+                    + contextValueDiscount);
+        }
+        if (contextValueOn() && !macroRule.equals("none")) {
+            // A macro's steps all carry the context its plan started in, so bootstrapping each step
+            // would add the value of every intermediate context to one execution. A macro needs the
+            // value only at its end (the SMDP form, Sutton, Precup & Singh 1999): not built yet.
+            throw new IllegalArgumentException("the context value (VAL-01) bootstraps every step, and"
+                    + " macro rule '" + macroRule + "' makes steps of one execution: set it to none");
+        }
+        if (contextValueOn() && baselineRate > 0) {
+            throw new IllegalArgumentException("the context value adds what followed a step to its "
+                    + "change, and baselineRate subtracts what a step there usually changes: set it 0");
+        }
+        if (contextValueOn() && creditRead == CreditSnapshot.Read.SUM) {
+            throw new IllegalArgumentException("the context value is a mean, and creditRead SUM "
+                    + "reads sums: the two would add different things");
         }
         if (contextPriorWeight > 0 && creditRead == CreditSnapshot.Read.SUM) {
             throw new IllegalArgumentException("contextPriorWeight " + contextPriorWeight

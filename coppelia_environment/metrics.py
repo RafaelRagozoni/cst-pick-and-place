@@ -18,20 +18,36 @@ from collections import Counter
 # with the salient-event dimensions -- gripper state, contact flag, object displacement.
 POS_BIN = 0.05          # m
 DISP_BIN = 0.02         # m
+# Widest the fingers stay when they close on nothing (vault spec VAL-01, D6): closed empty 0.45 cm,
+# on the cube ~5 cm, open 10.5 cm (grasp_rule.py).
+CLOSED_EMPTY_WIDTH = 0.02   # m
 
 
-def characterise(obs):
-    """The behaviour characterisation b of cap4 4.3, as a bin tuple."""
+def gripper_state(obs):
+    """The gripper's state of vault spec VAL-01 (G2): 'a' while commanded open, 'f' while commanded
+    closed with the fingers more than CLOSED_EMPTY_WIDTH apart or holding the cube, 'v' once they
+    closed on nothing. The agent's Characterization.gripperState is the twin (ParityTest)."""
+    g = obs['innerSense']['gripper']
+    if g['commanded_open']:
+        return 'a'
+    return 'f' if g['isHolding'] or g['width'] > CLOSED_EMPTY_WIDTH else 'v'
+
+
+def characterise(obs, gripper=False):
+    """The behaviour characterisation b of cap4 4.3, as a bin tuple; with `gripper`, the gripper's
+    state last, as the agent's novelty sees it with --gripper-in-context credit-and-novelty
+    (VAL-01). The coverage metrics call it without: one yardstick for every strategy."""
     eef = obs['innerSense']['eef']['pos']
     cube = obs['vision']['cube']['pos']
     g = obs['innerSense']['gripper']
-    return (
+    bins = (
         tuple(int(math.floor(v / POS_BIN)) for v in eef),
         tuple(int(math.floor(v / POS_BIN)) for v in cube),
         bool(g['isHolding']),
         bool(g['inContact']),
         int(obs['derived']['cubeDisplacement'] / DISP_BIN),
     )
+    return bins + (gripper_state(obs),) if gripper else bins
 
 
 def load(path):

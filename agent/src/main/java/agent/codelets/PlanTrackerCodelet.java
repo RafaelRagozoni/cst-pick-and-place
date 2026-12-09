@@ -1,12 +1,14 @@
 package agent.codelets;
 
 import agent.Config;
+import agent.credit.CreditTable;
 import agent.habit.Command;
 import agent.habit.HabitIdeas;
 import agent.memory.ExecutionBuffer;
 import agent.memory.Goal;
 import agent.memory.Plan;
 import agent.memory.TrackerState;
+import agent.motivation.Characterization;
 import agent.motivation.Drives;
 import agent.sim.Observation;
 import agent.sim.StepCompletion;
@@ -164,7 +166,21 @@ public final class PlanTrackerCodelet extends AgentCodelet {
         executionBuffer.addStep(HabitIdeas.id(plan.habit()), plan.serial(), stepIndex, planSteps.size(),
                 stepCompletion.records(), stepCompletion.executed(observation), stepStartCycle,
                 observation.cycle(), stepOutcome, plan.goal(), plan.goalId(), plan.context(),
-                observation.episode(), stepStartHolding, observation.holding());
+                observation.episode(), stepStartHolding, observation.holding(), endContext(observation));
+    }
+
+    /**
+     * The context the next choice is made in, as the Behavior Generator writes it: this cycle's goal
+     * (the Goal Generator ran before this codelet) and the observation's bin. Null when the
+     * observation ends the episode: nothing follows it (vault spec VAL-01, D11).
+     */
+    private String endContext(Observation observation) {
+        Goal currentGoal = Goal.of(goalMO);
+        if (observation.terminal() || currentGoal == null) {
+            return null;
+        }
+        return CreditTable.context(currentGoal.name(),
+                Characterization.key(observation, cfg.gripperInCredit()));
     }
 
     private TrackerState state(Observation observation) {

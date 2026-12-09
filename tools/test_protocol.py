@@ -122,6 +122,10 @@ def main():
         check('TEN-01\'s --tension is the protocol\'s too (the agent\'s default, off)',
               'tension' in protocol.FIXED
               and refused(protocol.check_start, good, p, 'C4', ['tension'], [], 'S3', says='--tension'))
+        check('VAL-01\'s two switches are the protocol\'s too (the agent\'s defaults, off)',
+              'gripper_in_context' in protocol.FIXED and 'context_value_discount' in protocol.FIXED
+              and refused(protocol.check_start, good, p, 'C4', ['context_value_discount'], [], 'S3',
+                          says='--context-value-discount'))
         check('a condition the protocol does not list is refused',
               refused(protocol.check_start, good, p, 'C6', [], [], 'S3', says='C0 or C4'))
         check('no --condition is refused', refused(protocol.check_start, good, p, None, [], [], 'S3'))

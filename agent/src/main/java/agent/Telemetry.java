@@ -16,6 +16,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 import java.util.function.DoubleSupplier;
+import java.util.function.Function;
 import java.util.function.Supplier;
 
 /**
@@ -38,6 +39,10 @@ public final class Telemetry {
     private final DoubleSupplier spread;
     private final Supplier<BehaviorGeneratorCodelet.Choice> lastChoice;
     private final Supplier<List<HabitLearnerCodelet.MacroEvent>> macroEvents;
+    /** The value of a context (vault spec VAL-01), or null while the context value is off. */
+    private final Function<String, double[]> contextValue;
+    /** Whether the credit context ends in the gripper's state (VAL-01, G2). */
+    private final boolean gripperInCredit;
     private String phase = "bootstrap";
 
     /**
@@ -48,11 +53,17 @@ public final class Telemetry {
      * @param lastChoice the Behavior Generator's last choice, logged with every step of its plan
      * @param macroEvents the HabitLearner's macro events of this cycle (vault spec MAC-01), logged
      *                    as "macro" on the step they happened in
+     * @param contextValue the value of a context (vault spec VAL-01), logged with the choice as
+     *                     "contextValue" (Task and tension) for the context it was made in; null
+     *                     while the context value is off, and the choice logs what it logged
+     * @param gripperInCredit whether the credit context ends in the gripper's state, logged with the
+     *                        choice as "gripper" (a, f, v)
      */
     public Telemetry(Memory trackerMO, Memory goalMO, Memory driveMO, MemoryContainer pool,
                      String selection, String curiosity, DoubleSupplier spread,
                      Supplier<BehaviorGeneratorCodelet.Choice> lastChoice,
-                     Supplier<List<HabitLearnerCodelet.MacroEvent>> macroEvents) {
+                     Supplier<List<HabitLearnerCodelet.MacroEvent>> macroEvents,
+                     Function<String, double[]> contextValue, boolean gripperInCredit) {
         this.trackerMO = trackerMO;
         this.goalMO = goalMO;
         this.driveMO = driveMO;
@@ -62,6 +73,8 @@ public final class Telemetry {
         this.spread = spread;
         this.lastChoice = lastChoice;
         this.macroEvents = macroEvents;
+        this.contextValue = contextValue;
+        this.gripperInCredit = gripperInCredit;
     }
 
     public void setPhase(String phase) {
@@ -114,6 +127,17 @@ public final class Telemetry {
             c.addProperty("priorCount", choice.priorCount());
             c.addProperty("untried", choice.untried());
             c.addProperty("candidates", choice.candidates());
+            if (contextValue != null) {
+                double[] value = contextValue.apply(choice.context());
+                JsonObject valueJson = new JsonObject();
+                valueJson.addProperty(Drives.NAMES[Drives.TASK], value[Drives.TASK]);
+                valueJson.addProperty(Drives.NAMES[Drives.TENSION], value[Drives.TENSION]);
+                c.add("contextValue", valueJson);
+            }
+            if (gripperInCredit) {
+                // Characterization.key(o, true) ends in "g" and the state's letter.
+                c.addProperty("gripper", choice.context().substring(choice.context().length() - 1));
+            }
             a.add("choice", c);
         }
         List<HabitLearnerCodelet.MacroEvent> events = macroEvents.get();
