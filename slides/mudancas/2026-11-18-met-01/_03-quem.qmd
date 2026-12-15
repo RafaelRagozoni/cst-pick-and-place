@@ -1,0 +1,37 @@
+## Quem já mede isso separa a métrica que decide das que só não podem piorar {.sol fonte="Taylor & Stone, JMLR 2009 · Agarwal et al., NeurIPS 2021 (rliable) · Schultzberg et al., arXiv 2402.11609 (Spotify) · documentação do ManiSkill"}
+
+::: eb
+Quem já resolveu · quatro referências
+:::
+
+<div class="alts" style="grid-template-columns:repeat(4,minmax(0,1fr));gap:16px">
+<div class="alt">
+<svg class="ic" viewBox="0 0 200 64"><polyline points="10,56 40,52 70,38 100,24 130,16 160,13 190,12" fill="none" stroke="#2a78d6" stroke-width="4"/><polyline points="10,58 40,58 70,54 100,44 130,34 160,28 190,26" fill="none" stroke="#9a9994" stroke-width="3" stroke-dasharray="6 4"/><line x1="10" y1="60" x2="190" y2="60" stroke="#b9b8b2" stroke-width="2"/></svg>
+<h3>Quatro jeitos de um aprendiz melhorar</h3><div class="tech">Taylor & Stone, JMLR 2009</div>
+<div class="hw">Largada (o começo), tempo até um patamar, nível final e área sob a curva (tudo junto).</div>
+<div class="tgt">tiramos: o 1º sucesso e a curva</div></div>
+<div class="alt">
+<svg class="ic" viewBox="0 0 200 64"><g fill="#b9b8b2"><circle cx="18" cy="32" r="8"/><circle cx="40" cy="32" r="8"/><circle cx="180" cy="32" r="8"/><circle cx="158" cy="32" r="8"/></g><g fill="#2a78d6"><circle cx="70" cy="32" r="9"/><circle cx="90" cy="32" r="9"/><circle cx="110" cy="32" r="9"/><circle cx="130" cy="32" r="9"/></g><rect x="56" y="14" width="88" height="36" rx="8" fill="none" stroke="#2a78d6" stroke-width="2.5" stroke-dasharray="5 3"/></svg>
+<h3>Poucas seeds, muita variância</h3><div class="tech">rliable · Agarwal et al., NeurIPS 2021</div>
+<div class="hw">IQM (a média das seeds do meio), probabilidade de melhora e intervalo por bootstrap.</div>
+<div class="tgt">tiramos: resumos que uma seed não arrasta</div></div>
+<div class="alt pick">
+<svg class="ic" viewBox="0 0 200 64"><rect x="10" y="8" width="70" height="48" rx="8" fill="#2a78d6"/><text x="45" y="38" font-size="15" text-anchor="middle" fill="#fff" font-weight="700">decide</text><g fill="#fff" stroke="#e2a33b" stroke-width="3"><rect x="92" y="8" width="46" height="21" rx="5"/><rect x="146" y="8" width="46" height="21" rx="5"/><rect x="92" y="35" width="46" height="21" rx="5"/><rect x="146" y="35" width="46" height="21" rx="5"/></g></svg>
+<h3>Métrica de sucesso + métricas de guarda</h3><div class="tech">testes A/B, Spotify 2024</div>
+<div class="hw">Lança se melhora na de sucesso e não piora além de uma margem em nenhuma guarda (teste de não inferioridade).</div>
+<div class="tgt">tiramos: o desenho do placar</div></div>
+<div class="alt">
+<svg class="ic" viewBox="0 0 200 64"><rect x="70" y="44" width="60" height="10" rx="3" fill="#23a047"/><rect x="88" y="26" width="22" height="18" rx="3" fill="#d62a24"/><path d="M40 20 q30 -18 52 2" fill="none" stroke="#9a9994" stroke-width="3" stroke-dasharray="5 4"/><text x="160" y="40" font-size="14" text-anchor="middle" fill="#4d5260" font-weight="700">no fim?</text></svg>
+<h3>Sucesso alguma vez × sucesso no fim</h3><div class="tech">ManiSkill, benchmark de manipulação</div>
+<div class="hw">Tocar no alvo de passagem não é terminar a tarefa. O nosso sucesso já é o do fim: o cubo parado sobre o pad.</div>
+<div class="tgt">tiramos: definir o sucesso com cuidado</div></div>
+</div>
+<div class="plan" style="margin-top:22px"><b>Para nós:</b> um placar fixo, igual para toda mudança, com <b>uma</b> métrica que decide, algumas guardas e o resto descritivo.</div>
+
+::: notes
+**Por que não adotar o rliable inteiro?** Os *performance profiles* e o *optimality gap* foram feitos para dezenas de tarefas (Atari, Procgen). Temos uma tarefa e {{< fato met.n_seeds >}} seeds; o IQM, a probabilidade de melhora e o bootstrap servem. → Agarwal et al. 2021; spec BAS-01, Prior art.
+
+**De onde vem a ideia de guarda?** Dos testes A/B: o Spotify separa métricas de sucesso (precisam melhorar) de métricas de guarda (não podem piorar além de uma margem escolhida antes). A regra "não piorar" que já usamos nas condições é uma guarda, só que sem margem. → Schultzberg, Ankargren e Frånberg 2024 (arXiv 2402.11609). <!-- número digitado: identificador do artigo -->
+
+**E as métricas de robótica?** Os benchmarks de manipulação (ManiSkill, Meta-World) relatam taxa de sucesso, e o ManiSkill distingue "sucesso alguma vez" de "sucesso no fim". O nosso teste estrito (S3, BAS-01) é do segundo tipo. → spec BAS-01, Teste de sucesso estrito.
+:::

@@ -1,0 +1,31 @@
+## Para trocar um macro, “mais curto” passa a ser medido em tempo, com a garra valendo um {.sol fonte="spec MAC-01, emenda 1, E4 · decisões de troca das exploratórias de 03/11 (estimativa a partir do log)"}
+
+::: eb
+E4 · trocar o macro: mais curto em quê?
+:::
+
+<div class="cause compacta"><b class="k">?</b><div><b>Problema:</b> cada contexto tem um macro, e um trecho novo o troca se for “mais curto”. Hoje “mais curto” conta passos, e passo não é tempo: um giro de 1° leva um tick; abrir a garra, {{< fato em1.e1_garra_tick >}}. Passos e ticks discordam em {{< fato em1.e4_discordam >}} das decisões.</div></div>
+
+<div class="alts compacta" style="grid-template-columns:repeat(4,minmax(0,1fr));margin-top:20px">
+<div class="alt pick"><span class="badge">escolhida</span>
+<h3>Unidades</h3><div class="tech">a mesma régua do crédito (E2)</div>
+<div class="hw">Ticks de giro, mais um por abrir ou fechar a garra.</div>
+<div class="tgt">acerta os três casos: troca pelo rápido, não troca pelo lento, não troca por ruído</div></div>
+<div class="alt fragment riscar" data-fragment-index="1">
+<h3>Passos (hoje)</h3><div class="tech">número de comandos</div>
+<div class="hw">O que tiver menos comandos.</div>
+<div class="why"><b>Por que não:</b> fica o lento ({{< fato em1.e4_a >}}) e troca pelo lento ({{< fato em1.e4_b >}}).</div></div>
+<div class="alt fragment riscar" data-fragment-index="2">
+<h3>Ticks</h3><div class="tech">tempo real</div>
+<div class="hw">O que levar menos tempo.</div>
+<div class="why"><b>Por que não:</b> troca por ruído no tempo da garra ({{< fato em1.e4_c >}}, {{< fato em1.e4_c_vezes >}} vezes na soma s1), e cada troca zera o crédito.</div></div>
+<div class="alt fragment riscar" data-fragment-index="3">
+<h3>Comparar os macros, não os trechos</h3><div class="tech">a duração do que vai rodar</div>
+<div class="hw">Na soma, o macro depende quase só das poses de partida e de chegada.</div>
+<div class="why"><b>Por que não agora:</b> não deu para medir nos logs de hoje, e escolheria o macro que para na beirada do goal (E7).</div></div>
+</div>
+<div class="plan fragment" data-fragment-index="4"><b>Esperamos:</b> quase nenhuma troca por diferença de um tick.</div>
+
+::: notes
+**Por que não tempo puro, se é o que queremos do macro?** Porque o tempo da garra varia um pouco a cada vez, e um tick de diferença trocaria o macro (zerando o crédito) sem ganho real. Contar a garra como um resolve isso e usa a mesma régua do crédito. → spec MAC-01, E4.
+:::

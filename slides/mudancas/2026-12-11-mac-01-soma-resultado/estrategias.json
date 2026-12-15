@@ -1,0 +1,69 @@
+{
+  "fonte": "logs do ENV-01, da TEN-01 e das baterias da soma (pastas e commits nas notas do 1º slide)",
+  "notas_abertura": [
+    [
+      "Por que essas quatro estratégias?",
+      "É uma comparação cruzada: com e sem a TEN-01 (esquecimento + tensão de terminar), com e sem os macros da regra da soma (MAC-01, primeira emenda). A base e a TEN-01 são as mesmas corridas dos decks anteriores; as duas com soma rodaram nesta semana. Em novembro a soma só tinha rodado numa exploratória curta, sobre a base. → entradas 51 e 62."
+    ],
+    [
+      "Rodaram no mesmo código?",
+      "Não exatamente: base no código do ENV-01 (5e7d22d; base s1–s3 em d1b4c3d), TEN-01 no da TEN-01 (fe25a75), as duas com soma no da VAL-01 (6fa12ee), com o estado da garra e o valor da situação desligados. A soma pede a condição C0 (o repertório pode crescer); a base e a TEN-01 rodaram em C4 (repertório preso aos primitivos). A condição só decide se macros podem ser criados: sem --macro, C0 e C4 fazem o mesmo (HabitLearnerCodelet). → entradas 50, 60 e 67."
+    ],
+    [
+      "Por que todas param no mesmo episódio?",
+      "O run_live conta episódios depois do 1º sucesso; um supervisor retomou cada seed com o que faltava para parar no episódio 1999, como na TEN-01 e na VAL-01. Seed sem sucesso roda as 2000 direto. → entrada 68."
+    ],
+    [
+      "Quantos macros cabem?",
+      "No máximo {{< fato soma.teto >}} ativos por seed (MAC-01 D10), até existir a poda (REM-01). Na fumaça, o teto já encheu cedo em duas das três seeds; nas baterias, encheu em todas as seeds da TEN-01 + soma."
+    ]
+  ],
+  "slides_antes": [
+    "_soma-previsto"
+  ],
+  "slides_depois": [
+    "_soma-2x2",
+    "_soma-seeds",
+    "_soma-discutir"
+  ],
+  "estrategias": [
+    {
+      "chave": "base",
+      "nome": "base",
+      "cor": "#f47230",
+      "descricao": "sem esquecimento e sem tensão (controle do ENV-01)",
+      "baterias": [
+        "runs/2026-11-10_1003_C4_ucb-0.1_lp_env01-controle",
+        "runs/2026-11-10_1725_C4_ucb-0.1_lp_env01-controle-s456",
+        "runs/2026-11-10_2302_C4_ucb-0.1_lp_env01-controle-s789"
+      ]
+    },
+    {
+      "chave": "base_soma",
+      "nome": "base + soma",
+      "cor": "#8a6a00",
+      "descricao": "a base + macros pela regra da soma (MAC-01): os giros de uma etapa cumprida viram um passo só",
+      "baterias": [
+        "runs/2026-12-11_0313_C0_ucb-0.1_lp_macro-sum_base-soma"
+      ]
+    },
+    {
+      "chave": "ten01",
+      "nome": "TEN-01",
+      "cor": "#3b2390",
+      "descricao": "esquecimento {{< fato cmp.esquecimento >}} + tensão de terminar",
+      "baterias": [
+        "runs/2026-11-16_1815_C4_ucb-0.1_lp_forget0.999-0.001-10_tension_ten01-os-dois"
+      ]
+    },
+    {
+      "chave": "ten01_soma",
+      "nome": "TEN-01 + soma",
+      "cor": "#0e9fb8",
+      "descricao": "a TEN-01 + macros pela regra da soma (MAC-01)",
+      "baterias": [
+        "runs/2026-12-10_1657_C0_ucb-0.1_lp_macro-sum_forget0.999-0.001-10_tension_ten01-soma"
+      ]
+    }
+  ]
+}

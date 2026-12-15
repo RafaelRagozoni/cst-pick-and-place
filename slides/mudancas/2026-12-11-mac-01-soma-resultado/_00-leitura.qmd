@@ -1,0 +1,120 @@
+## Quatro estratégias, {{< fato cmp.n_seeds >}} seeds, {{< fato cmp.n_eps >}} episódios {.res .cmp fonte="logs do ENV-01, da TEN-01 e das baterias da soma (pastas e commits nas notas do 1º slide)"}
+
+```{=html}
+<style>
+section.sem-titulo > h2 { display: none; }
+.cmp-leg { display: flex; gap: 22px; font-size: 16px; color: var(--ink2); margin: 0 0 8px; align-items: center; }
+.cmp-leg span { display: inline-flex; align-items: center; gap: 7px; }
+.cmp-leg span[data-arm] { cursor: pointer; user-select: none; }
+.cmp-leg i { display: inline-block; width: 22px; height: 3px; border-radius: 2px; }
+.cmp-leg .cmp-modo2 { display: none; margin-left: auto; font-size: 14px; color: var(--ink3); }
+section[data-modo="2"] .cmp-leg .cmp-modo2 { display: inline-flex; }
+.cmp-grid { display: grid; grid-template-columns: repeat(3, 372px); column-gap: 22px; row-gap: 34px; }
+body:has(section.present.cmp) .apr-chrome .fonte { font-size: 11.5px; }
+.reveal .cmp-grid p { margin: 0; line-height: 1.25; }
+.cmp-p .cmp-t { display: block; font-size: 14.5px; font-weight: 700; color: var(--ink2); margin: 0 0 3px 40px; }
+.cmp-svg { display: block; overflow: visible; }
+.ln.sub-ok, .ln.sub-fail { display: none; }
+.ln, .bar { transition: opacity .2s; }
+section[data-foco] .ln, section[data-foco] .bar { opacity: .12; }
+section[data-foco] .cmp-leg span[data-arm] { opacity: .4; }
+section[data-foco="base"] .ln.arm-base, section[data-foco="base"] .bar.arm-base { opacity: 1; }
+section[data-foco="base"] .cmp-leg span[data-arm="base"] { opacity: 1; font-weight: 700; }
+section[data-foco="base"][data-modo="2"] .ln.arm-base.sub-all { display: none; }
+section[data-foco="base"][data-modo="2"] .ln.arm-base.sub-ok, section[data-foco="base"][data-modo="2"] .ln.arm-base.sub-fail { display: inline; }
+section[data-foco="base_soma"] .ln.arm-base_soma, section[data-foco="base_soma"] .bar.arm-base_soma { opacity: 1; }
+section[data-foco="base_soma"] .cmp-leg span[data-arm="base_soma"] { opacity: 1; font-weight: 700; }
+section[data-foco="base_soma"][data-modo="2"] .ln.arm-base_soma.sub-all { display: none; }
+section[data-foco="base_soma"][data-modo="2"] .ln.arm-base_soma.sub-ok, section[data-foco="base_soma"][data-modo="2"] .ln.arm-base_soma.sub-fail { display: inline; }
+section[data-foco="ten01"] .ln.arm-ten01, section[data-foco="ten01"] .bar.arm-ten01 { opacity: 1; }
+section[data-foco="ten01"] .cmp-leg span[data-arm="ten01"] { opacity: 1; font-weight: 700; }
+section[data-foco="ten01"][data-modo="2"] .ln.arm-ten01.sub-all { display: none; }
+section[data-foco="ten01"][data-modo="2"] .ln.arm-ten01.sub-ok, section[data-foco="ten01"][data-modo="2"] .ln.arm-ten01.sub-fail { display: inline; }
+section[data-foco="ten01_soma"] .ln.arm-ten01_soma, section[data-foco="ten01_soma"] .bar.arm-ten01_soma { opacity: 1; }
+section[data-foco="ten01_soma"] .cmp-leg span[data-arm="ten01_soma"] { opacity: 1; font-weight: 700; }
+section[data-foco="ten01_soma"][data-modo="2"] .ln.arm-ten01_soma.sub-all { display: none; }
+section[data-foco="ten01_soma"][data-modo="2"] .ln.arm-ten01_soma.sub-ok, section[data-foco="ten01_soma"][data-modo="2"] .ln.arm-ten01_soma.sub-fail { display: inline; }
+.cmp-alvo { align-self: start; max-height: 100%; background: #fbe9f0; border: 1.5px solid #f1bfd2; border-radius: 10px; padding: 10px 14px; font-size: 15px; color: var(--ink2); overflow: hidden; display: flex; flex-direction: column; gap: 6px; }
+.cmp-alvo .cmp-h { display: block; font-size: 18px; font-weight: 800; color: #9e2f5a; }
+.cmp-alvo strong { color: var(--ink); }
+.cmp-alvo .cmp-fora { display: block; font-size: 14px; color: var(--ink3); }
+.cmp-total { align-self: start; background: #fff; border: 1px solid var(--rule); border-radius: 10px; padding: 9px 10px 6px; overflow: hidden; }
+.cmp-total .cmp-h2 { display: block; font-size: 14.5px; font-weight: 700; color: var(--ink2); margin-bottom: 8px; }
+.cmp-h3 { font-size: 19px; font-weight: 800; color: var(--ink); margin: 0 0 10px; }
+.cmp-arms { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.cmp-arm { background: #fff; border: 1px solid var(--rule); border-radius: 10px; padding: 12px 16px; }
+.cmp-arm h3 { font-size: 21px; margin: 0 0 4px; display: flex; align-items: center; gap: 10px; }
+.cmp-arm h3 i { display: inline-block; width: 28px; height: 4px; border-radius: 2px; }
+.cmp-arm div { font-size: 16px; color: var(--ink2); line-height: 1.3; }
+.reveal ul.cmp-lista { margin: 0 0 6px 22px; padding: 0; font-size: 20px; line-height: 1.6; }
+.cmp-janela { background: #fbe9f0; border: 1.5px solid #f1bfd2; border-radius: 10px; padding: 12px 16px; font-size: 16px; color: var(--ink2); }
+.cmp-janela b { display: block; font-size: 20px; color: #9e2f5a; margin-bottom: 4px; }
+table.cmp-tab { border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; margin: 0; width: 100%; }
+table.cmp-tab th, table.cmp-tab td { padding: 3px 4px; text-align: right; border: none; }
+table.cmp-tab thead th { font-size: 14px; color: var(--ink2); text-align: center; line-height: 1.15; vertical-align: bottom; }
+table.cmp-tab thead tr.k th { padding: 2px 4px 5px; }
+table.cmp-tab thead tr.k i { display: inline-block; width: 18px; height: 3px; border-radius: 2px; }
+table.cmp-tab td.s, table.cmp-tab th.s { text-align: left; font-weight: 700; color: var(--ink2); }
+table.cmp-tab .g1 { background: #f3f2ee; }
+table.cmp-tab tbody tr { border-top: 1px solid var(--rule); }
+</style>
+<script>
+document.addEventListener('click', function (event) {
+  var item = event.target.closest('.cmp-leg [data-arm]');
+  if (!item) return;
+  var slide = item.closest('section');
+  var arm = item.getAttribute('data-arm');
+  var hasSplit = slide.querySelector('.ln.sub-ok') !== null;
+  if (slide.getAttribute('data-foco') !== arm) {
+    slide.setAttribute('data-foco', arm);
+    slide.setAttribute('data-modo', '1');
+  } else if (slide.getAttribute('data-modo') === '1' && hasSplit) {
+    slide.setAttribute('data-modo', '2');
+  } else {
+    slide.removeAttribute('data-foco');
+    slide.removeAttribute('data-modo');
+  }
+});
+</script>
+```
+
+::: eb
+Comparação · como ler
+:::
+
+<div class="body" style="gap:44px">
+<div class="col" style="flex:1.2">
+<div class="cmp-h3">Estratégias comparadas</div>
+<div class="cmp-arms">
+<div class="cmp-arm"><h3><i style="background:#f47230"></i>base</h3><div>sem esquecimento e sem tensão (controle do ENV-01)</div></div>
+<div class="cmp-arm"><h3><i style="background:#8a6a00"></i>base + soma</h3><div>a base + macros pela regra da soma (MAC-01): os giros de uma etapa cumprida viram um passo só</div></div>
+<div class="cmp-arm"><h3><i style="background:#3b2390"></i>TEN-01</h3><div>esquecimento {{< fato cmp.esquecimento >}} + tensão de terminar</div></div>
+<div class="cmp-arm"><h3><i style="background:#0e9fb8"></i>TEN-01 + soma</h3><div>a TEN-01 + macros pela regra da soma (MAC-01)</div></div>
+</div>
+</div>
+<div class="col">
+<div class="cmp-h3">Em cada slide, um valor alvo:</div>
+<ul class="cmp-lista">
+<li><b>soma / mediana</b></li>
+<li><b>mediana / média</b></li>
+<li><b>melhor seed</b></li>
+<li><b>pior seed</b></li>
+<li><b>total da corrida</b></li>
+</ul>
+<div class="cmp-janela"><b>Cada valor é medido de {{< fato cmp.janela >}} em {{< fato cmp.janela >}} episódios.</b>Em passos, energia e distância, cada seed entra com a mediana dos seus episódios na janela.</div>
+</div>
+</div>
+
+::: notes
+**Por que essas quatro estratégias?** É uma comparação cruzada: com e sem a TEN-01 (esquecimento + tensão de terminar), com e sem os macros da regra da soma (MAC-01, primeira emenda). A base e a TEN-01 são as mesmas corridas dos decks anteriores; as duas com soma rodaram nesta semana. Em novembro a soma só tinha rodado numa exploratória curta, sobre a base. → entradas 51 e 62.
+
+**Rodaram no mesmo código?** Não exatamente: base no código do ENV-01 (5e7d22d; base s1–s3 em d1b4c3d), TEN-01 no da TEN-01 (fe25a75), as duas com soma no da VAL-01 (6fa12ee), com o estado da garra e o valor da situação desligados. A soma pede a condição C0 (o repertório pode crescer); a base e a TEN-01 rodaram em C4 (repertório preso aos primitivos). A condição só decide se macros podem ser criados: sem --macro, C0 e C4 fazem o mesmo (HabitLearnerCodelet). → entradas 50, 60 e 67.
+
+**Por que todas param no mesmo episódio?** O run_live conta episódios depois do 1º sucesso; um supervisor retomou cada seed com o que faltava para parar no episódio 1999, como na TEN-01 e na VAL-01. Seed sem sucesso roda as 2000 direto. → entrada 68.
+
+**Quantos macros cabem?** No máximo {{< fato soma.teto >}} ativos por seed (MAC-01 D10), até existir a poda (REM-01). Na fumaça, o teto já encheu cedo em duas das três seeds; nas baterias, encheu em todas as seeds da TEN-01 + soma.
+
+**De quais pastas?** {{< fato cmp.runs_base >}} · {{< fato cmp.runs_base_soma >}} · {{< fato cmp.runs_ten01 >}} · {{< fato cmp.runs_ten01_soma >}}.
+
+**Como destacar uma estratégia?** Em qualquer slide de gráfico, clique no nome dela na legenda. → `tools/comparison_slides.py`.
+:::

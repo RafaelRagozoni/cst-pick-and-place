@@ -1,0 +1,31 @@
+## O esquecimento dá a nova tentativa, e a tensão faz a nova tentativa pegar {.res fonte="spec TEN-01, As contas (Só a tensão, sem o esquecimento) e previsões · a base: entrada 59, item 2 · contas da regra, nada rodado"}
+
+::: eb
+O teste · previsões, escritas antes de rodar
+:::
+
+<div class="body" style="gap:24px">
+<div class="col" style="flex:1.1;gap:10px">
+<div class="cause compacta"><b class="k">1</b><div><b>Até o 1º sucesso, nada muda.</b> Antes da primeira descarga, todo crédito de tensão é zero. Então "só tensão" é a base, e "os dois" é o só esquecimento, até o 1º sucesso de cada seed.</div></div>
+<div class="cause compacta fragment" data-fragment-index="1"><b class="k">2</b><div><b>Na base, o abrir trava na 1ª tentativa.</b> Em {{< fato ten.base_1exec >}} seeds ele quicou na única vez ({{< fato ten.base_1exec_val >}}): sem acerto, a tensão nunca age.</div></div>
+<div class="cause compacta fragment" data-fragment-index="2"><b class="k">3</b><div><b>Sozinha, a tensão muda no máximo {{< fato ten.base_max_seeds >}} seeds:</b> a s5 ({{< fato ten.base_s5_aberturas >}} aberturas, nota {{< fato ten.base_s5_val >}} → {{< fato ten.base_s5_score >}}) e as {{< fato ten.base_2exec >}} com duas tentativas, se o acerto veio primeiro.</div></div>
+</div>
+<div class="col fragment" data-fragment-index="3" style="gap:8px">
+<div class="small"><b>O que espero ver</b> (previsões, não condições)</div>
+<table class="compacta" style="font-size:15px;margin:0">
+<tr><th>braço</th><th>previsão</th></tr>
+<tr><td><b style="color:var(--sol)">os dois</b></td><td>mais sucessos que o só esquecimento; a s6 e a s9 sobem ao nível das outras seeds</td></tr>
+<tr><td><b style="color:var(--sol)">só tensão</b></td><td>igual à base na maioria das seeds; decola em até {{< fato ten.base_max_seeds >}}</td></tr>
+<tr><td rowspan="2">os dois braços com tensão</td><td>abre mais e mais cedo; a altura do abrir e os quiques por sucesso sobem</td></tr>
+<tr><td>chegar ao cubo, pegar, levar, recover e explore iguais aos do gêmeo</td></tr>
+</table>
+</div>
+</div>
+
+::: notes
+**Isso não diz que a tensão é inútil sem o esquecimento?** Diz que ela depende de uma nova tentativa para agir. O esquecimento dá a nova tentativa; a tensão faz ela pegar. Por isso o teste tem quatro braços: para ver se as duas se somam. → spec TEN-01, D6 e R4.
+
+**De onde vêm as duas seeds com duas tentativas?** Da base, entrada 59: o valor do abrir delas ({{< fato ten.base_2exec_val >}}) é o de um acerto e um quique. Com a tensão, um acerto e um quique dão {{< fato ten.base_1e1_task >}} pela Task e {{< fato ten.base_1e1_ten >}} pela tensão: positivo, se o acerto veio primeiro e o abrir não travou antes.
+
+**Corrige alguma previsão anterior?** Sim: na conversa de 16/11 eu tinha dito "só tensão bem acima da base". A conta da base mostra que não. → spec TEN-01, As contas.
+:::

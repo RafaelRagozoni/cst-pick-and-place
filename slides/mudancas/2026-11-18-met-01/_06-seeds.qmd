@@ -1,0 +1,43 @@
+## Resumir pelas seeds do meio mostra se a melhora é geral, mas não vê o tamanho do ganho {.sol fonte="entrada 62 · resultado_lote2.py (agent.out) · IQM e probabilidade de melhora como no rliable"}
+
+::: eb
+Candidata · em quantas seeds?
+:::
+
+<div class="body" style="gap:34px">
+<div class="col" style="flex:1.2">
+<div class="small muted" style="margin-bottom:28px">acertos por seed, eps. {{< fato met.janela >}}</div>
+<div class="gchart miudo" style="height:230px;gap:14px">
+<div class="grp"><div class="b" style="height:{{< fato met.h_suc_base_s1 >}};background:#9a9994"><span class="v">{{< fato met.suc_base_s1 >}}</span></div><div class="b" style="height:{{< fato met.h_suc_ten_s1 >}};background:#2a78d6"><span class="v">{{< fato met.suc_ten_s1 >}}</span></div></div>
+<div class="grp"><div class="b" style="height:{{< fato met.h_suc_base_s2 >}};background:#9a9994"><span class="v">{{< fato met.suc_base_s2 >}}</span></div><div class="b" style="height:{{< fato met.h_suc_ten_s2 >}};background:#2a78d6"><span class="v">{{< fato met.suc_ten_s2 >}}</span></div></div>
+<div class="grp"><div class="b" style="height:{{< fato met.h_suc_base_s3 >}};background:#9a9994"><span class="v">{{< fato met.suc_base_s3 >}}</span></div><div class="b" style="height:{{< fato met.h_suc_ten_s3 >}};background:#2a78d6"><span class="v">{{< fato met.suc_ten_s3 >}}</span></div></div>
+<div class="grp"><div class="b" style="height:{{< fato met.h_suc_base_s4 >}};background:#9a9994"><span class="v">{{< fato met.suc_base_s4 >}}</span></div><div class="b" style="height:{{< fato met.h_suc_ten_s4 >}};background:#2a78d6"><span class="v">{{< fato met.suc_ten_s4 >}}</span></div></div>
+<div class="grp"><div class="b" style="height:{{< fato met.h_suc_base_s5 >}};background:#9a9994"><span class="v">{{< fato met.suc_base_s5 >}}</span></div><div class="b" style="height:{{< fato met.h_suc_ten_s5 >}};background:#2a78d6"><span class="v">{{< fato met.suc_ten_s5 >}}</span></div></div>
+<div class="grp"><div class="b" style="height:{{< fato met.h_suc_base_s6 >}};background:#9a9994"><span class="v">{{< fato met.suc_base_s6 >}}</span></div><div class="b" style="height:{{< fato met.h_suc_ten_s6 >}};background:#2a78d6"><span class="v">{{< fato met.suc_ten_s6 >}}</span></div></div>
+<div class="grp"><div class="b" style="height:{{< fato met.h_suc_base_s7 >}};background:#9a9994"><span class="v">{{< fato met.suc_base_s7 >}}</span></div><div class="b" style="height:{{< fato met.h_suc_ten_s7 >}};background:#2a78d6"><span class="v">{{< fato met.suc_ten_s7 >}}</span></div></div>
+<div class="grp"><div class="b" style="height:{{< fato met.h_suc_base_s8 >}};background:#9a9994"><span class="v">{{< fato met.suc_base_s8 >}}</span></div><div class="b" style="height:{{< fato met.h_suc_ten_s8 >}};background:#2a78d6"><span class="v">{{< fato met.suc_ten_s8 >}}</span></div></div>
+<div class="grp"><div class="b" style="height:{{< fato met.h_suc_base_s9 >}};background:#9a9994"><span class="v">{{< fato met.suc_base_s9 >}}</span></div><div class="b" style="height:{{< fato met.h_suc_ten_s9 >}};background:#2a78d6"><span class="v">{{< fato met.suc_ten_s9 >}}</span></div></div>
+</div>
+<div class="gxl"><span>s1</span><span>s2</span><span>s3</span><span>s4</span><span>s5</span><span>s6</span><span>s7</span><span>s8</span><span>s9</span></div> <!-- número digitado: nomes das seeds -->
+<div class="leg"><span><i style="background:#9a9994"></i>base</span><span><i style="background:#2a78d6"></i>só tensão</span></div>
+<div class="legend"><b>IQM:</b> a média das {{< fato met.iqm_meio >}} seeds do meio (tira {{< fato met.iqm_corta >}} de cima e {{< fato met.iqm_corta >}} de baixo). <b>Probabilidade de melhora:</b> a chance de uma seed sorteada do braço novo acertar mais que uma sorteada do outro; empate vale meio.</div>
+</div>
+<div class="col" style="justify-content:center;gap:10px">
+<table class="met-t">
+<tr><th>o mesmo dado, resumido por</th><th>base → só tensão</th><th>só esq. → os dois</th></tr>
+<tr><td>soma</td><td class="pp">{{< fato met.soma_base >}} → {{< fato met.soma_ten >}}</td><td class="pp">{{< fato met.soma_esq >}} → {{< fato met.soma_osd >}}</td></tr>
+<tr><td>mediana</td><td class="pp">{{< fato met.med_base >}} → {{< fato met.med_ten >}}</td><td class="pp">{{< fato met.med_esq >}} → {{< fato met.med_osd >}}</td></tr>
+<tr><td>IQM</td><td class="pp">{{< fato met.iqm_base >}} → {{< fato met.iqm_ten >}}</td><td class="pp">{{< fato met.iqm_esq >}} → {{< fato met.iqm_osd >}}</td></tr>
+<tr><td>seeds com {{< fato met.grande >}}+ acertos</td><td class="pp">{{< fato met.grandes_base >}} → {{< fato met.grandes_ten >}}</td><td class="pp">{{< fato met.grandes_esq >}} → {{< fato met.grandes_osd >}}</td></tr>
+<tr><td>probabilidade de melhora</td><td class="pp">{{< fato met.pmelhora_ten >}}</td><td class="pp">{{< fato met.pmelhora_osd >}}</td></tr>
+</table>
+<div class="met-q"><b>Representa</b>se a melhora é do agente ou de uma corrida de sorte. <b style="margin-top:6px">Por que escolher</b>é o que o rliable recomenda para poucas seeds: uma seed boa não arrasta o resultado.</div>
+<div class="cause compacta" style="font-size:16px"><b class="k">!</b><div><b>Só com ela, passa:</b> a mediana do só tensão é {{< fato met.med_ten >}}; os {{< fato met.suc_ten_s5 >}} acertos da s5 não contam. E a probabilidade de melhora conta igual um acerto a mais e cem a mais.</div></div>
+</div>
+</div>
+
+::: notes
+**Qual resumo é o "certo"?** Nenhum sozinho. A soma vê o tamanho e é arrastada por uma seed; a mediana e o IQM resistem a uma seed e ignoram o tamanho; a probabilidade de melhora diz com que frequência o novo ganha. É a escolha A do último slide. → rliable (Agarwal et al. 2021).
+
+**{{< fato met.pmelhora_ten >}} é muito ou pouco?** {{< fato met.pmelhora_ten >}} quer dizer que, sorteando uma seed de cada braço, o só tensão ganha pouco mais que metade das vezes: perto de "sem diferença", apesar da soma {{< fato met.ten_razao >}} maior. No "os dois", {{< fato met.pmelhora_osd >}}. O rliable mostra que muitas melhoras publicadas ficam nessa faixa. → Agarwal et al. 2021, Procgen.
+:::

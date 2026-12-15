@@ -1,0 +1,122 @@
+---
+pagetitle: "Reunião de 11/11 · CRE-01, MAC-01 e ENV-01"
+fatos:
+  - ../mudancas/2026-10-27-cre-01/fatos.json
+  - ../mudancas/2026-11-03-mac-01/fatos.json
+  - ../mudancas/2026-11-06-mac-01-emenda/fatos.json
+  - ../mudancas/2026-11-10-env-01/fatos.json
+  - 2026-11-11/fatos.json
+---
+
+## As quedas acabaram e o agente volta a soltar o cubo, mas o esquecimento testado falhou numa condição {.ctx fonte="entradas 40, 51 e 56 · ledger 0071a5f · macro_report (CRE-01 e MAC-01: episódios 400–499; ENV-01: 500–999)"}
+
+::: eb
+Reunião de 11/11 · semanas de 21/10 a 10/11
+:::
+
+<div class="body">
+<div class="col" style="flex:2.3">
+<div class="kv" style="padding:4px 16px;margin-bottom:6px"><div class="what">CRE-01 · pegas que acabam com o cubo largado</div><div class="from">{{< fato cre01.quedas_base >}} →</div><div class="to ok">{{< fato cre01.quedas_cre >}}</div><div class="mark ok">✓</div></div>
+<div class="kv" style="padding:4px 16px;margin-bottom:6px"><div class="what">CRE-01 · sucesso no fim da Fase 2 <span class="tiny">(M2: últimos {{< fato cre01.janela_m2 >}} episódios, {{< fato cre01.n_seeds >}} seeds)</span></div><div class="from">{{< fato cre01.m2_base >}} →</div><div class="to no">{{< fato cre01.m2_cre >}}</div><div class="mark no">✗</div></div>
+<div class="kv" style="padding:4px 16px;margin-bottom:6px"><div class="what">MAC-01 · ticks até o cubo <span class="tiny">(macro-soma, antes → depois da emenda)</span></div><div class="from" style="font-size:17px">{{< fato em1.e8_reach >}} →</div><div class="to ok" style="font-size:24px">{{< fato r1.reach_soma >}}</div><div class="mark ok">✓</div></div>
+<div class="kv" style="padding:4px 16px;margin-bottom:6px"><div class="what">ENV-01 · sucessos por seed, esquecimento + grupo <span class="tiny">(eps. {{< fato env01r.janela >}}, {{< fato env01r.n_seeds >}} seeds; falhou na terceira condição)</span></div><div class="from">{{< fato env01r.media_controle_successes >}} →</div><div class="to ok" style="font-size:32px">{{< fato env01r.media_esquecimento_successes >}}</div><div class="mark ok">✓</div></div>
+<div class="kv" style="padding:4px 16px;margin-bottom:6px"><div class="what">ENV-01 · seeds {{< fato env01r.seeds_sozinho >}}: base → com teto → sem teto <span class="tiny">(braço extra; bate mais)</span></div><div class="from">{{< fato env01r.p_controle_successes >}} → {{< fato env01r.p_esquecimento_successes >}} →</div><div class="to" style="font-size:32px">{{< fato env01r.p_so_esquecimento_successes >}}</div><div class="mark"></div></div>
+<div class="hint">✓ ✗ = previsto antes de rodar · M2: p = {{< fato cre01.p_m2 >}}, pode ser acaso</div>
+</div>
+<div class="col manchete-fotos" style="gap:8px">
+
+![CRE-01: leva o cubo até o pad… e não solta ({{< fato cre01.video_ep >}})](/mudancas/2026-10-27-cre-01/media/cre_1.jpg){fig-alt="a garra segura o cubo acima do pad"}
+
+![ENV-01: com o esquecimento, solta no pad ({{< fato env01r.video_ep >}})](/mudancas/2026-11-10-env-01/media/esq_s1_3.jpg){fig-alt="o cubo solto sobre o pad"}
+
+</div>
+</div>
+<div class="roads"><span class="done">WP1 · simulador ✓</span><span class="done">WP2 · agente base ✓</span><span class="now">WP3 · geração de hábitos ← aqui</span><span>WP4</span><span>escrita</span></div>
+
+::: notes
+**Por que fechar o CRE-01 se a métrica principal não subiu?** O alvo dele eram as quedas, e elas sumiram. A taxa de sucesso depende de soltar no pad e de manter o que deu certo, e o CRE-01 não mexe nisso. → entrada 40.
+
+**{{< fato cre01.m2_cre >}} contra {{< fato cre01.m2_base >}} não é pior?** Com {{< fato cre01.n_seeds >}} seeds, p = {{< fato cre01.p_m2 >}}: não dá para afirmar nem que piorou nem que melhorou.
+
+**E os macros?** A primeira versão não passou, mas numa seed encadeou a tarefa inteira. A emenda tirou a lentidão (o macro chega ao cubo em poucos ticks), e o que sobrou foi o agente não soltar o cubo. Isso não era dos macros: acontece também no agente base. → entradas 42, 51 e 52.
+
+**O esquecimento resolve o soltar?** Em parte: o abrir volta sozinho em {{< fato env01r.voltou_esquecimento >}} seeds e os sucessos sobem. Mas ainda são poucos, ele larga o abrir de novo em rajadas, e a terceira condição falhou. É exploratória, fora do protocolo. → entrada 56.
+
+**E o número grande, sem o teto do grupo?** É um braço a mais, rodado depois de ver as primeiras seeds, com {{< fato env01r.n_sozinho >}} seeds e sem previsão escrita antes. Acerta muito mais, mas bate mais. Mostra qual peça atrapalha; não decide nada sozinho. → entrada 56.
+:::
+
+## Partimos de uma base que acha a tarefa, mas não aprende a repeti-la {.ctx fonte="entrada 29 · bench/ledger.csv (b590ea9) · runs/2026-10-21_0842_C4_ucb-0.1_lp_P1"}
+
+::: eb
+Ponto de partida
+:::
+
+<div class="body">
+<div class="col" style="flex:1.5"><video src="../reunioes/2026-11-11/media/aprendizado_curto.mp4" controls preload="metadata"></video>
+<figcaption>a base aprendendo, {{< fato reuniao.video_seed >}}: {{< fato reuniao.video_curto_regra >}} ({{< fato reuniao.video_curto_eps >}}) e, fora da amostra, o 1º sucesso · replay do log · {{< fato reuniao.video_curto_vel >}} · a versão inteira, de {{< fato reuniao.video_longo_seg >}}, vem no próximo slide</figcaption></div>
+<div class="col" style="gap:14px">
+<div class="kv" style="flex-direction:column;align-items:flex-start;gap:2px"><div class="what">episódios até o 1º acerto</div><div class="to">{{< fato reuniao.m1_mediana >}}</div><div class="tiny">mediana dos {{< fato reuniao.n_seeds >}} seeds · entre {{< fato reuniao.m1_faixa >}}</div></div>
+<div class="kv" style="flex-direction:column;align-items:flex-start;gap:2px"><div class="what">acertos depois do 1º</div><div class="to">{{< fato reuniao.fase2_pct >}}</div><div class="tiny">{{< fato reuniao.fase2_acertos >}} episódios da Fase 2 · não sobe com o tempo</div></div>
+</div>
+</div>
+
+::: notes
+**Esse vídeo é o melhor seed?** É o seed com mais acertos depois do 1º ({{< fato reuniao.video_seed_acertos >}}), escolhido por isso; os episódios do vídeo seguem a regra fixa ({{< fato reuniao.video_curto_regra >}}), não são os melhores. Os números à direita são dos {{< fato reuniao.n_seeds >}} seeds.
+:::
+
+## Bloco a bloco, a base passa de {{< fato reuniao.pega_inicio >}} a {{< fato reuniao.pega_max >}} de pegas, mas o sucesso não passa de {{< fato reuniao.sucesso_max >}} {.ctx fonte="runs/2026-10-21_0842_C4_ucb-0.1_lp_P1/s1 · replay do log"}
+
+::: eb
+Ponto de partida · o vídeo inteiro
+:::
+
+<div style="width:62%;margin:0 auto"><video src="../reunioes/2026-11-11/media/aprendizado_longo.mp4" controls preload="metadata"></video>
+<figcaption>{{< fato reuniao.video_seed >}}: {{< fato reuniao.video_longo_regra >}} ({{< fato reuniao.video_longo_eps >}}) e, fora da amostra, o 1º sucesso · ao lado, as taxas do bloco de 100 episódios inteiro · {{< fato reuniao.video_longo_vel >}}</figcaption></div>
+
+::: notes
+**Por que mostrar o vídeo inteiro?** O curto mostra que a base acha a tarefa; este mostra o que muda ao longo do tempo: ela pega o cubo cada vez mais, mas não completa a tarefa. É o problema que o CRE-01 e o MAC-01 atacam. → entrada 29.
+:::
+
+{{< include /mudancas/2026-10-27-cre-01/slides.qmd >}}
+
+{{< include /mudancas/2026-11-03-mac-01/slides.qmd >}}
+
+{{< include /mudancas/2026-11-06-mac-01-emenda/slides.qmd >}}
+
+{{< include /mudancas/2026-11-10-env-01/slides.qmd >}}
+
+## O agente voltou a soltar o cubo; falta não largar de novo nem esquecer o caminho até ele {.ctx .proximos fonte="entradas 40 a 56 · spec ENV-01 · resultado.py"}
+
+::: eb
+Onde terminamos · abre a próxima reunião
+:::
+
+<div class="body" style="gap:30px">
+<div class="col">
+<div class="kv" style="padding:5px 16px;margin-bottom:6px"><div class="what">sucessos por seed, eps. {{< fato env01r.janela >}} <span class="tiny">(base → esquecimento + grupo, {{< fato env01r.n_seeds >}} seeds)</span></div><div class="from">{{< fato env01r.media_controle_successes >}} →</div><div class="to ok" style="font-size:30px">{{< fato env01r.media_esquecimento_successes >}}</div><div class="mark ok">✓</div></div>
+<div class="kv" style="padding:5px 16px;margin-bottom:6px"><div class="what">seeds em que o abrir voltou sozinho</div><div class="from">{{< fato env01r.voltou_controle >}} →</div><div class="to ok" style="font-size:30px">{{< fato env01r.voltou_esquecimento >}}</div><div class="mark ok">✓</div></div>
+<div class="kv" style="padding:5px 16px;margin-bottom:6px"><div class="what">não esquecer o que sabia <span class="tiny">(terceira condição: pegas e transportes)</span></div><div class="to no" style="font-size:18px;white-space:normal;max-width:240px">{{< fato env01r.c3_frase >}}</div><div class="mark no">✗</div></div>
+<div class="kv" style="padding:5px 16px;margin-bottom:6px"><div class="what">ticks até chegar ao cubo <span class="tiny">(fora das condições)</span></div><div class="from">{{< fato env01r.media_controle_reach >}} →</div><div class="to no" style="font-size:30px">{{< fato env01r.media_esquecimento_reach >}}</div></div>
+<div class="kv" style="padding:5px 16px;margin-bottom:6px"><div class="what">sem o teto, só seeds {{< fato env01r.seeds_sozinho >}} <span class="tiny">(colisões {{< fato env01r.p_controle_collisions >}} → {{< fato env01r.p_esquecimento_collisions >}} → {{< fato env01r.p_so_esquecimento_collisions >}})</span></div><div class="from">{{< fato env01r.p_controle_successes >}} → {{< fato env01r.p_esquecimento_successes >}} →</div><div class="to" style="font-size:30px">{{< fato env01r.p_so_esquecimento_successes >}}</div></div>
+<div class="hint" style="font-size:15px;color:var(--ink2);background:#fff6d6;border-radius:6px;padding:5px 10px"><b>Seeds diferentes:</b> a primeira linha é a média das {{< fato env01r.n_seeds >}} seeds; a última, só das seeds {{< fato env01r.seeds_sozinho >}} (base → com teto → sem teto), onde todos acertam menos. Nelas, sem o teto: <b>{{< fato env01r.p_so_esquecimento_successes >}}</b> contra <b>{{< fato env01r.p_esquecimento_successes >}}</b> com o teto, não contra {{< fato env01r.media_esquecimento_successes >}}.</div>
+</div>
+<div class="col">
+<b>Próximo passo</b>
+<div class="small" style="margin-top:4px">Decidir a versão do esquecimento (com ou sem o teto do grupo) e confirmá-la nas outras seeds; depois, o P1 com ele ligado e a spec "o acerto vale a tarefa inteira" (D6).</div>
+<div class="disc" style="margin-top:10px"><b>Para discutir</b><ul class="small">
+<li>Com o teto, a terceira condição falhou; sem ele, {{< fato env01r.n_sozinho >}} seeds acertam muito mais, mas batem mais. Tirar o teto e confirmar, ou ajustar o n?</li>
+<li>Um movimento que bateu também volta a ser tentado. A segurança deveria esquecer mais devagar?</li>
+</ul></div>
+<div class="hint" style="margin-top:8px"><b>Também nestas semanas</b> (entradas 31, 35, 38, 39 e 43 a 48): golden master · um CoppeliaSim por vez · quiz e cards · ferramentas de slides · revisão do PR #3 e do PR #4 e quatro correções no macro_report e no log</div>
+</div>
+</div>
+
+::: notes
+**Por que o {{< fato env01r.media_esquecimento_successes >}} não se compara com o {{< fato env01r.p_so_esquecimento_successes >}}?** São seeds diferentes: o {{< fato env01r.media_esquecimento_successes >}} é a média das {{< fato env01r.n_seeds >}} seeds; o "sem o teto" só rodou nas seeds {{< fato env01r.seeds_sozinho >}}, onde os três braços acertam menos ({{< fato env01r.p_controle_successes >}}, {{< fato env01r.p_esquecimento_successes >}} e {{< fato env01r.p_so_esquecimento_successes >}}). Nas mesmas seeds, sem o teto acerta muito mais que com o teto; nas outras seeds, ainda não rodou. → entrada 56.
+
+**Por que não rodar o P1 já?** O P1 é a medida oficial e só faz sentido com o esquecimento ligado por padrão, e isso depende da leitura da terceira condição. Rodar antes seria medir algo que talvez mude (o n). → spec ENV-01, D9.
+
+**O que a próxima spec (D6) muda?** Hoje acertar o release vale uma etapa e o cubo quicar vale voltar ao começo: com metade de acertos, o abrir volta a ficar negativo e o agente larga de novo, até esquecer. Se o acerto valer a tarefa inteira, o abrir deixa de afundar. → spec ENV-01, R1; entrada 55.
+
+**E o teto de macros do MAC-01?** Segue em aberto, como no fechamento da emenda: adiantar a remoção (REM-01) ou subir o teto. → entrada 51.
+:::

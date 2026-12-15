@@ -1,0 +1,28 @@
+## A tensão funciona onde devia; falta decidir o que fazer com a terceira condição antes do lote "só tensão" {.res fonte="entrada 61 · spec TEN-01, D8 e D12 · cara.py"}
+
+::: eb
+Resultado · o que fica em aberto
+:::
+
+<div class="body" style="gap:34px">
+<div class="col">
+<div class="cause compacta good" style="font-size:18px"><b class="k">✓</b><div><b>Acerta mais</b> ({{< fato tenr.ganho_pct >}}), <b>não farma</b>, e <b>a tensão paga o abrir</b> sobre o pad em toda seed.</div></div>
+<div class="cause compacta" style="font-size:18px;margin-top:10px"><b class="k">✗</b><div><b>A s5 e a s9 ficaram mais lentas.</b> Já eram antes de a tensão agir. A s5 larga o cubo ao colidir, pago pela Segurança; a s9 pega tarde, sem causa clara.</div></div>
+</div>
+<div class="col">
+<div class="disc" style="margin-top:0"><b>Para discutir</b><ul class="small">
+<li><b>A ·</b> rodar de novo a s5 e a s9 dos dois, para ver se a lentidão se repete?</li>
+<li><b>B ·</b> trocar a regra da terceira condição (a pior seed falha em cerca de metade das vezes, mesmo sem efeito) para os próximos lotes, não para este?</li>
+<li><b>C ·</b> contar também a queda do cubo ao colidir, que hoje fica fora da segunda condição?</li>
+<li><b>D ·</b> rodar o lote "só tensão"?</li>
+</ul></div>
+</div>
+</div>
+
+::: notes
+**Por que a regra da terceira condição é fraca?** Com {{< fato tenr.n_seeds >}} seeds de cada lado e nenhum efeito, a pior seed dos dois passaria da pior do gêmeo em metade das vezes, em cada medida: a pior de todas as seeds tem a mesma chance de cair em qualquer lado. A regra foi escolha minha (D8, marcada para revisar), e o ENV-01 falhou na mesma condição do mesmo jeito. Mudar agora seria mover a meta deste lote. → spec TEN-01, D8; entrada 58.
+
+**A queda ao colidir é nova?** Não: o CRE-01 já viu a s1 largar o cubo no recover, pago pela Segurança. Aqui aparece só na s5 dos dois. A segunda condição conta só quedas no transporte, então não pega isso. → spec CRE-01, Riscos; cara.py.
+
+**O que o "só tensão" testa?** Se a tensão sozinha, sem o esquecimento, muda alguma coisa. A previsão é que mude no máximo {{< fato ten.base_max_seeds >}} seeds, porque na base o abrir trava na 1ª tentativa. → spec TEN-01, D12.
+:::

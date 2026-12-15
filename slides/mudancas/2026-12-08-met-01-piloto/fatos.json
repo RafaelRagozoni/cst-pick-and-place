@@ -1,0 +1,3984 @@
+{
+ "gerado_por": "python3 tools/comparison_facts.py slides/mudancas/2026-12-08-met-01-piloto",
+ "fatos": {
+  "cmp.n_seeds": {
+   "valor": 9,
+   "texto": "9",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.n_eps": {
+   "valor": 2000,
+   "texto": "2.000",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.janela": {
+   "valor": 100,
+   "texto": "100",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.tudo": {
+   "valor": [
+    0,
+    1999
+   ],
+   "texto": "0–1.999",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.max_seed": {
+   "valor": 100,
+   "texto": "100",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py: um por episódio da janela",
+   "manual": false
+  },
+  "cmp.max_soma": {
+   "valor": 900,
+   "texto": "900",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py: 9 seeds × a janela",
+   "manual": false
+  },
+  "cmp.settle_pct": {
+   "valor": 0.15,
+   "texto": "15%",
+   "fonte": "comparison_facts.py: SETTLE_TOL",
+   "manual": false
+  },
+  "cmp.settle_min": {
+   "valor": 5,
+   "texto": "5",
+   "fonte": "comparison_facts.py: SETTLE_MIN",
+   "manual": false
+  },
+  "cmp.raio": {
+   "valor": 0.05,
+   "texto": "5 cm",
+   "fonte": "coppelia_environment/goals.py: EPS_TASK e TRANSPORT_XY = 0.05 m, o raio do sucesso e do transporte",
+   "manual": true
+  },
+  "cmp.limite": {
+   "valor": 500,
+   "texto": "500",
+   "fonte": "run.json de cada seed: stepLimit",
+   "manual": false
+  },
+  "cmp.esquecimento": {
+   "valor": "0.999,0.001,10",
+   "texto": "0,999 · 0,001 · 10",
+   "fonte": "run.json de cada seed (forgetting) das estratégias com esquecimento",
+   "manual": false
+  },
+  "cmp.runs_base": {
+   "valor": [
+    "runs/2026-11-10_1003_C4_ucb-0.1_lp_env01-controle",
+    "runs/2026-11-10_1725_C4_ucb-0.1_lp_env01-controle-s456",
+    "runs/2026-11-10_2302_C4_ucb-0.1_lp_env01-controle-s789"
+   ],
+   "texto": "base: 2026-11-10_1003_C4_ucb-0.1_lp_env01-controle, 2026-11-10_1725_C4_ucb-0.1_lp_env01-controle-s456, 2026-11-10_2302_C4_ucb-0.1_lp_env01-controle-s789",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.runs_so_esquecimento": {
+   "valor": [
+    "runs/2026-11-10_2342_C4_ucb-0.1_lp_forget0.999-0.001-10_env01-so-esquecimento",
+    "runs/2026-11-13_1327_C4_ucb-0.1_lp_forget0.999-0.001-10_env01-so-esquecimento-s4-9"
+   ],
+   "texto": "só esquecimento: 2026-11-10_2342_C4_ucb-0.1_lp_forget0.999-0.001-10_env01-so-esquecimento, 2026-11-13_1327_C4_ucb-0.1_lp_forget0.999-0.001-10_env01-so-esquecimento-s4-9",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.runs_so_tensao": {
+   "valor": [
+    "runs/2026-11-17_2036_C4_ucb-0.1_lp_tension_ten01-so-tensao"
+   ],
+   "texto": "só tensão: 2026-11-17_2036_C4_ucb-0.1_lp_tension_ten01-so-tensao",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.runs_os_dois": {
+   "valor": [
+    "runs/2026-11-16_1815_C4_ucb-0.1_lp_forget0.999-0.001-10_tension_ten01-os-dois"
+   ],
+   "texto": "os dois: 2026-11-16_1815_C4_ucb-0.1_lp_forget0.999-0.001-10_tension_ten01-os-dois",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.tarefas.max": {
+   "valor": 100,
+   "texto": "100",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.base.1": {
+   "valor": 0,
+   "texto": "0",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.base.2": {
+   "valor": 11,
+   "texto": "11",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.base.3": {
+   "valor": 11,
+   "texto": "11",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.base.4": {
+   "valor": 5,
+   "texto": "5",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.base.5": {
+   "valor": 13,
+   "texto": "13",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.base.6": {
+   "valor": 10,
+   "texto": "10",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.base.7": {
+   "valor": 4,
+   "texto": "4",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.base.8": {
+   "valor": 0,
+   "texto": "0",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.base.9": {
+   "valor": 55,
+   "texto": "55",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.so_esquecimento.1": {
+   "valor": 88,
+   "texto": "88",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.so_esquecimento.2": {
+   "valor": 138,
+   "texto": "138",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.so_esquecimento.3": {
+   "valor": 201,
+   "texto": "201",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.so_esquecimento.4": {
+   "valor": 57,
+   "texto": "57",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.so_esquecimento.5": {
+   "valor": 148,
+   "texto": "148",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.so_esquecimento.6": {
+   "valor": 29,
+   "texto": "29",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.so_esquecimento.7": {
+   "valor": 209,
+   "texto": "209",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.so_esquecimento.8": {
+   "valor": 125,
+   "texto": "125",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.so_esquecimento.9": {
+   "valor": 31,
+   "texto": "31",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.so_tensao.1": {
+   "valor": 30,
+   "texto": "30",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.so_tensao.2": {
+   "valor": 15,
+   "texto": "15",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.so_tensao.3": {
+   "valor": 2,
+   "texto": "2",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.so_tensao.4": {
+   "valor": 87,
+   "texto": "87",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.so_tensao.5": {
+   "valor": 153,
+   "texto": "153",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.so_tensao.6": {
+   "valor": 12,
+   "texto": "12",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.so_tensao.7": {
+   "valor": 1,
+   "texto": "1",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.so_tensao.8": {
+   "valor": 7,
+   "texto": "7",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.so_tensao.9": {
+   "valor": 3,
+   "texto": "3",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.os_dois.1": {
+   "valor": 141,
+   "texto": "141",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.os_dois.2": {
+   "valor": 202,
+   "texto": "202",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.os_dois.3": {
+   "valor": 150,
+   "texto": "150",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.os_dois.4": {
+   "valor": 246,
+   "texto": "246",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.os_dois.5": {
+   "valor": 75,
+   "texto": "75",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.os_dois.6": {
+   "valor": 258,
+   "texto": "258",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.os_dois.7": {
+   "valor": 207,
+   "texto": "207",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.os_dois.8": {
+   "valor": 217,
+   "texto": "217",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.os_dois.9": {
+   "valor": 85,
+   "texto": "85",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.etapa1.max": {
+   "valor": 100,
+   "texto": "100",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.base.1": {
+   "valor": 1873,
+   "texto": "1.873",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.base.2": {
+   "valor": 1882,
+   "texto": "1.882",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.base.3": {
+   "valor": 1875,
+   "texto": "1.875",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.base.4": {
+   "valor": 1883,
+   "texto": "1.883",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.base.5": {
+   "valor": 1792,
+   "texto": "1.792",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.base.6": {
+   "valor": 1837,
+   "texto": "1.837",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.base.7": {
+   "valor": 1860,
+   "texto": "1.860",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.base.8": {
+   "valor": 1866,
+   "texto": "1.866",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.base.9": {
+   "valor": 1909,
+   "texto": "1.909",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.so_esquecimento.1": {
+   "valor": 1849,
+   "texto": "1.849",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.so_esquecimento.2": {
+   "valor": 1886,
+   "texto": "1.886",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.so_esquecimento.3": {
+   "valor": 1770,
+   "texto": "1.770",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.so_esquecimento.4": {
+   "valor": 1863,
+   "texto": "1.863",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.so_esquecimento.5": {
+   "valor": 1876,
+   "texto": "1.876",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.so_esquecimento.6": {
+   "valor": 1850,
+   "texto": "1.850",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.so_esquecimento.7": {
+   "valor": 1844,
+   "texto": "1.844",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.so_esquecimento.8": {
+   "valor": 1860,
+   "texto": "1.860",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.so_esquecimento.9": {
+   "valor": 1855,
+   "texto": "1.855",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.so_tensao.1": {
+   "valor": 1798,
+   "texto": "1.798",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.so_tensao.2": {
+   "valor": 1840,
+   "texto": "1.840",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.so_tensao.3": {
+   "valor": 1823,
+   "texto": "1.823",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.so_tensao.4": {
+   "valor": 1787,
+   "texto": "1.787",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.so_tensao.5": {
+   "valor": 1849,
+   "texto": "1.849",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.so_tensao.6": {
+   "valor": 1794,
+   "texto": "1.794",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.so_tensao.7": {
+   "valor": 1750,
+   "texto": "1.750",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.so_tensao.8": {
+   "valor": 1648,
+   "texto": "1.648",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.so_tensao.9": {
+   "valor": 1892,
+   "texto": "1.892",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.os_dois.1": {
+   "valor": 1829,
+   "texto": "1.829",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.os_dois.2": {
+   "valor": 1843,
+   "texto": "1.843",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.os_dois.3": {
+   "valor": 1849,
+   "texto": "1.849",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.os_dois.4": {
+   "valor": 1838,
+   "texto": "1.838",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.os_dois.5": {
+   "valor": 1755,
+   "texto": "1.755",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.os_dois.6": {
+   "valor": 1832,
+   "texto": "1.832",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.os_dois.7": {
+   "valor": 1822,
+   "texto": "1.822",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.os_dois.8": {
+   "valor": 1887,
+   "texto": "1.887",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.os_dois.9": {
+   "valor": 1801,
+   "texto": "1.801",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.etapa2.max": {
+   "valor": 100,
+   "texto": "100",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.base.1": {
+   "valor": 1340,
+   "texto": "1.340",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.base.2": {
+   "valor": 640,
+   "texto": "640",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.base.3": {
+   "valor": 1063,
+   "texto": "1.063",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.base.4": {
+   "valor": 620,
+   "texto": "620",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.base.5": {
+   "valor": 710,
+   "texto": "710",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.base.6": {
+   "valor": 618,
+   "texto": "618",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.base.7": {
+   "valor": 713,
+   "texto": "713",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.base.8": {
+   "valor": 473,
+   "texto": "473",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.base.9": {
+   "valor": 1316,
+   "texto": "1.316",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.so_esquecimento.1": {
+   "valor": 819,
+   "texto": "819",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.so_esquecimento.2": {
+   "valor": 823,
+   "texto": "823",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.so_esquecimento.3": {
+   "valor": 905,
+   "texto": "905",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.so_esquecimento.4": {
+   "valor": 779,
+   "texto": "779",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.so_esquecimento.5": {
+   "valor": 718,
+   "texto": "718",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.so_esquecimento.6": {
+   "valor": 617,
+   "texto": "617",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.so_esquecimento.7": {
+   "valor": 1054,
+   "texto": "1.054",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.so_esquecimento.8": {
+   "valor": 695,
+   "texto": "695",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.so_esquecimento.9": {
+   "valor": 797,
+   "texto": "797",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.so_tensao.1": {
+   "valor": 631,
+   "texto": "631",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.so_tensao.2": {
+   "valor": 638,
+   "texto": "638",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.so_tensao.3": {
+   "valor": 668,
+   "texto": "668",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.so_tensao.4": {
+   "valor": 921,
+   "texto": "921",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.so_tensao.5": {
+   "valor": 904,
+   "texto": "904",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.so_tensao.6": {
+   "valor": 1106,
+   "texto": "1.106",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.so_tensao.7": {
+   "valor": 430,
+   "texto": "430",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.so_tensao.8": {
+   "valor": 668,
+   "texto": "668",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.so_tensao.9": {
+   "valor": 1271,
+   "texto": "1.271",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.os_dois.1": {
+   "valor": 738,
+   "texto": "738",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.os_dois.2": {
+   "valor": 706,
+   "texto": "706",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.os_dois.3": {
+   "valor": 796,
+   "texto": "796",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.os_dois.4": {
+   "valor": 697,
+   "texto": "697",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.os_dois.5": {
+   "valor": 720,
+   "texto": "720",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.os_dois.6": {
+   "valor": 741,
+   "texto": "741",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.os_dois.7": {
+   "valor": 722,
+   "texto": "722",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.os_dois.8": {
+   "valor": 715,
+   "texto": "715",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.os_dois.9": {
+   "valor": 701,
+   "texto": "701",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.etapa3.max": {
+   "valor": 100,
+   "texto": "100",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.base.1": {
+   "valor": 917,
+   "texto": "917",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.base.2": {
+   "valor": 128,
+   "texto": "128",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.base.3": {
+   "valor": 175,
+   "texto": "175",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.base.4": {
+   "valor": 334,
+   "texto": "334",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.base.5": {
+   "valor": 388,
+   "texto": "388",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.base.6": {
+   "valor": 251,
+   "texto": "251",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.base.7": {
+   "valor": 172,
+   "texto": "172",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.base.8": {
+   "valor": 253,
+   "texto": "253",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.base.9": {
+   "valor": 771,
+   "texto": "771",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.so_esquecimento.1": {
+   "valor": 351,
+   "texto": "351",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.so_esquecimento.2": {
+   "valor": 261,
+   "texto": "261",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.so_esquecimento.3": {
+   "valor": 325,
+   "texto": "325",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.so_esquecimento.4": {
+   "valor": 270,
+   "texto": "270",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.so_esquecimento.5": {
+   "valor": 334,
+   "texto": "334",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.so_esquecimento.6": {
+   "valor": 285,
+   "texto": "285",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.so_esquecimento.7": {
+   "valor": 279,
+   "texto": "279",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.so_esquecimento.8": {
+   "valor": 273,
+   "texto": "273",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.so_esquecimento.9": {
+   "valor": 326,
+   "texto": "326",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.so_tensao.1": {
+   "valor": 196,
+   "texto": "196",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.so_tensao.2": {
+   "valor": 141,
+   "texto": "141",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.so_tensao.3": {
+   "valor": 211,
+   "texto": "211",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.so_tensao.4": {
+   "valor": 161,
+   "texto": "161",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.so_tensao.5": {
+   "valor": 250,
+   "texto": "250",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.so_tensao.6": {
+   "valor": 396,
+   "texto": "396",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.so_tensao.7": {
+   "valor": 191,
+   "texto": "191",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.so_tensao.8": {
+   "valor": 188,
+   "texto": "188",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.so_tensao.9": {
+   "valor": 461,
+   "texto": "461",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.os_dois.1": {
+   "valor": 206,
+   "texto": "206",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.os_dois.2": {
+   "valor": 271,
+   "texto": "271",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.os_dois.3": {
+   "valor": 200,
+   "texto": "200",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.os_dois.4": {
+   "valor": 309,
+   "texto": "309",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.os_dois.5": {
+   "valor": 164,
+   "texto": "164",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.os_dois.6": {
+   "valor": 444,
+   "texto": "444",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.os_dois.7": {
+   "valor": 335,
+   "texto": "335",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.os_dois.8": {
+   "valor": 338,
+   "texto": "338",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.os_dois.9": {
+   "valor": 139,
+   "texto": "139",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.etapa4.max": {
+   "valor": 100,
+   "texto": "100",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.base.1": {
+   "valor": 0,
+   "texto": "0",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.base.2": {
+   "valor": 11,
+   "texto": "11",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.base.3": {
+   "valor": 11,
+   "texto": "11",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.base.4": {
+   "valor": 5,
+   "texto": "5",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.base.5": {
+   "valor": 13,
+   "texto": "13",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.base.6": {
+   "valor": 10,
+   "texto": "10",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.base.7": {
+   "valor": 4,
+   "texto": "4",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.base.8": {
+   "valor": 0,
+   "texto": "0",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.base.9": {
+   "valor": 55,
+   "texto": "55",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.so_esquecimento.1": {
+   "valor": 88,
+   "texto": "88",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.so_esquecimento.2": {
+   "valor": 138,
+   "texto": "138",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.so_esquecimento.3": {
+   "valor": 201,
+   "texto": "201",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.so_esquecimento.4": {
+   "valor": 57,
+   "texto": "57",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.so_esquecimento.5": {
+   "valor": 148,
+   "texto": "148",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.so_esquecimento.6": {
+   "valor": 29,
+   "texto": "29",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.so_esquecimento.7": {
+   "valor": 209,
+   "texto": "209",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.so_esquecimento.8": {
+   "valor": 125,
+   "texto": "125",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.so_esquecimento.9": {
+   "valor": 31,
+   "texto": "31",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.so_tensao.1": {
+   "valor": 30,
+   "texto": "30",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.so_tensao.2": {
+   "valor": 15,
+   "texto": "15",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.so_tensao.3": {
+   "valor": 2,
+   "texto": "2",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.so_tensao.4": {
+   "valor": 87,
+   "texto": "87",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.so_tensao.5": {
+   "valor": 153,
+   "texto": "153",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.so_tensao.6": {
+   "valor": 12,
+   "texto": "12",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.so_tensao.7": {
+   "valor": 1,
+   "texto": "1",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.so_tensao.8": {
+   "valor": 7,
+   "texto": "7",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.so_tensao.9": {
+   "valor": 3,
+   "texto": "3",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.os_dois.1": {
+   "valor": 141,
+   "texto": "141",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.os_dois.2": {
+   "valor": 202,
+   "texto": "202",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.os_dois.3": {
+   "valor": 150,
+   "texto": "150",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.os_dois.4": {
+   "valor": 246,
+   "texto": "246",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.os_dois.5": {
+   "valor": 75,
+   "texto": "75",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.os_dois.6": {
+   "valor": 258,
+   "texto": "258",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.os_dois.7": {
+   "valor": 207,
+   "texto": "207",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.os_dois.8": {
+   "valor": 217,
+   "texto": "217",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.os_dois.9": {
+   "valor": 85,
+   "texto": "85",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.passos1.fora": {
+   "valor": {
+    "base": [],
+    "so_esquecimento": [],
+    "so_tensao": [],
+    "os_dois": []
+   },
+   "texto": "",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.passos1.max": {
+   "valor": 500,
+   "texto": "500 passos",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.base.1": {
+   "valor": 91,
+   "texto": "91",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.base.2": {
+   "valor": 89.0,
+   "texto": "89",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.base.3": {
+   "valor": 91,
+   "texto": "91",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.base.4": {
+   "valor": 87,
+   "texto": "87",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.base.5": {
+   "valor": 96.0,
+   "texto": "96",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.base.6": {
+   "valor": 85,
+   "texto": "85",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.base.7": {
+   "valor": 85.0,
+   "texto": "85",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.base.8": {
+   "valor": 117.0,
+   "texto": "117",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.base.9": {
+   "valor": 91,
+   "texto": "91",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.so_esquecimento.1": {
+   "valor": 100,
+   "texto": "100",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.so_esquecimento.2": {
+   "valor": 101.0,
+   "texto": "101",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.so_esquecimento.3": {
+   "valor": 121.0,
+   "texto": "121",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.so_esquecimento.4": {
+   "valor": 100,
+   "texto": "100",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.so_esquecimento.5": {
+   "valor": 104.0,
+   "texto": "104",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.so_esquecimento.6": {
+   "valor": 104.0,
+   "texto": "104",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.so_esquecimento.7": {
+   "valor": 124.0,
+   "texto": "124",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.so_esquecimento.8": {
+   "valor": 100.0,
+   "texto": "100",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.so_esquecimento.9": {
+   "valor": 105,
+   "texto": "105",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.so_tensao.1": {
+   "valor": 86.0,
+   "texto": "86",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.so_tensao.2": {
+   "valor": 86.0,
+   "texto": "86",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.so_tensao.3": {
+   "valor": 91,
+   "texto": "91",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.so_tensao.4": {
+   "valor": 98,
+   "texto": "98",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.so_tensao.5": {
+   "valor": 104,
+   "texto": "104",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.so_tensao.6": {
+   "valor": 89.0,
+   "texto": "89",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.so_tensao.7": {
+   "valor": 85.0,
+   "texto": "85",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.so_tensao.8": {
+   "valor": 96.0,
+   "texto": "96",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.so_tensao.9": {
+   "valor": 97.0,
+   "texto": "97",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.os_dois.1": {
+   "valor": 107,
+   "texto": "107",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.os_dois.2": {
+   "valor": 99,
+   "texto": "99",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.os_dois.3": {
+   "valor": 109,
+   "texto": "109",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.os_dois.4": {
+   "valor": 104.0,
+   "texto": "104",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.os_dois.5": {
+   "valor": 115,
+   "texto": "115",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.os_dois.6": {
+   "valor": 104.0,
+   "texto": "104",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.os_dois.7": {
+   "valor": 98.0,
+   "texto": "98",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.os_dois.8": {
+   "valor": 97,
+   "texto": "97",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.os_dois.9": {
+   "valor": 117,
+   "texto": "117",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.passos2.fora": {
+   "valor": {
+    "base": [],
+    "so_esquecimento": [],
+    "so_tensao": [],
+    "os_dois": []
+   },
+   "texto": "",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.passos2.max": {
+   "valor": 500,
+   "texto": "500 passos",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.base.1": {
+   "valor": 27.0,
+   "texto": "27",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.base.2": {
+   "valor": 143.5,
+   "texto": "144",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.base.3": {
+   "valor": 24,
+   "texto": "24",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.base.4": {
+   "valor": 103.0,
+   "texto": "103",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.base.5": {
+   "valor": 229.0,
+   "texto": "229",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.base.6": {
+   "valor": 205.0,
+   "texto": "205",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.base.7": {
+   "valor": 273,
+   "texto": "273",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.base.8": {
+   "valor": 85,
+   "texto": "85",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.base.9": {
+   "valor": 21.0,
+   "texto": "21",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.so_esquecimento.1": {
+   "valor": 63,
+   "texto": "63",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.so_esquecimento.2": {
+   "valor": 86,
+   "texto": "86",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.so_esquecimento.3": {
+   "valor": 43,
+   "texto": "43",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.so_esquecimento.4": {
+   "valor": 69,
+   "texto": "69",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.so_esquecimento.5": {
+   "valor": 88.0,
+   "texto": "88",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.so_esquecimento.6": {
+   "valor": 97,
+   "texto": "97",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.so_esquecimento.7": {
+   "valor": 33.5,
+   "texto": "34",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.so_esquecimento.8": {
+   "valor": 65,
+   "texto": "65",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.so_esquecimento.9": {
+   "valor": 83,
+   "texto": "83",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.so_tensao.1": {
+   "valor": 36,
+   "texto": "36",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.so_tensao.2": {
+   "valor": 27.0,
+   "texto": "27",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.so_tensao.3": {
+   "valor": 143.5,
+   "texto": "144",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.so_tensao.4": {
+   "valor": 39,
+   "texto": "39",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.so_tensao.5": {
+   "valor": 37.0,
+   "texto": "37",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.so_tensao.6": {
+   "valor": 25.0,
+   "texto": "25",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.so_tensao.7": {
+   "valor": 236.5,
+   "texto": "236",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.so_tensao.8": {
+   "valor": 163.0,
+   "texto": "163",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.so_tensao.9": {
+   "valor": 29,
+   "texto": "29",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.os_dois.1": {
+   "valor": 101.0,
+   "texto": "101",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.os_dois.2": {
+   "valor": 193.0,
+   "texto": "193",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.os_dois.3": {
+   "valor": 43.0,
+   "texto": "43",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.os_dois.4": {
+   "valor": 101,
+   "texto": "101",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.os_dois.5": {
+   "valor": 121.0,
+   "texto": "121",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.os_dois.6": {
+   "valor": 135,
+   "texto": "135",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.os_dois.7": {
+   "valor": 145.5,
+   "texto": "146",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.os_dois.8": {
+   "valor": 108,
+   "texto": "108",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.os_dois.9": {
+   "valor": 115,
+   "texto": "115",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.passos3.fora": {
+   "valor": {
+    "base": [],
+    "so_esquecimento": [],
+    "so_tensao": [],
+    "os_dois": []
+   },
+   "texto": "",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.passos3.max": {
+   "valor": 500,
+   "texto": "500 passos",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.base.1": {
+   "valor": 94,
+   "texto": "94",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.base.2": {
+   "valor": 151.0,
+   "texto": "151",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.base.3": {
+   "valor": 118,
+   "texto": "118",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.base.4": {
+   "valor": 171.0,
+   "texto": "171",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.base.5": {
+   "valor": 61.0,
+   "texto": "61",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.base.6": {
+   "valor": 78,
+   "texto": "78",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.base.7": {
+   "valor": 77.5,
+   "texto": "78",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.base.8": {
+   "valor": 133,
+   "texto": "133",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.base.9": {
+   "valor": 116,
+   "texto": "116",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.so_esquecimento.1": {
+   "valor": 139,
+   "texto": "139",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.so_esquecimento.2": {
+   "valor": 127,
+   "texto": "127",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.so_esquecimento.3": {
+   "valor": 147,
+   "texto": "147",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.so_esquecimento.4": {
+   "valor": 178.5,
+   "texto": "178",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.so_esquecimento.5": {
+   "valor": 104.0,
+   "texto": "104",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.so_esquecimento.6": {
+   "valor": 142,
+   "texto": "142",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.so_esquecimento.7": {
+   "valor": 132,
+   "texto": "132",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.so_esquecimento.8": {
+   "valor": 124,
+   "texto": "124",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.so_esquecimento.9": {
+   "valor": 123.5,
+   "texto": "124",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.so_tensao.1": {
+   "valor": 158.0,
+   "texto": "158",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.so_tensao.2": {
+   "valor": 139,
+   "texto": "139",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.so_tensao.3": {
+   "valor": 123,
+   "texto": "123",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.so_tensao.4": {
+   "valor": 144,
+   "texto": "144",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.so_tensao.5": {
+   "valor": 108.0,
+   "texto": "108",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.so_tensao.6": {
+   "valor": 163.0,
+   "texto": "163",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.so_tensao.7": {
+   "valor": 80,
+   "texto": "80",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.so_tensao.8": {
+   "valor": 70.0,
+   "texto": "70",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.so_tensao.9": {
+   "valor": 166,
+   "texto": "166",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.os_dois.1": {
+   "valor": 128.5,
+   "texto": "128",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.os_dois.2": {
+   "valor": 99,
+   "texto": "99",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.os_dois.3": {
+   "valor": 147.0,
+   "texto": "147",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.os_dois.4": {
+   "valor": 112,
+   "texto": "112",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.os_dois.5": {
+   "valor": 138.5,
+   "texto": "138",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.os_dois.6": {
+   "valor": 115.5,
+   "texto": "116",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.os_dois.7": {
+   "valor": 128,
+   "texto": "128",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.os_dois.8": {
+   "valor": 112.0,
+   "texto": "112",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.os_dois.9": {
+   "valor": 130,
+   "texto": "130",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.passos4.fora": {
+   "valor": {
+    "base": [
+     "1",
+     "8"
+    ],
+    "so_esquecimento": [],
+    "so_tensao": [],
+    "os_dois": []
+   },
+   "texto": "base: s1, s8",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.passos4.max": {
+   "valor": 500,
+   "texto": "500 passos",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.base.1": {
+   "valor": null,
+   "texto": "—",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.base.2": {
+   "valor": 27,
+   "texto": "27",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.base.3": {
+   "valor": 226,
+   "texto": "226",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.base.4": {
+   "valor": 52,
+   "texto": "52",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.base.5": {
+   "valor": 15,
+   "texto": "15",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.base.6": {
+   "valor": 165.5,
+   "texto": "166",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.base.7": {
+   "valor": 31.5,
+   "texto": "32",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.base.8": {
+   "valor": null,
+   "texto": "—",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.base.9": {
+   "valor": 221,
+   "texto": "221",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.so_esquecimento.1": {
+   "valor": 15.5,
+   "texto": "16",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.so_esquecimento.2": {
+   "valor": 15.5,
+   "texto": "16",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.so_esquecimento.3": {
+   "valor": 15,
+   "texto": "15",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.so_esquecimento.4": {
+   "valor": 15,
+   "texto": "15",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.so_esquecimento.5": {
+   "valor": 15.0,
+   "texto": "15",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.so_esquecimento.6": {
+   "valor": 16,
+   "texto": "16",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.so_esquecimento.7": {
+   "valor": 15,
+   "texto": "15",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.so_esquecimento.8": {
+   "valor": 15,
+   "texto": "15",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.so_esquecimento.9": {
+   "valor": 15,
+   "texto": "15",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.so_tensao.1": {
+   "valor": 21.5,
+   "texto": "22",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.so_tensao.2": {
+   "valor": 37,
+   "texto": "37",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.so_tensao.3": {
+   "valor": 49.0,
+   "texto": "49",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.so_tensao.4": {
+   "valor": 16,
+   "texto": "16",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.so_tensao.5": {
+   "valor": 16,
+   "texto": "16",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.so_tensao.6": {
+   "valor": 206.0,
+   "texto": "206",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.so_tensao.7": {
+   "valor": 29,
+   "texto": "29",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.so_tensao.8": {
+   "valor": 102,
+   "texto": "102",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.so_tensao.9": {
+   "valor": 180,
+   "texto": "180",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.os_dois.1": {
+   "valor": 14,
+   "texto": "14",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.os_dois.2": {
+   "valor": 14.0,
+   "texto": "14",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.os_dois.3": {
+   "valor": 14.0,
+   "texto": "14",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.os_dois.4": {
+   "valor": 14.0,
+   "texto": "14",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.os_dois.5": {
+   "valor": 14,
+   "texto": "14",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.os_dois.6": {
+   "valor": 14.0,
+   "texto": "14",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.os_dois.7": {
+   "valor": 14,
+   "texto": "14",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.os_dois.8": {
+   "valor": 14,
+   "texto": "14",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.os_dois.9": {
+   "valor": 14,
+   "texto": "14",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.passos_tarefa.fora": {
+   "valor": {
+    "base": [
+     "1",
+     "8"
+    ],
+    "so_esquecimento": [],
+    "so_tensao": [],
+    "os_dois": []
+   },
+   "texto": "base: s1, s8",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.passos_tarefa.max": {
+   "valor": 500,
+   "texto": "500 passos",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.base.1": {
+   "valor": null,
+   "texto": "—",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.base.2": {
+   "valor": 393,
+   "texto": "393",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.base.3": {
+   "valor": 405,
+   "texto": "405",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.base.4": {
+   "valor": 397,
+   "texto": "397",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.base.5": {
+   "valor": 449,
+   "texto": "449",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.base.6": {
+   "valor": 465.0,
+   "texto": "465",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.base.7": {
+   "valor": 318.5,
+   "texto": "318",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.base.8": {
+   "valor": null,
+   "texto": "—",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.base.9": {
+   "valor": 424,
+   "texto": "424",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.so_esquecimento.1": {
+   "valor": 346.0,
+   "texto": "346",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.so_esquecimento.2": {
+   "valor": 327.0,
+   "texto": "327",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.so_esquecimento.3": {
+   "valor": 339,
+   "texto": "339",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.so_esquecimento.4": {
+   "valor": 311,
+   "texto": "311",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.so_esquecimento.5": {
+   "valor": 258.0,
+   "texto": "258",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.so_esquecimento.6": {
+   "valor": 429,
+   "texto": "429",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.so_esquecimento.7": {
+   "valor": 316,
+   "texto": "316",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.so_esquecimento.8": {
+   "valor": 333,
+   "texto": "333",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.so_esquecimento.9": {
+   "valor": 346,
+   "texto": "346",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.so_tensao.1": {
+   "valor": 369.0,
+   "texto": "369",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.so_tensao.2": {
+   "valor": 415,
+   "texto": "415",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.so_tensao.3": {
+   "valor": 411.0,
+   "texto": "411",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.so_tensao.4": {
+   "valor": 288,
+   "texto": "288",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.so_tensao.5": {
+   "valor": 299,
+   "texto": "299",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.so_tensao.6": {
+   "valor": 423.5,
+   "texto": "424",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.so_tensao.7": {
+   "valor": 461,
+   "texto": "461",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.so_tensao.8": {
+   "valor": 429,
+   "texto": "429",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.so_tensao.9": {
+   "valor": 487,
+   "texto": "487",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.os_dois.1": {
+   "valor": 324,
+   "texto": "324",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.os_dois.2": {
+   "valor": 382.0,
+   "texto": "382",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.os_dois.3": {
+   "valor": 324.0,
+   "texto": "324",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.os_dois.4": {
+   "valor": 315.0,
+   "texto": "315",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.os_dois.5": {
+   "valor": 378,
+   "texto": "378",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.os_dois.6": {
+   "valor": 359.0,
+   "texto": "359",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.os_dois.7": {
+   "valor": 366,
+   "texto": "366",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.os_dois.8": {
+   "valor": 341,
+   "texto": "341",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.os_dois.9": {
+   "valor": 384,
+   "texto": "384",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.energia.fora": {
+   "valor": {
+    "base": [
+     "1",
+     "8"
+    ],
+    "so_esquecimento": [],
+    "so_tensao": [],
+    "os_dois": []
+   },
+   "texto": "base: s1, s8",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.base.1": {
+   "valor": null,
+   "texto": "—",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.base.2": {
+   "valor": 6.160625176095229,
+   "texto": "6,2",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.base.3": {
+   "valor": 6.690755365172623,
+   "texto": "6,7",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.base.4": {
+   "valor": 6.395194293793858,
+   "texto": "6,4",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.base.5": {
+   "valor": 5.995697834691718,
+   "texto": "6,0",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.base.6": {
+   "valor": 7.437442491324622,
+   "texto": "7,4",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.base.7": {
+   "valor": 4.976874049392338,
+   "texto": "5,0",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.base.8": {
+   "valor": null,
+   "texto": "—",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.base.9": {
+   "valor": 6.86669563411622,
+   "texto": "6,9",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.so_esquecimento.1": {
+   "valor": 4.75616549583491,
+   "texto": "4,8",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.so_esquecimento.2": {
+   "valor": 4.986947835262248,
+   "texto": "5,0",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.so_esquecimento.3": {
+   "valor": 4.7985996276859915,
+   "texto": "4,8",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.so_esquecimento.4": {
+   "valor": 4.440572981504641,
+   "texto": "4,4",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.so_esquecimento.5": {
+   "valor": 3.815297413953659,
+   "texto": "3,8",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.so_esquecimento.6": {
+   "valor": 6.043455428865567,
+   "texto": "6,0",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.so_esquecimento.7": {
+   "valor": 4.6505364100245075,
+   "texto": "4,7",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.so_esquecimento.8": {
+   "valor": 4.821880536087411,
+   "texto": "4,8",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.so_esquecimento.9": {
+   "valor": 5.303215226950708,
+   "texto": "5,3",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.so_tensao.1": {
+   "valor": 5.5245317317006855,
+   "texto": "5,5",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.so_tensao.2": {
+   "valor": 5.960409501442522,
+   "texto": "6,0",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.so_tensao.3": {
+   "valor": 5.698931727405405,
+   "texto": "5,7",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.so_tensao.4": {
+   "valor": 4.475733114596882,
+   "texto": "4,5",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.so_tensao.5": {
+   "valor": 4.427806198268202,
+   "texto": "4,4",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.so_tensao.6": {
+   "valor": 7.13165871290953,
+   "texto": "7,1",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.so_tensao.7": {
+   "valor": 5.756095859628497,
+   "texto": "5,8",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.so_tensao.8": {
+   "valor": 6.513120137958156,
+   "texto": "6,5",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.so_tensao.9": {
+   "valor": 7.501646595828182,
+   "texto": "7,5",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.os_dois.1": {
+   "valor": 4.9239588093199735,
+   "texto": "4,9",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.os_dois.2": {
+   "valor": 5.724594096684395,
+   "texto": "5,7",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.os_dois.3": {
+   "valor": 4.963797181296421,
+   "texto": "5,0",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.os_dois.4": {
+   "valor": 4.7690475980878055,
+   "texto": "4,8",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.os_dois.5": {
+   "valor": 5.342173847201363,
+   "texto": "5,3",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.os_dois.6": {
+   "valor": 5.245351021789675,
+   "texto": "5,2",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.os_dois.7": {
+   "valor": 5.326447965356584,
+   "texto": "5,3",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.os_dois.8": {
+   "valor": 4.911095391093638,
+   "texto": "4,9",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.os_dois.9": {
+   "valor": 5.772887870628942,
+   "texto": "5,8",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.precisao.fora": {
+   "valor": {
+    "base": [
+     "1",
+     "8"
+    ],
+    "so_esquecimento": [],
+    "so_tensao": [],
+    "os_dois": []
+   },
+   "texto": "base: s1, s8",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.precisao.max": {
+   "valor": 5,
+   "texto": "5 cm",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.base.1": {
+   "valor": null,
+   "texto": "—",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.base.2": {
+   "valor": 3.5938741545299773,
+   "texto": "3,6",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.base.3": {
+   "valor": 2.596110559326279,
+   "texto": "2,6",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.base.4": {
+   "valor": 3.661837239315243,
+   "texto": "3,7",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.base.5": {
+   "valor": 3.4081027802632358,
+   "texto": "3,4",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.base.6": {
+   "valor": 3.879665550852216,
+   "texto": "3,9",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.base.7": {
+   "valor": 1.7687869403969079,
+   "texto": "1,8",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.base.8": {
+   "valor": null,
+   "texto": "—",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.base.9": {
+   "valor": 2.5025344536280265,
+   "texto": "2,5",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.so_esquecimento.1": {
+   "valor": 3.917348960707725,
+   "texto": "3,9",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.so_esquecimento.2": {
+   "valor": 3.8174644495459558,
+   "texto": "3,8",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.so_esquecimento.3": {
+   "valor": 3.7439333742395546,
+   "texto": "3,7",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.so_esquecimento.4": {
+   "valor": 3.854083181631249,
+   "texto": "3,9",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.so_esquecimento.5": {
+   "valor": 3.3544768196712527,
+   "texto": "3,4",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.so_esquecimento.6": {
+   "valor": 3.675699186547157,
+   "texto": "3,7",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.so_esquecimento.7": {
+   "valor": 4.041516061021203,
+   "texto": "4,0",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.so_esquecimento.8": {
+   "valor": 3.567613544662671,
+   "texto": "3,6",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.so_esquecimento.9": {
+   "valor": 4.089426759632587,
+   "texto": "4,1",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.so_tensao.1": {
+   "valor": 3.4253351275588404,
+   "texto": "3,4",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.so_tensao.2": {
+   "valor": 3.040442252518759,
+   "texto": "3,0",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.so_tensao.3": {
+   "valor": 3.570748964035838,
+   "texto": "3,6",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.so_tensao.4": {
+   "valor": 4.040160767793542,
+   "texto": "4,0",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.so_tensao.5": {
+   "valor": 3.8899144243561863,
+   "texto": "3,9",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.so_tensao.6": {
+   "valor": 4.442154486802243,
+   "texto": "4,4",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.so_tensao.7": {
+   "valor": 1.2863127821530322,
+   "texto": "1,3",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.so_tensao.8": {
+   "valor": 2.1933560029004466,
+   "texto": "2,2",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.so_tensao.9": {
+   "valor": 3.725870732516074,
+   "texto": "3,7",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.os_dois.1": {
+   "valor": 4.035435812259812,
+   "texto": "4,0",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.os_dois.2": {
+   "valor": 3.6848072873291056,
+   "texto": "3,7",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.os_dois.3": {
+   "valor": 3.653230720070935,
+   "texto": "3,7",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.os_dois.4": {
+   "valor": 4.1542121472949365,
+   "texto": "4,2",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.os_dois.5": {
+   "valor": 4.152383624775527,
+   "texto": "4,2",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.os_dois.6": {
+   "valor": 3.6163044474762813,
+   "texto": "3,6",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.os_dois.7": {
+   "valor": 3.875118373627399,
+   "texto": "3,9",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.os_dois.8": {
+   "valor": 4.218168891572566,
+   "texto": "4,2",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.os_dois.9": {
+   "valor": 3.8311681453236544,
+   "texto": "3,8",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.base.1": {
+   "valor": 14195,
+   "texto": "14.195",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.base.2": {
+   "valor": 6496,
+   "texto": "6.496",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.base.3": {
+   "valor": 6864,
+   "texto": "6.864",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.base.4": {
+   "valor": 7667,
+   "texto": "7.667",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.base.5": {
+   "valor": 15021,
+   "texto": "15.021",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.base.6": {
+   "valor": 7367,
+   "texto": "7.367",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.base.7": {
+   "valor": 8364,
+   "texto": "8.364",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.base.8": {
+   "valor": 29448,
+   "texto": "29.448",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.base.9": {
+   "valor": 9906,
+   "texto": "9.906",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.so_esquecimento.1": {
+   "valor": 10768,
+   "texto": "10.768",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.so_esquecimento.2": {
+   "valor": 14259,
+   "texto": "14.259",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.so_esquecimento.3": {
+   "valor": 17917,
+   "texto": "17.917",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.so_esquecimento.4": {
+   "valor": 9983,
+   "texto": "9.983",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.so_esquecimento.5": {
+   "valor": 11755,
+   "texto": "11.755",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.so_esquecimento.6": {
+   "valor": 10414,
+   "texto": "10.414",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.so_esquecimento.7": {
+   "valor": 15926,
+   "texto": "15.926",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.so_esquecimento.8": {
+   "valor": 12084,
+   "texto": "12.084",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.so_esquecimento.9": {
+   "valor": 12603,
+   "texto": "12.603",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.so_tensao.1": {
+   "valor": 6494,
+   "texto": "6.494",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.so_tensao.2": {
+   "valor": 6719,
+   "texto": "6.719",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.so_tensao.3": {
+   "valor": 15322,
+   "texto": "15.322",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.so_tensao.4": {
+   "valor": 15957,
+   "texto": "15.957",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.so_tensao.5": {
+   "valor": 8651,
+   "texto": "8.651",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.so_tensao.6": {
+   "valor": 9978,
+   "texto": "9.978",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.so_tensao.7": {
+   "valor": 4426,
+   "texto": "4.426",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.so_tensao.8": {
+   "valor": 12613,
+   "texto": "12.613",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.so_tensao.9": {
+   "valor": 4252,
+   "texto": "4.252",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.os_dois.1": {
+   "valor": 14295,
+   "texto": "14.295",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.os_dois.2": {
+   "valor": 10892,
+   "texto": "10.892",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.os_dois.3": {
+   "valor": 10309,
+   "texto": "10.309",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.os_dois.4": {
+   "valor": 11655,
+   "texto": "11.655",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.os_dois.5": {
+   "valor": 9610,
+   "texto": "9.610",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.os_dois.6": {
+   "valor": 12866,
+   "texto": "12.866",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.os_dois.7": {
+   "valor": 9071,
+   "texto": "9.071",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.os_dois.8": {
+   "valor": 11237,
+   "texto": "11.237",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.os_dois.9": {
+   "valor": 11793,
+   "texto": "11.793",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.base.1": {
+   "valor": 1,
+   "texto": "1",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.base.2": {
+   "valor": 3,
+   "texto": "3",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.base.3": {
+   "valor": 630,
+   "texto": "630",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.base.4": {
+   "valor": 1,
+   "texto": "1",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.base.5": {
+   "valor": 1,
+   "texto": "1",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.base.6": {
+   "valor": 622,
+   "texto": "622",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.base.7": {
+   "valor": 3,
+   "texto": "3",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.base.8": {
+   "valor": 175,
+   "texto": "175",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.base.9": {
+   "valor": 857,
+   "texto": "857",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.so_esquecimento.1": {
+   "valor": 14,
+   "texto": "14",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.so_esquecimento.2": {
+   "valor": 10,
+   "texto": "10",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.so_esquecimento.3": {
+   "valor": 10,
+   "texto": "10",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.so_esquecimento.4": {
+   "valor": 506,
+   "texto": "506",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.so_esquecimento.5": {
+   "valor": 15,
+   "texto": "15",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.so_esquecimento.6": {
+   "valor": 10,
+   "texto": "10",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.so_esquecimento.7": {
+   "valor": 9,
+   "texto": "9",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.so_esquecimento.8": {
+   "valor": 11,
+   "texto": "11",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.so_esquecimento.9": {
+   "valor": 18,
+   "texto": "18",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.so_tensao.1": {
+   "valor": 3,
+   "texto": "3",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.so_tensao.2": {
+   "valor": 256,
+   "texto": "256",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.so_tensao.3": {
+   "valor": 3,
+   "texto": "3",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.so_tensao.4": {
+   "valor": 2,
+   "texto": "2",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.so_tensao.5": {
+   "valor": 1,
+   "texto": "1",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.so_tensao.6": {
+   "valor": 439,
+   "texto": "439",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.so_tensao.7": {
+   "valor": 2,
+   "texto": "2",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.so_tensao.8": {
+   "valor": 1217,
+   "texto": "1.217",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.so_tensao.9": {
+   "valor": 424,
+   "texto": "424",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.os_dois.1": {
+   "valor": 11,
+   "texto": "11",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.os_dois.2": {
+   "valor": 14,
+   "texto": "14",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.os_dois.3": {
+   "valor": 10,
+   "texto": "10",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.os_dois.4": {
+   "valor": 10,
+   "texto": "10",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.os_dois.5": {
+   "valor": 365,
+   "texto": "365",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.os_dois.6": {
+   "valor": 9,
+   "texto": "9",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.os_dois.7": {
+   "valor": 45,
+   "texto": "45",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.os_dois.8": {
+   "valor": 10,
+   "texto": "10",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.os_dois.9": {
+   "valor": 11,
+   "texto": "11",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.base.1": {
+   "valor": 1,
+   "texto": "1",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.base.2": {
+   "valor": 1,
+   "texto": "1",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.base.3": {
+   "valor": 1,
+   "texto": "1",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.base.4": {
+   "valor": 1,
+   "texto": "1",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.base.5": {
+   "valor": 10,
+   "texto": "10",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.base.6": {
+   "valor": 1,
+   "texto": "1",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.base.7": {
+   "valor": 1,
+   "texto": "1",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.base.8": {
+   "valor": 1,
+   "texto": "1",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.base.9": {
+   "valor": 1,
+   "texto": "1",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.so_esquecimento.1": {
+   "valor": 28,
+   "texto": "28",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.so_esquecimento.2": {
+   "valor": 49,
+   "texto": "49",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.so_esquecimento.3": {
+   "valor": 65,
+   "texto": "65",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.so_esquecimento.4": {
+   "valor": 17,
+   "texto": "17",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.so_esquecimento.5": {
+   "valor": 23,
+   "texto": "23",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.so_esquecimento.6": {
+   "valor": 17,
+   "texto": "17",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.so_esquecimento.7": {
+   "valor": 47,
+   "texto": "47",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.so_esquecimento.8": {
+   "valor": 34,
+   "texto": "34",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.so_esquecimento.9": {
+   "valor": 12,
+   "texto": "12",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.so_tensao.1": {
+   "valor": 1,
+   "texto": "1",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.so_tensao.2": {
+   "valor": 1,
+   "texto": "1",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.so_tensao.3": {
+   "valor": 1,
+   "texto": "1",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.so_tensao.4": {
+   "valor": 72,
+   "texto": "72",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.so_tensao.5": {
+   "valor": 91,
+   "texto": "91",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.so_tensao.6": {
+   "valor": 1,
+   "texto": "1",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.so_tensao.7": {
+   "valor": 1,
+   "texto": "1",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.so_tensao.8": {
+   "valor": 1,
+   "texto": "1",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.so_tensao.9": {
+   "valor": 1,
+   "texto": "1",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.os_dois.1": {
+   "valor": 74,
+   "texto": "74",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.os_dois.2": {
+   "valor": 75,
+   "texto": "75",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.os_dois.3": {
+   "valor": 27,
+   "texto": "27",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.os_dois.4": {
+   "valor": 61,
+   "texto": "61",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.os_dois.5": {
+   "valor": 43,
+   "texto": "43",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.os_dois.6": {
+   "valor": 158,
+   "texto": "158",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.os_dois.7": {
+   "valor": 65,
+   "texto": "65",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.os_dois.8": {
+   "valor": 86,
+   "texto": "86",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.os_dois.9": {
+   "valor": 52,
+   "texto": "52",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.base.1": {
+   "valor": null,
+   "texto": "—",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.base.1": {
+   "valor": 7.0975,
+   "texto": "7,1",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.base.2": {
+   "valor": 203,
+   "texto": "203",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.base.2": {
+   "valor": 3.248,
+   "texto": "3,2",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.base.3": {
+   "valor": 630,
+   "texto": "630",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.base.3": {
+   "valor": 3.432,
+   "texto": "3,4",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.base.4": {
+   "valor": 378,
+   "texto": "378",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.base.4": {
+   "valor": 3.8335,
+   "texto": "3,8",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.base.5": {
+   "valor": 225,
+   "texto": "225",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.base.5": {
+   "valor": 7.5105,
+   "texto": "7,5",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.base.6": {
+   "valor": 60,
+   "texto": "60",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.base.6": {
+   "valor": 3.6835,
+   "texto": "3,7",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.base.7": {
+   "valor": 58,
+   "texto": "58",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.base.7": {
+   "valor": 4.182,
+   "texto": "4,2",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.base.8": {
+   "valor": null,
+   "texto": "—",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.base.8": {
+   "valor": 14.724,
+   "texto": "14,7",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.base.9": {
+   "valor": 986,
+   "texto": "986",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.base.9": {
+   "valor": 4.953,
+   "texto": "5,0",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.quedas.transport_base": {
+   "valor": 12,
+   "texto": "12",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.quedas.recover_base": {
+   "valor": 2281,
+   "texto": "2.281",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.so_esquecimento.1": {
+   "valor": 163,
+   "texto": "163",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.so_esquecimento.1": {
+   "valor": 5.384,
+   "texto": "5,4",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.so_esquecimento.2": {
+   "valor": 471,
+   "texto": "471",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.so_esquecimento.2": {
+   "valor": 7.1295,
+   "texto": "7,1",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.so_esquecimento.3": {
+   "valor": 479,
+   "texto": "479",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.so_esquecimento.3": {
+   "valor": 8.9585,
+   "texto": "9,0",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.so_esquecimento.4": {
+   "valor": 243,
+   "texto": "243",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.so_esquecimento.4": {
+   "valor": 4.9915,
+   "texto": "5,0",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.so_esquecimento.5": {
+   "valor": 153,
+   "texto": "153",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.so_esquecimento.5": {
+   "valor": 5.8775,
+   "texto": "5,9",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.so_esquecimento.6": {
+   "valor": 168,
+   "texto": "168",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.so_esquecimento.6": {
+   "valor": 5.207,
+   "texto": "5,2",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.so_esquecimento.7": {
+   "valor": 991,
+   "texto": "991",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.so_esquecimento.7": {
+   "valor": 7.963,
+   "texto": "8,0",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.so_esquecimento.8": {
+   "valor": 132,
+   "texto": "132",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.so_esquecimento.8": {
+   "valor": 6.042,
+   "texto": "6,0",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.so_esquecimento.9": {
+   "valor": 142,
+   "texto": "142",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.so_esquecimento.9": {
+   "valor": 6.3015,
+   "texto": "6,3",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.quedas.transport_so_esquecimento": {
+   "valor": 100,
+   "texto": "100",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.quedas.recover_so_esquecimento": {
+   "valor": 503,
+   "texto": "503",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.so_tensao.1": {
+   "valor": 125,
+   "texto": "125",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.so_tensao.1": {
+   "valor": 3.247,
+   "texto": "3,2",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.so_tensao.2": {
+   "valor": 134,
+   "texto": "134",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.so_tensao.2": {
+   "valor": 3.3595,
+   "texto": "3,4",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.so_tensao.3": {
+   "valor": 193,
+   "texto": "193",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.so_tensao.3": {
+   "valor": 7.661,
+   "texto": "7,7",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.so_tensao.4": {
+   "valor": 403,
+   "texto": "403",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.so_tensao.4": {
+   "valor": 7.9785,
+   "texto": "8,0",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.so_tensao.5": {
+   "valor": 735,
+   "texto": "735",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.so_tensao.5": {
+   "valor": 4.3255,
+   "texto": "4,3",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.so_tensao.6": {
+   "valor": 152,
+   "texto": "152",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.so_tensao.6": {
+   "valor": 4.989,
+   "texto": "5,0",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.so_tensao.7": {
+   "valor": 39,
+   "texto": "39",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.so_tensao.7": {
+   "valor": 2.213,
+   "texto": "2,2",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.so_tensao.8": {
+   "valor": 73,
+   "texto": "73",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.so_tensao.8": {
+   "valor": 6.3065,
+   "texto": "6,3",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.so_tensao.9": {
+   "valor": 1565,
+   "texto": "1.565",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.so_tensao.9": {
+   "valor": 2.126,
+   "texto": "2,1",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.quedas.transport_so_tensao": {
+   "valor": 14,
+   "texto": "14",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.quedas.recover_so_tensao": {
+   "valor": 2333,
+   "texto": "2.333",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.os_dois.1": {
+   "valor": 173,
+   "texto": "173",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.os_dois.1": {
+   "valor": 7.1475,
+   "texto": "7,1",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.os_dois.2": {
+   "valor": 137,
+   "texto": "137",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.os_dois.2": {
+   "valor": 5.446,
+   "texto": "5,4",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.os_dois.3": {
+   "valor": 863,
+   "texto": "863",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.os_dois.3": {
+   "valor": 5.1545,
+   "texto": "5,2",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.os_dois.4": {
+   "valor": 672,
+   "texto": "672",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.os_dois.4": {
+   "valor": 5.8275,
+   "texto": "5,8",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.os_dois.5": {
+   "valor": 214,
+   "texto": "214",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.os_dois.5": {
+   "valor": 4.805,
+   "texto": "4,8",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.os_dois.6": {
+   "valor": 168,
+   "texto": "168",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.os_dois.6": {
+   "valor": 6.433,
+   "texto": "6,4",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.os_dois.7": {
+   "valor": 152,
+   "texto": "152",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.os_dois.7": {
+   "valor": 4.5355,
+   "texto": "4,5",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.os_dois.8": {
+   "valor": 310,
+   "texto": "310",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.os_dois.8": {
+   "valor": 5.6185,
+   "texto": "5,6",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.os_dois.9": {
+   "valor": 231,
+   "texto": "231",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.os_dois.9": {
+   "valor": 5.8965,
+   "texto": "5,9",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.quedas.transport_os_dois": {
+   "valor": 92,
+   "texto": "92",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.quedas.recover_os_dois": {
+   "valor": 393,
+   "texto": "393",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  }
+ }
+}

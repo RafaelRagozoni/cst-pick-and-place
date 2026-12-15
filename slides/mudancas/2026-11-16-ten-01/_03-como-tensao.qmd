@@ -1,0 +1,36 @@
+## A tensão sobe com o melhor ponto do episódio e só paga quando a tarefa termina {.sol fonte="spec TEN-01, D2 e D5 · só esquecimento (ENV-01), seed 1, {{< fato ten.suc_ep >}}, {{< fato ten.suc_regra >}} · tensão calculada do log pela regra"}
+
+::: eb
+Como funciona · a tensão num sucesso real
+:::
+
+<div class="body" style="gap:30px">
+<div class="col" style="flex:1.5">
+<div class="small muted" style="margin-bottom:26px">nível de cada impulso em cinco momentos do episódio (o topo = 1)</div> <!-- número digitado: o topo do eixo, da definição -->
+<div class="gchart" style="height:250px">
+<div class="grp"><div class="b fragment" data-fragment-index="1" style="height:{{< fato ten.suc_inicio_htask >}};background:#b9b8b2"><span class="v">{{< fato ten.suc_inicio_task >}}</span></div><div class="b fragment" data-fragment-index="2" style="height:{{< fato ten.suc_inicio_hten >}};background:#2a78d6"><span class="v">{{< fato ten.suc_inicio_ten >}}</span></div></div>
+<div class="grp"><div class="b fragment" data-fragment-index="1" style="height:{{< fato ten.suc_reach_htask >}};background:#b9b8b2"><span class="v">{{< fato ten.suc_reach_task >}}</span></div><div class="b fragment" data-fragment-index="2" style="height:{{< fato ten.suc_reach_hten >}};background:#2a78d6"><span class="v">{{< fato ten.suc_reach_ten >}}</span></div></div>
+<div class="grp"><div class="b fragment" data-fragment-index="1" style="height:{{< fato ten.suc_pega_htask >}};background:#b9b8b2"><span class="v">{{< fato ten.suc_pega_task >}}</span></div><div class="b fragment" data-fragment-index="2" style="height:{{< fato ten.suc_pega_hten >}};background:#2a78d6"><span class="v">{{< fato ten.suc_pega_ten >}}</span></div></div>
+<div class="grp"><div class="b fragment" data-fragment-index="1" style="height:{{< fato ten.suc_alvo_htask >}};background:#b9b8b2"><span class="v">{{< fato ten.suc_alvo_task >}}</span></div><div class="b fragment" data-fragment-index="2" style="height:{{< fato ten.suc_alvo_hten >}};background:#2a78d6"><span class="v">{{< fato ten.suc_alvo_ten >}}</span></div></div>
+<div class="grp"><div class="b fragment" data-fragment-index="1" style="height:{{< fato ten.suc_fim_htask >}};background:#b9b8b2"><span class="v">{{< fato ten.suc_fim_task >}}</span></div><div class="b fragment" data-fragment-index="2" style="height:{{< fato ten.suc_fim_hten >}};background:#2a78d6"><span class="v">{{< fato ten.suc_fim_ten >}}</span></div></div>
+</div>
+<div class="gxl"><span>começa</span><span>chegou ao cubo</span><span>pegou</span><span>sobre o pad</span><span>acertou</span></div>
+<div class="gxl fragment" data-fragment-index="3" style="font-weight:700"><span style="color:var(--sol)">0</span><span style="color:var(--sol)">0</span><span style="color:var(--sol)">0</span><span style="color:var(--sol)">0</span><span style="color:var(--sol)">{{< fato ten.suc_descarga >}}</span></div> <!-- número digitado: crédito zero enquanto a tensão sobe (D5) -->
+<div class="leg"><span><i style="background:#b9b8b2"></i>tarefa (Task): quanto falta, hoje</span><span><i style="background:#2a78d6"></i>tensão: o melhor ponto até agora</span><span class="fragment" data-fragment-index="3" style="color:var(--sol);font-weight:700">números azuis embaixo: crédito da tensão</span></div>
+</div>
+<div class="col" style="gap:10px">
+<div class="cause compacta"><b class="k">1</b><div><b>Nível:</b> 1 menos o menor nível da Task até agora. Só sobe quando bate o recorde do episódio.</div></div> <!-- número digitado: a fórmula da D2 -->
+<div class="cause compacta fragment" data-fragment-index="3"><b class="k">2</b><div><b>Crédito:</b> subir não é cobrado. No sucesso ela zera, e essa queda ({{< fato ten.suc_descarga >}}) vai para o hábito que soltou o cubo.</div></div>
+<div class="cause compacta"><b class="k">3</b><div><b>Goal:</b> a tensão não escolhe o objetivo (goal); só entra na nota de cada hábito, ao lado da Task.</div></div>
+</div>
+</div>
+
+::: notes
+**Por que "1 menos o menor nível da Task"?** A Task mede quanto falta: começa perto de 1 e vai a zero. O menor valor até agora é o mais perto do fim que o agente já chegou; 1 menos isso é o quanto ele já fez no melhor momento. → spec TEN-01, D2. <!-- número digitado: a fórmula da D2 -->
+
+**Quem recebe a descarga?** Quase só o hábito em execução no sucesso (aqui, abrir a garra). Pelo traço, quem rodou {{< fato ten.traco_ciclos >}} ou mais ciclos antes não recebe nada. → spec TEN-01, A regra.
+
+**E se o episódio acaba sem sucesso?** A tensão recomeça no próximo sem pagar nada: a virada de episódio já não é creditada hoje. → spec TEN-01, A regra.
+
+**Este episódio foi escolhido a dedo?** Não: é o sucesso de menor energia da seed 1 depois do 1º acerto (regra). Os números são do log; a tensão foi calculada depois, porque ainda não está no código. O cubo foi solto a {{< fato ten.suc_altura >}} da mesa.
+:::

@@ -1,0 +1,23 @@
+## Com a tensão, o agente passa em {{< fato tenr.passou >}} condições; falha na terceira, por duas seeds {.res fonte="entrada 61 · resultado.py (agent.out, log, checkpoint final; macro_report --window 1000 1999) · código fe25a75"}
+
+::: eb
+Resultado · lote "os dois", {{< fato tenr.n_seeds >}} seeds até o episódio {{< fato ten.n_eps >}}
+:::
+
+<div class="small muted" style="margin-bottom:14px"><b>os dois</b> = esquecimento + tensão · <b>gêmeo</b> = só esquecimento: o mesmo agente, sem a tensão · lido nos episódios {{< fato tenr.janela >}} · <b>limite</b> = a pior seed do gêmeo</div>
+
+<table class="conds">
+<tr><th></th><th>pergunta</th><th>regra, escrita antes de rodar</th><th>os dois</th><th></th></tr>
+<tr><td><b class="k">1</b></td><td><b>Funciona?</b></td><td>mais sucessos que o gêmeo, na mesma seed, em pelo menos {{< fato ten.cond1_seeds >}} seeds</td><td>mais em {{< fato tenr.c1_ganhou >}}</td><td class="mk {{< fato tenr.c1_cls >}}">{{< fato tenr.c1_marca >}}</td></tr>
+<tr><td><b class="k">2</b></td><td><b>Não farma?</b></td><td>quedas do cubo no meio do transporte: nenhuma seed acima do limite</td><td>{{< fato tenr.c2_acima >}} acima</td><td class="mk {{< fato tenr.c2_cls >}}">{{< fato tenr.c2_marca >}}</td></tr>
+<tr><td><b class="k">3</b></td><td><b>Não piora o começo?</b></td><td>chegar ao cubo, pegar e levar ao pad: nenhuma seed pior que o limite</td><td>{{< fato tenr.c3_seeds >}} piores</td><td class="mk {{< fato tenr.c3_cls >}}">{{< fato tenr.c3_marca >}}</td></tr>
+<tr><td><b class="k">4</b></td><td><b>Não é silenciosa?</b></td><td>a tensão dá crédito positivo ao abrir a garra sobre o pad</td><td>{{< fato tenr.c4_positivas >}}</td><td class="mk {{< fato tenr.c4_cls >}}">{{< fato tenr.c4_marca >}}</td></tr>
+</table>
+
+::: notes
+**Passou ou não?** Pela regra fixada, não: falhou na terceira, pela s5 e pela s9. As outras três passam. A primeira passa no limite: {{< fato tenr.c1_ganhou >}}, o mínimo exigido. → entrada 61, spec TEN-01, D8.
+
+**Por que "a pior seed do gêmeo" como limite?** Foi a regra escrita antes de rodar (D8): os dois não podem ter nenhuma seed pior que a pior do gêmeo. É uma regra dura, e o último slide volta a ela. → spec TEN-01, D8.
+
+**Gêmeo é o quê?** O braço "só esquecimento" do ENV-01: o mesmo agente, as mesmas seeds, sem a tensão. Até o 1º sucesso de cada seed, a regra dos dois é a mesma. → spec TEN-01, Testing.
+:::

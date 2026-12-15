@@ -1,0 +1,44 @@
+## Com o valor da situação, fechar passa a valer mais que girar o pulso: o crédito soma o que costuma vir depois {.sol fonte="spec VAL-01, A regra, As contas e D9–D11 · crédito de hoje: entrada 65, item 5 · contas.py sobre os logs do TEN-01, eps. 1500–1999"}
+
+::: eb
+Como funciona · o valor de cada situação
+:::
+
+<div style="display:flex;align-items:center;gap:10px;justify-content:center;margin:-8px 0 10px;font-size:18px">
+<span class="chipj">garra aberta, perto do cubo</span><span>— <b>fechar</b> →</span><span class="chipj">fechando</span><span>— {{< fato val.espera >}} ticks →</span><span class="chipj">pegou</span><span>→ … →</span><span class="chipj">acertou</span>
+</div>
+<div class="body" style="gap:28px">
+<div class="gwrap before"><h3>Antes</h3>
+<div class="small"><b>Crédito do fechar</b> = o que a tarefa melhorou nos {{< fato val.passo_fechar >}} ticks do passo dele: quase nada, a pegada ainda não veio.</div>
+<div class="small muted" style="margin:8px 0 6px">crédito médio da tarefa (Task) por execução, no fim da corrida:</div>
+<div class="kv" style="margin-bottom:6px;padding:6px 14px"><div class="what">fechar</div><div class="to" style="font-size:24px">{{< fato val.cred_fechar >}}</div></div>
+<div class="kv" style="margin-bottom:6px;padding:6px 14px"><div class="what">girar o pulso</div><div class="to" style="font-size:24px">{{< fato val.cred_pulso >}}</div></div>
+<div class="say" style="margin-top:6px;font-size:18px">Os dois perdem; o pulso perde menos → <b>o pulso vence</b>.</div>
+</div>
+<div class="gwrap after fragment" data-fragment-index="1"><h3>Depois</h3>
+<div class="small"><b>Crédito do fechar</b> = o que melhorou no passo <b>+ o valor de "fechando"</b>: quanto a tarefa costuma melhorar dali até o fim do episódio.</div>
+<div class="fragment" data-fragment-index="2">
+<div class="small muted" style="margin:8px 0 6px">com o comportamento de hoje (queda da Task até o fim):</div>
+<div style="display:grid;grid-template-columns:150px 1fr;gap:4px 10px;align-items:center;font-size:16px">
+<span>base · fechar</span><div style="display:flex;align-items:center;gap:8px"><div style="height:16px;border-radius:0 4px 4px 0;background:#2a78d6;width:{{< fato val.mc_base_fechar_h >}};max-width:75%"></div><b>{{< fato val.mc_base_fechar >}}</b></div>
+<span>base · pulso</span><div style="display:flex;align-items:center;gap:8px"><div style="height:16px;border-radius:0 4px 4px 0;background:#b9b8b2;width:calc({{< fato val.mc_base_pulso_h >}} * .75)"></div><b>{{< fato val.mc_base_pulso >}}</b></div>
+<span>os dois · fechar</span><div style="display:flex;align-items:center;gap:8px"><div style="height:16px;border-radius:0 4px 4px 0;background:#2a78d6;width:{{< fato val.mc_dois_fechar_h >}};max-width:75%"></div><b>{{< fato val.mc_dois_fechar >}}</b></div>
+<span>os dois · pulso</span><div style="display:flex;align-items:center;gap:8px"><div style="height:16px;border-radius:0 4px 4px 0;background:#b9b8b2;width:calc({{< fato val.mc_dois_pulso_h >}} * .75)"></div><b>{{< fato val.mc_dois_pulso >}}</b></div>
+</div>
+<div class="say" style="margin-top:6px;font-size:18px">Fechar vale {{< fato val.mc_base_vezes >}} o pulso na base, {{< fato val.mc_dois_vezes >}} no "os dois" → <b>o fechar vence</b>.</div>
+</div>
+</div>
+</div>
+<div class="legend fragment" data-fragment-index="2" style="font-size:14px;padding:6px 12px">O valor é memória, não previsão: a média do que veio depois daquela situação nos episódios passados. Envelhece com o esquecimento; sem desconto; nada depois do fim do episódio. Cada estratégia na sua escala.</div>
+
+::: notes
+**De onde vêm os números do "depois"?** De cada tick dos logs de hoje em que o agente, com a garra aberta perto do cubo, escolheu fechar ou girar o pulso: quanto a Task caiu dali até o fim do episódio. É o que o valor aprenderia se o comportamento não mudasse ({{< fato val.mc_dois_fechar_n >}} ticks de fechar e {{< fato val.mc_dois_pulso_n >}} de pulso no "os dois"). É indício, não prova: o agente pode fechar mais quando já está bem posicionado. → spec VAL-01, As contas.
+
+**E a tensão?** Ela também usa o valor. No "os dois", a descarga dela soma {{< fato val.mc_dois_fechar_ten >}} ao fechar e {{< fato val.mc_dois_pulso_ten >}} ao pulso. A segurança (Safety) fica para depois. → spec VAL-01, D5.
+
+**Por que sem desconto?** Velocidade não está entre as metas. Com nada depois do fim, o limite de {{< fato val.limite >}} ticks já faz o caminho lento valer menos: quem demora não termina. O desconto fica anotado para quando precisar. → spec VAL-01, D10 e Deferred.
+
+**E se o episódio acaba no limite de tempo?** O último passo recebe só o que mudou nele, como hoje. É 1 passo em {{< fato val.passos_ep >}} por episódio. → spec VAL-01, D11 e R6. <!-- número digitado: "1 passo em" é a unidade da razão -->
+
+**Muda a escolha?** Não: a nota de cada hábito continua sendo o nível de cada impulso vezes o crédito do hábito ali. O que muda é o crédito.
+:::

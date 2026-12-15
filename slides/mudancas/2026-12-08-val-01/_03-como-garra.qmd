@@ -1,0 +1,37 @@
+## Com a garra na situação, girar o pulso com a garra aberta deixa de valer o mesmo que esperar fechando {.sol fonte="spec VAL-01, A regra e D6 · aberturas: grasp_rule.py · desenhos ilustrativos"}
+
+::: eb
+Como funciona · o agente vê a garra
+:::
+
+<div class="small muted" style="margin:-8px 0 12px">O crédito de cada hábito é guardado por <b>situação</b>: objetivo (<i>goal</i>), posição da mão e do cubo, segurando, contato.</div>
+<div class="body" style="gap:28px">
+<div class="gwrap before"><h3>Antes</h3>
+<div class="small" style="margin-bottom:10px">uma situação só: <b>pegar · mão perto do cubo · sem o cubo</b></div>
+<div style="display:flex;gap:14px;justify-content:center;background:#f3f2ee;border-radius:10px;padding:14px 8px">
+<div style="text-align:center"><svg viewBox="0 0 80 60" style="height:64px"><rect x="14" y="0" width="52" height="12" rx="3" fill="#4d5260"/><rect x="14" y="12" width="7" height="40" rx="2" fill="#4d5260"/><rect x="59" y="12" width="7" height="40" rx="2" fill="#4d5260"/></svg><div class="small">aberta</div></div>
+<div style="text-align:center"><svg viewBox="0 0 80 60" style="height:64px"><rect x="14" y="0" width="52" height="12" rx="3" fill="#4d5260"/><rect x="28" y="28" width="24" height="24" rx="2" fill="#c0392b"/><rect x="21" y="12" width="7" height="40" rx="2" fill="#4d5260"/><rect x="52" y="12" width="7" height="40" rx="2" fill="#4d5260"/></svg><div class="small">fechando no cubo</div></div>
+<div style="text-align:center"><svg viewBox="0 0 80 60" style="height:64px"><rect x="14" y="0" width="52" height="12" rx="3" fill="#4d5260"/><rect x="33" y="12" width="7" height="40" rx="2" fill="#4d5260"/><rect x="40" y="12" width="7" height="40" rx="2" fill="#4d5260"/></svg><div class="small">fechada no vazio</div></div>
+</div>
+<div class="say">Girar o pulso nas três soma no <b>mesmo</b> crédito: às vezes pega (fechando), nunca pega (aberta), já falhou (vazio).</div>
+</div>
+<div class="gwrap after fragment" data-fragment-index="1"><h3>Depois</h3>
+<div class="small" style="margin-bottom:8px">três situações, lidas do próprio corpo</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;gap:12px;align-items:center;border:1px solid var(--rule);border-radius:8px;padding:6px 10px"><svg viewBox="0 0 80 60" style="height:40px;flex:none"><rect x="14" y="0" width="52" height="12" rx="3" fill="#4d5260"/><rect x="14" y="12" width="7" height="40" rx="2" fill="#4d5260"/><rect x="59" y="12" width="7" height="40" rx="2" fill="#4d5260"/></svg><div class="small"><b>aberta:</b> comando abrir ({{< fato val.larg_aberta >}})</div></div>
+<div style="display:flex;gap:12px;align-items:center;border:1px solid var(--rule);border-radius:8px;padding:6px 10px"><svg viewBox="0 0 80 60" style="height:40px;flex:none"><rect x="14" y="0" width="52" height="12" rx="3" fill="#4d5260"/><rect x="28" y="28" width="24" height="24" rx="2" fill="#c0392b"/><rect x="21" y="12" width="7" height="40" rx="2" fill="#4d5260"/><rect x="52" y="12" width="7" height="40" rx="2" fill="#4d5260"/></svg><div class="small"><b>fechando:</b> comando fechar, dedos a mais de {{< fato val.limiar >}} (no cubo, {{< fato val.larg_cubo >}})</div></div>
+<div style="display:flex;gap:12px;align-items:center;border:1px solid var(--rule);border-radius:8px;padding:6px 10px"><svg viewBox="0 0 80 60" style="height:40px;flex:none"><rect x="14" y="0" width="52" height="12" rx="3" fill="#4d5260"/><rect x="33" y="12" width="7" height="40" rx="2" fill="#4d5260"/><rect x="40" y="12" width="7" height="40" rx="2" fill="#4d5260"/></svg><div class="small"><b>fechada no vazio:</b> comando fechar, dedos a até {{< fato val.limiar >}}, nada seguro ({{< fato val.larg_vazia >}})</div></div>
+</div>
+<div class="say" style="margin-top:8px">Cada uma com seu crédito: dá para aprender a esperar fechando e a reabrir no vazio.</div>
+</div>
+</div>
+
+::: notes
+**Por que {{< fato val.limiar >}}?** A garra fechada sem nada fica em {{< fato val.larg_vazia >}}; no cubo, em {{< fato val.larg_cubo >}}. O limiar fica entre os dois, com folga: é uma medida do corpo, não da tarefa. → spec VAL-01, D6.
+
+**O agente já não recebia a abertura dos dedos?** Recebia, na observação; só não a usava para separar as situações do crédito. → spec VAL-01, prior art.
+
+**O que muda entre as duas baterias?** Na primeira, a garra entra só no crédito. Na segunda, entra também na novidade da curiosidade: fechar perto do cubo vira algo novo a explorar, o que pode ajudar no começo e espalhar a exploração por todas as etapas. → spec VAL-01, D3 e R5.
+
+**Isso não multiplica as situações?** Sim, até três vezes onde o cubo não está na mão, e cada uma começa do zero: o aprendizado pode ficar mais lento. → spec VAL-01, R2.
+:::

@@ -1,0 +1,335 @@
+{
+ "gerado_por": "slides/mudancas/2026-12-08-val-01/fatos.py",
+ "fatos": {
+  "val.pegada": {
+   "valor": null,
+   "texto": "29–44%",
+   "fonte": "code_notes entrada 65: episódios com pegada, por estratégia, eps. 0–1999 (as quatro do TEN-01)",
+   "manual": true
+  },
+  "val.chega": {
+   "valor": null,
+   "texto": "~94%",
+   "fonte": "code_notes entrada 65, item 1: episódios em que a mão chega a ≤ 5 cm do cubo, eps. 1500–1999",
+   "manual": true
+  },
+  "val.espera": {
+   "valor": null,
+   "texto": "~16",
+   "fonte": "code_notes entrada 65, item 2: ticks do comando de fechar até a pegada, mediana",
+   "manual": true
+  },
+  "val.n_pegadas": {
+   "valor": null,
+   "texto": "7.389",
+   "fonte": "code_notes entrada 65, item 2: pegadas medidas",
+   "manual": true
+  },
+  "val.tick": {
+   "valor": null,
+   "texto": "50 ms",
+   "fonte": "tools/replay.py: 1× = 20 passos/s",
+   "manual": true
+  },
+  "val.passo_fechar": {
+   "valor": null,
+   "texto": "4–5",
+   "fonte": "code_notes entrada 65, item 6: duração mediana do passo de fechar, em ticks",
+   "manual": true
+  },
+  "val.pulso_escolhas": {
+   "valor": null,
+   "texto": "77–84%",
+   "fonte": "code_notes entrada 65, item 4: escolhas de giro do pulso no goal grasp, episódios que chegam e não pegam",
+   "manual": true
+  },
+  "val.cred_pulso": {
+   "valor": null,
+   "texto": "−0,0002 a −0,0004",
+   "fonte": "code_notes entrada 65, item 5: crédito médio de Task por execução, pulso, ep. 2000",
+   "manual": true
+  },
+  "val.cred_fechar": {
+   "valor": null,
+   "texto": "−0,0014 a −0,0035",
+   "fonte": "code_notes entrada 65, item 5: o mesmo, fechar",
+   "manual": true
+  },
+  "val.pegada_task": {
+   "valor": null,
+   "texto": "~0,02",
+   "fonte": "code_notes entrada 65, item 7: queda do nível da Task na pegada (0,61 → 0,59)",
+   "manual": true
+  },
+  "val.fecha_vazio": {
+   "valor": null,
+   "texto": "13–18%",
+   "fonte": "spec VAL-01 (vault Rafael/Specs), prior art (G1): fechamentos perto do cubo que acabam fechados no vazio",
+   "manual": true
+  },
+  "val.v0_lambda": {
+   "valor": null,
+   "texto": "0,87",
+   "fonte": "spec VAL-01 (vault Rafael/Specs), prior art (V0): λ para o rastro chegar à pegada",
+   "manual": true
+  },
+  "val.v0_fracao": {
+   "valor": null,
+   "texto": "~10%",
+   "fonte": "spec VAL-01 (vault Rafael/Specs), prior art (V0): o que o fechar receberia da pegada",
+   "manual": true
+  },
+  "val.larg_aberta": {
+   "valor": null,
+   "texto": "10,5 cm",
+   "fonte": "grasp_rule.py / spec VAL-01 (vault Rafael/Specs), A regra: abertura da garra aberta",
+   "manual": true
+  },
+  "val.larg_cubo": {
+   "valor": null,
+   "texto": "~5 cm",
+   "fonte": "o mesmo: abertura com os dedos no cubo",
+   "manual": true
+  },
+  "val.larg_vazia": {
+   "valor": null,
+   "texto": "0,45 cm",
+   "fonte": "o mesmo: abertura da garra fechada sem nada",
+   "manual": true
+  },
+  "val.limiar": {
+   "valor": null,
+   "texto": "2 cm",
+   "fonte": "spec VAL-01 (vault Rafael/Specs), D6: fechada no vazio = dedos a ≤ 2 cm",
+   "manual": true
+  },
+  "val.n_seeds": {
+   "valor": null,
+   "texto": "9",
+   "fonte": "spec VAL-01 (vault Rafael/Specs), D3: seeds por bateria",
+   "manual": true
+  },
+  "val.n_eps": {
+   "valor": null,
+   "texto": "2000",
+   "fonte": "spec VAL-01 (vault Rafael/Specs), D3: episódios por seed",
+   "manual": true
+  },
+  "val.fumaca": {
+   "valor": null,
+   "texto": "1 seed × 200 episódios",
+   "fonte": "spec VAL-01 (vault Rafael/Specs), Testing: fumaça de cada variante",
+   "manual": true
+  },
+  "val.horas": {
+   "valor": null,
+   "texto": "~8 h",
+   "fonte": "spec VAL-01 (vault Rafael/Specs), Testing: tempo de cada bateria, seeds em paralelo",
+   "manual": true
+  },
+  "val.passos_ep": {
+   "valor": null,
+   "texto": "~150",
+   "fonte": "spec VAL-01 (vault Rafael/Specs), R6: passos por episódio, mediana 151 (\"os dois\", seeds 1–3, eps. 1500–1999)",
+   "manual": true
+  },
+  "val.limite": {
+   "valor": null,
+   "texto": "500",
+   "fonte": "Config: ticks por episódio",
+   "manual": true
+  },
+  "val.timeout": {
+   "valor": null,
+   "texto": "85–88%",
+   "fonte": "spec VAL-01 (vault Rafael/Specs), R6: episódios que acabam no limite de ticks",
+   "manual": true
+  },
+  "val.acerta_depois": {
+   "valor": null,
+   "texto": "42%",
+   "fonte": "spec VAL-01 (vault Rafael/Specs), R4: dos que pegam, os que acertam, \"os dois\"",
+   "manual": true
+  },
+  "val.acerta_depois_base": {
+   "valor": null,
+   "texto": "2%",
+   "fonte": "spec VAL-01 (vault Rafael/Specs), R4: o mesmo, base",
+   "manual": true
+  },
+  "val.lambda": {
+   "valor": 0.5,
+   "texto": "0,5",
+   "fonte": "Config.lambda",
+   "manual": false
+  },
+  "val.piso": {
+   "valor": 0.01,
+   "texto": "0,01",
+   "fonte": "Config.traceFloor",
+   "manual": false
+  },
+  "val.rastro_some": {
+   "valor": 7,
+   "texto": "7",
+   "fonte": "menor k com λ^k < piso: o rastro de um hábito some depois de k ciclos",
+   "manual": false
+  },
+  "val.rastro_pegada": {
+   "valor": 1.52587890625e-05,
+   "texto": "0,00002",
+   "fonte": "λ^16: o peso do fechar quando a pegada chega (entrada 65, item 6)",
+   "manual": false
+  },
+  "val.mc_base_fechar": {
+   "valor": 0.1590691063353298,
+   "texto": "+0,159",
+   "fonte": "contas.json (contas.py): queda da Task do tick até o fim do episódio, goal grasp, garra aberta, mão a ≤ 5 cm, eps. 1500–1999, base",
+   "manual": false
+  },
+  "val.mc_base_fechar_n": {
+   "valor": 3442,
+   "texto": "3.442",
+   "fonte": "contas.json (contas.py): queda da Task do tick até o fim do episódio, goal grasp, garra aberta, mão a ≤ 5 cm, eps. 1500–1999, ticks, base",
+   "manual": false
+  },
+  "val.mc_base_pulso": {
+   "valor": 0.030064833397428534,
+   "texto": "+0,030",
+   "fonte": "contas.json (contas.py): queda da Task do tick até o fim do episódio, goal grasp, garra aberta, mão a ≤ 5 cm, eps. 1500–1999, base",
+   "manual": false
+  },
+  "val.mc_base_pulso_n": {
+   "valor": 846702,
+   "texto": "846.702",
+   "fonte": "contas.json (contas.py): queda da Task do tick até o fim do episódio, goal grasp, garra aberta, mão a ≤ 5 cm, eps. 1500–1999, ticks, base",
+   "manual": false
+  },
+  "val.mc_base_vezes": {
+   "valor": 5.290869376609787,
+   "texto": "5×",
+   "fonte": "fechar / pulso, base",
+   "manual": false
+  },
+  "val.mc_base_fechar_h": {
+   "valor": 0.1590691063353298,
+   "texto": "100.0%",
+   "fonte": "largura da barra",
+   "manual": false
+  },
+  "val.mc_base_pulso_h": {
+   "valor": 0.030064833397428534,
+   "texto": "18.9%",
+   "fonte": "largura da barra",
+   "manual": false
+  },
+  "val.mc_dois_fechar": {
+   "valor": 0.07801510020990146,
+   "texto": "+0,078",
+   "fonte": "contas.json (contas.py): queda da Task do tick até o fim do episódio, goal grasp, garra aberta, mão a ≤ 5 cm, eps. 1500–1999, os_dois",
+   "manual": false
+  },
+  "val.mc_dois_fechar_n": {
+   "valor": 6052,
+   "texto": "6.052",
+   "fonte": "contas.json (contas.py): queda da Task do tick até o fim do episódio, goal grasp, garra aberta, mão a ≤ 5 cm, eps. 1500–1999, ticks, os_dois",
+   "manual": false
+  },
+  "val.mc_dois_fechar_ten": {
+   "valor": 0.13278555668873543,
+   "texto": "+0,133",
+   "fonte": "contas.json (contas.py): descarga da tensão do tick até o fim do episódio, goal grasp, garra aberta, mão a ≤ 5 cm, eps. 1500–1999, os_dois",
+   "manual": false
+  },
+  "val.mc_dois_pulso": {
+   "valor": 0.021475047892798627,
+   "texto": "+0,021",
+   "fonte": "contas.json (contas.py): queda da Task do tick até o fim do episódio, goal grasp, garra aberta, mão a ≤ 5 cm, eps. 1500–1999, os_dois",
+   "manual": false
+  },
+  "val.mc_dois_pulso_n": {
+   "valor": 467174,
+   "texto": "467.174",
+   "fonte": "contas.json (contas.py): queda da Task do tick até o fim do episódio, goal grasp, garra aberta, mão a ≤ 5 cm, eps. 1500–1999, ticks, os_dois",
+   "manual": false
+  },
+  "val.mc_dois_pulso_ten": {
+   "valor": 0.05363255245736818,
+   "texto": "+0,054",
+   "fonte": "contas.json (contas.py): descarga da tensão do tick até o fim do episódio, goal grasp, garra aberta, mão a ≤ 5 cm, eps. 1500–1999, os_dois",
+   "manual": false
+  },
+  "val.mc_dois_vezes": {
+   "valor": 3.6328254353305907,
+   "texto": "4×",
+   "fonte": "fechar / pulso, os_dois",
+   "manual": false
+  },
+  "val.mc_dois_fechar_h": {
+   "valor": 0.07801510020990146,
+   "texto": "100.0%",
+   "fonte": "largura da barra",
+   "manual": false
+  },
+  "val.mc_dois_pulso_h": {
+   "valor": 0.021475047892798627,
+   "texto": "27.5%",
+   "fonte": "largura da barra",
+   "manual": false
+  },
+  "val.sp_ep": {
+   "valor": 1501,
+   "texto": "ep. 1501",
+   "fonte": "media/dois_s1_sem_pegar.mp4.json (midia.sh)",
+   "manual": false
+  },
+  "val.sp_regra": {
+   "valor": "o 1º episódio a partir do 1500 em que a mão chega ao cubo e não o pega",
+   "texto": "o 1º episódio a partir do 1500 em que a mão chega ao cubo e não o pega",
+   "fonte": "media/dois_s1_sem_pegar.mp4.json (midia.sh)",
+   "manual": false
+  },
+  "val.sp_chegou": {
+   "valor": 102,
+   "texto": "tick 102",
+   "fonte": "quadro 1: o tick em que chegou ao cubo",
+   "manual": false
+  },
+  "val.sp_depois": {
+   "valor": 60,
+   "texto": "60 ticks depois",
+   "fonte": "quadro 2: reach+60",
+   "manual": false
+  },
+  "val.sp_fim": {
+   "valor": 500,
+   "texto": "tick 500",
+   "fonte": "quadro 3: o último tick",
+   "manual": false
+  },
+  "val.sp_grasp_ticks": {
+   "valor": 193,
+   "texto": "193",
+   "fonte": "2026-11-16_1815_C4_ucb-0.1_lp_forget0.999-0.001-10_tension_ten01-os-dois/s1, ep. 1501: ticks no goal grasp",
+   "manual": false
+  },
+  "val.sp_pulso": {
+   "valor": 0.7668393782383419,
+   "texto": "77%",
+   "fonte": "2026-11-16_1815_C4_ucb-0.1_lp_forget0.999-0.001-10_tension_ten01-os-dois/s1, ep. 1501: fração desses ticks girando o pulso",
+   "manual": false
+  },
+  "val.sp_pulso_aberta": {
+   "valor": 81,
+   "texto": "81",
+   "fonte": "2026-11-16_1815_C4_ucb-0.1_lp_forget0.999-0.001-10_tension_ten01-os-dois/s1, ep. 1501: ticks girando o pulso com a garra aberta",
+   "manual": false
+  },
+  "val.sp_fechou": {
+   "valor": 4,
+   "texto": "4",
+   "fonte": "2026-11-16_1815_C4_ucb-0.1_lp_forget0.999-0.001-10_tension_ten01-os-dois/s1, ep. 1501: vezes que a garra passou de aberta a fechar com a mão a ≤ 10 cm do cubo",
+   "manual": false
+  }
+ }
+}

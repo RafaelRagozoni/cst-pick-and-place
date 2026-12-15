@@ -1,0 +1,27 @@
+## Numa situação parecida, o empréstimo do grupo também envelhece {.sol fonte="spec ENV-01, D2 e D3 · conta da regra · empréstimo: spec CRE-01"}
+
+::: eb
+Como funciona · o grupo não finge uma certeza que já esqueceu
+:::
+
+<div class="small muted" style="margin-bottom:10px">Com o cubo na mão, cada situação mistura o que viu com a média do <b>grupo</b> (todas as situações do mesmo goal com o cubo na mão). Hoje o grupo sempre pesa como {{< fato env01.peso_hoje >}} tentativas, mesmo quando sabe menos que isso.</div>
+
+<table class="compacta" style="font-size:19px">
+<tr><th>momento (o abrir no release)</th><th>contagem do grupo</th><th class="fragment" data-fragment-index="1">peso do grupo, antes</th><th class="fragment" data-fragment-index="2" style="color:var(--sol)">peso do grupo, depois</th></tr>
+<tr><td>abriu e falhou</td><td>{{< fato env01.grupo_cont_0 >}}</td><td class="fragment" data-fragment-index="1">{{< fato env01.peso_hoje >}}</td><td class="fragment" data-fragment-index="2">{{< fato env01.grupo_peso_0 >}}</td></tr>
+<tr><td>{{< fato env01.idade_200 >}} episódios sem usar</td><td>{{< fato env01.grupo_cont_1 >}}</td><td class="fragment no" data-fragment-index="1">{{< fato env01.peso_hoje >}}</td><td class="fragment ok" data-fragment-index="2">{{< fato env01.grupo_peso_1 >}}</td></tr>
+<tr><td>abre de novo</td><td>{{< fato env01.grupo_cont_2 >}}</td><td class="fragment" data-fragment-index="1">{{< fato env01.peso_hoje >}}</td><td class="fragment" data-fragment-index="2">{{< fato env01.grupo_peso_2 >}}</td></tr>
+<tr><td>abre mais uma vez</td><td>{{< fato env01.grupo_cont_3 >}}</td><td class="fragment" data-fragment-index="1">{{< fato env01.peso_hoje >}}</td><td class="fragment" data-fragment-index="2">{{< fato env01.grupo_peso_3 >}} (o teto)</td></tr>
+<tr><td>{{< fato env01.idade_100 >}} episódios sem usar</td><td>{{< fato env01.grupo_cont_4 >}}</td><td class="fragment" data-fragment-index="1">{{< fato env01.peso_hoje >}}</td><td class="fragment" data-fragment-index="2">{{< fato env01.grupo_peso_4 >}}</td></tr>
+</table>
+
+<div class="body fragment" data-fragment-index="3" style="gap:14px;margin-top:14px">
+<div class="col" style="flex:1.5"><div class="cause compacta" style="margin:0"><b class="k">=</b><div><b>Regra:</b> o grupo pesa o menor entre {{< fato env01.peso_hoje >}} e o que ele sabe. O teto protege o que a própria situação aprendeu; a contagem faz o empréstimo envelhecer junto.</div></div></div>
+<div class="col" style="flex:1"><div class="kv" style="margin:0"><div class="what">o abrir volta (episódios sem uso)</div><div class="from">sem a regra {{< fato env01.volta_sem_d2 >}}</div><div class="to" style="font-size:28px;color:var(--sol)">{{< fato env01.volta_gradiente >}}</div></div></div>
+</div>
+
+::: notes
+**Por que uma chave separada?** Mesmo sem esquecimento, a regra muda o agente: um grupo com uma só tentativa passa a pesar {{< fato env01.grupo_peso_0 >}}, não {{< fato env01.peso_hoje >}}. Com chave própria, o agente de hoje fica igual e cada peça é medida sozinha. → spec ENV-01, D3.
+
+**E se o grupo estiver vazio?** Hoje o empréstimo vem do total do hábito; o teto passa a ser a contagem do total. Sem isso, o hábito voltaria a ser "não testado" em cada situação nova, o problema que o CRE-01 resolveu. → spec ENV-01, leitura da D2 (a revisar).
+:::

@@ -1,0 +1,4520 @@
+{
+ "gerado_por": "python3 slides/mudancas/2026-12-10-val-01-resultado/fatos.py",
+ "fatos": {
+  "cmp.n_seeds": {
+   "valor": 9,
+   "texto": "9",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.n_eps": {
+   "valor": 2000,
+   "texto": "2.000",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.janela": {
+   "valor": 100,
+   "texto": "100",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.tudo": {
+   "valor": [
+    0,
+    1999
+   ],
+   "texto": "0–1.999",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.max_seed": {
+   "valor": 100,
+   "texto": "100",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py: um por episódio da janela",
+   "manual": false
+  },
+  "cmp.max_soma": {
+   "valor": 900,
+   "texto": "900",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py: 9 seeds × a janela",
+   "manual": false
+  },
+  "cmp.settle_pct": {
+   "valor": 0.15,
+   "texto": "15%",
+   "fonte": "comparison_facts.py: SETTLE_TOL",
+   "manual": false
+  },
+  "cmp.settle_min": {
+   "valor": 5,
+   "texto": "5",
+   "fonte": "comparison_facts.py: SETTLE_MIN",
+   "manual": false
+  },
+  "cmp.raio": {
+   "valor": 0.05,
+   "texto": "5 cm",
+   "fonte": "coppelia_environment/goals.py: EPS_TASK e TRANSPORT_XY = 0.05 m, o raio do sucesso e do transporte",
+   "manual": true
+  },
+  "cmp.limite": {
+   "valor": 500,
+   "texto": "500",
+   "fonte": "run.json de cada seed: stepLimit",
+   "manual": false
+  },
+  "cmp.esquecimento": {
+   "valor": "0.999,0.001,10",
+   "texto": "0,999 · 0,001 · 10",
+   "fonte": "run.json de cada seed (forgetting) das estratégias com esquecimento",
+   "manual": false
+  },
+  "cmp.runs_base": {
+   "valor": [
+    "runs/2026-11-10_1003_C4_ucb-0.1_lp_env01-controle",
+    "runs/2026-11-10_1725_C4_ucb-0.1_lp_env01-controle-s456",
+    "runs/2026-11-10_2302_C4_ucb-0.1_lp_env01-controle-s789"
+   ],
+   "texto": "base: 2026-11-10_1003_C4_ucb-0.1_lp_env01-controle, 2026-11-10_1725_C4_ucb-0.1_lp_env01-controle-s456, 2026-11-10_2302_C4_ucb-0.1_lp_env01-controle-s789",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.runs_os_dois": {
+   "valor": [
+    "runs/2026-11-16_1815_C4_ucb-0.1_lp_forget0.999-0.001-10_tension_ten01-os-dois"
+   ],
+   "texto": "os dois: 2026-11-16_1815_C4_ucb-0.1_lp_forget0.999-0.001-10_tension_ten01-os-dois",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.runs_garra_credito": {
+   "valor": [
+    "runs/2026-12-09_0810_C4_ucb-0.1_lp_forget0.999-0.001-10_tension_gripper-credit_val01-so-garra-credito"
+   ],
+   "texto": "garra no crédito: 2026-12-09_0810_C4_ucb-0.1_lp_forget0.999-0.001-10_tension_gripper-credit_val01-so-garra-credito",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.runs_garra_credito_novidade": {
+   "valor": [
+    "runs/2026-12-09_1758_C4_ucb-0.1_lp_forget0.999-0.001-10_tension_gripper-credit-and-novelty_val01-garra-credito-novidade"
+   ],
+   "texto": "garra no crédito e na novidade: 2026-12-09_1758_C4_ucb-0.1_lp_forget0.999-0.001-10_tension_gripper-credit-and-novelty_val01-garra-credito-novidade",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.tarefas.max": {
+   "valor": 100,
+   "texto": "100",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.base.1": {
+   "valor": 0,
+   "texto": "0",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.base.2": {
+   "valor": 11,
+   "texto": "11",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.base.3": {
+   "valor": 11,
+   "texto": "11",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.base.4": {
+   "valor": 5,
+   "texto": "5",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.base.5": {
+   "valor": 13,
+   "texto": "13",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.base.6": {
+   "valor": 10,
+   "texto": "10",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.base.7": {
+   "valor": 4,
+   "texto": "4",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.base.8": {
+   "valor": 0,
+   "texto": "0",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.base.9": {
+   "valor": 55,
+   "texto": "55",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.os_dois.1": {
+   "valor": 141,
+   "texto": "141",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.os_dois.2": {
+   "valor": 202,
+   "texto": "202",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.os_dois.3": {
+   "valor": 150,
+   "texto": "150",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.os_dois.4": {
+   "valor": 246,
+   "texto": "246",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.os_dois.5": {
+   "valor": 75,
+   "texto": "75",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.os_dois.6": {
+   "valor": 258,
+   "texto": "258",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.os_dois.7": {
+   "valor": 207,
+   "texto": "207",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.os_dois.8": {
+   "valor": 217,
+   "texto": "217",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.os_dois.9": {
+   "valor": 85,
+   "texto": "85",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.garra_credito.1": {
+   "valor": 246,
+   "texto": "246",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.garra_credito.2": {
+   "valor": 284,
+   "texto": "284",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.garra_credito.3": {
+   "valor": 238,
+   "texto": "238",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.garra_credito.4": {
+   "valor": 62,
+   "texto": "62",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.garra_credito.5": {
+   "valor": 158,
+   "texto": "158",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.garra_credito.6": {
+   "valor": 172,
+   "texto": "172",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.garra_credito.7": {
+   "valor": 293,
+   "texto": "293",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.garra_credito.8": {
+   "valor": 91,
+   "texto": "91",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.garra_credito.9": {
+   "valor": 209,
+   "texto": "209",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.garra_credito_novidade.1": {
+   "valor": 33,
+   "texto": "33",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.garra_credito_novidade.2": {
+   "valor": 122,
+   "texto": "122",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.garra_credito_novidade.3": {
+   "valor": 3,
+   "texto": "3",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.garra_credito_novidade.4": {
+   "valor": 23,
+   "texto": "23",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.garra_credito_novidade.5": {
+   "valor": 35,
+   "texto": "35",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.garra_credito_novidade.6": {
+   "valor": 121,
+   "texto": "121",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.garra_credito_novidade.7": {
+   "valor": 20,
+   "texto": "20",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.garra_credito_novidade.8": {
+   "valor": 130,
+   "texto": "130",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.tarefas.garra_credito_novidade.9": {
+   "valor": 55,
+   "texto": "55",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.etapa1.max": {
+   "valor": 100,
+   "texto": "100",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.base.1": {
+   "valor": 1873,
+   "texto": "1.873",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.base.2": {
+   "valor": 1882,
+   "texto": "1.882",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.base.3": {
+   "valor": 1875,
+   "texto": "1.875",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.base.4": {
+   "valor": 1883,
+   "texto": "1.883",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.base.5": {
+   "valor": 1792,
+   "texto": "1.792",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.base.6": {
+   "valor": 1837,
+   "texto": "1.837",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.base.7": {
+   "valor": 1860,
+   "texto": "1.860",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.base.8": {
+   "valor": 1866,
+   "texto": "1.866",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.base.9": {
+   "valor": 1909,
+   "texto": "1.909",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.os_dois.1": {
+   "valor": 1829,
+   "texto": "1.829",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.os_dois.2": {
+   "valor": 1843,
+   "texto": "1.843",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.os_dois.3": {
+   "valor": 1849,
+   "texto": "1.849",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.os_dois.4": {
+   "valor": 1838,
+   "texto": "1.838",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.os_dois.5": {
+   "valor": 1755,
+   "texto": "1.755",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.os_dois.6": {
+   "valor": 1832,
+   "texto": "1.832",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.os_dois.7": {
+   "valor": 1822,
+   "texto": "1.822",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.os_dois.8": {
+   "valor": 1887,
+   "texto": "1.887",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.os_dois.9": {
+   "valor": 1801,
+   "texto": "1.801",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.garra_credito.1": {
+   "valor": 1748,
+   "texto": "1.748",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.garra_credito.2": {
+   "valor": 1781,
+   "texto": "1.781",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.garra_credito.3": {
+   "valor": 1781,
+   "texto": "1.781",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.garra_credito.4": {
+   "valor": 1820,
+   "texto": "1.820",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.garra_credito.5": {
+   "valor": 1785,
+   "texto": "1.785",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.garra_credito.6": {
+   "valor": 1811,
+   "texto": "1.811",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.garra_credito.7": {
+   "valor": 1842,
+   "texto": "1.842",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.garra_credito.8": {
+   "valor": 1732,
+   "texto": "1.732",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.garra_credito.9": {
+   "valor": 1770,
+   "texto": "1.770",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.garra_credito_novidade.1": {
+   "valor": 1590,
+   "texto": "1.590",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.garra_credito_novidade.2": {
+   "valor": 1697,
+   "texto": "1.697",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.garra_credito_novidade.3": {
+   "valor": 1717,
+   "texto": "1.717",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.garra_credito_novidade.4": {
+   "valor": 1806,
+   "texto": "1.806",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.garra_credito_novidade.5": {
+   "valor": 1376,
+   "texto": "1.376",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.garra_credito_novidade.6": {
+   "valor": 1724,
+   "texto": "1.724",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.garra_credito_novidade.7": {
+   "valor": 1637,
+   "texto": "1.637",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.garra_credito_novidade.8": {
+   "valor": 1638,
+   "texto": "1.638",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa1.garra_credito_novidade.9": {
+   "valor": 1505,
+   "texto": "1.505",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.etapa2.max": {
+   "valor": 100,
+   "texto": "100",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.base.1": {
+   "valor": 1340,
+   "texto": "1.340",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.base.2": {
+   "valor": 640,
+   "texto": "640",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.base.3": {
+   "valor": 1063,
+   "texto": "1.063",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.base.4": {
+   "valor": 620,
+   "texto": "620",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.base.5": {
+   "valor": 710,
+   "texto": "710",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.base.6": {
+   "valor": 618,
+   "texto": "618",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.base.7": {
+   "valor": 713,
+   "texto": "713",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.base.8": {
+   "valor": 473,
+   "texto": "473",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.base.9": {
+   "valor": 1316,
+   "texto": "1.316",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.os_dois.1": {
+   "valor": 738,
+   "texto": "738",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.os_dois.2": {
+   "valor": 706,
+   "texto": "706",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.os_dois.3": {
+   "valor": 796,
+   "texto": "796",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.os_dois.4": {
+   "valor": 697,
+   "texto": "697",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.os_dois.5": {
+   "valor": 720,
+   "texto": "720",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.os_dois.6": {
+   "valor": 741,
+   "texto": "741",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.os_dois.7": {
+   "valor": 722,
+   "texto": "722",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.os_dois.8": {
+   "valor": 715,
+   "texto": "715",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.os_dois.9": {
+   "valor": 701,
+   "texto": "701",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.garra_credito.1": {
+   "valor": 923,
+   "texto": "923",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.garra_credito.2": {
+   "valor": 750,
+   "texto": "750",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.garra_credito.3": {
+   "valor": 731,
+   "texto": "731",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.garra_credito.4": {
+   "valor": 1053,
+   "texto": "1.053",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.garra_credito.5": {
+   "valor": 680,
+   "texto": "680",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.garra_credito.6": {
+   "valor": 669,
+   "texto": "669",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.garra_credito.7": {
+   "valor": 789,
+   "texto": "789",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.garra_credito.8": {
+   "valor": 576,
+   "texto": "576",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.garra_credito.9": {
+   "valor": 862,
+   "texto": "862",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.garra_credito_novidade.1": {
+   "valor": 502,
+   "texto": "502",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.garra_credito_novidade.2": {
+   "valor": 513,
+   "texto": "513",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.garra_credito_novidade.3": {
+   "valor": 370,
+   "texto": "370",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.garra_credito_novidade.4": {
+   "valor": 448,
+   "texto": "448",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.garra_credito_novidade.5": {
+   "valor": 477,
+   "texto": "477",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.garra_credito_novidade.6": {
+   "valor": 625,
+   "texto": "625",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.garra_credito_novidade.7": {
+   "valor": 508,
+   "texto": "508",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.garra_credito_novidade.8": {
+   "valor": 671,
+   "texto": "671",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa2.garra_credito_novidade.9": {
+   "valor": 592,
+   "texto": "592",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.etapa3.max": {
+   "valor": 100,
+   "texto": "100",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.base.1": {
+   "valor": 917,
+   "texto": "917",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.base.2": {
+   "valor": 128,
+   "texto": "128",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.base.3": {
+   "valor": 175,
+   "texto": "175",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.base.4": {
+   "valor": 334,
+   "texto": "334",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.base.5": {
+   "valor": 388,
+   "texto": "388",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.base.6": {
+   "valor": 251,
+   "texto": "251",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.base.7": {
+   "valor": 172,
+   "texto": "172",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.base.8": {
+   "valor": 253,
+   "texto": "253",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.base.9": {
+   "valor": 771,
+   "texto": "771",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.os_dois.1": {
+   "valor": 206,
+   "texto": "206",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.os_dois.2": {
+   "valor": 271,
+   "texto": "271",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.os_dois.3": {
+   "valor": 200,
+   "texto": "200",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.os_dois.4": {
+   "valor": 309,
+   "texto": "309",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.os_dois.5": {
+   "valor": 164,
+   "texto": "164",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.os_dois.6": {
+   "valor": 444,
+   "texto": "444",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.os_dois.7": {
+   "valor": 335,
+   "texto": "335",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.os_dois.8": {
+   "valor": 338,
+   "texto": "338",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.os_dois.9": {
+   "valor": 139,
+   "texto": "139",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.garra_credito.1": {
+   "valor": 383,
+   "texto": "383",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.garra_credito.2": {
+   "valor": 403,
+   "texto": "403",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.garra_credito.3": {
+   "valor": 339,
+   "texto": "339",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.garra_credito.4": {
+   "valor": 116,
+   "texto": "116",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.garra_credito.5": {
+   "valor": 214,
+   "texto": "214",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.garra_credito.6": {
+   "valor": 258,
+   "texto": "258",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.garra_credito.7": {
+   "valor": 399,
+   "texto": "399",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.garra_credito.8": {
+   "valor": 162,
+   "texto": "162",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.garra_credito.9": {
+   "valor": 281,
+   "texto": "281",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.garra_credito_novidade.1": {
+   "valor": 52,
+   "texto": "52",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.garra_credito_novidade.2": {
+   "valor": 228,
+   "texto": "228",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.garra_credito_novidade.3": {
+   "valor": 8,
+   "texto": "8",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.garra_credito_novidade.4": {
+   "valor": 28,
+   "texto": "28",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.garra_credito_novidade.5": {
+   "valor": 55,
+   "texto": "55",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.garra_credito_novidade.6": {
+   "valor": 182,
+   "texto": "182",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.garra_credito_novidade.7": {
+   "valor": 51,
+   "texto": "51",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.garra_credito_novidade.8": {
+   "valor": 166,
+   "texto": "166",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa3.garra_credito_novidade.9": {
+   "valor": 209,
+   "texto": "209",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.etapa4.max": {
+   "valor": 100,
+   "texto": "100",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.base.1": {
+   "valor": 0,
+   "texto": "0",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.base.2": {
+   "valor": 11,
+   "texto": "11",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.base.3": {
+   "valor": 11,
+   "texto": "11",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.base.4": {
+   "valor": 5,
+   "texto": "5",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.base.5": {
+   "valor": 13,
+   "texto": "13",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.base.6": {
+   "valor": 10,
+   "texto": "10",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.base.7": {
+   "valor": 4,
+   "texto": "4",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.base.8": {
+   "valor": 0,
+   "texto": "0",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.base.9": {
+   "valor": 55,
+   "texto": "55",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.os_dois.1": {
+   "valor": 141,
+   "texto": "141",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.os_dois.2": {
+   "valor": 202,
+   "texto": "202",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.os_dois.3": {
+   "valor": 150,
+   "texto": "150",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.os_dois.4": {
+   "valor": 246,
+   "texto": "246",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.os_dois.5": {
+   "valor": 75,
+   "texto": "75",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.os_dois.6": {
+   "valor": 258,
+   "texto": "258",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.os_dois.7": {
+   "valor": 207,
+   "texto": "207",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.os_dois.8": {
+   "valor": 217,
+   "texto": "217",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.os_dois.9": {
+   "valor": 85,
+   "texto": "85",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.garra_credito.1": {
+   "valor": 246,
+   "texto": "246",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.garra_credito.2": {
+   "valor": 284,
+   "texto": "284",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.garra_credito.3": {
+   "valor": 238,
+   "texto": "238",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.garra_credito.4": {
+   "valor": 62,
+   "texto": "62",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.garra_credito.5": {
+   "valor": 158,
+   "texto": "158",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.garra_credito.6": {
+   "valor": 172,
+   "texto": "172",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.garra_credito.7": {
+   "valor": 293,
+   "texto": "293",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.garra_credito.8": {
+   "valor": 91,
+   "texto": "91",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.garra_credito.9": {
+   "valor": 209,
+   "texto": "209",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.garra_credito_novidade.1": {
+   "valor": 33,
+   "texto": "33",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.garra_credito_novidade.2": {
+   "valor": 122,
+   "texto": "122",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.garra_credito_novidade.3": {
+   "valor": 3,
+   "texto": "3",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.garra_credito_novidade.4": {
+   "valor": 23,
+   "texto": "23",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.garra_credito_novidade.5": {
+   "valor": 35,
+   "texto": "35",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.garra_credito_novidade.6": {
+   "valor": 121,
+   "texto": "121",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.garra_credito_novidade.7": {
+   "valor": 20,
+   "texto": "20",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.garra_credito_novidade.8": {
+   "valor": 130,
+   "texto": "130",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.etapa4.garra_credito_novidade.9": {
+   "valor": 55,
+   "texto": "55",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.passos1.fora": {
+   "valor": {
+    "base": [],
+    "os_dois": [],
+    "garra_credito": [],
+    "garra_credito_novidade": []
+   },
+   "texto": "",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.passos1.max": {
+   "valor": 500,
+   "texto": "500 passos",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.base.1": {
+   "valor": 91,
+   "texto": "91",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.base.2": {
+   "valor": 89.0,
+   "texto": "89",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.base.3": {
+   "valor": 91,
+   "texto": "91",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.base.4": {
+   "valor": 87,
+   "texto": "87",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.base.5": {
+   "valor": 96.0,
+   "texto": "96",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.base.6": {
+   "valor": 85,
+   "texto": "85",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.base.7": {
+   "valor": 85.0,
+   "texto": "85",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.base.8": {
+   "valor": 117.0,
+   "texto": "117",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.base.9": {
+   "valor": 91,
+   "texto": "91",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.os_dois.1": {
+   "valor": 107,
+   "texto": "107",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.os_dois.2": {
+   "valor": 99,
+   "texto": "99",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.os_dois.3": {
+   "valor": 109,
+   "texto": "109",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.os_dois.4": {
+   "valor": 104.0,
+   "texto": "104",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.os_dois.5": {
+   "valor": 115,
+   "texto": "115",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.os_dois.6": {
+   "valor": 104.0,
+   "texto": "104",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.os_dois.7": {
+   "valor": 98.0,
+   "texto": "98",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.os_dois.8": {
+   "valor": 97,
+   "texto": "97",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.os_dois.9": {
+   "valor": 117,
+   "texto": "117",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.garra_credito.1": {
+   "valor": 100.0,
+   "texto": "100",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.garra_credito.2": {
+   "valor": 103,
+   "texto": "103",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.garra_credito.3": {
+   "valor": 99,
+   "texto": "99",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.garra_credito.4": {
+   "valor": 136.0,
+   "texto": "136",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.garra_credito.5": {
+   "valor": 114,
+   "texto": "114",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.garra_credito.6": {
+   "valor": 111,
+   "texto": "111",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.garra_credito.7": {
+   "valor": 99.0,
+   "texto": "99",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.garra_credito.8": {
+   "valor": 125.0,
+   "texto": "125",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.garra_credito.9": {
+   "valor": 107.0,
+   "texto": "107",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.garra_credito_novidade.1": {
+   "valor": 186.0,
+   "texto": "186",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.garra_credito_novidade.2": {
+   "valor": 184,
+   "texto": "184",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.garra_credito_novidade.3": {
+   "valor": 214,
+   "texto": "214",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.garra_credito_novidade.4": {
+   "valor": 185.0,
+   "texto": "185",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.garra_credito_novidade.5": {
+   "valor": 160.0,
+   "texto": "160",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.garra_credito_novidade.6": {
+   "valor": 158.0,
+   "texto": "158",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.garra_credito_novidade.7": {
+   "valor": 183,
+   "texto": "183",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.garra_credito_novidade.8": {
+   "valor": 144.0,
+   "texto": "144",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos1.garra_credito_novidade.9": {
+   "valor": 156,
+   "texto": "156",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.passos2.fora": {
+   "valor": {
+    "base": [],
+    "os_dois": [],
+    "garra_credito": [],
+    "garra_credito_novidade": []
+   },
+   "texto": "",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.passos2.max": {
+   "valor": 500,
+   "texto": "500 passos",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.base.1": {
+   "valor": 27.0,
+   "texto": "27",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.base.2": {
+   "valor": 143.5,
+   "texto": "144",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.base.3": {
+   "valor": 24,
+   "texto": "24",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.base.4": {
+   "valor": 103.0,
+   "texto": "103",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.base.5": {
+   "valor": 229.0,
+   "texto": "229",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.base.6": {
+   "valor": 205.0,
+   "texto": "205",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.base.7": {
+   "valor": 273,
+   "texto": "273",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.base.8": {
+   "valor": 85,
+   "texto": "85",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.base.9": {
+   "valor": 21.0,
+   "texto": "21",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.os_dois.1": {
+   "valor": 101.0,
+   "texto": "101",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.os_dois.2": {
+   "valor": 193.0,
+   "texto": "193",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.os_dois.3": {
+   "valor": 43.0,
+   "texto": "43",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.os_dois.4": {
+   "valor": 101,
+   "texto": "101",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.os_dois.5": {
+   "valor": 121.0,
+   "texto": "121",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.os_dois.6": {
+   "valor": 135,
+   "texto": "135",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.os_dois.7": {
+   "valor": 145.5,
+   "texto": "146",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.os_dois.8": {
+   "valor": 108,
+   "texto": "108",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.os_dois.9": {
+   "valor": 115,
+   "texto": "115",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.garra_credito.1": {
+   "valor": 126,
+   "texto": "126",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.garra_credito.2": {
+   "valor": 129.5,
+   "texto": "130",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.garra_credito.3": {
+   "valor": 112,
+   "texto": "112",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.garra_credito.4": {
+   "valor": 37,
+   "texto": "37",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.garra_credito.5": {
+   "valor": 145.0,
+   "texto": "145",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.garra_credito.6": {
+   "valor": 159,
+   "texto": "159",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.garra_credito.7": {
+   "valor": 176,
+   "texto": "176",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.garra_credito.8": {
+   "valor": 116.5,
+   "texto": "116",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.garra_credito.9": {
+   "valor": 193.0,
+   "texto": "193",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.garra_credito_novidade.1": {
+   "valor": 70.5,
+   "texto": "70",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.garra_credito_novidade.2": {
+   "valor": 63,
+   "texto": "63",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.garra_credito_novidade.3": {
+   "valor": 73.0,
+   "texto": "73",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.garra_credito_novidade.4": {
+   "valor": 52.5,
+   "texto": "52",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.garra_credito_novidade.5": {
+   "valor": 71,
+   "texto": "71",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.garra_credito_novidade.6": {
+   "valor": 61,
+   "texto": "61",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.garra_credito_novidade.7": {
+   "valor": 78.0,
+   "texto": "78",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.garra_credito_novidade.8": {
+   "valor": 53,
+   "texto": "53",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos2.garra_credito_novidade.9": {
+   "valor": 51.0,
+   "texto": "51",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.passos3.fora": {
+   "valor": {
+    "base": [],
+    "os_dois": [],
+    "garra_credito": [],
+    "garra_credito_novidade": []
+   },
+   "texto": "",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.passos3.max": {
+   "valor": 500,
+   "texto": "500 passos",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.base.1": {
+   "valor": 94,
+   "texto": "94",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.base.2": {
+   "valor": 151.0,
+   "texto": "151",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.base.3": {
+   "valor": 118,
+   "texto": "118",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.base.4": {
+   "valor": 171.0,
+   "texto": "171",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.base.5": {
+   "valor": 61.0,
+   "texto": "61",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.base.6": {
+   "valor": 78,
+   "texto": "78",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.base.7": {
+   "valor": 77.5,
+   "texto": "78",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.base.8": {
+   "valor": 133,
+   "texto": "133",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.base.9": {
+   "valor": 116,
+   "texto": "116",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.os_dois.1": {
+   "valor": 128.5,
+   "texto": "128",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.os_dois.2": {
+   "valor": 99,
+   "texto": "99",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.os_dois.3": {
+   "valor": 147.0,
+   "texto": "147",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.os_dois.4": {
+   "valor": 112,
+   "texto": "112",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.os_dois.5": {
+   "valor": 138.5,
+   "texto": "138",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.os_dois.6": {
+   "valor": 115.5,
+   "texto": "116",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.os_dois.7": {
+   "valor": 128,
+   "texto": "128",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.os_dois.8": {
+   "valor": 112.0,
+   "texto": "112",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.os_dois.9": {
+   "valor": 130,
+   "texto": "130",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.garra_credito.1": {
+   "valor": 103,
+   "texto": "103",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.garra_credito.2": {
+   "valor": 94,
+   "texto": "94",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.garra_credito.3": {
+   "valor": 102,
+   "texto": "102",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.garra_credito.4": {
+   "valor": 177.5,
+   "texto": "178",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.garra_credito.5": {
+   "valor": 99.0,
+   "texto": "99",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.garra_credito.6": {
+   "valor": 90.0,
+   "texto": "90",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.garra_credito.7": {
+   "valor": 94,
+   "texto": "94",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.garra_credito.8": {
+   "valor": 106.0,
+   "texto": "106",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.garra_credito.9": {
+   "valor": 79,
+   "texto": "79",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.garra_credito_novidade.1": {
+   "valor": 149.5,
+   "texto": "150",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.garra_credito_novidade.2": {
+   "valor": 139.5,
+   "texto": "140",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.garra_credito_novidade.3": {
+   "valor": 216.0,
+   "texto": "216",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.garra_credito_novidade.4": {
+   "valor": 205.0,
+   "texto": "205",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.garra_credito_novidade.5": {
+   "valor": 153,
+   "texto": "153",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.garra_credito_novidade.6": {
+   "valor": 154.5,
+   "texto": "154",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.garra_credito_novidade.7": {
+   "valor": 192,
+   "texto": "192",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.garra_credito_novidade.8": {
+   "valor": 151.0,
+   "texto": "151",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos3.garra_credito_novidade.9": {
+   "valor": 141,
+   "texto": "141",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.passos4.fora": {
+   "valor": {
+    "base": [
+     "1",
+     "8"
+    ],
+    "os_dois": [],
+    "garra_credito": [],
+    "garra_credito_novidade": []
+   },
+   "texto": "base: s1, s8",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.passos4.max": {
+   "valor": 500,
+   "texto": "500 passos",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.base.1": {
+   "valor": null,
+   "texto": "—",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.base.2": {
+   "valor": 27,
+   "texto": "27",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.base.3": {
+   "valor": 226,
+   "texto": "226",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.base.4": {
+   "valor": 52,
+   "texto": "52",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.base.5": {
+   "valor": 15,
+   "texto": "15",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.base.6": {
+   "valor": 165.5,
+   "texto": "166",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.base.7": {
+   "valor": 31.5,
+   "texto": "32",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.base.8": {
+   "valor": null,
+   "texto": "—",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.base.9": {
+   "valor": 221,
+   "texto": "221",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.os_dois.1": {
+   "valor": 14,
+   "texto": "14",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.os_dois.2": {
+   "valor": 14.0,
+   "texto": "14",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.os_dois.3": {
+   "valor": 14.0,
+   "texto": "14",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.os_dois.4": {
+   "valor": 14.0,
+   "texto": "14",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.os_dois.5": {
+   "valor": 14,
+   "texto": "14",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.os_dois.6": {
+   "valor": 14.0,
+   "texto": "14",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.os_dois.7": {
+   "valor": 14,
+   "texto": "14",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.os_dois.8": {
+   "valor": 14,
+   "texto": "14",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.os_dois.9": {
+   "valor": 14,
+   "texto": "14",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.garra_credito.1": {
+   "valor": 14.0,
+   "texto": "14",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.garra_credito.2": {
+   "valor": 14.0,
+   "texto": "14",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.garra_credito.3": {
+   "valor": 14.0,
+   "texto": "14",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.garra_credito.4": {
+   "valor": 14.0,
+   "texto": "14",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.garra_credito.5": {
+   "valor": 14.0,
+   "texto": "14",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.garra_credito.6": {
+   "valor": 14.0,
+   "texto": "14",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.garra_credito.7": {
+   "valor": 14,
+   "texto": "14",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.garra_credito.8": {
+   "valor": 14,
+   "texto": "14",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.garra_credito.9": {
+   "valor": 14,
+   "texto": "14",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.garra_credito_novidade.1": {
+   "valor": 15,
+   "texto": "15",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.garra_credito_novidade.2": {
+   "valor": 14.0,
+   "texto": "14",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.garra_credito_novidade.3": {
+   "valor": 18,
+   "texto": "18",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.garra_credito_novidade.4": {
+   "valor": 14,
+   "texto": "14",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.garra_credito_novidade.5": {
+   "valor": 16,
+   "texto": "16",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.garra_credito_novidade.6": {
+   "valor": 14,
+   "texto": "14",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.garra_credito_novidade.7": {
+   "valor": 14.0,
+   "texto": "14",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.garra_credito_novidade.8": {
+   "valor": 14.0,
+   "texto": "14",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos4.garra_credito_novidade.9": {
+   "valor": 15,
+   "texto": "15",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.passos_tarefa.fora": {
+   "valor": {
+    "base": [
+     "1",
+     "8"
+    ],
+    "os_dois": [],
+    "garra_credito": [],
+    "garra_credito_novidade": []
+   },
+   "texto": "base: s1, s8",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.passos_tarefa.max": {
+   "valor": 500,
+   "texto": "500 passos",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.base.1": {
+   "valor": null,
+   "texto": "—",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.base.2": {
+   "valor": 393,
+   "texto": "393",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.base.3": {
+   "valor": 405,
+   "texto": "405",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.base.4": {
+   "valor": 397,
+   "texto": "397",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.base.5": {
+   "valor": 449,
+   "texto": "449",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.base.6": {
+   "valor": 465.0,
+   "texto": "465",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.base.7": {
+   "valor": 318.5,
+   "texto": "318",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.base.8": {
+   "valor": null,
+   "texto": "—",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.base.9": {
+   "valor": 424,
+   "texto": "424",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.os_dois.1": {
+   "valor": 324,
+   "texto": "324",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.os_dois.2": {
+   "valor": 382.0,
+   "texto": "382",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.os_dois.3": {
+   "valor": 324.0,
+   "texto": "324",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.os_dois.4": {
+   "valor": 315.0,
+   "texto": "315",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.os_dois.5": {
+   "valor": 378,
+   "texto": "378",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.os_dois.6": {
+   "valor": 359.0,
+   "texto": "359",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.os_dois.7": {
+   "valor": 366,
+   "texto": "366",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.os_dois.8": {
+   "valor": 341,
+   "texto": "341",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.os_dois.9": {
+   "valor": 384,
+   "texto": "384",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.garra_credito.1": {
+   "valor": 379.0,
+   "texto": "379",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.garra_credito.2": {
+   "valor": 365.0,
+   "texto": "365",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.garra_credito.3": {
+   "valor": 347.5,
+   "texto": "348",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.garra_credito.4": {
+   "valor": 337.0,
+   "texto": "337",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.garra_credito.5": {
+   "valor": 372.0,
+   "texto": "372",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.garra_credito.6": {
+   "valor": 398.5,
+   "texto": "398",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.garra_credito.7": {
+   "valor": 392,
+   "texto": "392",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.garra_credito.8": {
+   "valor": 359,
+   "texto": "359",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.garra_credito.9": {
+   "valor": 397,
+   "texto": "397",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.garra_credito_novidade.1": {
+   "valor": 357,
+   "texto": "357",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.garra_credito_novidade.2": {
+   "valor": 371.0,
+   "texto": "371",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.garra_credito_novidade.3": {
+   "valor": 386,
+   "texto": "386",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.garra_credito_novidade.4": {
+   "valor": 404,
+   "texto": "404",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.garra_credito_novidade.5": {
+   "valor": 349,
+   "texto": "349",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.garra_credito_novidade.6": {
+   "valor": 370,
+   "texto": "370",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.garra_credito_novidade.7": {
+   "valor": 438.0,
+   "texto": "438",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.garra_credito_novidade.8": {
+   "valor": 345.5,
+   "texto": "346",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.passos_tarefa.garra_credito_novidade.9": {
+   "valor": 326,
+   "texto": "326",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.energia.fora": {
+   "valor": {
+    "base": [
+     "1",
+     "8"
+    ],
+    "os_dois": [],
+    "garra_credito": [],
+    "garra_credito_novidade": []
+   },
+   "texto": "base: s1, s8",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.base.1": {
+   "valor": null,
+   "texto": "—",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.base.2": {
+   "valor": 6.160625176095229,
+   "texto": "6,2",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.base.3": {
+   "valor": 6.690755365172623,
+   "texto": "6,7",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.base.4": {
+   "valor": 6.395194293793858,
+   "texto": "6,4",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.base.5": {
+   "valor": 5.995697834691718,
+   "texto": "6,0",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.base.6": {
+   "valor": 7.437442491324622,
+   "texto": "7,4",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.base.7": {
+   "valor": 4.976874049392338,
+   "texto": "5,0",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.base.8": {
+   "valor": null,
+   "texto": "—",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.base.9": {
+   "valor": 6.86669563411622,
+   "texto": "6,9",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.os_dois.1": {
+   "valor": 4.9239588093199735,
+   "texto": "4,9",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.os_dois.2": {
+   "valor": 5.724594096684395,
+   "texto": "5,7",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.os_dois.3": {
+   "valor": 4.963797181296421,
+   "texto": "5,0",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.os_dois.4": {
+   "valor": 4.7690475980878055,
+   "texto": "4,8",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.os_dois.5": {
+   "valor": 5.342173847201363,
+   "texto": "5,3",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.os_dois.6": {
+   "valor": 5.245351021789675,
+   "texto": "5,2",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.os_dois.7": {
+   "valor": 5.326447965356584,
+   "texto": "5,3",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.os_dois.8": {
+   "valor": 4.911095391093638,
+   "texto": "4,9",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.os_dois.9": {
+   "valor": 5.772887870628942,
+   "texto": "5,8",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.garra_credito.1": {
+   "valor": 5.385806042214306,
+   "texto": "5,4",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.garra_credito.2": {
+   "valor": 5.263119351222761,
+   "texto": "5,3",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.garra_credito.3": {
+   "valor": 5.093080278350287,
+   "texto": "5,1",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.garra_credito.4": {
+   "valor": 4.615386862950603,
+   "texto": "4,6",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.garra_credito.5": {
+   "valor": 5.330604735743895,
+   "texto": "5,3",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.garra_credito.6": {
+   "valor": 5.8282604510690685,
+   "texto": "5,8",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.garra_credito.7": {
+   "valor": 5.8679786671874625,
+   "texto": "5,9",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.garra_credito.8": {
+   "valor": 4.964018505987422,
+   "texto": "5,0",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.garra_credito.9": {
+   "valor": 6.059568215974213,
+   "texto": "6,1",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.garra_credito_novidade.1": {
+   "valor": 5.016326304817609,
+   "texto": "5,0",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.garra_credito_novidade.2": {
+   "valor": 5.0521544610774765,
+   "texto": "5,1",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.garra_credito_novidade.3": {
+   "valor": 5.9591908755134355,
+   "texto": "6,0",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.garra_credito_novidade.4": {
+   "valor": 5.920412230504217,
+   "texto": "5,9",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.garra_credito_novidade.5": {
+   "valor": 5.18756665643855,
+   "texto": "5,2",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.garra_credito_novidade.6": {
+   "valor": 5.207850646006829,
+   "texto": "5,2",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.garra_credito_novidade.7": {
+   "valor": 6.318563337559345,
+   "texto": "6,3",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.garra_credito_novidade.8": {
+   "valor": 4.919630198001419,
+   "texto": "4,9",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.energia.garra_credito_novidade.9": {
+   "valor": 4.683918635509984,
+   "texto": "4,7",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.precisao.fora": {
+   "valor": {
+    "base": [
+     "1",
+     "8"
+    ],
+    "os_dois": [],
+    "garra_credito": [],
+    "garra_credito_novidade": []
+   },
+   "texto": "base: s1, s8",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.precisao.max": {
+   "valor": 5,
+   "texto": "5 cm",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.base.1": {
+   "valor": null,
+   "texto": "—",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.base.2": {
+   "valor": 3.5938741545299773,
+   "texto": "3,6",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.base.3": {
+   "valor": 2.596110559326279,
+   "texto": "2,6",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.base.4": {
+   "valor": 3.661837239315243,
+   "texto": "3,7",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.base.5": {
+   "valor": 3.4081027802632358,
+   "texto": "3,4",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.base.6": {
+   "valor": 3.879665550852216,
+   "texto": "3,9",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.base.7": {
+   "valor": 1.7687869403969079,
+   "texto": "1,8",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.base.8": {
+   "valor": null,
+   "texto": "—",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.base.9": {
+   "valor": 2.5025344536280265,
+   "texto": "2,5",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.os_dois.1": {
+   "valor": 4.035435812259812,
+   "texto": "4,0",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.os_dois.2": {
+   "valor": 3.6848072873291056,
+   "texto": "3,7",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.os_dois.3": {
+   "valor": 3.653230720070935,
+   "texto": "3,7",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.os_dois.4": {
+   "valor": 4.1542121472949365,
+   "texto": "4,2",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.os_dois.5": {
+   "valor": 4.152383624775527,
+   "texto": "4,2",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.os_dois.6": {
+   "valor": 3.6163044474762813,
+   "texto": "3,6",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.os_dois.7": {
+   "valor": 3.875118373627399,
+   "texto": "3,9",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.os_dois.8": {
+   "valor": 4.218168891572566,
+   "texto": "4,2",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.os_dois.9": {
+   "valor": 3.8311681453236544,
+   "texto": "3,8",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.garra_credito.1": {
+   "valor": 4.141276526563656,
+   "texto": "4,1",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.garra_credito.2": {
+   "valor": 4.190153390553296,
+   "texto": "4,2",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.garra_credito.3": {
+   "valor": 3.763283667736688,
+   "texto": "3,8",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.garra_credito.4": {
+   "valor": 3.876235349429032,
+   "texto": "3,9",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.garra_credito.5": {
+   "valor": 3.950209970135899,
+   "texto": "4,0",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.garra_credito.6": {
+   "valor": 3.591916815776465,
+   "texto": "3,6",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.garra_credito.7": {
+   "valor": 3.6481323025676957,
+   "texto": "3,6",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.garra_credito.8": {
+   "valor": 4.144762063389114,
+   "texto": "4,1",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.garra_credito.9": {
+   "valor": 3.5108565558315754,
+   "texto": "3,5",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.garra_credito_novidade.1": {
+   "valor": 3.8133298852366058,
+   "texto": "3,8",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.garra_credito_novidade.2": {
+   "valor": 4.412398889131145,
+   "texto": "4,4",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.garra_credito_novidade.3": {
+   "valor": 3.7801240375117535,
+   "texto": "3,8",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.garra_credito_novidade.4": {
+   "valor": 3.8686884953586733,
+   "texto": "3,9",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.garra_credito_novidade.5": {
+   "valor": 3.5528538346664917,
+   "texto": "3,6",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.garra_credito_novidade.6": {
+   "valor": 4.060236998626133,
+   "texto": "4,1",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.garra_credito_novidade.7": {
+   "valor": 4.286031945831338,
+   "texto": "4,3",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.garra_credito_novidade.8": {
+   "valor": 3.9641425192610367,
+   "texto": "4,0",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.precisao.garra_credito_novidade.9": {
+   "valor": 4.350280205615732,
+   "texto": "4,4",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.base.1": {
+   "valor": 14195,
+   "texto": "14.195",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.base.2": {
+   "valor": 6496,
+   "texto": "6.496",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.base.3": {
+   "valor": 6864,
+   "texto": "6.864",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.base.4": {
+   "valor": 7667,
+   "texto": "7.667",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.base.5": {
+   "valor": 15021,
+   "texto": "15.021",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.base.6": {
+   "valor": 7367,
+   "texto": "7.367",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.base.7": {
+   "valor": 8364,
+   "texto": "8.364",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.base.8": {
+   "valor": 29448,
+   "texto": "29.448",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.base.9": {
+   "valor": 9906,
+   "texto": "9.906",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.os_dois.1": {
+   "valor": 14295,
+   "texto": "14.295",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.os_dois.2": {
+   "valor": 10892,
+   "texto": "10.892",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.os_dois.3": {
+   "valor": 10309,
+   "texto": "10.309",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.os_dois.4": {
+   "valor": 11655,
+   "texto": "11.655",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.os_dois.5": {
+   "valor": 9610,
+   "texto": "9.610",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.os_dois.6": {
+   "valor": 12866,
+   "texto": "12.866",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.os_dois.7": {
+   "valor": 9071,
+   "texto": "9.071",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.os_dois.8": {
+   "valor": 11237,
+   "texto": "11.237",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.os_dois.9": {
+   "valor": 11793,
+   "texto": "11.793",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.garra_credito.1": {
+   "valor": 12451,
+   "texto": "12.451",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.garra_credito.2": {
+   "valor": 12957,
+   "texto": "12.957",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.garra_credito.3": {
+   "valor": 10961,
+   "texto": "10.961",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.garra_credito.4": {
+   "valor": 8632,
+   "texto": "8.632",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.garra_credito.5": {
+   "valor": 13791,
+   "texto": "13.791",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.garra_credito.6": {
+   "valor": 13476,
+   "texto": "13.476",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.garra_credito.7": {
+   "valor": 12068,
+   "texto": "12.068",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.garra_credito.8": {
+   "valor": 8597,
+   "texto": "8.597",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.garra_credito.9": {
+   "valor": 7954,
+   "texto": "7.954",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.garra_credito_novidade.1": {
+   "valor": 9250,
+   "texto": "9.250",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.garra_credito_novidade.2": {
+   "valor": 10701,
+   "texto": "10.701",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.garra_credito_novidade.3": {
+   "valor": 8962,
+   "texto": "8.962",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.garra_credito_novidade.4": {
+   "valor": 9474,
+   "texto": "9.474",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.garra_credito_novidade.5": {
+   "valor": 12573,
+   "texto": "12.573",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.garra_credito_novidade.6": {
+   "valor": 18236,
+   "texto": "18.236",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.garra_credito_novidade.7": {
+   "valor": 15808,
+   "texto": "15.808",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.garra_credito_novidade.8": {
+   "valor": 17445,
+   "texto": "17.445",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes.garra_credito_novidade.9": {
+   "valor": 8100,
+   "texto": "8.100",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.base.1": {
+   "valor": 1,
+   "texto": "1",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.base.2": {
+   "valor": 3,
+   "texto": "3",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.base.3": {
+   "valor": 630,
+   "texto": "630",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.base.4": {
+   "valor": 1,
+   "texto": "1",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.base.5": {
+   "valor": 1,
+   "texto": "1",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.base.6": {
+   "valor": 622,
+   "texto": "622",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.base.7": {
+   "valor": 3,
+   "texto": "3",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.base.8": {
+   "valor": 175,
+   "texto": "175",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.base.9": {
+   "valor": 857,
+   "texto": "857",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.os_dois.1": {
+   "valor": 11,
+   "texto": "11",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.os_dois.2": {
+   "valor": 14,
+   "texto": "14",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.os_dois.3": {
+   "valor": 10,
+   "texto": "10",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.os_dois.4": {
+   "valor": 10,
+   "texto": "10",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.os_dois.5": {
+   "valor": 365,
+   "texto": "365",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.os_dois.6": {
+   "valor": 9,
+   "texto": "9",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.os_dois.7": {
+   "valor": 45,
+   "texto": "45",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.os_dois.8": {
+   "valor": 10,
+   "texto": "10",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.os_dois.9": {
+   "valor": 11,
+   "texto": "11",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.garra_credito.1": {
+   "valor": 13,
+   "texto": "13",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.garra_credito.2": {
+   "valor": 12,
+   "texto": "12",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.garra_credito.3": {
+   "valor": 11,
+   "texto": "11",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.garra_credito.4": {
+   "valor": 1593,
+   "texto": "1.593",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.garra_credito.5": {
+   "valor": 11,
+   "texto": "11",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.garra_credito.6": {
+   "valor": 25,
+   "texto": "25",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.garra_credito.7": {
+   "valor": 10,
+   "texto": "10",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.garra_credito.8": {
+   "valor": 674,
+   "texto": "674",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.garra_credito.9": {
+   "valor": 963,
+   "texto": "963",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.garra_credito_novidade.1": {
+   "valor": 612,
+   "texto": "612",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.garra_credito_novidade.2": {
+   "valor": 7,
+   "texto": "7",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.garra_credito_novidade.3": {
+   "valor": 722,
+   "texto": "722",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.garra_credito_novidade.4": {
+   "valor": 13,
+   "texto": "13",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.garra_credito_novidade.5": {
+   "valor": 639,
+   "texto": "639",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.garra_credito_novidade.6": {
+   "valor": 10,
+   "texto": "10",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.garra_credito_novidade.7": {
+   "valor": 9,
+   "texto": "9",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.garra_credito_novidade.8": {
+   "valor": 11,
+   "texto": "11",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quedas.garra_credito_novidade.9": {
+   "valor": 10,
+   "texto": "10",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.base.1": {
+   "valor": 1,
+   "texto": "1",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.base.2": {
+   "valor": 1,
+   "texto": "1",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.base.3": {
+   "valor": 1,
+   "texto": "1",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.base.4": {
+   "valor": 1,
+   "texto": "1",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.base.5": {
+   "valor": 10,
+   "texto": "10",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.base.6": {
+   "valor": 1,
+   "texto": "1",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.base.7": {
+   "valor": 1,
+   "texto": "1",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.base.8": {
+   "valor": 1,
+   "texto": "1",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.base.9": {
+   "valor": 1,
+   "texto": "1",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.os_dois.1": {
+   "valor": 74,
+   "texto": "74",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.os_dois.2": {
+   "valor": 75,
+   "texto": "75",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.os_dois.3": {
+   "valor": 27,
+   "texto": "27",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.os_dois.4": {
+   "valor": 61,
+   "texto": "61",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.os_dois.5": {
+   "valor": 43,
+   "texto": "43",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.os_dois.6": {
+   "valor": 158,
+   "texto": "158",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.os_dois.7": {
+   "valor": 65,
+   "texto": "65",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.os_dois.8": {
+   "valor": 86,
+   "texto": "86",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.os_dois.9": {
+   "valor": 52,
+   "texto": "52",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.garra_credito.1": {
+   "valor": 148,
+   "texto": "148",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.garra_credito.2": {
+   "valor": 152,
+   "texto": "152",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.garra_credito.3": {
+   "valor": 107,
+   "texto": "107",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.garra_credito.4": {
+   "valor": 13,
+   "texto": "13",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.garra_credito.5": {
+   "valor": 70,
+   "texto": "70",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.garra_credito.6": {
+   "valor": 93,
+   "texto": "93",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.garra_credito.7": {
+   "valor": 110,
+   "texto": "110",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.garra_credito.8": {
+   "valor": 44,
+   "texto": "44",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.garra_credito.9": {
+   "valor": 73,
+   "texto": "73",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.garra_credito_novidade.1": {
+   "valor": 14,
+   "texto": "14",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.garra_credito_novidade.2": {
+   "valor": 43,
+   "texto": "43",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.garra_credito_novidade.3": {
+   "valor": 3,
+   "texto": "3",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.garra_credito_novidade.4": {
+   "valor": 4,
+   "texto": "4",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.garra_credito_novidade.5": {
+   "valor": 15,
+   "texto": "15",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.garra_credito_novidade.6": {
+   "valor": 41,
+   "texto": "41",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.garra_credito_novidade.7": {
+   "valor": 14,
+   "texto": "14",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.garra_credito_novidade.8": {
+   "valor": 33,
+   "texto": "33",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.quiques.garra_credito_novidade.9": {
+   "valor": 32,
+   "texto": "32",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.base.1": {
+   "valor": null,
+   "texto": "—",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.base.1": {
+   "valor": 7.0975,
+   "texto": "7,1",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.base.2": {
+   "valor": 203,
+   "texto": "203",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.base.2": {
+   "valor": 3.248,
+   "texto": "3,2",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.base.3": {
+   "valor": 630,
+   "texto": "630",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.base.3": {
+   "valor": 3.432,
+   "texto": "3,4",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.base.4": {
+   "valor": 378,
+   "texto": "378",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.base.4": {
+   "valor": 3.8335,
+   "texto": "3,8",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.base.5": {
+   "valor": 225,
+   "texto": "225",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.base.5": {
+   "valor": 7.5105,
+   "texto": "7,5",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.base.6": {
+   "valor": 60,
+   "texto": "60",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.base.6": {
+   "valor": 3.6835,
+   "texto": "3,7",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.base.7": {
+   "valor": 58,
+   "texto": "58",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.base.7": {
+   "valor": 4.182,
+   "texto": "4,2",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.base.8": {
+   "valor": null,
+   "texto": "—",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.base.8": {
+   "valor": 14.724,
+   "texto": "14,7",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.base.9": {
+   "valor": 986,
+   "texto": "986",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.base.9": {
+   "valor": 4.953,
+   "texto": "5,0",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.quedas.transport_base": {
+   "valor": 12,
+   "texto": "12",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.quedas.recover_base": {
+   "valor": 2281,
+   "texto": "2.281",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.os_dois.1": {
+   "valor": 173,
+   "texto": "173",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.os_dois.1": {
+   "valor": 7.1475,
+   "texto": "7,1",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.os_dois.2": {
+   "valor": 137,
+   "texto": "137",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.os_dois.2": {
+   "valor": 5.446,
+   "texto": "5,4",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.os_dois.3": {
+   "valor": 863,
+   "texto": "863",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.os_dois.3": {
+   "valor": 5.1545,
+   "texto": "5,2",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.os_dois.4": {
+   "valor": 672,
+   "texto": "672",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.os_dois.4": {
+   "valor": 5.8275,
+   "texto": "5,8",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.os_dois.5": {
+   "valor": 214,
+   "texto": "214",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.os_dois.5": {
+   "valor": 4.805,
+   "texto": "4,8",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.os_dois.6": {
+   "valor": 168,
+   "texto": "168",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.os_dois.6": {
+   "valor": 6.433,
+   "texto": "6,4",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.os_dois.7": {
+   "valor": 152,
+   "texto": "152",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.os_dois.7": {
+   "valor": 4.5355,
+   "texto": "4,5",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.os_dois.8": {
+   "valor": 310,
+   "texto": "310",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.os_dois.8": {
+   "valor": 5.6185,
+   "texto": "5,6",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.os_dois.9": {
+   "valor": 231,
+   "texto": "231",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.os_dois.9": {
+   "valor": 5.8965,
+   "texto": "5,9",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.quedas.transport_os_dois": {
+   "valor": 92,
+   "texto": "92",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.quedas.recover_os_dois": {
+   "valor": 393,
+   "texto": "393",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.garra_credito.1": {
+   "valor": 164,
+   "texto": "164",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.garra_credito.1": {
+   "valor": 6.2255,
+   "texto": "6,2",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.garra_credito.2": {
+   "valor": 108,
+   "texto": "108",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.garra_credito.2": {
+   "valor": 6.4785,
+   "texto": "6,5",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.garra_credito.3": {
+   "valor": 85,
+   "texto": "85",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.garra_credito.3": {
+   "valor": 5.4805,
+   "texto": "5,5",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.garra_credito.4": {
+   "valor": 1167,
+   "texto": "1.167",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.garra_credito.4": {
+   "valor": 4.316,
+   "texto": "4,3",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.garra_credito.5": {
+   "valor": 220,
+   "texto": "220",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.garra_credito.5": {
+   "valor": 6.8955,
+   "texto": "6,9",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.garra_credito.6": {
+   "valor": 452,
+   "texto": "452",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.garra_credito.6": {
+   "valor": 6.738,
+   "texto": "6,7",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.garra_credito.7": {
+   "valor": 239,
+   "texto": "239",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.garra_credito.7": {
+   "valor": 6.034,
+   "texto": "6,0",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.garra_credito.8": {
+   "valor": 247,
+   "texto": "247",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.garra_credito.8": {
+   "valor": 4.2985,
+   "texto": "4,3",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.garra_credito.9": {
+   "valor": 44,
+   "texto": "44",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.garra_credito.9": {
+   "valor": 3.977,
+   "texto": "4,0",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.quedas.transport_garra_credito": {
+   "valor": 102,
+   "texto": "102",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.quedas.recover_garra_credito": {
+   "valor": 3210,
+   "texto": "3.210",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.garra_credito_novidade.1": {
+   "valor": 854,
+   "texto": "854",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.garra_credito_novidade.1": {
+   "valor": 4.625,
+   "texto": "4,6",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.garra_credito_novidade.2": {
+   "valor": 1083,
+   "texto": "1.083",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.garra_credito_novidade.2": {
+   "valor": 5.3505,
+   "texto": "5,4",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.garra_credito_novidade.3": {
+   "valor": 1613,
+   "texto": "1.613",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.garra_credito_novidade.3": {
+   "valor": 4.481,
+   "texto": "4,5",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.garra_credito_novidade.4": {
+   "valor": 1415,
+   "texto": "1.415",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.garra_credito_novidade.4": {
+   "valor": 4.737,
+   "texto": "4,7",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.garra_credito_novidade.5": {
+   "valor": 122,
+   "texto": "122",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.garra_credito_novidade.5": {
+   "valor": 6.2865,
+   "texto": "6,3",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.garra_credito_novidade.6": {
+   "valor": 554,
+   "texto": "554",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.garra_credito_novidade.6": {
+   "valor": 9.118,
+   "texto": "9,1",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.garra_credito_novidade.7": {
+   "valor": 450,
+   "texto": "450",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.garra_credito_novidade.7": {
+   "valor": 7.904,
+   "texto": "7,9",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.garra_credito_novidade.8": {
+   "valor": 288,
+   "texto": "288",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.garra_credito_novidade.8": {
+   "valor": 8.7225,
+   "texto": "8,7",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.primeiro.garra_credito_novidade.9": {
+   "valor": 191,
+   "texto": "191",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.seed.colisoes_ep.garra_credito_novidade.9": {
+   "valor": 4.05,
+   "texto": "4,0",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.quedas.transport_garra_credito_novidade": {
+   "valor": 87,
+   "texto": "87",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "cmp.quedas.recover_garra_credito_novidade": {
+   "valor": 1946,
+   "texto": "1.946",
+   "fonte": "comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por comparison_facts.py",
+   "manual": false
+  },
+  "val.pegada_hoje": {
+   "valor": null,
+   "texto": "29–44%",
+   "fonte": "code_notes entrada 65: episódios com pegada, por estratégia, eps. 0–1999, nas quatro do TEN-01",
+   "manual": true
+  },
+  "val.pulso_hoje": {
+   "valor": null,
+   "texto": "77–84%",
+   "fonte": "code_notes entrada 65, item 4: ticks de giro do pulso no goal grasp, entre chegar e pegar, nos episódios que chegam e não pegam, eps. 1500–1999",
+   "manual": true
+  },
+  "val.meia": {
+   "valor": [
+    1000,
+    2000
+   ],
+   "texto": "1.000–1.999",
+   "fonte": "fatos.py: HALF",
+   "manual": false
+  },
+  "val.inicio": {
+   "valor": [
+    0,
+    999
+   ],
+   "texto": "0–999",
+   "fonte": "fatos.py: a primeira metade da corrida",
+   "manual": false
+  },
+  "val.fim": {
+   "valor": [
+    1500,
+    2000
+   ],
+   "texto": "1.500–1.999",
+   "fonte": "fatos.py: LATE",
+   "manual": false
+  },
+  "val.pegada_meia.base": {
+   "valor": 0.4017777777777778,
+   "texto": "40%",
+   "fonte": "comparison_measures.py → episodios.json.gz, agregado por fatos.py deste deck: episódios com pegada / episódios, eps. 1000–1999",
+   "manual": false
+  },
+  "val.pegada.base": {
+   "valor": 0.4162777777777778,
+   "texto": "42%",
+   "fonte": "comparison_measures.py → episodios.json.gz, agregado por fatos.py deste deck: episódios com pegada / episódios, eps. 0–1999",
+   "manual": false
+  },
+  "val.tarefas.base": {
+   "valor": 109,
+   "texto": "109",
+   "fonte": "comparison_measures.py → episodios.json.gz, agregado por fatos.py deste deck: tarefas completas, eps. 0–1999, 9 seeds",
+   "manual": false
+  },
+  "val.tarefas_meia.base": {
+   "valor": 69,
+   "texto": "69",
+   "fonte": "comparison_measures.py → episodios.json.gz, agregado por fatos.py deste deck: tarefas completas, eps. 1000–1999, 9 seeds",
+   "manual": false
+  },
+  "val.pulso.base": {
+   "valor": 0.8115930555143215,
+   "texto": "81%",
+   "fonte": "garra.py → garra.json.gz, agregado por fatos.py deste deck: ticks de giro do pulso (move_j5*) / ticks no goal grasp, entre chegar e pegar, nos episódios que chegam e não pegam, eps. 1500–1999 (a medida da entrada 65)",
+   "manual": false
+  },
+  "val.escolha.base": {
+   "valor": "wrist",
+   "texto": "girar o pulso",
+   "fonte": "garra.py → garra.json.gz, agregado por fatos.py deste deck: escolha mais comum no goal grasp, sem o cubo, mão a ≤ 5 cm, garra aberta, eps. 1500–1999",
+   "manual": false
+  },
+  "val.escolha_pct.base": {
+   "valor": 0.8748231914904608,
+   "texto": "87%",
+   "fonte": "garra.py → garra.json.gz, agregado por fatos.py deste deck: a fração dessa escolha",
+   "manual": false
+  },
+  "val.fechar_pct.base": {
+   "valor": 0.0035563178368660593,
+   "texto": "0%",
+   "fonte": "garra.py → garra.json.gz, agregado por fatos.py deste deck: a fração de fechar nas mesmas escolhas",
+   "manual": false
+  },
+  "val.pegada_meia.os_dois": {
+   "valor": 0.3562222222222222,
+   "texto": "36%",
+   "fonte": "comparison_measures.py → episodios.json.gz, agregado por fatos.py deste deck: episódios com pegada / episódios, eps. 1000–1999",
+   "manual": false
+  },
+  "val.pegada.os_dois": {
+   "valor": 0.3631111111111111,
+   "texto": "36%",
+   "fonte": "comparison_measures.py → episodios.json.gz, agregado por fatos.py deste deck: episódios com pegada / episódios, eps. 0–1999",
+   "manual": false
+  },
+  "val.tarefas.os_dois": {
+   "valor": 1581,
+   "texto": "1.581",
+   "fonte": "comparison_measures.py → episodios.json.gz, agregado por fatos.py deste deck: tarefas completas, eps. 0–1999, 9 seeds",
+   "manual": false
+  },
+  "val.tarefas_meia.os_dois": {
+   "valor": 1153,
+   "texto": "1.153",
+   "fonte": "comparison_measures.py → episodios.json.gz, agregado por fatos.py deste deck: tarefas completas, eps. 1000–1999, 9 seeds",
+   "manual": false
+  },
+  "val.pulso.os_dois": {
+   "valor": 0.7654041781408116,
+   "texto": "77%",
+   "fonte": "garra.py → garra.json.gz, agregado por fatos.py deste deck: ticks de giro do pulso (move_j5*) / ticks no goal grasp, entre chegar e pegar, nos episódios que chegam e não pegam, eps. 1500–1999 (a medida da entrada 65)",
+   "manual": false
+  },
+  "val.escolha.os_dois": {
+   "valor": "wrist",
+   "texto": "girar o pulso",
+   "fonte": "garra.py → garra.json.gz, agregado por fatos.py deste deck: escolha mais comum no goal grasp, sem o cubo, mão a ≤ 5 cm, garra aberta, eps. 1500–1999",
+   "manual": false
+  },
+  "val.escolha_pct.os_dois": {
+   "valor": 0.7865875320958033,
+   "texto": "79%",
+   "fonte": "garra.py → garra.json.gz, agregado por fatos.py deste deck: a fração dessa escolha",
+   "manual": false
+  },
+  "val.fechar_pct.os_dois": {
+   "valor": 0.010189838784358295,
+   "texto": "1%",
+   "fonte": "garra.py → garra.json.gz, agregado por fatos.py deste deck: a fração de fechar nas mesmas escolhas",
+   "manual": false
+  },
+  "val.pegada_meia.garra_credito": {
+   "valor": 0.35655555555555557,
+   "texto": "36%",
+   "fonte": "comparison_measures.py → episodios.json.gz, agregado por fatos.py deste deck: episódios com pegada / episódios, eps. 1000–1999",
+   "manual": false
+  },
+  "val.pegada.garra_credito": {
+   "valor": 0.39072222222222225,
+   "texto": "39%",
+   "fonte": "comparison_measures.py → episodios.json.gz, agregado por fatos.py deste deck: episódios com pegada / episódios, eps. 0–1999",
+   "manual": false
+  },
+  "val.tarefas.garra_credito": {
+   "valor": 1753,
+   "texto": "1.753",
+   "fonte": "comparison_measures.py → episodios.json.gz, agregado por fatos.py deste deck: tarefas completas, eps. 0–1999, 9 seeds",
+   "manual": false
+  },
+  "val.tarefas_meia.garra_credito": {
+   "valor": 1238,
+   "texto": "1.238",
+   "fonte": "comparison_measures.py → episodios.json.gz, agregado por fatos.py deste deck: tarefas completas, eps. 1000–1999, 9 seeds",
+   "manual": false
+  },
+  "val.pulso.garra_credito": {
+   "valor": 0.8082597942439664,
+   "texto": "81%",
+   "fonte": "garra.py → garra.json.gz, agregado por fatos.py deste deck: ticks de giro do pulso (move_j5*) / ticks no goal grasp, entre chegar e pegar, nos episódios que chegam e não pegam, eps. 1500–1999 (a medida da entrada 65)",
+   "manual": false
+  },
+  "val.escolha.garra_credito": {
+   "valor": "wrist",
+   "texto": "girar o pulso",
+   "fonte": "garra.py → garra.json.gz, agregado por fatos.py deste deck: escolha mais comum no goal grasp, sem o cubo, mão a ≤ 5 cm, garra aberta, eps. 1500–1999",
+   "manual": false
+  },
+  "val.escolha_pct.garra_credito": {
+   "valor": 0.8422075213310712,
+   "texto": "84%",
+   "fonte": "garra.py → garra.json.gz, agregado por fatos.py deste deck: a fração dessa escolha",
+   "manual": false
+  },
+  "val.fechar_pct.garra_credito": {
+   "valor": 0.008545884963859064,
+   "texto": "1%",
+   "fonte": "garra.py → garra.json.gz, agregado por fatos.py deste deck: a fração de fechar nas mesmas escolhas",
+   "manual": false
+  },
+  "val.pegada_meia.garra_credito_novidade": {
+   "valor": 0.30922222222222223,
+   "texto": "31%",
+   "fonte": "comparison_measures.py → episodios.json.gz, agregado por fatos.py deste deck: episódios com pegada / episódios, eps. 1000–1999",
+   "manual": false
+  },
+  "val.pegada.garra_credito_novidade": {
+   "valor": 0.2614444444444444,
+   "texto": "26%",
+   "fonte": "comparison_measures.py → episodios.json.gz, agregado por fatos.py deste deck: episódios com pegada / episódios, eps. 0–1999",
+   "manual": false
+  },
+  "val.tarefas.garra_credito_novidade": {
+   "valor": 542,
+   "texto": "542",
+   "fonte": "comparison_measures.py → episodios.json.gz, agregado por fatos.py deste deck: tarefas completas, eps. 0–1999, 9 seeds",
+   "manual": false
+  },
+  "val.tarefas_meia.garra_credito_novidade": {
+   "valor": 468,
+   "texto": "468",
+   "fonte": "comparison_measures.py → episodios.json.gz, agregado por fatos.py deste deck: tarefas completas, eps. 1000–1999, 9 seeds",
+   "manual": false
+  },
+  "val.pulso.garra_credito_novidade": {
+   "valor": 0.6231308748709334,
+   "texto": "62%",
+   "fonte": "garra.py → garra.json.gz, agregado por fatos.py deste deck: ticks de giro do pulso (move_j5*) / ticks no goal grasp, entre chegar e pegar, nos episódios que chegam e não pegam, eps. 1500–1999 (a medida da entrada 65)",
+   "manual": false
+  },
+  "val.escolha.garra_credito_novidade": {
+   "valor": "other",
+   "texto": "mover outra junta",
+   "fonte": "garra.py → garra.json.gz, agregado por fatos.py deste deck: escolha mais comum no goal grasp, sem o cubo, mão a ≤ 5 cm, garra aberta, eps. 1500–1999",
+   "manual": false
+  },
+  "val.escolha_pct.garra_credito_novidade": {
+   "valor": 0.48178336383579573,
+   "texto": "48%",
+   "fonte": "garra.py → garra.json.gz, agregado por fatos.py deste deck: a fração dessa escolha",
+   "manual": false
+  },
+  "val.fechar_pct.garra_credito_novidade": {
+   "valor": 0.06150387239870556,
+   "texto": "6%",
+   "fonte": "garra.py → garra.json.gz, agregado por fatos.py deste deck: a fração de fechar nas mesmas escolhas",
+   "manual": false
+  },
+  "val.ganho": {
+   "valor": 0.1087919038583176,
+   "texto": "11%",
+   "fonte": "comparison_measures.py → episodios.json.gz, agregado por fatos.py deste deck: tarefas completas da garra no crédito / as do \"os dois\" − 1, eps. 0–1999",
+   "manual": false
+  },
+  "val.val_aberta.ultima.base": {
+   "valor": 69.42286348501665,
+   "texto": "69%",
+   "fonte": "garra.py → garra.json.gz, agregado por fatos.py deste deck: a última janela (eps. 1900–1999)",
+   "manual": false
+  },
+  "val.val_aberta.ultima.os_dois": {
+   "valor": 57.87313432835821,
+   "texto": "58%",
+   "fonte": "garra.py → garra.json.gz, agregado por fatos.py deste deck: a última janela (eps. 1900–1999)",
+   "manual": false
+  },
+  "val.val_aberta.ultima.garra_credito": {
+   "valor": 79.84566500226963,
+   "texto": "80%",
+   "fonte": "garra.py → garra.json.gz, agregado por fatos.py deste deck: a última janela (eps. 1900–1999)",
+   "manual": false
+  },
+  "val.val_aberta.ultima.garra_credito_novidade": {
+   "valor": 52.573932092004384,
+   "texto": "53%",
+   "fonte": "garra.py → garra.json.gz, agregado por fatos.py deste deck: a última janela (eps. 1900–1999)",
+   "manual": false
+  },
+  "val.val_longe.ultima.base": {
+   "valor": 0.7877777777777778,
+   "texto": "0,8",
+   "fonte": "garra.py → garra.json.gz, agregado por fatos.py deste deck: a última janela (eps. 1900–1999)",
+   "manual": false
+  },
+  "val.val_longe.ultima.os_dois": {
+   "valor": 3.437777777777778,
+   "texto": "3,4",
+   "fonte": "garra.py → garra.json.gz, agregado por fatos.py deste deck: a última janela (eps. 1900–1999)",
+   "manual": false
+  },
+  "val.val_longe.ultima.garra_credito": {
+   "valor": 4.484444444444445,
+   "texto": "4,5",
+   "fonte": "garra.py → garra.json.gz, agregado por fatos.py deste deck: a última janela (eps. 1900–1999)",
+   "manual": false
+  },
+  "val.val_longe.ultima.garra_credito_novidade": {
+   "valor": 10.7,
+   "texto": "10,7",
+   "fonte": "garra.py → garra.json.gz, agregado por fatos.py deste deck: a última janela (eps. 1900–1999)",
+   "manual": false
+  },
+  "val.val_pega.ultima.base": {
+   "valor": 40.09060022650057,
+   "texto": "40%",
+   "fonte": "garra.py → garra.json.gz, agregado por fatos.py deste deck: a última janela (eps. 1900–1999)",
+   "manual": false
+  },
+  "val.val_pega.ultima.os_dois": {
+   "valor": 39.548693586698334,
+   "texto": "40%",
+   "fonte": "garra.py → garra.json.gz, agregado por fatos.py deste deck: a última janela (eps. 1900–1999)",
+   "manual": false
+  },
+  "val.val_pega.ultima.garra_credito": {
+   "valor": 38.21428571428571,
+   "texto": "38%",
+   "fonte": "garra.py → garra.json.gz, agregado por fatos.py deste deck: a última janela (eps. 1900–1999)",
+   "manual": false
+  },
+  "val.val_pega.ultima.garra_credito_novidade": {
+   "valor": 41.98675496688742,
+   "texto": "42%",
+   "fonte": "garra.py → garra.json.gz, agregado por fatos.py deste deck: a última janela (eps. 1900–1999)",
+   "manual": false
+  },
+  "val.quedas_recover.os_dois": {
+   "valor": 0.8103092783505155,
+   "texto": "81%",
+   "fonte": "comparison_measures.py → episodios.json.gz, agregado por fatos.py deste deck: quedas com o goal em recover / quedas, eps. 0–1999",
+   "manual": false
+  },
+  "val.quedas_pegada.os_dois.1": {
+   "valor": 0.014905149051490514,
+   "texto": "0,01",
+   "fonte": "comparison_measures.py → episodios.json.gz, agregado por fatos.py deste deck: quedas por episódio com pegada, eps. 0–1999",
+   "manual": false
+  },
+  "val.transp_ini.os_dois.1": {
+   "valor": 58,
+   "texto": "58",
+   "fonte": "comparison_measures.py → episodios.json.gz, agregado por fatos.py deste deck: episódios com transporte, eps. 0–999",
+   "manual": false
+  },
+  "val.quedas_pegada.os_dois.2": {
+   "valor": 0.019830028328611898,
+   "texto": "0,02",
+   "fonte": "comparison_measures.py → episodios.json.gz, agregado por fatos.py deste deck: quedas por episódio com pegada, eps. 0–1999",
+   "manual": false
+  },
+  "val.transp_ini.os_dois.2": {
+   "valor": 90,
+   "texto": "90",
+   "fonte": "comparison_measures.py → episodios.json.gz, agregado por fatos.py deste deck: episódios com transporte, eps. 0–999",
+   "manual": false
+  },
+  "val.quedas_pegada.os_dois.3": {
+   "valor": 0.01256281407035176,
+   "texto": "0,01",
+   "fonte": "comparison_measures.py → episodios.json.gz, agregado por fatos.py deste deck: quedas por episódio com pegada, eps. 0–1999",
+   "manual": false
+  },
+  "val.transp_ini.os_dois.3": {
+   "valor": 51,
+   "texto": "51",
+   "fonte": "comparison_measures.py → episodios.json.gz, agregado por fatos.py deste deck: episódios com transporte, eps. 0–999",
+   "manual": false
+  },
+  "val.quedas_pegada.os_dois.4": {
+   "valor": 0.014347202295552367,
+   "texto": "0,01",
+   "fonte": "comparison_measures.py → episodios.json.gz, agregado por fatos.py deste deck: quedas por episódio com pegada, eps. 0–1999",
+   "manual": false
+  },
+  "val.transp_ini.os_dois.4": {
+   "valor": 69,
+   "texto": "69",
+   "fonte": "comparison_measures.py → episodios.json.gz, agregado por fatos.py deste deck: episódios com transporte, eps. 0–999",
+   "manual": false
+  },
+  "val.quedas_pegada.os_dois.5": {
+   "valor": 0.5069444444444444,
+   "texto": "0,51",
+   "fonte": "comparison_measures.py → episodios.json.gz, agregado por fatos.py deste deck: quedas por episódio com pegada, eps. 0–1999",
+   "manual": false
+  },
+  "val.transp_ini.os_dois.5": {
+   "valor": 71,
+   "texto": "71",
+   "fonte": "comparison_measures.py → episodios.json.gz, agregado por fatos.py deste deck: episódios com transporte, eps. 0–999",
+   "manual": false
+  },
+  "val.quedas_pegada.os_dois.6": {
+   "valor": 0.012145748987854251,
+   "texto": "0,01",
+   "fonte": "comparison_measures.py → episodios.json.gz, agregado por fatos.py deste deck: quedas por episódio com pegada, eps. 0–1999",
+   "manual": false
+  },
+  "val.transp_ini.os_dois.6": {
+   "valor": 203,
+   "texto": "203",
+   "fonte": "comparison_measures.py → episodios.json.gz, agregado por fatos.py deste deck: episódios com transporte, eps. 0–999",
+   "manual": false
+  },
+  "val.quedas_pegada.os_dois.7": {
+   "valor": 0.062326869806094184,
+   "texto": "0,06",
+   "fonte": "comparison_measures.py → episodios.json.gz, agregado por fatos.py deste deck: quedas por episódio com pegada, eps. 0–1999",
+   "manual": false
+  },
+  "val.transp_ini.os_dois.7": {
+   "valor": 168,
+   "texto": "168",
+   "fonte": "comparison_measures.py → episodios.json.gz, agregado por fatos.py deste deck: episódios com transporte, eps. 0–999",
+   "manual": false
+  },
+  "val.quedas_pegada.os_dois.8": {
+   "valor": 0.013986013986013986,
+   "texto": "0,01",
+   "fonte": "comparison_measures.py → episodios.json.gz, agregado por fatos.py deste deck: quedas por episódio com pegada, eps. 0–1999",
+   "manual": false
+  },
+  "val.transp_ini.os_dois.8": {
+   "valor": 112,
+   "texto": "112",
+   "fonte": "comparison_measures.py → episodios.json.gz, agregado por fatos.py deste deck: episódios com transporte, eps. 0–999",
+   "manual": false
+  },
+  "val.quedas_pegada.os_dois.9": {
+   "valor": 0.015691868758915834,
+   "texto": "0,02",
+   "fonte": "comparison_measures.py → episodios.json.gz, agregado por fatos.py deste deck: quedas por episódio com pegada, eps. 0–1999",
+   "manual": false
+  },
+  "val.transp_ini.os_dois.9": {
+   "valor": 58,
+   "texto": "58",
+   "fonte": "comparison_measures.py → episodios.json.gz, agregado por fatos.py deste deck: episódios com transporte, eps. 0–999",
+   "manual": false
+  },
+  "val.quedas_recover.garra_credito": {
+   "valor": 0.9692028985507246,
+   "texto": "97%",
+   "fonte": "comparison_measures.py → episodios.json.gz, agregado por fatos.py deste deck: quedas com o goal em recover / quedas, eps. 0–1999",
+   "manual": false
+  },
+  "val.quedas_pegada.garra_credito.1": {
+   "valor": 0.014084507042253521,
+   "texto": "0,01",
+   "fonte": "comparison_measures.py → episodios.json.gz, agregado por fatos.py deste deck: quedas por episódio com pegada, eps. 0–1999",
+   "manual": false
+  },
+  "val.transp_ini.garra_credito.1": {
+   "valor": 111,
+   "texto": "111",
+   "fonte": "comparison_measures.py → episodios.json.gz, agregado por fatos.py deste deck: episódios com transporte, eps. 0–999",
+   "manual": false
+  },
+  "val.quedas_pegada.garra_credito.2": {
+   "valor": 0.016,
+   "texto": "0,02",
+   "fonte": "comparison_measures.py → episodios.json.gz, agregado por fatos.py deste deck: quedas por episódio com pegada, eps. 0–1999",
+   "manual": false
+  },
+  "val.transp_ini.garra_credito.2": {
+   "valor": 124,
+   "texto": "124",
+   "fonte": "comparison_measures.py → episodios.json.gz, agregado por fatos.py deste deck: episódios com transporte, eps. 0–999",
+   "manual": false
+  },
+  "val.quedas_pegada.garra_credito.3": {
+   "valor": 0.015047879616963064,
+   "texto": "0,02",
+   "fonte": "comparison_measures.py → episodios.json.gz, agregado por fatos.py deste deck: quedas por episódio com pegada, eps. 0–1999",
+   "manual": false
+  },
+  "val.transp_ini.garra_credito.3": {
+   "valor": 123,
+   "texto": "123",
+   "fonte": "comparison_measures.py → episodios.json.gz, agregado por fatos.py deste deck: episódios com transporte, eps. 0–999",
+   "manual": false
+  },
+  "val.quedas_pegada.garra_credito.4": {
+   "valor": 1.5128205128205128,
+   "texto": "1,51",
+   "fonte": "comparison_measures.py → episodios.json.gz, agregado por fatos.py deste deck: quedas por episódio com pegada, eps. 0–1999",
+   "manual": false
+  },
+  "val.transp_ini.garra_credito.4": {
+   "valor": 24,
+   "texto": "24",
+   "fonte": "comparison_measures.py → episodios.json.gz, agregado por fatos.py deste deck: episódios com transporte, eps. 0–999",
+   "manual": false
+  },
+  "val.quedas_pegada.garra_credito.5": {
+   "valor": 0.016176470588235296,
+   "texto": "0,02",
+   "fonte": "comparison_measures.py → episodios.json.gz, agregado por fatos.py deste deck: quedas por episódio com pegada, eps. 0–1999",
+   "manual": false
+  },
+  "val.transp_ini.garra_credito.5": {
+   "valor": 85,
+   "texto": "85",
+   "fonte": "comparison_measures.py → episodios.json.gz, agregado por fatos.py deste deck: episódios com transporte, eps. 0–999",
+   "manual": false
+  },
+  "val.quedas_pegada.garra_credito.6": {
+   "valor": 0.03736920777279522,
+   "texto": "0,04",
+   "fonte": "comparison_measures.py → episodios.json.gz, agregado por fatos.py deste deck: quedas por episódio com pegada, eps. 0–1999",
+   "manual": false
+  },
+  "val.transp_ini.garra_credito.6": {
+   "valor": 65,
+   "texto": "65",
+   "fonte": "comparison_measures.py → episodios.json.gz, agregado por fatos.py deste deck: episódios com transporte, eps. 0–999",
+   "manual": false
+  },
+  "val.quedas_pegada.garra_credito.7": {
+   "valor": 0.012674271229404309,
+   "texto": "0,01",
+   "fonte": "comparison_measures.py → episodios.json.gz, agregado por fatos.py deste deck: quedas por episódio com pegada, eps. 0–1999",
+   "manual": false
+  },
+  "val.transp_ini.garra_credito.7": {
+   "valor": 173,
+   "texto": "173",
+   "fonte": "comparison_measures.py → episodios.json.gz, agregado por fatos.py deste deck: episódios com transporte, eps. 0–999",
+   "manual": false
+  },
+  "val.quedas_pegada.garra_credito.8": {
+   "valor": 1.1701388888888888,
+   "texto": "1,17",
+   "fonte": "comparison_measures.py → episodios.json.gz, agregado por fatos.py deste deck: quedas por episódio com pegada, eps. 0–1999",
+   "manual": false
+  },
+  "val.transp_ini.garra_credito.8": {
+   "valor": 64,
+   "texto": "64",
+   "fonte": "comparison_measures.py → episodios.json.gz, agregado por fatos.py deste deck: episódios com transporte, eps. 0–999",
+   "manual": false
+  },
+  "val.quedas_pegada.garra_credito.9": {
+   "valor": 1.117169373549884,
+   "texto": "1,12",
+   "fonte": "comparison_measures.py → episodios.json.gz, agregado por fatos.py deste deck: quedas por episódio com pegada, eps. 0–1999",
+   "manual": false
+  },
+  "val.transp_ini.garra_credito.9": {
+   "valor": 86,
+   "texto": "86",
+   "fonte": "comparison_measures.py → episodios.json.gz, agregado por fatos.py deste deck: episódios com transporte, eps. 0–999",
+   "manual": false
+  }
+ }
+}

@@ -1,0 +1,34 @@
+## O robô chega ao cubo quase sempre, mas fechar a garra nunca recebe o mérito da pegada {.prob fonte="entrada 65 · imagens: os dois (TEN-01), seed 1, {{< fato val.sp_ep >}}, escolhido por regra (nas notas) · runs/2026-11-16_1815_…_ten01-os-dois"}
+
+::: eb
+Problema
+:::
+
+::: strip
+![[1]{.n}chega ao cubo com a garra aberta ({{< fato val.sp_chegou >}})](/mudancas/2026-12-08-val-01/media/dois_s1_sem_pegar_1.jpg){fig-alt="a garra aberta ao lado do cubo vermelho"}
+
+![[2]{.n}{{< fato val.sp_depois >}}: ainda aberta, girando o pulso](/mudancas/2026-12-08-val-01/media/dois_s1_sem_pegar_2.jpg){fig-alt="a garra aberta sobre o cubo, o pulso girado"}
+
+![[3]{.n}fim ({{< fato val.sp_fim >}}): fechou {{< fato val.sp_fechou >}} vezes, sem pegar](/mudancas/2026-12-08-val-01/media/dois_s1_sem_pegar_3.jpg){fig-alt="a garra aberta e afastada, o cubo na mesa"}
+:::
+
+<div class="body" style="margin-top:10px;gap:20px">
+<div class="col" style="flex:.5;justify-content:center"><div class="to" style="font-size:54px;font-weight:800;color:var(--prob)">{{< fato val.pegada >}}</div><div class="small muted">dos episódios pegam o cubo, nas quatro estratégias, a corrida inteira; a mão chega a ele em {{< fato val.chega >}}</div></div>
+<div class="col">
+<div class="cause compacta"><b class="k">1</b><div><b>Pegar exige esperar:</b> os dedos prendem o cubo {{< fato val.espera >}} ticks após o "fechar"; o passo de fechar dura {{< fato val.passo_fechar >}} e o rastro do crédito some em {{< fato val.rastro_some >}}.</div></div>
+<div class="cause compacta"><b class="k">2</b><div><b>O agente não vê a garra:</b> aberta, fechando ou fechada no vazio, para o crédito é a mesma situação.</div></div>
+<div class="cause compacta"><b class="k">3</b><div><b>A escolha só olha o agora:</b> sem ganho à vista, vence quem menos perde, o pulso ({{< fato val.pulso_escolhas >}} das escolhas).</div></div>
+</div>
+</div>
+
+::: notes
+**Quanto é um tick?** {{< fato val.tick >}}: os {{< fato val.espera >}} ticks da pegada são menos de um segundo. Ninguém acerta sem pegar, então a pegada é o teto do acerto. → entrada 65.
+
+**O cubo muda de lugar?** Não: começa sempre no mesmo ponto. A falha é de aprendizado, não de percepção. → entrada 65, item 1. <!-- número digitado: número do item, referência -->
+
+**Por que o pulso, e não esperar parado?** Não existe hábito "esperar". No objetivo (goal) de pegar, todo movimento perde crédito da tarefa (Task); o pulso perde menos ({{< fato val.cred_pulso >}} por execução, contra {{< fato val.cred_fechar >}} do fechar). → entrada 65, item 5. <!-- número digitado: número do item, referência -->
+
+**A pegada não deveria pagar muito?** Paga pouco: o nível da Task cai só {{< fato val.pegada_task >}}, porque a etapa avança mas a distância recomeça (agora é do cubo ao pad). → entrada 65, item 7. <!-- número digitado: número do item, referência -->
+
+**Este episódio foi escolhido a dedo?** Não, por regra: {{< fato val.sp_regra >}}, na seed 1. Nele, {{< fato val.sp_pulso >}} dos {{< fato val.sp_grasp_ticks >}} ticks do goal de pegar foram giros de pulso; {{< fato val.sp_pulso_aberta >}} deles com a garra aberta.
+:::

@@ -1,0 +1,26 @@
+## Seed a seed, acerta mais em {{< fato tenr.c1_ganhou >}}: o mínimo que a primeira condição pedia {.res fonte="entrada 61 · resultado.py (agent.out: episódios com sucesso) · código fe25a75"}
+
+::: eb
+Resultado · primeira condição, seed a seed
+:::
+
+<div class="small muted" style="margin-bottom:30px">sucessos por seed, episódios {{< fato tenr.janela >}}</div>
+<div class="gchart" style="height:320px">
+<div class="grp"><div class="b" style="height:{{< fato tenr.h_suc_esq_s1 >}};background:#9a9994"><span class="v">{{< fato tenr.suc_esq_s1 >}}</span></div><div class="b" style="height:{{< fato tenr.h_suc_osd_s1 >}};background:#2a78d6"><span class="v">{{< fato tenr.suc_osd_s1 >}}</span></div></div>
+<div class="grp"><div class="b" style="height:{{< fato tenr.h_suc_esq_s2 >}};background:#9a9994"><span class="v">{{< fato tenr.suc_esq_s2 >}}</span></div><div class="b" style="height:{{< fato tenr.h_suc_osd_s2 >}};background:#2a78d6"><span class="v">{{< fato tenr.suc_osd_s2 >}}</span></div></div>
+<div class="grp"><div class="b" style="height:{{< fato tenr.h_suc_esq_s3 >}};background:#9a9994"><span class="v">{{< fato tenr.suc_esq_s3 >}}</span></div><div class="b" style="height:{{< fato tenr.h_suc_osd_s3 >}};background:#2a78d6"><span class="v">{{< fato tenr.suc_osd_s3 >}}</span></div></div>
+<div class="grp"><div class="b" style="height:{{< fato tenr.h_suc_esq_s4 >}};background:#9a9994"><span class="v">{{< fato tenr.suc_esq_s4 >}}</span></div><div class="b" style="height:{{< fato tenr.h_suc_osd_s4 >}};background:#2a78d6"><span class="v">{{< fato tenr.suc_osd_s4 >}}</span></div></div>
+<div class="grp"><div class="b" style="height:{{< fato tenr.h_suc_esq_s5 >}};background:#9a9994"><span class="v">{{< fato tenr.suc_esq_s5 >}}</span></div><div class="b" style="height:{{< fato tenr.h_suc_osd_s5 >}};background:#2a78d6"><span class="v">{{< fato tenr.suc_osd_s5 >}}</span></div></div>
+<div class="grp"><div class="b" style="height:{{< fato tenr.h_suc_esq_s6 >}};background:#9a9994"><span class="v">{{< fato tenr.suc_esq_s6 >}}</span></div><div class="b" style="height:{{< fato tenr.h_suc_osd_s6 >}};background:#2a78d6"><span class="v">{{< fato tenr.suc_osd_s6 >}}</span></div></div>
+<div class="grp"><div class="b" style="height:{{< fato tenr.h_suc_esq_s7 >}};background:#9a9994"><span class="v">{{< fato tenr.suc_esq_s7 >}}</span></div><div class="b" style="height:{{< fato tenr.h_suc_osd_s7 >}};background:#2a78d6"><span class="v">{{< fato tenr.suc_osd_s7 >}}</span></div></div>
+<div class="grp"><div class="b" style="height:{{< fato tenr.h_suc_esq_s8 >}};background:#9a9994"><span class="v">{{< fato tenr.suc_esq_s8 >}}</span></div><div class="b" style="height:{{< fato tenr.h_suc_osd_s8 >}};background:#2a78d6"><span class="v">{{< fato tenr.suc_osd_s8 >}}</span></div></div>
+<div class="grp"><div class="b" style="height:{{< fato tenr.h_suc_esq_s9 >}};background:#9a9994"><span class="v">{{< fato tenr.suc_esq_s9 >}}</span></div><div class="b" style="height:{{< fato tenr.h_suc_osd_s9 >}};background:#2a78d6"><span class="v">{{< fato tenr.suc_osd_s9 >}}</span></div></div>
+</div>
+<div class="gxl"><span>s1</span><span>s2</span><span>s3</span><span>s4</span><span>s5</span><span>s6</span><span>s7</span><span>s8</span><span>s9</span></div> <!-- número digitado: nomes das seeds -->
+<div class="leg"><span><i style="background:#9a9994"></i>gêmeo: só esquecimento</span><span><i style="background:#2a78d6"></i>os dois: esquecimento + tensão</span><span style="margin-left:auto">acerta menos: {{< fato tenr.c1_perdeu >}}, três das melhores seeds do gêmeo</span></div>
+
+::: notes
+**Por que três seeds acertam menos?** A s3, a s5 e a s7 do gêmeo estão entre as melhores dele ({{< fato tenr.suc_esq_s3 >}}, {{< fato tenr.suc_esq_s5 >}} e {{< fato tenr.suc_esq_s7 >}}). A tensão sobe as seeds de baixo; nas de cima, a corrida do gêmeo já tinha fixado o abrir. A s5 dos dois tem um problema próprio, que aparece adiante. → entrada 61.
+
+**Comparar seed com seed é justo?** É a mesma seed, mas não a mesma corrida: a simulação ao vivo não é determinística, então as duas corridas se separam cedo. Por isso o placar vale pela soma e pela contagem de seeds, não por uma seed só. → spec TEN-01, Testing.
+:::

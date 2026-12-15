@@ -1,0 +1,36 @@
+## Quem paga o abrir sobre o pad é a tensão: positiva em toda seed, enquanto a Task fica perto de zero {.res fonte="entrada 61 · resultado.py (checkpoint do ep. 1999: grab_open em release|h1, soma / agedCount; agent.out; macro_report)"}
+
+::: eb
+Resultado · quarta condição: não é silenciosa?
+:::
+
+<div class="body" style="gap:40px">
+<div class="col" style="flex:1.7">
+<div class="small muted" style="margin-bottom:30px">crédito do abrir a garra sobre o pad, com o cubo na mão, no fim da corrida</div>
+<div class="gchart miudo" style="height:270px">
+<div class="grp"><div class="b" style="height:{{< fato tenr.h_c4_task_s1 >}};background:#9a9994"><span class="v">{{< fato tenr.c4_task_s1 >}}</span></div><div class="b" style="height:{{< fato tenr.h_c4_ten_s1 >}};background:#2a78d6"><span class="v">{{< fato tenr.c4_ten_s1 >}}</span></div></div>
+<div class="grp"><div class="b" style="height:{{< fato tenr.h_c4_task_s2 >}};background:#9a9994"><span class="v">{{< fato tenr.c4_task_s2 >}}</span></div><div class="b" style="height:{{< fato tenr.h_c4_ten_s2 >}};background:#2a78d6"><span class="v">{{< fato tenr.c4_ten_s2 >}}</span></div></div>
+<div class="grp"><div class="b" style="height:{{< fato tenr.h_c4_task_s3 >}};background:#9a9994"><span class="v">{{< fato tenr.c4_task_s3 >}}</span></div><div class="b" style="height:{{< fato tenr.h_c4_ten_s3 >}};background:#2a78d6"><span class="v">{{< fato tenr.c4_ten_s3 >}}</span></div></div>
+<div class="grp"><div class="b" style="height:{{< fato tenr.h_c4_task_s4 >}};background:#9a9994"><span class="v">{{< fato tenr.c4_task_s4 >}}</span></div><div class="b" style="height:{{< fato tenr.h_c4_ten_s4 >}};background:#2a78d6"><span class="v">{{< fato tenr.c4_ten_s4 >}}</span></div></div>
+<div class="grp"><div class="b" style="height:{{< fato tenr.h_c4_task_s5 >}};background:#9a9994"><span class="v">{{< fato tenr.c4_task_s5 >}}</span></div><div class="b" style="height:{{< fato tenr.h_c4_ten_s5 >}};background:#2a78d6"><span class="v">{{< fato tenr.c4_ten_s5 >}}</span></div></div>
+<div class="grp"><div class="b" style="height:{{< fato tenr.h_c4_task_s6 >}};background:#9a9994"><span class="v">{{< fato tenr.c4_task_s6 >}}</span></div><div class="b" style="height:{{< fato tenr.h_c4_ten_s6 >}};background:#2a78d6"><span class="v">{{< fato tenr.c4_ten_s6 >}}</span></div></div>
+<div class="grp"><div class="b" style="height:{{< fato tenr.h_c4_task_s7 >}};background:#9a9994"><span class="v">{{< fato tenr.c4_task_s7 >}}</span></div><div class="b" style="height:{{< fato tenr.h_c4_ten_s7 >}};background:#2a78d6"><span class="v">{{< fato tenr.c4_ten_s7 >}}</span></div></div>
+<div class="grp"><div class="b" style="height:{{< fato tenr.h_c4_task_s8 >}};background:#9a9994"><span class="v">{{< fato tenr.c4_task_s8 >}}</span></div><div class="b" style="height:{{< fato tenr.h_c4_ten_s8 >}};background:#2a78d6"><span class="v">{{< fato tenr.c4_ten_s8 >}}</span></div></div>
+<div class="grp"><div class="b" style="height:{{< fato tenr.h_c4_task_s9 >}};background:#9a9994"><span class="v">{{< fato tenr.c4_task_s9 >}}</span></div><div class="b" style="height:{{< fato tenr.h_c4_ten_s9 >}};background:#2a78d6"><span class="v">{{< fato tenr.c4_ten_s9 >}}</span></div></div>
+</div>
+<div class="gxl"><span>s1</span><span>s2</span><span>s3</span><span>s4</span><span>s5</span><span>s6</span><span>s7</span><span>s8</span><span>s9</span></div> <!-- número digitado: nomes das seeds -->
+<div class="leg"><span><i style="background:#9a9994"></i>da Task</span><span><i style="background:#2a78d6"></i>da tensão</span><span>· crédito = quanto o drive cai depois de abrir, em média</span></div>
+</div>
+<div class="col" style="justify-content:center;gap:14px">
+<div class="kv" style="flex-direction:column;align-items:flex-start;gap:4px;margin:0"><div class="what">levou o cubo ao pad e acertou (gêmeo → os dois)</div><div><span class="from">{{< fato tenr.conv_esq >}} →</span> <span class="to ok">{{< fato tenr.conv_osd >}}</span></div></div>
+<div class="kv" style="flex-direction:column;align-items:flex-start;gap:4px;margin:0"><div class="what">aberturas sobre o pad, eps. {{< fato tenr.janela >}}</div><div><span class="from">{{< fato tenr.aberturas_esq >}} →</span> <span class="to">{{< fato tenr.aberturas_osd >}}</span></div></div>
+</div>
+</div>
+
+::: notes
+**Por que a Task fica perto de zero?** No acerto, a Task cai pouco ({{< fato ten.ganho >}}); no quique, sobe muito ({{< fato ten.perda >}}). Na média, quase se anulam. A tensão só cai no acerto, e cai do nível que já tinha subido. → entradas 52 e 59; spec TEN-01, D2.
+
+**De onde vem o "levou o cubo e acertou"?** Sucessos divididos pelos episódios com transporte, nos episódios {{< fato tenr.janela >}}, somando as seeds. → resultado.py.
+
+**A tensão vai para outros hábitos?** Quase não: de {{< fato tenr.r5_open_faixa >}} dela fica no abrir, e nada em chegar, pegar ou levar (R5). → entrada 61, Detalhes.
+:::

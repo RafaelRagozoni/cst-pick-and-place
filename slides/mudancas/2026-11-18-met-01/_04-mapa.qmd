@@ -1,0 +1,30 @@
+## Sete perguntas sobre uma corrida, uma métrica candidata para cada {.sol fonte="visão do agente (burro → competente → intencional → speed-runner) · BAS-01, ENV-01, TEN-01"}
+
+::: eb
+As candidatas · do agente burro ao speed-runner
+:::
+
+<div class="met-st">
+<div class="stg"><h3>Ficou competente?</h3>
+<div class="qq"><b class="k">1</b><div><div class="p">Acerta?</div><div class="m">acertos na janela, somando as seeds</div></div></div>
+<div class="qq"><b class="k">2</b><div><div class="p">Em quantas seeds?</div><div class="m">mediana, IQM, probabilidade de melhora</div></div></div>
+<div class="qq"><b class="k">3</b><div><div class="p">Quando aprendeu?</div><div class="m">episódio do 1º sucesso</div></div></div>
+</div>
+<div class="stg"><h3>Parece intencional?</h3>
+<div class="qq"><b class="k">4</b><div><div class="p">Como evoluiu?</div><div class="m">acertos por bloco de episódios: a curva</div></div></div>
+<div class="qq"><b class="k">5</b><div><div class="p">Até onde chega quando falha?</div><div class="m">etapas: chegar ao cubo, pegar, levar ao pad</div></div></div>
+<div class="qq"><b class="k">6</b><div><div class="p">Como erra?</div><div class="m">quedas do cubo e colisões</div></div></div>
+</div>
+<div class="stg"><h3>Já é speed-runner?</h3>
+<div class="qq"><b class="k">7</b><div><div class="p">Quanto custa acertar?</div><div class="m">passos do episódio com acerto; tempo preso na armadilha do Effort</div></div></div>
+<div class="qq" style="border-style:dashed;background:transparent"><b class="k" style="background:#9a9994">+</b><div><div class="p">A peça nova agiu?</div><div class="m">uma por mudança, escrita na spec (ex.: a tensão pagou o abrir?)</div></div></div>
+</div>
+</div>
+
+<div class="small muted" style="margin-top:18px">Em cada uma, a seguir: <b>o que é</b>, <b>o que representa</b>, <b>por que escolher</b> e <b>o que passa</b> se olharmos só para ela, sempre num caso real dos lotes da TEN-01.</div>
+
+::: notes
+**Por que organizar pela visão do agente?** Cada fase da visão pede outra pergunta: primeiro, se acerta; depois, se acerta com jeito (sem largar, sem bater); por fim, se acerta rápido. Uma métrica só não cobre as três. → memória "visão do agente"; spec BAS-01 (M1–M4).
+
+**Essas são todas?** São as que já medimos em algum lote, mais as do rliable. Não entram a energia das juntas (M3 do BAS-01) nem a cobertura de bins (M4): não decidiram nada até agora. → spec BAS-01, Métricas do boletim.
+:::

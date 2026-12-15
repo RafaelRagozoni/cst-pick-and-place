@@ -1,0 +1,43 @@
+{{< include /mudancas/2026-12-11-mac-01-soma-resultado/_00-leitura.qmd >}}
+
+{{< include /mudancas/2026-12-11-mac-01-soma-resultado/_soma-previsto.qmd >}}
+
+{{< include /mudancas/2026-12-11-mac-01-soma-resultado/_01-tarefas.qmd >}}
+
+{{< include /mudancas/2026-12-11-mac-01-soma-resultado/_02-etapa1.qmd >}}
+
+{{< include /mudancas/2026-12-11-mac-01-soma-resultado/_03-etapa2.qmd >}}
+
+{{< include /mudancas/2026-12-11-mac-01-soma-resultado/_04-etapa3.qmd >}}
+
+{{< include /mudancas/2026-12-11-mac-01-soma-resultado/_05-etapa4.qmd >}}
+
+{{< include /mudancas/2026-12-11-mac-01-soma-resultado/_06-passos1.qmd >}}
+
+{{< include /mudancas/2026-12-11-mac-01-soma-resultado/_07-passos2.qmd >}}
+
+{{< include /mudancas/2026-12-11-mac-01-soma-resultado/_08-passos3.qmd >}}
+
+{{< include /mudancas/2026-12-11-mac-01-soma-resultado/_09-passos4.qmd >}}
+
+{{< include /mudancas/2026-12-11-mac-01-soma-resultado/_10-passos-tarefa.qmd >}}
+
+{{< include /mudancas/2026-12-11-mac-01-soma-resultado/_11-energia.qmd >}}
+
+{{< include /mudancas/2026-12-11-mac-01-soma-resultado/_12-precisao.qmd >}}
+
+{{< include /mudancas/2026-12-11-mac-01-soma-resultado/_13-colisoes.qmd >}}
+
+{{< include /mudancas/2026-12-11-mac-01-soma-resultado/_14-quedas.qmd >}}
+
+{{< include /mudancas/2026-12-11-mac-01-soma-resultado/_15-quiques.qmd >}}
+
+{{< include /mudancas/2026-12-11-mac-01-soma-resultado/_16-seeds-conclusoes.qmd >}}
+
+{{< include /mudancas/2026-12-11-mac-01-soma-resultado/_17-seeds-erros-gasto.qmd >}}
+
+{{< include /mudancas/2026-12-11-mac-01-soma-resultado/_soma-2x2.qmd >}}
+
+{{< include /mudancas/2026-12-11-mac-01-soma-resultado/_soma-seeds.qmd >}}
+
+{{< include /mudancas/2026-12-11-mac-01-soma-resultado/_soma-discutir.qmd >}}

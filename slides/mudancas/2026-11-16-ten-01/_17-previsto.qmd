@@ -1,0 +1,34 @@
+## Sucessos e aberturas saíram como previsto; a pressa não veio, e o começo piorou em duas seeds {.res fonte="spec TEN-01, Previsões · entrada 61 · resultado.py · midia.sh (replay do log)"}
+
+::: eb
+Resultado · previsto × aconteceu
+:::
+
+<div class="body" style="gap:26px">
+<div class="col" style="flex:1.5">
+<table class="compacta" style="font-size:16px;margin:0">
+<tr><th>previsto no spec, antes de rodar</th><th>gêmeo → os dois</th><th></th></tr>
+<tr><td>acerta mais que o gêmeo</td><td>{{< fato tenr.soma_esq_suc >}} → {{< fato tenr.soma_osd_suc >}} sucessos</td><td class="{{< fato tenr.prev_suc_cls >}}" style="font-size:22px;font-weight:800">{{< fato tenr.prev_suc_marca >}}</td></tr>
+<tr><td>a s6 sobe ao nível das outras</td><td>{{< fato tenr.suc_esq_s6 >}} → {{< fato tenr.suc_osd_s6 >}}</td><td class="{{< fato tenr.prev_s6_cls >}}" style="font-size:22px;font-weight:800">{{< fato tenr.prev_s6_marca >}}</td></tr>
+<tr><td>a s9 sobe ao nível das outras</td><td>{{< fato tenr.suc_esq_s9 >}} → {{< fato tenr.suc_osd_s9 >}}, a mais baixa</td><td class="{{< fato tenr.prev_s9_cls >}}" style="font-size:22px;font-weight:800">{{< fato tenr.prev_s9_marca >}}</td></tr>
+<tr><td>abre mais, e mais cedo</td><td>{{< fato tenr.aberturas_esq >}} → {{< fato tenr.aberturas_osd >}} aberturas</td><td class="{{< fato tenr.prev_abre_cls >}}" style="font-size:22px;font-weight:800">{{< fato tenr.prev_abre_marca >}}</td></tr>
+<tr><td>abre mais alto (pressa)</td><td>{{< fato tenr.altura_esq >}} → {{< fato tenr.altura_osd >}}</td><td class="{{< fato tenr.prev_altura_cls >}}" style="font-size:22px;font-weight:800">{{< fato tenr.prev_altura_marca >}}</td></tr>
+<tr><td>quica mais, por sucesso</td><td>{{< fato tenr.quiques_por_suc_esq >}} → {{< fato tenr.quiques_por_suc_osd >}}</td><td class="{{< fato tenr.prev_quiques_cls >}}" style="font-size:22px;font-weight:800">{{< fato tenr.prev_quiques_marca >}}</td></tr>
+<tr><td>chegar, pegar e levar como o gêmeo</td><td>pior na {{< fato tenr.c3_seeds >}}</td><td class="{{< fato tenr.prev_comeco_cls >}}" style="font-size:22px;font-weight:800">{{< fato tenr.prev_comeco_marca >}}</td></tr>
+<tr><td>só tensão: igual à base</td><td class="muted">ainda não rodado</td><td></td></tr>
+</table>
+<div class="legend" style="font-size:14px;margin-top:6px"><b>Abertura:</b> a garra abre com o cubo na mão, sobre o pad. <b>Quique:</b> abertura que não vira sucesso. <b>Altura:</b> a do cubo sobre a mesa, ao abrir.</div>
+</div>
+<div class="col"><video src="../mudancas/2026-11-16-ten-01/media/osd_s6_ultimo_pad.mp4" controls preload="metadata"></video>
+<figcaption>um quique: os dois, seed 6, {{< fato tenr.pad_video_osd_ep >}}: {{< fato tenr.pad_video_osd_regra >}} · abre sobre o pad, e o cubo cai fora</figcaption></div>
+</div>
+
+::: notes
+**Por que a pressa não veio?** Não sei ainda. Com a tensão, o abrir passa a compensar mesmo com menos acerto, então o spec esperava que o agente aceitasse abrir mais alto. O que se vê é o contrário: ele abre mais vezes, e mais baixo, em {{< fato tenr.altura_mais_baixa >}} seeds. Uma hipótese: abrindo mais, ele aprende mais cedo em que altura acerta. Não testei. → spec TEN-01, R2.
+
+**Os quiques subiram: é ruim?** Era o custo previsto: abrir passa a valer a pena mesmo errando às vezes. Por sucesso, foram {{< fato tenr.quiques_por_suc_esq >}} → {{< fato tenr.quiques_por_suc_osd >}} quiques, longe dos {{< fato ten.quiques_por_acerto >}} por acerto que a conta tolerava. → spec TEN-01, R2.
+
+**"Mais cedo" de onde vem?** Nos episódios {{< fato tenr.bloco_eixo_0 >}}, foram {{< fato tenr.aberturas_cedo_esq >}} → {{< fato tenr.aberturas_cedo_osd >}} aberturas. → resultado.py.
+
+**O vídeo é o mesmo tipo de episódio do gêmeo?** Sim, pela mesma regra: o último da corrida que leva o cubo ao pad. O gêmeo segura; os dois abrem, e dessa vez o cubo quica. → midia.sh.
+:::

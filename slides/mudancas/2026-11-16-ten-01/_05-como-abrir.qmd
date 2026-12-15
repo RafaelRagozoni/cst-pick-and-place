@@ -1,0 +1,40 @@
+## Com a tensão, abrir compensa a partir de {{< fato ten.v_tensao_empate >}} de acerto, e todas as seeds passam do empate {.sol fonte="spec TEN-01, As contas · acerto por seed: entrada 59, tabela 4 (aproximação: aberturas em episódios de sucesso), só esquecimento · crédito do abrir: entrada 52"}
+
+::: eb
+Como funciona · a decisão de abrir, antes e depois
+:::
+
+<div class="body" style="gap:30px">
+<div class="col" style="flex:1.4">
+<div class="small muted" style="margin-bottom:26px">quantas das aberturas de cada seed acertam (o topo = todas)</div>
+<div class="gchart" style="height:250px;gap:14px">
+<div class="ref fragment" data-fragment-index="1" style="bottom:{{< fato ten.ref_hoje >}};border-color:#9a9994"></div>
+<div class="ref fragment" data-fragment-index="2" style="bottom:{{< fato ten.ref_tensao >}};border-color:#2a78d6"></div>
+<div class="grp"><div class="b" style="height:{{< fato ten.h_s1 >}};background:#cfcec8"><span class="v">{{< fato ten.p_s1 >}}</span></div></div>
+<div class="grp"><div class="b" style="height:{{< fato ten.h_s2 >}};background:#cfcec8"><span class="v">{{< fato ten.p_s2 >}}</span></div></div>
+<div class="grp"><div class="b" style="height:{{< fato ten.h_s3 >}};background:#cfcec8"><span class="v">{{< fato ten.p_s3 >}}</span></div></div>
+<div class="grp"><div class="b" style="height:{{< fato ten.h_s4 >}};background:#cfcec8"><span class="v">{{< fato ten.p_s4 >}}</span></div></div>
+<div class="grp"><div class="b" style="height:{{< fato ten.h_s5 >}};background:#cfcec8"><span class="v">{{< fato ten.p_s5 >}}</span></div></div>
+<div class="grp"><div class="b" style="height:{{< fato ten.h_s6 >}};background:#cfcec8"><span class="v">{{< fato ten.p_s6 >}}</span></div></div>
+<div class="grp"><div class="b" style="height:{{< fato ten.h_s7 >}};background:#cfcec8"><span class="v">{{< fato ten.p_s7 >}}</span></div></div>
+<div class="grp"><div class="b" style="height:{{< fato ten.h_s8 >}};background:#cfcec8"><span class="v">{{< fato ten.p_s8 >}}</span></div></div>
+<div class="grp"><div class="b" style="height:{{< fato ten.h_s9 >}};background:#cfcec8"><span class="v">{{< fato ten.p_s9 >}}</span></div></div>
+</div>
+<div class="gxl" style="margin-bottom:6px"><span>s1</span><span>s2</span><span>s3</span><span>s4</span><span>s5</span><span>s6</span><span>s7</span><span>s8</span><span>s9</span></div> <!-- número digitado: os números das seeds são nomes -->
+<div class="leg"><span class="fragment" data-fragment-index="1"><i class="tracejado" style="border-color:#9a9994"></i>empate hoje: {{< fato ten.empate_hoje >}}</span><span class="fragment" data-fragment-index="2" style="color:var(--sol)"><i class="tracejado" style="border-color:#2a78d6"></i>empate com a tensão: {{< fato ten.v_tensao_empate >}}</span></div>
+</div>
+<div class="col" style="gap:10px">
+<div class="kv fragment" data-fragment-index="1"><div class="what">hoje: seeds abaixo do empate</div><div class="to" style="font-size:30px;color:var(--prob)">{{< fato ten.abaixo_hoje >}}</div></div>
+<div class="kv fragment" data-fragment-index="2" style="border:2px solid var(--sol)"><div class="what">com a tensão: seeds acima do empate</div><div class="to" style="font-size:30px;color:var(--sol)">{{< fato ten.acima_tensao >}}</div></div>
+<div class="kv fragment" data-fragment-index="2"><div class="what">nota do abrir na s6, a seed mais baixa</div><div class="from">{{< fato ten.hoje_s6 >}}</div><div class="to" style="font-size:30px;color:var(--sol)">{{< fato ten.depois_s6 >}}</div></div>
+<div class="cause compacta fragment" data-fragment-index="3"><b class="k">!</b><div><b>O preço:</b> com o empate em {{< fato ten.v_tensao_empate >}}, o agente aceita {{< fato ten.quiques_por_acerto >}} quiques por acerto e pode passar a abrir mais alto.</div></div>
+</div>
+</div>
+
+::: notes
+**Como sai o {{< fato ten.v_tensao_empate >}}?** A nota do abrir soma a Task (nível {{< fato ten.task_fim >}} × o crédito dela) e a tensão (nível {{< fato ten.tensao_fim >}} × o crédito dela). Acertando, {{< fato ten.v_tensao_acerto >}}; quicando, {{< fato ten.v_tensao_quique >}}. O empate é a fração de acertos em que as duas se anulam. → spec TEN-01, As contas.
+
+**Hoje a nota do abrir é tão pequena?** Sim: entre {{< fato ten.hoje_s6 >}} e {{< fato ten.hoje_s5 >}}, porque a Task está em {{< fato ten.task_fim >}} no fim. O abrir disputa com o ruído. Com a tensão, fica entre {{< fato ten.depois_s6 >}} e {{< fato ten.depois_s5 >}}, e passa a dominar a escolha.
+
+**E o preço?** É o risco R2 da spec: o teste mede a altura em que o agente abre e os quiques por sucesso. → spec TEN-01, R2.
+:::

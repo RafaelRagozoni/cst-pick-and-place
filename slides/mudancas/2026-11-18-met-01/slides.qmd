@@ -1,0 +1,28 @@
+{{< include /mudancas/2026-11-18-met-01/_01-reguas.qmd >}}
+
+{{< include /mudancas/2026-11-18-met-01/_02-repete.qmd >}}
+
+{{< include /mudancas/2026-11-18-met-01/_03-quem.qmd >}}
+
+{{< include /mudancas/2026-11-18-met-01/_04-mapa.qmd >}}
+
+{{< include /mudancas/2026-11-18-met-01/_05-acertos.qmd >}}
+
+{{< include /mudancas/2026-11-18-met-01/_06-seeds.qmd >}}
+
+{{< include /mudancas/2026-11-18-met-01/_07-primeiro.qmd >}}
+
+{{< include /mudancas/2026-11-18-met-01/_08-curva.qmd >}}
+
+{{< include /mudancas/2026-11-18-met-01/_09-etapas.qmd >}}
+
+{{< include /mudancas/2026-11-18-met-01/_10-erros.qmd >}}
+
+{{< include /mudancas/2026-11-18-met-01/_11-custo.qmd >}}
+
+{{< include /mudancas/2026-11-18-met-01/_12-mecanismo.qmd >}}
+
+{{< include /mudancas/2026-11-18-met-01/_13-placar.qmd >}}
+
+{{< include /mudancas/2026-11-18-met-01/_14-discutir.qmd >}}
+

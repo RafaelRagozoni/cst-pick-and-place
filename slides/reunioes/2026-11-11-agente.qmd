@@ -1,0 +1,619 @@
+---
+pagetitle: "Como o agente funciona · apoio à reunião de 11/11"
+fatos:
+  - 2026-11-11-agente/fatos.json
+  - ../mudancas/2026-11-10-env-01/fatos.json
+---
+
+## A cada tick de {{< fato ag.tick_ms >}}, o agente passa por {{< fato ag.n_codelets >}} codelets em ordem fixa: percebe, aprende e age {.ctx fonte="agent/AgentMind.java (schedule) · commit 5e7d22d"}
+
+<style>
+.ciclo { display: grid; grid-template-columns: 110px repeat(3, 1fr); gap: 14px 34px; margin-top: 4px; }
+.ciclo .fase { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--ink3); align-self: center; }
+.ciclo .cx { position: relative; background: #fff; border: 2px solid var(--rule); border-radius: 10px; padding: 8px 12px; font-size: 15px; line-height: 1.25; color: var(--ink2); }
+.ciclo .cx b { display: block; font-size: 18px; color: var(--ink); margin-bottom: 2px; }
+.ciclo .cx .mo { display: block; margin-top: 5px; font-size: 13px; color: var(--sol); font-weight: 600; }
+.ciclo .cx.seta::after { content: "→"; position: absolute; right: -28px; top: 50%; transform: translateY(-50%); font-size: 22px; color: var(--ink3); }
+.ciclo .cx.dois { border-style: dashed; }
+.volta { margin-top: 12px; font-size: 17px; color: var(--ink2); background: #f3f2ee; border-radius: 8px; padding: 8px 14px; }
+.cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px 18px; }
+.card { background: #fff; border: 1px solid var(--rule); border-radius: 10px; padding: 10px 16px; font-size: 18px; line-height: 1.3; }
+.card h3 { margin: 0 0 4px; font-size: 20px; color: var(--sol); }
+.card.cinza h3 { color: var(--ink3); }
+.card.cinza { background: #f6f5f1; border-style: dashed; }
+.chave { font-family: ui-monospace, monospace; font-size: 26px; font-weight: 700; display: flex; gap: 2px; margin: 8px 0 4px; }
+.chave span { padding: 4px 6px; border-radius: 5px; background: #eef0f4; }
+.chave span.g { background: #f2f0fb; color: var(--ctx); }
+.rec { font-family: ui-monospace, monospace; font-size: 17px; background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: 8px 12px; }
+.prims, .prims > p { display: flex; flex-wrap: wrap; gap: 5px 8px; margin: 0; }
+.prims span { flex: 0 0 calc(50% - 4px); box-sizing: border-box; font-family: ui-monospace, monospace; font-size: 15px; padding: 3px 8px; border-radius: 5px; background: #eef0f4; text-align: center; }
+.prims span.gr { background: #fff3ec; color: var(--prob); }
+.etapas { display: flex; gap: 10px; margin: 4px 0 10px; }
+.etapas div { flex: 1; background: #fff; border: 2px solid var(--sol); border-radius: 10px; padding: 8px 12px; font-size: 16px; line-height: 1.25; }
+.etapas div b { display: block; font-size: 19px; color: var(--sol); }
+.passo { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 8px; font-size: 18px; line-height: 1.3; }
+.passo .q { flex: none; min-width: 150px; font-weight: 700; color: var(--sol); }
+.kp { font-family: ui-monospace, monospace; font-size: 16px; font-weight: 700; padding: 2px 4px; border-radius: 4px; background: #eef0f4; color: var(--ink2); }
+.kp.muda, .muda .kp { background: #fde3cf; color: var(--prob); }
+.arv { font-family: ui-monospace, monospace; font-size: 15px; line-height: 1.5; background: #fff; border: 1px solid var(--rule); border-radius: 10px; padding: 10px 14px; }
+.arv .n1 { padding-left: 20px; } .arv .n2 { padding-left: 40px; } .arv .n3 { padding-left: 60px; }
+.arv b { color: var(--sol); } .arv .c { font-family: Inter, sans-serif; color: var(--ink3); font-size: 13px; }
+.campos { font-size: 16px; line-height: 1.3; }
+.campos div { display: flex; gap: 10px; padding: 3px 0; border-bottom: 1px solid var(--rule); }
+.campos code { flex: none; width: 138px; font-size: 15px; color: var(--sol); font-weight: 700; }
+.tres { display: flex; gap: 10px; align-items: stretch; font-size: 15px; }
+.tres div { flex: 1; background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: 6px 10px; }
+.tres div b { display: block; font-size: 14px; color: var(--ink3); text-transform: uppercase; letter-spacing: .05em; }
+.tres code { font-size: 13px; }
+.rota { margin: 0; padding-left: 22px; font-size: 15px; line-height: 1.3; }
+.arv table.mini { margin: 2px 0 2px 40px; width: calc(100% - 40px); font-size: 13px; }
+.arv table.mini td, .arv table.mini th { padding: 1px 6px; border-bottom: 1px solid #efeee9; }
+.rota li { margin-bottom: 7px; } .rota code { font-size: 14px; color: var(--sol); }
+</style>
+
+::: eb
+Como o agente funciona · o ciclo
+:::
+
+<div class="ciclo">
+<div class="fase">percebe</div>
+<div class="cx seta"><b>Sensory</b>lê a cena do simulador<span class="mo">→ SensoryMO</span></div>
+<div class="cx seta"><b>Drive Generator</b>calcula as {{< fato ag.n_drives >}} necessidades<span class="mo">→ DriveMO</span></div>
+<div class="cx"><b>Goal Generator</b>escolhe o objetivo<span class="mo">→ GoalMO</span></div>
+<div class="fase">aprende</div>
+<div class="cx seta dois"><b>PlanTracker · acompanha</b>fecha o passo que acabou<span class="mo">→ ExecutionBuffer</span></div>
+<div class="cx seta"><b>Credit Assignment</b>dá crédito a quem rodou<span class="mo">→ CreditMO</span></div>
+<div class="cx"><b>HabitLearner</b>atualiza o repertório<span class="mo">→ HabitPoolMC</span></div>
+<div class="fase">age</div>
+<div class="cx seta"><b>Behavior Generator</b>escolhe o hábito<span class="mo">→ PlanMO</span></div>
+<div class="cx seta dois"><b>PlanTracker · carrega</b>começa o hábito escolhido<span class="mo">→ PlanTrackerMO</span></div>
+<div class="cx"><b>Motor</b>manda os comandos ao braço<span class="mo">→ simulador</span></div>
+</div>
+<div class="volta">O simulador (CoppeliaSim, motor de física Bullet) anda um tick e devolve a próxima observação, que o Sensory lê no ciclo seguinte. O PlanTracker (tracejado) roda duas vezes: antes do Behavior, para saber se o hábito acabou; depois, para começar o novo no mesmo tick. São {{< fato ag.n_chamadas >}} chamadas por ciclo.</div>
+
+::: notes
+**Por que ordem fixa e não cada codelet no seu ritmo, como o CST permite?** Com temporizadores livres, quatro de cada cinco ações se perdiam (benchmark BRG-03). A ordem fixa roda tudo numa thread só, e a mesma seed repete as mesmas escolhas, o que deixa comparar condições seed a seed. → `AgentMind.java`, comentário da classe.
+
+**Os codelets são os do CST?** Sim: cada um é um `Codelet` do CST registrado na `Mind`, com `accessMemoryObjects`, `calculateActivation` e `proc`. Só a `Mind` não é iniciada: quem chama é o ciclo.
+:::
+
+## Os codelets conversam por memórias: cada uma tem um escritor, e só o HabitLearner escreve no repertório {.ctx fonte="agent/AgentMind.java (addInput / addOutput) · commit 5e7d22d"}
+
+::: eb
+Como o agente funciona · as memórias
+:::
+
+<table class="compacta" style="font-size:16px">
+<tr><th>memória</th><th>o que guarda</th><th>quem escreve</th><th>quem lê</th></tr>
+<tr><td><b>SensoryMO</b></td><td>a observação deste tick: juntas, mão, garra, cubo, pad, colisões</td><td>Sensory</td><td>quase todos</td></tr>
+<tr><td><b>SensoryBuffer</b></td><td>as últimas observações do episódio</td><td>Sensory</td><td>ligada ao Credit, ainda sem uso</td></tr>
+<tr><td><b>DriveMO</b></td><td>o nível de cada necessidade e a etapa da tarefa</td><td>Drive Generator</td><td>Goal, PlanTracker, Credit, Behavior</td></tr>
+<tr><td><b>GoalMO</b></td><td>o objetivo atual, quem o pôs e o alvo</td><td>Goal Generator</td><td>Drive, PlanTracker, Behavior</td></tr>
+<tr><td><b>PlanMO</b></td><td>o hábito escolhido e o contexto da escolha</td><td>Behavior</td><td>PlanTracker</td></tr>
+<tr><td><b>PlanTrackerMO</b></td><td>o hábito em execução, o passo atual e seus comandos</td><td>PlanTracker</td><td>Motor, Behavior, Drive</td></tr>
+<tr><td><b>ExecutionBuffer</b></td><td>cada passo executado e cada objetivo cumprido, em ordem</td><td>PlanTracker</td><td>Credit, HabitLearner</td></tr>
+<tr><td><b>CreditMO</b></td><td>a tabela de crédito e quem mudou neste tick</td><td>Credit Assignment</td><td>HabitLearner</td></tr>
+<tr><td><b>HabitPoolMC</b></td><td>o repertório: cada hábito e uma cópia do seu crédito</td><td>HabitLearner</td><td>Behavior</td></tr>
+</table>
+<div class="legend">MO = <i>Memory Object</i> do CST; MC = <i>Memory Container</i>, que guarda vários MOs (um por hábito). Um escritor por memória evita que dois codelets briguem pelo mesmo dado.</div>
+
+::: notes
+**Por que o crédito fica em dois lugares (CreditMO e no hábito)?** O Credit Assignment calcula; o HabitLearner, único escritor do repertório, copia para o hábito. O Behavior lê só o repertório. É a regra do cap4: um escritor por memória.
+
+**O SensoryBuffer serve para quê, se ninguém lê?** Está ligado ao Credit como no desenho do cap4, mas hoje as mudanças da percepção entram só pelas necessidades. → `CreditAssignmentCodelet.java`, comentário da classe.
+
+**Como cada memória guarda o dado?** Cada MO tem um objeto Java dentro. SensoryMO, DriveMO e GoalMO guardam uma `Idea` do CST (uma árvore de nome → valor). PlanMO, PlanTrackerMO e CreditMO guardam `record`s Java (`Plan`, `TrackerState`, `CreditUpdate`). SensoryBuffer e ExecutionBuffer são filas (`ArrayDeque`) com tamanho máximo. O HabitPoolMC tem um MO por hábito, cada um com a Idea do hábito. Nada disso é banco de dados: vive na memória do processo, e o que precisa sobreviver entre episódios vai para o checkpoint (`checkpoint.json.gz`) ao fim de cada um.
+:::
+
+## O Sensory lê a cena; a "situação" é onde estão a mão e o cubo, em caixas de {{< fato ag.bin_cm >}}, mais três sinais {.sol fonte="Characterization.java · SensoryCodelet.java · chave real: macro_grasp_2 (MAC-01, emenda, seed 1) · commit 5e7d22d"}
+
+::: eb
+Como o agente funciona · Sensory e a situação (bin)
+:::
+
+<div class="body">
+<div class="col" style="flex:.85">
+<div class="small muted" style="margin-bottom:6px">o que chega do simulador a cada tick</div>
+<div class="card" style="margin-bottom:8px"><b>Juntas:</b> ângulo, velocidade, torque e a folga até o limite de cada uma das {{< fato ag.n_juntas >}}</div>
+<div class="card" style="margin-bottom:8px"><b>Mão e garra:</b> posição da mão, abertura da garra, se segura o cubo, se toca algo</div>
+<div class="card" style="margin-bottom:8px"><b>Cubo e pad:</b> posição e velocidade do cubo, posição do pad</div>
+<div class="card"><b>Colisões:</b> o braço na mesa ou nele mesmo</div>
+</div>
+<div class="col">
+<div class="small muted">a situação de verdade de um macro, como o agente a guarda</div>
+<div class="chave"><span class="g">{{< fato ag.chave_goal >}}|</span><span>{{< fato ag.chave_e >}}</span><span>{{< fato ag.chave_c >}}</span><span>{{< fato ag.chave_h >}}</span><span>{{< fato ag.chave_k >}}</span><span>{{< fato ag.chave_d >}}</span></div>
+<table class="compacta" style="font-size:16px">
+<tr><td><b>grasp|</b></td><td>o objetivo (entra na chave do crédito, não na situação)</td></tr>
+<tr><td><b>e…</b></td><td>a caixa da mão no espaço (x, y, z em caixas de {{< fato ag.bin_cm >}})</td></tr>
+<tr><td><b>c…</b></td><td>a caixa do cubo, do mesmo jeito</td></tr>
+<tr><td><b>h</b></td><td>segura o cubo? (sim ou não)</td></tr>
+<tr><td><b>k</b></td><td>a garra toca algo?</td></tr>
+<tr><td><b>d</b></td><td>quanto o cubo andou desde o tick anterior, em caixas de {{< fato ag.disp_cm >}}</td></tr>
+</table>
+<div class="legend">A mesma situação serve a dois usos: a <b>curiosidade</b> mede o quanto ela é nova, e o <b>crédito</b> é guardado por objetivo + situação. São {{< fato ag.bin_dims >}} números; quem já usou outros nomes chama isso de <i>bin</i>.</div>
+</div>
+</div>
+
+::: notes
+**Por que caixas e não posições contínuas?** O crédito precisa de uma tabela: cada célula é "este hábito, neste objetivo, nesta situação". Caixas grandes juntam situações diferentes; pequenas demais nunca se repetem. Os tamanhos são os da métrica de cobertura (`metrics.characterise`), e um teste mantém os dois iguais.
+
+**O agente lê o "estágio da tarefa" do simulador?** Não: ele infere da própria observação (mão perto do cubo, segurando, cubo sobre o pad). Um robô real não teria esse dado pronto. → `TaskStages.java`.
+
+**Como essa chave é guardada?** É uma `String` Java. O `Characterization.key` divide cada posição por {{< fato ag.bin_cm >}}, arredonda para baixo e cola os inteiros com letras: "e" + x + "," + y + "," + z + "c" + … + "h" + segura + "k" + contato + "d" + deslocamento. O Behavior põe o objetivo na frente (`goal|chave`). Essa string é a chave de um `HashMap<String, Cell>` na tabela de crédito; o nível "meio" é outra string, recortada desta (o objetivo + `|h` + o dígito depois do h). No macro, ela é o valor do filho `initiation` da Idea; no log e no checkpoint, vai como texto no JSON. O "e" no começo também evita que a Idea do CST tome a chave por um número.
+
+**Por que string e não um objeto?** Serve direto como chave de mapa, dá para ler no log e é o mesmo formato do `metrics.characterise` do Python (um teste mantém os dois iguais). O custo: o "meio" é achado relendo a string; se o formato da chave mudar, esse recorte quebra sem avisar.
+:::
+
+## Com o braço se mexendo, a situação muda pouco: a chave troca em {{< fato ag.mov_mudou >}} dos {{< fato ag.mov_ticks >}} ticks deste episódio {.sol fonte="runs/2026-11-10_1015_…_env01-esquecimento/s1/log.jsonl.gz, ep. 914 · chave por metrics.characterise (o par Python de Characterization.key) · commit 5e7d22d"}
+
+::: eb
+Como o agente funciona · a situação ao longo de um episódio
+:::
+
+<div class="small muted" style="margin-bottom:6px">o mesmo episódio do sucesso (seed 1, {{< fato ag.dec_ep >}}), em quatro momentos; posições em cm (x / y / z)</div>
+<table class="compacta" style="font-size:17px">
+<tr><th>momento</th><th>tick</th><th>mão</th><th>cubo</th><th colspan="5">a chave da situação</th><th>tarefa</th></tr>
+<tr><td><b>começo do episódio</b></td><td>{{< fato ag.mv_inicio_tick >}}</td><td>{{< fato ag.mv_inicio_mao >}}</td><td>{{< fato ag.mv_inicio_cubo >}}</td><td style="padding:5px 2px"><span class="kp">{{< fato ag.mv_inicio_e >}}</span></td><td style="padding:5px 2px"><span class="kp">{{< fato ag.mv_inicio_c >}}</span></td><td style="padding:5px 2px"><span class="kp">{{< fato ag.mv_inicio_h >}}</span></td><td style="padding:5px 2px"><span class="kp">{{< fato ag.mv_inicio_k >}}</span></td><td style="padding:5px 2px"><span class="kp">{{< fato ag.mv_inicio_d >}}</span></td><td>{{< fato ag.mv_inicio_task >}}</td></tr>
+<tr><td><b>a mão chega ao cubo</b></td><td>{{< fato ag.mv_chega_tick >}}</td><td>{{< fato ag.mv_chega_mao >}}</td><td>{{< fato ag.mv_chega_cubo >}}</td><td class="{{< fato ag.mv_chega_e_cls >}}" style="padding:5px 2px"><span class="kp">{{< fato ag.mv_chega_e >}}</span></td><td class="{{< fato ag.mv_chega_c_cls >}}" style="padding:5px 2px"><span class="kp">{{< fato ag.mv_chega_c >}}</span></td><td class="{{< fato ag.mv_chega_h_cls >}}" style="padding:5px 2px"><span class="kp">{{< fato ag.mv_chega_h >}}</span></td><td class="{{< fato ag.mv_chega_k_cls >}}" style="padding:5px 2px"><span class="kp">{{< fato ag.mv_chega_k >}}</span></td><td class="{{< fato ag.mv_chega_d_cls >}}" style="padding:5px 2px"><span class="kp">{{< fato ag.mv_chega_d >}}</span></td><td>{{< fato ag.mv_chega_task >}}</td></tr>
+<tr><td><b>a garra pega o cubo</b></td><td>{{< fato ag.mv_pega_tick >}}</td><td>{{< fato ag.mv_pega_mao >}}</td><td>{{< fato ag.mv_pega_cubo >}}</td><td class="{{< fato ag.mv_pega_e_cls >}}" style="padding:5px 2px"><span class="kp">{{< fato ag.mv_pega_e >}}</span></td><td class="{{< fato ag.mv_pega_c_cls >}}" style="padding:5px 2px"><span class="kp">{{< fato ag.mv_pega_c >}}</span></td><td class="{{< fato ag.mv_pega_h_cls >}}" style="padding:5px 2px"><span class="kp">{{< fato ag.mv_pega_h >}}</span></td><td class="{{< fato ag.mv_pega_k_cls >}}" style="padding:5px 2px"><span class="kp">{{< fato ag.mv_pega_k >}}</span></td><td class="{{< fato ag.mv_pega_d_cls >}}" style="padding:5px 2px"><span class="kp">{{< fato ag.mv_pega_d >}}</span></td><td>{{< fato ag.mv_pega_task >}}</td></tr>
+<tr><td><b>sobre o pad, abre a garra</b></td><td>{{< fato ag.mv_abre_tick >}}</td><td>{{< fato ag.mv_abre_mao >}}</td><td>{{< fato ag.mv_abre_cubo >}}</td><td class="{{< fato ag.mv_abre_e_cls >}}" style="padding:5px 2px"><span class="kp">{{< fato ag.mv_abre_e >}}</span></td><td class="{{< fato ag.mv_abre_c_cls >}}" style="padding:5px 2px"><span class="kp">{{< fato ag.mv_abre_c >}}</span></td><td class="{{< fato ag.mv_abre_h_cls >}}" style="padding:5px 2px"><span class="kp">{{< fato ag.mv_abre_h >}}</span></td><td class="{{< fato ag.mv_abre_k_cls >}}" style="padding:5px 2px"><span class="kp">{{< fato ag.mv_abre_k >}}</span></td><td class="{{< fato ag.mv_abre_d_cls >}}" style="padding:5px 2px"><span class="kp">{{< fato ag.mv_abre_d >}}</span></td><td>{{< fato ag.mv_abre_task >}}</td></tr>
+</table>
+<div class="body" style="gap:18px;margin-top:12px;flex:none">
+<div class="col"><div class="card"><h3>o que mudou</h3>Em <span class="kp muda">laranja</span>, a parte da chave que mudou desde a linha de cima. Indo ao cubo, só a mão (<b>e</b>) troca de caixa. Ao pegar, mudam a mão, o cubo (<b>c</b>), o segurar (<b>h</b>) e o contato (<b>k</b>). Carregando, mão e cubo andam juntos.</div></div>
+<div class="col"><div class="card"><h3>quantas situações</h3>Até o abrir, a chave mudou em {{< fato ag.mov_mudou >}} dos {{< fato ag.mov_ticks >}} ticks e passou por {{< fato ag.mov_distintas >}} situações diferentes. Nos outros ticks, a mão se mexeu dentro da mesma caixa, ou a garra abria e fechava.</div></div>
+</div>
+
+::: notes
+**Por que o d fica zero mesmo carregando o cubo?** O d é quanto o cubo andou desde o tick anterior, em caixas de {{< fato ag.disp_cm >}}; num tick ele anda menos que isso, carregado ou não. Ele só acende quando o cubo é empurrado ou cai de repente.
+
+**A tarefa cai devagar e depois pula?** Cai com a distância dentro de uma etapa e pula a cada etapa cumprida: chegar e pegar contam uma etapa cada. → slide das necessidades.
+
+**Como a observação é guardada?** O simulador manda um JSON por tick. O Sensory o converte numa `Idea` do CST (a SensoryMO) com galhos: `inner` (ângulos, velocidades e torques das juntas como `double[]`, posição da mão, garra), `external` (posição e velocidade do cubo, posição do pad), `derived` (distâncias prontas) e `carry` (o que o agente lembra do transporte). O SensoryBuffer guarda as últimas {{< fato ag.buffer_obs >}} dessas Ideas numa fila (`ArrayDeque`). A chave da situação não fica guardada na Idea: quem precisa dela (Drive Generator e Behavior) a calcula na hora com `Characterization.key`. O log guarda o JSON original, uma linha por tick, e esta tabela foi lida dele.
+:::
+
+## Quatro necessidades, cada uma entre zero e um: quanto mais alta, mais o agente precisa resolvê-la {.sol fonte="agent/codelets/DriveGeneratorCodelet.java · agent/task/TaskStages.java (taskLevel) · agent/Config.java · commit 5e7d22d"}
+
+::: eb
+Como o agente funciona · Drive Generator
+:::
+
+<div class="cards">
+<div class="card"><h3>Curiosidade = tédio × rendimento</h3>O <b>tédio</b> é alto onde o agente esteve muito há pouco (as visitas se apagam com o tempo). O <b>rendimento</b> mede se explorar ali ainda ensina algo: o agente prevê o efeito de cada hábito ali e mede se o erro dessa previsão está caindo (progresso de aprendizado, CUR-01).</div>
+<div class="card"><h3>Tarefa</h3>Quantas etapas faltam (cada uma pesa {{< fato ag.peso_etapa >}}) mais a distância até o alvo da etapa (cheia a partir de {{< fato ag.task_escala >}}), dividido pelo máximo. Zero quando o cubo fica no pad. Largar o cubo no caminho faz ela <b>subir</b> uma etapa (CRE-01).</div>
+<div class="card"><h3>Segurança</h3>Vai ao máximo em qualquer colisão. Sem colisão, sobe quando alguma junta chega a menos de {{< fato ag.margem_seg >}} do seu limite.</div>
+<div class="card"><h3>Esforço</h3>Ticks gastos no objetivo atual ÷ {{< fato ag.esforco_escala >}}; recomeça a cada objetivo novo. Desligado até o primeiro sucesso (Fase de aprendizado), ligado depois (Fase de refinamento).</div>
+</div>
+<div class="legend" style="margin-top:12px">Cada necessidade passa por um <b>ganho</b> antes de ir para a DriveMO: {{< fato ag.ganhos >}} (curiosidade / tarefa / segurança / esforço) na primeira fase; o esforço vai a {{< fato ag.ganho_fase2 >}} na segunda. Desligar uma necessidade num experimento é zerar o ganho dela. O crédito de um hábito numa necessidade é <b>quanto ele a fez cair</b>.</div>
+
+::: notes
+**A tarefa não é uma recompensa?** Não no sentido de RL: é um nível de necessidade, como as outras. O crédito é a queda dele; nada no simulador diz "acertou". O sucesso só é usado para medir e para trocar de fase.
+
+**Por que o tédio sozinho não basta?** Com o tédio sozinho a curiosidade ficava perto do máximo o tempo todo e a tarefa nunca ganhava o objetivo; o rendimento faz a curiosidade se esgotar onde não ensina mais. → spec CUR-01.
+:::
+
+## O objetivo vem da necessidade mais forte; a tarefa anda por {{< fato ag.n_etapas >}} etapas, cada uma com começo e fim {.sol fonte="agent/codelets/GoalGeneratorCodelet.java · agent/task/TaskStages.java (porte de goals.py) · agent/Config.java · commit 5e7d22d"}
+
+::: eb
+Como o agente funciona · Goal Generator
+:::
+
+<div class="etapas">
+<div><b>reach</b>termina com a mão a até {{< fato ag.alcance_cm >}} do cubo</div>
+<div><b>grasp</b>termina quando a garra segura o cubo</div>
+<div><b>transport</b>termina com o cubo seguro a até {{< fato ag.pad_cm >}} do pad e erguido {{< fato ag.ergue_cm >}} ou mais</div>
+<div><b>release</b>termina com o cubo solto sobre o pad e parado por {{< fato ag.parado_ticks >}} ticks: o <b>sucesso</b></div>
+</div>
+<div class="body" style="gap:24px">
+<div class="col">
+<div class="passo"><span class="q">quem manda</span><span>a necessidade mais alta entre segurança, tarefa e curiosidade. O esforço não tem objetivo próprio: só pesa nas notas.</span></div>
+<div class="passo"><span class="q">segurança urgente</span><span>a {{< fato ag.seg_assume >}} ou mais, ela assume na hora: objetivo <b>recover</b> (afastar-se), cumprido quando cai abaixo de {{< fato ag.seg_cumprido >}}.</span></div>
+<div class="passo"><span class="q">sem tremer</span><span>para tirar o objetivo de quem está com ele, a outra precisa passar dela por {{< fato ag.histerese >}}.</span></div>
+</div>
+<div class="col">
+<div class="passo"><span class="q">curiosidade</span><span>objetivo <b>explore</b>, cumprido quando o tédio cai abaixo de {{< fato ag.cur_cumprido >}} (achou algo novo).</span></div>
+<div class="passo"><span class="q">tarefa</span><span>o objetivo é o nome da etapa. Passa para a próxima quando a atual termina e a próxima pode começar.</span></div>
+<div class="passo"><span class="q">deu errado</span><span>se o cubo cai no transporte, a etapa volta para o que a percepção mostra (grasp ou reach).</span></div>
+</div>
+</div>
+
+::: notes
+**De onde vêm as etapas?** São as quatro etapas fixas do cap4, seguidas pela regra de acompanhamento do TROCA sobre um plano fixo. O agente não aprende a ordem; aprende como cumprir cada uma.
+
+**Quem decide que a etapa terminou, o agente ou o simulador?** O agente, com as mesmas regras do `goals.py` do simulador, portadas para Java; um teste compara os dois na trajetória do especialista.
+:::
+
+## Um hábito é uma lista de comandos; o agente começa com {{< fato ag.n_primitivos >}}: girar uma junta {{< fato ag.prim_angulo >}}, abrir ou fechar a garra {.sol fonte="Command.java · HabitIdeas.java · actions.py · exemplo: log do ENV-01, seed 1, ep. 914 · commit 5e7d22d"}
+
+::: eb
+Como o agente funciona · hábitos e comandos
+:::
+
+<div class="body">
+<div class="col" style="flex:1.25">
+<div class="small muted">cada comando tem sempre os mesmos campos</div>
+<table class="compacta" style="font-size:16px;margin-top:4px">
+<tr><th>campo</th><th>o que quer dizer</th><th>o abrir de verdade</th></tr>
+<tr><td><b>action</b></td><td>MOVE (girar), GRAB (garra) ou HOLD (ficar parado)</td><td>{{< fato ag.dec_c_action >}}</td></tr>
+<tr><td><b>joint</b></td><td>qual junta (na garra, nenhuma)</td><td>{{< fato ag.dec_c_joint >}}</td></tr>
+<tr><td><b>angle</b></td><td>quanto girar, <b>a partir de onde a junta está</b> (radianos)</td><td>{{< fato ag.dec_c_angle >}}</td></tr>
+<tr><td><b>speed</b></td><td>a que velocidade (primitivos: {{< fato ag.prim_vel >}})</td><td>{{< fato ag.dec_c_speed >}}</td></tr>
+<tr><td><b>force</b></td><td>força da garra; <b>negativa abre</b> (fixa em {{< fato ag.forca >}})</td><td>{{< fato ag.dec_c_force >}}</td></tr>
+<tr><td><b>step</b></td><td>a ordem: mesmo step = <b>juntos</b>; step maior = <b>depois</b></td><td>{{< fato ag.dec_c_step >}}</td></tr>
+</table>
+<div class="legend">O hábito é um dado (uma <i>Idea</i> do CST com a lista de comandos, a origem, os pais e o crédito). Quem o executa é o PlanTracker com o Motor, passo a passo.</div>
+</div>
+<div class="col" style="flex:.75">
+<div class="small muted">os primitivos, nomeados pelo próprio comando</div>
+<div class="prims" style="margin-top:6px">
+<span>move_j0_pos</span><span>move_j0_neg</span><span>move_j1_pos</span><span>move_j1_neg</span><span>move_j2_pos</span><span>move_j2_neg</span><span>move_j3_pos</span><span>move_j3_neg</span><span>move_j4_pos</span><span>move_j4_neg</span><span>move_j5_pos</span><span>move_j5_neg</span><span class="gr">grab_open</span><span class="gr">grab_close</span>
+</div>
+<div class="tiny" style="margin-top:8px">um comando cada; um primitivo é um passo só</div>
+</div>
+</div>
+
+::: notes
+**Por que "hábito" e não "macro-ação"?** No texto, hábito é uma transformação Idea → Idea do CST: uma lista de comandos que uma máquina fixa (PlanTracker + Motor) transforma em comportamento. A diferença para o `Habit` do CST é só que não roda por `Habit.exec`. → cap4, representação dos hábitos.
+
+**Por que o ângulo é relativo?** "Gire um grau para cá" serve em qualquer pose; "vá para tal ângulo" só serve numa. É o que deixa o mesmo primitivo ser útil em todo lugar.
+
+**A força nunca muda?** Não: está congelada (DEC-02). Um GRAB só abre ou fecha.
+
+**Como um hábito é guardado?** O comando é um `record` Java (`Command`: `String action`, `int joint`, `double angle`, `speed`, `force`, `int step`). No repertório, o hábito é uma `Idea` com os filhos `origin` (texto: primitive, macro…), `parents` (os ids dos pais separados por espaço), `commands` (um filho por comando, com os seis campos) e `credit` (cujo valor é um objeto `CreditSnapshot`). Os filhos de `commands` se chamam r000, r001… com zeros à esquerda porque a Idea ordena os filhos pelo nome. Cada hábito fica num MO dentro do HabitPoolMC. Para o simulador, os comandos viajam como JSON; a coluna "o abrir de verdade" é o campo `action` de uma linha do log.
+:::
+
+## Em Java, o comando é um record de seis campos e o hábito, uma árvore de Ideas {.sol fonte="Command.java · HabitIdeas.java (create) · Idea do CST · exemplo: log do ENV-01, seed 1, ep. 914 · commit 5e7d22d"}
+
+::: eb
+Como o agente funciona · hábito e comando no código
+:::
+
+<div class="body" style="gap:22px">
+<div class="col" style="flex:1.05">
+<div class="small muted" style="margin-bottom:4px">o comando: <code>Command</code>, um <i>record</i> Java</div>
+<div class="campos">
+<div><code>String action</code><span>"MOVE", "GRAB" ou "HOLD"</span></div>
+<div><code>int joint</code><span>qual junta; na garra, {{< fato ag.dec_c_joint >}}</span></div>
+<div><code>double angle</code><span>quanto girar, em radianos, a partir de onde a junta está</span></div>
+<div><code>double speed</code><span>em rad/s</span></div>
+<div><code>double force</code><span>em newtons; negativa abre a garra</span></div>
+<div><code>int step</code><span>a ordem: mesmo número = juntos</span></div>
+</div>
+<div class="muted" style="margin-top:8px;font-size:16px">Imutável e comparado por valor: dois comandos com os mesmos campos são iguais. Para mudar um campo, cria-se outro (<code>withAngle</code>, <code>withSpeed</code>, <code>withStep</code>): é assim que a soma monta um macro.</div>
+</div>
+<div class="col" style="flex:.95">
+<div class="small muted" style="margin-bottom:4px">o hábito: uma <code>Idea</code> do CST (o abrir de verdade)</div>
+<div class="arv">
+<div><b>grab_open</b> <span class="c">a Idea do hábito; o nome é o id</span></div>
+<div class="n1">origin = "primitive"</div>
+<div class="n1">parents = "" <span class="c">primitivo não tem pais</span></div>
+<div class="n1">commands <span class="c">um filho por comando</span></div>
+<div class="n2">r000</div>
+<div class="n3">action = "{{< fato ag.dec_c_action >}}"</div>
+<div class="n3">joint = {{< fato ag.dec_c_joint >}}</div>
+<div class="n3">angle = {{< fato ag.dec_c_angle >}}</div>
+<div class="n3">speed = {{< fato ag.dec_c_speed >}}</div>
+<div class="n3">force = {{< fato ag.dec_c_force >}}</div>
+<div class="n3">step = {{< fato ag.dec_c_step >}}</div>
+<div class="n1">credit = <span class="c">um objeto CreditSnapshot, posto pelo HabitLearner</span></div>
+</div>
+</div>
+</div>
+<div class="tres" style="margin-top:10px">
+<div><b>no código</b>um <code>Command</code></div>
+<div><b>no repertório</b>filhos de uma <code>Idea</code>, um MO por hábito no HabitPoolMC</div>
+<div style="flex:2.2"><b>para o simulador e no log (JSON)</b><code>{{< fato ag.json_cmd >}}</code></div>
+</div>
+
+::: notes
+**Por que guardar o hábito como Idea e não numa classe Java própria?** No texto, hábito é uma transformação Idea → Idea do CST; guardado como Idea, o repertório é um MemoryContainer comum do CST, com um MemoryObject por hábito. O que não é do CST é a execução: o hábito não roda por `Habit.exec`, porque um passo dura vários ticks e precisa ser acompanhado (`StepCompletion`), e um `exec` é uma chamada só.
+
+**Por que um record?** É imutável e comparado por valor. O HabitLearner usa isso para não criar um macro igual a um hábito que já existe: compara as listas de comandos com `equals`.
+
+**Por que r000 e não r0?** A Idea ordena os filhos pelo nome; sem os zeros, r10 viria antes de r2 e a ordem dos comandos se perderia.
+
+**A força muda alguma coisa num MOVE?** Não: o campo existe em todo comando, mas só o GRAB a usa, e ela está congelada (DEC-02).
+:::
+
+## Um macro é a mesma árvore com quatro campos a mais; comandos com o mesmo step rodam juntos {.sol fonte="checkpoint da seed 1, run macro-sum_emenda1 (06/11) · HabitIdeas.java (createMacro, steps, toJson) · commit 5e7d22d"}
+
+::: eb
+Como o agente funciona · um macro no código e o caminho de um hábito
+:::
+
+<div class="body" style="gap:22px">
+<div class="col" style="flex:1.25">
+<div class="small muted" style="margin-bottom:4px">o macro-soma de verdade</div>
+<div class="arv" style="font-size:14px;line-height:1.42">
+<div><b>{{< fato ag.soma_id >}}</b> <span class="c">Idea, igual à de um primitivo…</span></div>
+<div class="n1">origin = "{{< fato ag.mc_origem >}}"</div>
+<div class="n1">parents = "{{< fato ag.mc_pais >}}"</div>
+<div class="n1">commands <span class="c">os cinco primeiros têm o mesmo step: giram e mantêm a garra aberta juntos; o último fecha depois</span></div>
+<table class="mini">
+<tr><th></th><th>step</th><th>action</th><th>joint</th><th>angle (rad)</th><th>speed</th><th>force</th></tr>
+<tr><td>r000</td><td>{{< fato ag.mc_r0_step >}}</td><td>{{< fato ag.mc_r0_action >}}</td><td>{{< fato ag.mc_r0_joint >}}</td><td>{{< fato ag.mc_r0_angle >}}</td><td>{{< fato ag.mc_r0_speed >}}</td><td>{{< fato ag.mc_r0_force >}}</td></tr>
+<tr><td>r001</td><td>{{< fato ag.mc_r1_step >}}</td><td>{{< fato ag.mc_r1_action >}}</td><td>{{< fato ag.mc_r1_joint >}}</td><td>{{< fato ag.mc_r1_angle >}}</td><td>{{< fato ag.mc_r1_speed >}}</td><td>{{< fato ag.mc_r1_force >}}</td></tr>
+<tr><td>r002</td><td>{{< fato ag.mc_r2_step >}}</td><td>{{< fato ag.mc_r2_action >}}</td><td>{{< fato ag.mc_r2_joint >}}</td><td>{{< fato ag.mc_r2_angle >}}</td><td>{{< fato ag.mc_r2_speed >}}</td><td>{{< fato ag.mc_r2_force >}}</td></tr>
+<tr><td>r003</td><td>{{< fato ag.mc_r3_step >}}</td><td>{{< fato ag.mc_r3_action >}}</td><td>{{< fato ag.mc_r3_joint >}}</td><td>{{< fato ag.mc_r3_angle >}}</td><td>{{< fato ag.mc_r3_speed >}}</td><td>{{< fato ag.mc_r3_force >}}</td></tr>
+<tr><td>r004</td><td>{{< fato ag.mc_r4_step >}}</td><td>{{< fato ag.mc_r4_action >}}</td><td>{{< fato ag.mc_r4_joint >}}</td><td>{{< fato ag.mc_r4_angle >}}</td><td>{{< fato ag.mc_r4_speed >}}</td><td>{{< fato ag.mc_r4_force >}}</td></tr>
+<tr><td>r005</td><td>{{< fato ag.mc_r5_step >}}</td><td>{{< fato ag.mc_r5_action >}}</td><td>{{< fato ag.mc_r5_joint >}}</td><td>{{< fato ag.mc_r5_angle >}}</td><td>{{< fato ag.mc_r5_speed >}}</td><td>{{< fato ag.mc_r5_force >}}</td></tr>
+</table>
+<div class="n1">credit = <span class="c">CreditSnapshot</span></div>
+<div><span class="c">… com mais quatro filhos:</span></div>
+<div class="n1">initiation = "{{< fato ag.soma_contexto >}}"</div>
+<div class="n1">stretchSteps = {{< fato ag.soma_trecho >}} · stretchUnits = {{< fato ag.mc_unidades >}}</div>
+<div class="n1">retired = {{< fato ag.mc_aposentado >}}</div>
+</div>
+</div>
+<div class="col" style="flex:.75">
+<div class="small muted" style="margin-bottom:4px">o caminho de um hábito pelo código</div>
+<ol class="rota">
+<li><b>Nasce:</b> o simulador lista os primitivos em JSON; cada um vira <code>Command</code> e depois uma <code>Idea</code> (<code>HabitIdeas.create</code>), num MO do HabitPoolMC.</li>
+<li><b>É escolhido:</b> o Behavior lê as Ideas do pool e põe na PlanMO um <code>Plan</code>: a Idea escolhida, o objetivo, a situação e a nota.</li>
+<li><b>É executado:</b> o PlanTracker agrupa os comandos por step (<code>HabitIdeas.steps</code>, uma lista de listas) e acompanha um grupo de cada vez.</li>
+<li><b>Vira movimento:</b> o Motor converte o que falta do grupo em JSON (<code>HabitIdeas.toJson</code>) e manda ao simulador.</li>
+<li><b>Vira macro:</b> cada passo vai ao ExecutionBuffer com os comandos pedidos e os executados; a regra do macro os transforma numa nova lista de <code>Command</code> e numa Idea nova (<code>createMacro</code>).</li>
+</ol>
+</div>
+</div>
+
+::: notes
+**O que é parents?** Os ids dos hábitos que rodaram no trecho, sem repetição, na ordem em que apareceram. Não é usado para escolher nada; serve para rastrear de onde o macro veio.
+
+**stretchSteps e stretchUnits?** O número de passos do trecho e a duração dele em unidades (ticks girando, mais um por comando de garra). Um trecho novo da mesma situação só substitui o macro se for mais curto em unidades. → spec MAC-01, primeira emenda.
+
+**Uma rede neural caberia nessa estrutura?** Como Idea, sim: o valor de um filho poderia ser a rede. O que teria de mudar é a execução: hoje o PlanTracker só sabe seguir uma lista de comandos fixa (malha aberta); uma rede decidiria o comando a cada tick olhando a observação (malha fechada), e mutação, macro e fusão teriam de ser redefinidos para ela.
+:::
+
+## O Behavior dá uma nota a cada hábito, crédito × necessidade, e o UCB soma um bônus para o pouco testado {.sol fonte="agent/codelets/BehaviorGeneratorCodelet.java (score) · agent/selection/Selectors.java (ucb, argmax) · agent/credit/CreditSnapshot.java · commit 5e7d22d"}
+
+::: eb
+Como o agente funciona · Behavior Generator
+:::
+
+<div class="body" style="gap:24px">
+<div class="col" style="flex:1.1">
+<div class="row" style="padding:12px 18px"><h3>a nota</h3>
+<div style="font-size:24px;margin:8px 0 4px"><b>nota(h)</b> = Σ <span class="muted">necessidade</span> × <span class="muted">crédito de h nessa necessidade, neste objetivo e nesta situação</span></div>
+<div class="small muted">uma necessidade alta faz pesar mais os hábitos que a fizeram cair</div></div>
+<div class="row after" style="padding:12px 18px"><h3>o valor que decide (UCB)</h3>
+<div style="font-size:22px;margin:8px 0 4px"><b>valor(h)</b> = nota(h) + c × espalhamento × √(2 ln N ÷ n)</div> <!-- número digitado: a fórmula do UCB1 (Auer et al. 2002) -->
+<div class="small muted">n = vezes que h rodou aqui · N = vezes que todos rodaram aqui · espalhamento = o quanto o resultado de h varia · nas corridas, {{< fato ag.dec_selecao >}}</div></div>
+</div>
+<div class="col">
+<div class="passo"><span class="q" style="min-width:120px">nunca tentado</span><span>um hábito que nunca rodou nesta situação vai <b>antes de todos</b>, sorteado entre os iguais.</span></div>
+<div class="passo"><span class="q" style="min-width:120px">o que roda fica</span><span>o hábito em execução só sai se outro tiver valor <b>maior</b>; empate fica.</span></div>
+<div class="passo"><span class="q" style="min-width:120px">cubo na mão</span><span>com pouca experiência aqui, o crédito <b>empresta</b> do mesmo objetivo segurando o cubo, com peso de {{< fato ag.n0 >}} execuções (CRE-01).</span></div>
+<div class="passo"><span class="q" style="min-width:120px">macros</span><span>só é candidato onde nasceu e, escolhido, roda até o fim (MAC-01).</span></div>
+</div>
+</div>
+
+::: notes
+**Por que UCB e não só a maior nota?** Só a maior nota trava: um resultado ruim no começo e o hábito nunca volta (as primeiras corridas usavam dois hábitos e não saíam do lugar). O bônus cresce devagar para quem está sendo deixado de lado. → agent/README, "First live runs"; Auer et al. 2002.
+
+**O que é o espalhamento?** O desvio dos resultados do hábito, começando pelo do repertório e indo para o dele conforme ele roda. Assim o bônus fica na mesma unidade da nota sem calibrar o c.
+
+**O empréstimo é o que o ENV-01 mexe?** Sim: a D2 limita o peso emprestado à experiência do grupo; foi o teto que pareceu atrapalhar. → spec ENV-01.
+:::
+
+## O PlanTracker segue cada passo até ele acabar; o Motor manda o que falta e o simulador anda um tick {.sol fonte="PlanTrackerCodelet.java · StepCompletion.java · MotorCodelet.java · commit 5e7d22d"}
+
+::: eb
+Como o agente funciona · PlanTracker e Motor
+:::
+
+<div class="body" style="gap:28px">
+<div class="col">
+<div class="small muted" style="margin-bottom:6px">um passo acaba quando cada comando dele acaba</div>
+<div class="passo"><span class="q">MOVE</span><span>a junta girou o ângulo pedido (com folga de {{< fato ag.tol_angulo >}}), ou parou de girar (bateu ou travou: <i>stalled</i>).</span></div>
+<div class="passo"><span class="q">GRAB</span><span>os dedos pararam de se mexer (nunca antes de {{< fato ag.garra_ticks >}} ticks).</span></div>
+<div class="passo"><span class="q">limite</span><span>nenhum passo passa de {{< fato ag.teto_ticks >}} ticks (<i>timeout</i>).</span></div>
+<div class="passo"><span class="q">depois</span><span>o passo entra no ExecutionBuffer (quem rodou, onde, quanto girou, se segurava antes e depois) e começa o próximo.</span></div>
+</div>
+<div class="col">
+<div class="small muted" style="margin-bottom:6px">e o plano inteiro</div>
+<div class="passo"><span class="q">acabou</span><span>no último passo, o plano fecha e o Behavior escolhe de novo no mesmo tick.</span></div>
+<div class="passo"><span class="q">objetivo</span><span>se o objetivo foi cumprido, o plano fecha e o PlanTracker marca o objetivo no ExecutionBuffer: é dessa marca que nascem os macros.</span></div>
+<div class="passo"><span class="q">trocado</span><span>se o Behavior escolhe outro hábito, o passo em curso é gravado como trocado (<i>preempted</i>).</span></div>
+<div class="passo"><span class="q">Motor</span><span>a cada tick, manda os comandos que faltam, com o ângulo restante; sem nada rodando, as juntas ficam paradas.</span></div>
+</div>
+</div>
+
+::: notes
+**Por que o passo não tem duração fixa?** Um primitivo de 1° acaba em um ou dois ticks; o abrir da garra leva bem mais. Medir pelo efeito (girou, parou) faz o mesmo comando servir em qualquer pose.
+
+**Isso é igual no agente aleatório (C6)?** É a mesma regra, linha por linha, do Python; um teste roda as duas nas mesmas observações e falha se discordarem.
+:::
+
+## O crédito é quanto cada necessidade caiu enquanto o hábito rodava, dividido com quem rodou logo antes {.sol fonte="agent/codelets/CreditAssignmentCodelet.java · agent/Config.java (lambda, traceFloor) · exemplo: log do ENV-01, seed 1, ep. 914 · commit 5e7d22d"}
+
+::: eb
+Como o agente funciona · Credit Assignment
+:::
+
+<div class="body" style="gap:26px">
+<div class="col" style="flex:1.1">
+<div class="passo"><span class="q" style="min-width:110px">a cada tick</span><span>a queda de cada necessidade (antes − agora; caiu = positivo), separada: são {{< fato ag.n_drives >}} números, nunca somados.</span></div>
+<div class="passo"><span class="q" style="min-width:110px">não conta</span><span>o esforço recomeçando com um objetivo novo, e a variação do rendimento da curiosidade, que não é obra de ninguém.</span></div>
+<div class="passo"><span class="q" style="min-width:110px">no fim do passo</span><span>soma as quedas dos ticks do passo e reparte por um <b>traço</b>: o hábito do passo leva tudo; quem rodou antes leva λ elevado aos ticks desde que acabou.</span></div>
+<div class="kv" style="margin-top:6px"><div class="what">peso de quem acabou um, dois e três ticks antes (λ = {{< fato ag.lambda >}})</div><div class="to" style="font-size:28px">{{< fato ag.peso_1 >}} · {{< fato ag.peso_2 >}} · {{< fato ag.peso_3 >}}</div></div>
+<div class="small muted">abaixo de {{< fato ag.piso >}}, sai do traço: dura até {{< fato ag.traco_ciclos >}} ticks. Nada passa de um episódio para o outro.</div>
+</div>
+<div class="col">
+<div class="small muted" style="margin-bottom:6px">de verdade: quando o passo do abrir da garra no pad acabou ({{< fato ag.abrir_ticks >}} ticks)</div>
+<table class="compacta" style="font-size:16px">
+<tr><th>hábito</th><th>acabou há (ticks)</th><th>peso</th><th></th></tr>
+<tr><td><b>{{< fato ag.tr0_habito >}}</b></td><td>{{< fato ag.tr0_atras >}}</td><td>{{< fato ag.tr0_peso >}}</td><td>{{< fato ag.tr0_fica >}}</td></tr>
+<tr><td>{{< fato ag.tr1_habito >}}</td><td>{{< fato ag.tr1_atras >}}</td><td>{{< fato ag.tr1_peso >}}</td><td>{{< fato ag.tr1_fica >}}</td></tr>
+<tr><td>{{< fato ag.tr2_habito >}}</td><td>{{< fato ag.tr2_atras >}}</td><td>{{< fato ag.tr2_peso >}}</td><td>{{< fato ag.tr2_fica >}}</td></tr>
+<tr><td>{{< fato ag.tr3_habito >}}</td><td>{{< fato ag.tr3_atras >}}</td><td>{{< fato ag.tr3_peso >}}</td><td>{{< fato ag.tr3_fica >}}</td></tr>
+</table>
+<div class="legend">O abrir demora: quando ele acaba, quem rodou antes já está fora do traço. O que o cubo fez nesse passo é crédito só do abrir. Com primitivos de um tick, o traço divide o crédito entre dois ou três hábitos.</div>
+</div>
+</div>
+
+::: notes
+**Por que λ = {{< fato ag.lambda >}} e não 0,9, como é comum?** Com 0,9, cada execução de um tick dividia o crédito com umas 30 depois dela, e uns 60% do crédito de um hábito era dos outros. Com {{< fato ag.lambda >}}, o traço dura poucos ticks. → entrada 14. <!-- número digitado: o valor antigo e as medidas da entrada 14 -->
+
+**O crédito vai para onde?** Para o hábito, no objetivo e na situação em que ele foi **escolhido** (não onde acabou). Próximo slide.
+
+**E o sucesso, quem ganha?** Quem estava rodando quando a tarefa caiu a zero, e quem rodou nos ticks antes, pelo traço. Não há prêmio extra por acertar.
+
+**Como o traço é guardado?** Num mapa do id do hábito para (tick em que acabou, contexto em que foi escolhido): um `LinkedHashMap<String, Trace>`, uma entrada por hábito, não por execução; se o hábito roda de novo, a entrada é trocada. As quedas de cada tick ficam num mapa tick → `double[]` das {{< fato ag.n_drives >}} necessidades, só os últimos {{< fato ag.janela_quedas >}} ticks. Nada disso vai para o checkpoint: o traço zera a cada episódio. A tabela do slide foi refeita a partir do log (hábito e número do plano de cada tick), com a mesma conta do `CreditAssignmentCodelet`.
+:::
+
+## Cada crédito fica em três níveis, e é lido como média por execução; com o esquecimento, o que não é usado perde peso {.sol fonte="agent/credit/CreditTable.java · agent/credit/CreditSnapshot.java · agent/credit/Forgetting.java · specs CRE-01 e ENV-01 · commit 5e7d22d"}
+
+::: eb
+Como o agente funciona · onde o crédito fica
+:::
+
+<div class="body" style="gap:26px">
+<div class="col">
+<div class="card" style="margin-bottom:8px"><h3>a situação</h3>o hábito neste objetivo e nesta situação: o que vale <b>aqui</b></div>
+<div class="card" style="margin-bottom:8px"><h3>o meio (CRE-01)</h3>o hábito neste objetivo, segurando o cubo ou não: o que vale <b>em situações parecidas</b></div>
+<div class="card" style="margin-bottom:8px"><h3>o total</h3>o hábito em qualquer lugar</div>
+<div class="legend" style="margin-top:2px">Lido como <b>média por execução</b>, não soma: senão, quem roda mais pareceria melhor. Sem o cubo, vale a média da situação, ou o total se ela não tiver nada. Com o cubo, a da situação puxada para a do meio: (soma aqui + {{< fato ag.n0 >}} × média do meio) ÷ (execuções aqui + {{< fato ag.n0 >}}).</div>
+</div>
+<div class="col">
+<div class="row after" style="padding:12px 18px"><h3>esquecimento (ENV-01, desligado por padrão)</h3>
+<div class="small" style="margin:6px 0">a cada episódio sem uso, a memória de uma célula é multiplicada por um fator que começa perto de um e cai devagar (testado: {{< fato ag.esq_regra >}}). Encolhe a média e a contagem que o UCB vê, então o agente volta a tentar o que tinha largado.</div>
+<table class="compacta" style="font-size:17px">
+<tr><th>episódios sem usar</th><td>{{< fato ag.esq_idade_100 >}}</td><td>{{< fato ag.esq_idade_200 >}}</td><td>{{< fato ag.esq_idade_300 >}}</td></tr>
+<tr><th>o que sobra</th><td>{{< fato ag.esq_100 >}}</td><td>{{< fato ag.esq_200 >}}</td><td>{{< fato ag.esq_300 >}}</td></tr>
+</table></div>
+</div>
+</div>
+
+::: notes
+**Por que o empréstimo só com o cubo na mão?** Emprestando em toda parte, nenhum hábito ficava "nunca tentado" e o UCB parava de explorar: sete de nove seeds nunca acertaram. Com o cubo na mão é onde pouca experiência custa caro (largar). → spec CRE-01, emenda.
+
+**O esquecimento apaga o crédito?** Não: encolhe o peso do que foi visto. Quando o hábito volta a rodar, o registro velho pesa o que sobrou e o novo pesa inteiro. → spec ENV-01, D1.
+
+**Como a tabela de crédito é guardada?** `CreditTable`: um mapa id do hábito → linha. Cada linha tem uma célula total, um `HashMap<String, Cell>` pela situação (a chave do Sensory, com o objetivo) e outro pelo meio (`grasp|h0`). Cada `Cell` guarda a soma do crédito (`double[]`, uma por necessidade), quantas execuções, as unidades e, com o esquecimento, a contagem envelhecida e o episódio do último uso. A média não fica guardada: é soma ÷ execuções (ou unidades, nos macros), feita na hora de ler. O Behavior não lê a tabela, e sim a cópia (`CreditSnapshot`) que o HabitLearner pôs no hábito. A tabela inteira vai para o checkpoint, em JSON compactado, ao fim de cada episódio.
+:::
+
+## O HabitLearner é o único que escreve no repertório: copia o crédito a cada tick e, ao cumprir uma etapa, pode criar um macro {.sol fonte="agent/codelets/HabitLearnerCodelet.java · agent/Config.java (macroRule, maxActiveMacros, generation, fusion) · spec MAC-01 · commit 5e7d22d"}
+
+::: eb
+Como o agente funciona · HabitLearner
+:::
+
+<div class="body" style="gap:26px">
+<div class="col" style="flex:1.2">
+<div class="passo"><span class="q">no começo</span><span>põe no repertório os {{< fato ag.n_primitivos >}} primitivos, com crédito vazio.</span></div>
+<div class="passo"><span class="q">a cada tick</span><span>copia o crédito que mudou, da CreditMO para o hábito no repertório, onde o Behavior lê.</span></div>
+<div class="passo"><span class="q">objetivo cumprido</span><span>quando uma etapa da tarefa termina, junta os passos desde a etapa anterior (ou desde o começo do episódio): é o <b>trecho</b>.</span></div>
+<div class="passo"><span class="q">onde vale</span><span>o objetivo + a situação do primeiro passo do trecho: só ali o macro pode ser escolhido.</span></div>
+<div class="passo"><span class="q">fica ou não</span><span>já existe um macro ali? Se o trecho novo for mais curto, o velho é aposentado e o novo entra; se não, conta como repetição. Igual a um primitivo ou a um macro de lá: não cria. No máximo {{< fato ag.max_macros >}} macros ativos.</span></div>
+</div>
+<div class="col">
+<div class="card" style="margin-bottom:10px"><h3>feito</h3>cópia do crédito; macros por cópia ou soma (MAC-01, <code>--macro copy|sum</code>)</div>
+<div class="card cinza" style="margin-bottom:10px"><h3>ainda não</h3>mutação, fusão paralela e remoção dos que não rendem (REM-01): no plano do WP3</div>
+<div class="legend">Os resultados do ENV-01 são do <b>C4</b>: repertório congelado nos primitivos, sem macros, com crédito e escolha funcionando. Os do MAC-01 são do C0, com <code>--macro</code>.</div>
+</div>
+</div>
+
+::: notes
+**Por que um escritor só?** O repertório é lido pelo Behavior a cada tick; com um escritor, não há duas versões do mesmo hábito nem corrida entre codelets.
+
+**Um macro aposentado some?** Não: fica no repertório com o crédito, mas nunca mais é escolhido (spec MAC-01, D4). A remoção de verdade é o REM-01.
+
+**Por que o teto de macros?** Proteção até existir a remoção: sem ela, o repertório só cresce. → spec MAC-01, D10.
+:::
+
+## Um macro guarda o trecho que cumpriu a etapa: a cópia repete passo a passo, a soma junta os giros num passo em paralelo {.sol fonte="checkpoints da seed 1, runs macro-copy_emenda1 e macro-sum_emenda1 (06/11) · CopyRule.java, SumRule.java · commit 5e7d22d"}
+
+::: eb
+Como o agente funciona · macros e paralelismo
+:::
+
+<div class="row" style="padding:12px 18px"><h3>macro-cópia · {{< fato ag.copia_id >}}, de um trecho de {{< fato ag.copia_passos >}} passos</h3>
+<div style="margin:8px 0 2px;font-size:20px;font-weight:600">{{< fato ag.copia_seq >}}</div>
+<div class="small muted">{{< fato ag.copia_n >}} passos, um depois do outro, na ordem em que rodaram</div></div>
+<div class="row after" style="padding:12px 18px"><h3>macro-soma · {{< fato ag.soma_id >}}, de um trecho de {{< fato ag.soma_trecho >}} passos</h3>
+<div style="display:flex;gap:10px;align-items:center;margin:8px 0 2px;font-size:20px;font-weight:600"><span class="chipj" style="background:#2a78d6;color:#fff;font-size:19px">{{< fato ag.soma_p0 >}}</span><span>→</span><span class="chipg" style="font-size:19px">{{< fato ag.soma_p1 >}}</span></div>
+<div class="small muted">{{< fato ag.soma_n >}} passos: o primeiro gira as juntas <b>ao mesmo tempo</b> (mesmo step), a {{< fato ag.soma_vel0 >}}, para todas acabarem juntas; o segundo fecha a garra</div></div>
+<div class="legend">A soma corta o trecho só onde a garra pegou ou soltou o cubo; entre dois cortes, cada junta vira o seu giro líquido. Quem gira mais vai mais rápido, e nenhuma vai abaixo de {{< fato ag.vel_min >}} (o movimento ponto a ponto síncrono dos robôs industriais). Hoje é <b>esse</b> o paralelismo do agente: ele nasce dentro de um macro-soma.</div>
+
+::: notes
+**Por que o macro só vale onde nasceu?** É malha aberta: o mesmo giro saindo de outra pose leva a outro lugar. → spec MAC-01, D1.
+
+**O macro roda até o fim mesmo se algo der errado?** Sim, enquanto o objetivo for o mesmo (regra do TROCA: o plano compete inteiro). Se outra necessidade toma o objetivo, a escolha é feita de novo, e o macro, fora do seu contexto, não é candidato.
+
+**A soma de um trecho que esbarrou na mesa repete o esbarrão?** Usa o que o passo de fato girou, não o que foi pedido. → spec MAC-01, primeira emenda.
+
+**Como um macro é guardado?** É um hábito como os outros (a mesma Idea), com `origin` = macro e mais quatro filhos: `initiation` (a chave do contexto onde vale, como texto), `stretchSteps`, `stretchUnits` e `retired`. Os passos em paralelo são só comandos com o mesmo `step`. Os dois exemplos foram lidos do checkpoint (`checkpoint.json.gz`, campo `learner.built`), que guarda os macros em JSON para a corrida poder continuar de onde parou.
+:::
+
+## Mutação e fusão paralela estão no cap4, mas ainda não no código: são o próximo pedaço do WP3 {.sol fonte="cap4 da qualificação (Mutation and Fusion; Generation and Culling) · HabitLearnerCodelet.java (comentário da classe)"}
+
+::: eb
+Como o agente funciona · o que falta no HabitLearner
+:::
+
+<div class="cards" style="grid-template-columns:repeat(3,1fr)">
+<div class="card cinza"><h3>Mutação</h3>Copia um hábito que já rende e mexe um pouco num número dele: o ângulo, a velocidade ou a força, com um passo pequeno e aleatório. O filho começa com o crédito do pai. Prioridade para os que servem à necessidade mais carente.</div>
+<div class="card cinza"><h3>Fusão paralela</h3>Junta dois hábitos com os passos alinhados (por exemplo, duas juntas girando juntas), só se não mexem nas mesmas coisas. Alvo: pares que muitas vezes estão juntos no traço do crédito. Serve ao esforço: faz o mesmo em menos tempo.</div>
+<div class="card cinza"><h3>Remoção</h3>Tira os hábitos cujo crédito fica baixo. Nunca os primitivos, nunca abaixo de um tamanho mínimo, com um teto por cima. Hoje só existe a aposentadoria de macros.</div>
+</div>
+<div class="body" style="gap:18px;margin-top:14px;flex:none">
+<div class="col"><div class="card"><h3>já existe</h3><b>Fusão em sequência</b> = os macros. A soma já produz passos em paralelo, mas a partir de um trecho que deu certo, não juntando dois hábitos.</div></div>
+<div class="col"><div class="card"><h3>a decidir</h3>A ordem e a regra de cada um, numa spec com previsão, como as outras. A força está congelada (DEC-02): mutá-la hoje não muda nada.</div></div>
+</div>
+
+::: notes
+**O que já está decidido sobre elas?** Só o que o cap4 descreve. A ordem e as regras de cada uma ainda vão para uma spec com previsão, como o MAC-01.
+
+**A condição C2 (sem fusão) ainda faz sentido?** No texto, ela deixa só a mutação. Hoje, sem mutação, a C2 na prática fica igual à C4: só primitivos.
+:::
+
+## Um ciclo de verdade: no {{< fato ag.dec_ep >}} da seed 1, com o cubo na mão sobre o pad, o agente escolhe abrir a garra {.ctx fonte="runs/2026-11-10_1015_…_env01-esquecimento/s1/log.jsonl.gz · vídeo do ENV-01 · commit 5e7d22d"}
+
+::: eb
+Como o agente funciona · tudo junto, num tick
+:::
+
+<div class="body" style="gap:24px">
+<div class="col" style="flex:1.3">
+<div class="passo"><span class="q" style="min-width:150px">Sensory</span><span>segura o cubo, em cima do pad (tick {{< fato ag.dec_tick >}} do episódio)</span></div>
+<div class="passo"><span class="q" style="min-width:150px">Drive Generator</span><span>curiosidade {{< fato ag.dec_cur >}} · tarefa {{< fato ag.dec_task >}} · segurança {{< fato ag.dec_seg >}} · esforço {{< fato ag.dec_esf >}}</span></div>
+<div class="passo"><span class="q" style="min-width:150px">Goal Generator</span><span>objetivo <b>{{< fato ag.dec_goal >}}</b>, posto pela {{< fato ag.dec_fonte >}} (tarefa)</span></div>
+<div class="passo"><span class="q" style="min-width:150px">Behavior</span><span>{{< fato ag.dec_candidatos >}} candidatos, nenhum nunca tentado ({{< fato ag.dec_nunca >}}); o abrir rodou aqui {{< fato ag.dec_aqui >}} vezes e empresta {{< fato ag.dec_emprestado >}} execução, já encolhida pelo esquecimento → <b>grab_open</b></span></div>
+<div class="passo"><span class="q" style="min-width:150px">PlanTracker, Motor</span><span>GRAB com força {{< fato ag.dec_c_force >}}: a garra abre por {{< fato ag.abrir_ticks >}} ticks</span></div>
+<div class="passo"><span class="q" style="min-width:150px">Credit</span><span>o quanto a tarefa cair durante esse passo é crédito do abrir; o sucesso vem quando o cubo fica parado no pad</span></div>
+</div>
+<div class="col"><video src="../mudancas/2026-11-10-env-01/media/esq_s1_sucesso.mp4" controls preload="metadata"></video>
+<figcaption>o mesmo episódio, {{< fato env01r.video_regra >}} · replay do log · {{< fato env01r.video_vel >}}</figcaption></div>
+</div>
+
+::: notes
+**Por que o abrir "empresta" menos de uma execução?** O peso emprestado do grupo encolheu com o esquecimento e com o teto da D2: o abrir não era usado no release com o cubo havia {{< fato env01r.video_pausa >}} episódios. Com pouca certeza, o bônus do UCB fica grande, e é isso que traz o abrir de volta. → spec ENV-01.
+
+**O agente "sabe" que abrir solta o cubo?** Não: ele só sabe que, nesse objetivo e situação parecida, abrir já fez a tarefa cair. Nada é programado à mão sobre a garra.
+
+**De onde vêm esses números?** Do log da corrida, `log.jsonl.gz`: uma linha JSON por tick, escrita pelo simulador (Python) com uma anotação do agente (`Telemetry`): necessidades, objetivo, hábito, comandos, dados da escolha (`choice`: execuções aqui, peso emprestado, nunca tentados, candidatos), número do plano e tamanho do repertório. Este slide é uma linha dele, a do tick {{< fato ag.dec_tick >}}.
+:::
+
+## As condições C0 a C6 desligam uma peça de cada vez; os testes desta semana usam o C4 e o C0 {.ctx fonte="agent/Config.java (forCondition) · cap4 (condições de ablação) · commit 5e7d22d"}
+
+::: eb
+Como o agente funciona · as condições do experimento
+:::
+
+<table class="compacta" style="font-size:17px">
+<tr><th>condição</th><th>o que muda</th><th>pergunta que responde</th></tr>
+<tr><td><b>C0</b></td><td>o agente completo</td><td>a referência</td></tr>
+<tr><td><b>C1</b></td><td>sem curiosidade (ganho zero)</td><td>a curiosidade ajuda a achar a tarefa?</td></tr>
+<tr><td><b>C2</b></td><td>sem fusão: nem macros nem fusão paralela</td><td>compor hábitos ajuda?</td></tr>
+<tr><td><b>C3</b></td><td>crédito só para o hábito que acabou de rodar (λ zero)</td><td>o traço importa?</td></tr>
+<tr style="background:#eaf2fc"><td><b>C4</b></td><td>repertório congelado nos primitivos; crédito e escolha funcionam</td><td>gerar hábitos ajuda? (o agente base do CRE-01 e do ENV-01)</td></tr>
+<tr><td><b>C5</b></td><td>só curiosidade: sem tarefa e sem esforço</td><td>quanto a curiosidade cobre sozinha?</td></tr>
+<tr><td><b>C6</b></td><td>escolha aleatória, sem crédito e sem geração</td><td>o piso: o que o acaso faz</td></tr>
+</table>
+<div class="legend">Duas fases em todas: a de <b>aprendizado</b>, com o esforço desligado, até o primeiro sucesso; depois, a de <b>refinamento</b>, com o esforço ligado, que premia fazer em menos tempo. As mudanças (CRE-01, MAC-01, ENV-01) entram como opções; uma bateria do protocolo recusa opções fora do padrão.</div>
+
+::: notes
+**Por que o ENV-01 rodou no C4 e não no C0?** O problema que ele ataca (o abrir que nunca volta) foi medido no C4, sem macros; misturar macros mudaria duas coisas de uma vez. → entrada 52.
+
+**Quando entram as baterias C0–C6 de verdade?** No WP4, com o HabitLearner completo. Hoje as baterias são do C4 (P1 do BAS-01) e exploratórias. → cap5.
+:::

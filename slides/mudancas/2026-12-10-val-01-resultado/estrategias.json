@@ -1,0 +1,26 @@
+{
+  "fonte": "logs do ENV-01, da TEN-01 e da VAL-01 (pastas e commits nas notas do 1º slide)",
+  "notas_abertura": [
+    ["Por que essas quatro estratégias?", "A base e o \"os dois\" são as referências (ENV-01 e TEN-01). As duas novas são o \"os dois\" com o estado da garra (aberta, fechando, vazia) na situação: só no crédito, ou no crédito e na novidade da Curiosity. O valor da situação ficou fora das duas: na fumaça, ele derrubou a chegada ao cubo. → spec VAL-01; entradas 67 e 68."],
+    ["Rodaram no mesmo código?", "Não exatamente: base no código do ENV-01 (5e7d22d; base s1–s3 em d1b4c3d), \"os dois\" no da TEN-01 (fe25a75), as duas novas no da VAL-01 (6fa12ee). Desligado, o estado da garra não muda nada: o golden master passa igual. Medido por tools/comparison_measures.py e tools/comparison_facts.py. → entradas 60 e 67."],
+    ["Por que as novas param no mesmo episódio que as outras?", "O run_live conta episódios depois do 1º sucesso; um supervisor retomou cada seed com o que faltava para parar no fim da corrida, como na TEN-01. → entrada 68."]
+  ],
+  "slides_antes": ["_val01-previsto"],
+  "slides_depois": ["_val01-garra", "_val01-seeds", "_val01-discutir"],
+  "estrategias": [
+    {"chave": "base", "nome": "base", "cor": "#f47230",
+     "descricao": "sem esquecimento e sem tensão (controle do ENV-01)",
+     "baterias": ["runs/2026-11-10_1003_C4_ucb-0.1_lp_env01-controle",
+                  "runs/2026-11-10_1725_C4_ucb-0.1_lp_env01-controle-s456",
+                  "runs/2026-11-10_2302_C4_ucb-0.1_lp_env01-controle-s789"]},
+    {"chave": "os_dois", "nome": "os dois", "cor": "#3b2390",
+     "descricao": "esquecimento {{< fato cmp.esquecimento >}} + tensão de terminar (TEN-01)",
+     "baterias": ["runs/2026-11-16_1815_C4_ucb-0.1_lp_forget0.999-0.001-10_tension_ten01-os-dois"]},
+    {"chave": "garra_credito", "nome": "garra no crédito", "cor": "#00a68a",
+     "descricao": "\"os dois\" + o estado da garra na situação do crédito (VAL-01)",
+     "baterias": ["runs/2026-12-09_0810_C4_ucb-0.1_lp_forget0.999-0.001-10_tension_gripper-credit_val01-so-garra-credito"]},
+    {"chave": "garra_credito_novidade", "nome": "garra no crédito e na novidade", "cor": "#b0306a",
+     "descricao": "\"os dois\" + o estado da garra no crédito e na novidade da Curiosity (VAL-01)",
+     "baterias": ["runs/2026-12-09_1758_C4_ucb-0.1_lp_forget0.999-0.001-10_tension_gripper-credit-and-novelty_val01-garra-credito-novidade"]}
+  ]
+}

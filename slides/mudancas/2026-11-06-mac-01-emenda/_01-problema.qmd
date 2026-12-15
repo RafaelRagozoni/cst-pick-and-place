@@ -1,0 +1,16 @@
+## A soma não passou, e a revisão do código achou lacunas: oito decisões para corrigir {.prob fonte="entradas 42, 44 e 45 · spec MAC-01, emenda 1"}
+
+::: eb
+Emenda do MAC-01 · o que deu errado
+:::
+
+<div class="cause"><b class="k">1</b><div><b>A garra.</b> O macro da soma guardava cada abre/fecha da exploração, e cada troca leva {{< fato em1.e1_garra_tick >}} ticks: {{< fato em1.garra_ticks >}} do tempo dentro dos macros. O reach por macro levou {{< fato em1.reach_soma >}} ticks, contra {{< fato em1.reach_c4 >}} do agente sem macros.</div></div>
+<div class="cause"><b class="k">2</b><div><b>O crédito.</b> Um macro ganhava pelo progresso total da execução, mesmo lento ou travado: a cópia s1 ficou {{< fato em1.travou_eps >}} episódios presa num macro que nunca chegava ao cubo.</div></div>
+<div class="cause"><b class="k">3</b><div><b>A revisão do código.</b> Quatro regras incompletas: o macro rodando virava “trecho novo”, “mais curto” contava passos, o “já existe” olhava o pool todo, e o passo travado entrava pelo giro pedido. E um macro repetido pode parar a um fio do goal.</div></div>
+<div class="roads"><span>E1 garra</span><span>E2 crédito</span><span>E3 o próprio macro</span><span>E4 mais curto</span><span>E5 já existe</span><span>E6 passo travado</span><span>E7 a um fio</span><span>E8 como testar</span></div>
+
+::: notes
+**E os bugs da revisão?** Quatro já foram consertados (entradas 45 a 48). O quinto, o macro que se troca por si mesmo, vem resolvido pela E3. → entrada 44; a emenda na spec MAC-01.
+
+**Por que uma emenda e não um spec novo?** É o mesmo mecanismo (macro na conclusão de uma etapa); as decisões completam as do MAC-01. → spec MAC-01, seção da emenda.
+:::

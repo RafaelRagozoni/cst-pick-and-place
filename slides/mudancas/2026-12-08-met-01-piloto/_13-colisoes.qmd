@@ -1,0 +1,233 @@
+## Colisões {.res .cmp fonte="logs do ENV-01 e da TEN-01 (pastas e commits nas notas do 1º slide)"}
+
+::: eb
+Comparação · Erros · Colisões
+:::
+
+<div class="cmp-leg"><span data-arm="base"><i style="background:#f47230"></i>base</span><span data-arm="so_esquecimento"><i style="background:#519ced"></i>só esquecimento</span><span data-arm="so_tensao"><i style="background:#006c10"></i>só tensão</span><span data-arm="os_dois"><i style="background:#3b2390"></i>os dois</span></div>
+
+::: {.cmp-grid style="grid-template-rows: 200px 200px"}
+
+::: {.cmp-p}
+[soma das {{< fato cmp.n_seeds >}} seeds]{.cmp-t}
+
+```{=html}
+<svg xmlns="http://www.w3.org/2000/svg" class="cmp-svg" width="372" height="178" viewBox="0 0 372 178" font-family="Inter, system-ui, sans-serif">
+<line x1="40" x2="320" y1="156.0" y2="156.0" stroke="#e4e3de" stroke-width="1"/>
+<text x="35" y="156.0" font-size="12" fill="#7b7f8a" text-anchor="end" dominant-baseline="middle">0</text>
+<line x1="40" x2="320" y1="82.5" y2="82.5" stroke="#e4e3de" stroke-width="1"/>
+<text x="35" y="82.5" font-size="12" fill="#7b7f8a" text-anchor="end" dominant-baseline="middle">4.000</text>
+<line x1="40" x2="320" y1="9.0" y2="9.0" stroke="#e4e3de" stroke-width="1"/>
+<text x="35" y="9.0" font-size="12" fill="#7b7f8a" text-anchor="end" dominant-baseline="middle">8.000</text>
+<text x="40.0" y="173" font-size="12" fill="#7b7f8a" text-anchor="middle">0</text>
+<text x="110.0" y="173" font-size="12" fill="#7b7f8a" text-anchor="middle">500</text>
+<text x="180.0" y="173" font-size="12" fill="#7b7f8a" text-anchor="middle">1.000</text>
+<text x="250.0" y="173" font-size="12" fill="#7b7f8a" text-anchor="middle">1.500</text>
+<text x="320.0" y="173" font-size="12" fill="#7b7f8a" text-anchor="middle">2.000</text>
+<g class="ln arm-base sub-all">
+<polyline points="47.0,111.6 61.0,74.2 75.0,37.0 89.0,33.7 103.0,14.0 117.0,25.9 131.0,46.7 145.0,61.2 159.0,51.7 173.0,61.4 187.0,60.0 201.0,81.9 215.0,57.5 229.0,69.6 243.0,79.3 257.0,56.4 271.0,60.8 285.0,72.5 299.0,67.4 313.0,61.7" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="313.0" cy="61.7" r="3.5" fill="#f47230" stroke="#fbfbf9" stroke-width="1.5"/>
+<rect x="326.0" y="78.9" width="8" height="3" rx="1.5" fill="#f47230"/>
+<text x="337.0" y="80.4" font-size="12" font-weight="600" fill="#4d5260" dominant-baseline="middle">5.131</text>
+</g>
+<g class="ln arm-so_esquecimento sub-all">
+<polyline points="47.0,107.8 61.0,83.7 75.0,51.4 89.0,29.3 103.0,18.3 117.0,22.4 131.0,16.6 145.0,49.4 159.0,22.0 173.0,55.8 187.0,45.7 201.0,50.5 215.0,52.0 229.0,39.8 243.0,57.8 257.0,42.3 271.0,62.9 285.0,60.8 299.0,70.9 313.0,54.4" fill="none" stroke="#519ced" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="313.0" cy="54.4" r="3.5" fill="#519ced" stroke="#fbfbf9" stroke-width="1.5"/>
+<rect x="326.0" y="52.9" width="8" height="3" rx="1.5" fill="#519ced"/>
+<text x="337.0" y="54.4" font-size="12" font-weight="600" fill="#4d5260" dominant-baseline="middle">5.530</text>
+</g>
+<g class="ln arm-so_tensao sub-all">
+<polyline points="47.0,122.9 61.0,91.4 75.0,64.8 89.0,66.8 103.0,64.5 117.0,51.6 131.0,60.0 145.0,76.7 159.0,78.5 173.0,75.2 187.0,62.1 201.0,68.1 215.0,79.1 229.0,86.6 243.0,95.1 257.0,74.4 271.0,93.3 285.0,91.9 299.0,86.6 313.0,79.2" fill="none" stroke="#006c10" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="313.0" cy="79.2" r="3.5" fill="#006c10" stroke="#fbfbf9" stroke-width="1.5"/>
+<rect x="326.0" y="91.9" width="8" height="3" rx="1.5" fill="#006c10"/>
+<text x="337.0" y="93.4" font-size="12" font-weight="600" fill="#4d5260" dominant-baseline="middle">4.179</text>
+</g>
+<g class="ln arm-os_dois sub-all">
+<polyline points="47.0,104.3 61.0,68.1 75.0,39.2 89.0,26.5 103.0,29.3 117.0,54.9 131.0,44.4 145.0,50.9 159.0,60.3 173.0,62.6 187.0,65.3 201.0,70.7 215.0,56.8 229.0,70.4 243.0,85.2 257.0,85.1 271.0,80.8 285.0,57.8 299.0,79.9 313.0,58.2" fill="none" stroke="#3b2390" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="313.0" cy="58.2" r="3.5" fill="#3b2390" stroke="#fbfbf9" stroke-width="1.5"/>
+<rect x="326.0" y="65.9" width="8" height="3" rx="1.5" fill="#3b2390"/>
+<text x="337.0" y="67.4" font-size="12" font-weight="600" fill="#4d5260" dominant-baseline="middle">5.324</text>
+</g>
+</svg>
+```
+:::
+
+::: {.cmp-p}
+[mediana das seeds]{.cmp-t}
+
+```{=html}
+<svg xmlns="http://www.w3.org/2000/svg" class="cmp-svg" width="372" height="178" viewBox="0 0 372 178" font-family="Inter, system-ui, sans-serif">
+<line x1="40" x2="320" y1="156.0" y2="156.0" stroke="#e4e3de" stroke-width="1"/>
+<text x="35" y="156.0" font-size="12" fill="#7b7f8a" text-anchor="end" dominant-baseline="middle">0</text>
+<line x1="40" x2="320" y1="82.5" y2="82.5" stroke="#e4e3de" stroke-width="1"/>
+<text x="35" y="82.5" font-size="12" fill="#7b7f8a" text-anchor="end" dominant-baseline="middle">2.000</text>
+<line x1="40" x2="320" y1="9.0" y2="9.0" stroke="#e4e3de" stroke-width="1"/>
+<text x="35" y="9.0" font-size="12" fill="#7b7f8a" text-anchor="end" dominant-baseline="middle">4.000</text>
+<text x="40.0" y="173" font-size="12" fill="#7b7f8a" text-anchor="middle">0</text>
+<text x="110.0" y="173" font-size="12" fill="#7b7f8a" text-anchor="middle">500</text>
+<text x="180.0" y="173" font-size="12" fill="#7b7f8a" text-anchor="middle">1.000</text>
+<text x="250.0" y="173" font-size="12" fill="#7b7f8a" text-anchor="middle">1.500</text>
+<text x="320.0" y="173" font-size="12" fill="#7b7f8a" text-anchor="middle">2.000</text>
+<g class="ln arm-base sub-all">
+<polyline points="47.0,146.9 61.0,137.0 75.0,128.4 89.0,125.9 103.0,123.0 117.0,131.0 131.0,136.4 145.0,142.5 159.0,139.4 173.0,136.6 187.0,139.4 201.0,142.6 215.0,135.6 229.0,142.8 243.0,141.5 257.0,134.4 271.0,136.9 285.0,142.3 299.0,146.4 313.0,144.8" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="313.0" cy="144.8" r="3.5" fill="#f47230" stroke="#fbfbf9" stroke-width="1.5"/>
+<rect x="326.0" y="154.5" width="8" height="3" rx="1.5" fill="#f47230"/>
+<text x="337.0" y="156.0" font-size="12" font-weight="600" fill="#4d5260" dominant-baseline="middle">304</text>
+</g>
+<g class="ln arm-so_esquecimento sub-all">
+<polyline points="47.0,146.6 61.0,141.3 75.0,130.7 89.0,130.3 103.0,128.3 117.0,128.4 131.0,128.0 145.0,135.0 159.0,124.6 173.0,134.9 187.0,137.7 201.0,131.9 215.0,137.6 229.0,130.4 243.0,134.8 257.0,125.8 271.0,137.5 285.0,135.9 299.0,141.6 313.0,133.3" fill="none" stroke="#519ced" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="313.0" cy="133.3" r="3.5" fill="#519ced" stroke="#fbfbf9" stroke-width="1.5"/>
+<rect x="326.0" y="115.5" width="8" height="3" rx="1.5" fill="#519ced"/>
+<text x="337.0" y="117.0" font-size="12" font-weight="600" fill="#4d5260" dominant-baseline="middle">618</text>
+</g>
+<g class="ln arm-so_tensao sub-all">
+<polyline points="47.0,149.0 61.0,142.1 75.0,133.6 89.0,136.7 103.0,138.8 117.0,134.2 131.0,135.2 145.0,138.7 159.0,137.6 173.0,136.2 187.0,137.8 201.0,136.0 215.0,144.6 229.0,145.3 243.0,146.7 257.0,149.1 271.0,148.8 285.0,146.4 299.0,148.0 313.0,140.6" fill="none" stroke="#006c10" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="313.0" cy="140.6" r="3.5" fill="#006c10" stroke="#fbfbf9" stroke-width="1.5"/>
+<rect x="326.0" y="141.5" width="8" height="3" rx="1.5" fill="#006c10"/>
+<text x="337.0" y="143.0" font-size="12" font-weight="600" fill="#4d5260" dominant-baseline="middle">420</text>
+</g>
+<g class="ln arm-os_dois sub-all">
+<polyline points="47.0,145.7 61.0,138.9 75.0,132.9 89.0,132.6 103.0,127.8 117.0,135.0 131.0,127.9 145.0,133.1 159.0,139.4 173.0,137.4 187.0,134.4 201.0,140.1 215.0,134.8 229.0,135.9 243.0,140.9 257.0,143.4 271.0,138.9 285.0,138.1 299.0,142.3 313.0,136.0" fill="none" stroke="#3b2390" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="313.0" cy="136.0" r="3.5" fill="#3b2390" stroke="#fbfbf9" stroke-width="1.5"/>
+<rect x="326.0" y="128.5" width="8" height="3" rx="1.5" fill="#3b2390"/>
+<text x="337.0" y="130.0" font-size="12" font-weight="600" fill="#4d5260" dominant-baseline="middle">543</text>
+</g>
+</svg>
+```
+:::
+
+::: {.cmp-alvo}
+[Valor alvo]{.cmp-h}
+
+**Colisões:** cada vez que o braço passa a tocar a mesa, o cenário ou a si mesmo (envCollision ou selfCollision liga).
+:::
+
+::: {.cmp-p}
+[melhor seed]{.cmp-t}
+
+```{=html}
+<svg xmlns="http://www.w3.org/2000/svg" class="cmp-svg" width="372" height="178" viewBox="0 0 372 178" font-family="Inter, system-ui, sans-serif">
+<line x1="40" x2="320" y1="156.0" y2="156.0" stroke="#e4e3de" stroke-width="1"/>
+<text x="35" y="156.0" font-size="12" fill="#7b7f8a" text-anchor="end" dominant-baseline="middle">0</text>
+<line x1="40" x2="320" y1="82.5" y2="82.5" stroke="#e4e3de" stroke-width="1"/>
+<text x="35" y="82.5" font-size="12" fill="#7b7f8a" text-anchor="end" dominant-baseline="middle">2.000</text>
+<line x1="40" x2="320" y1="9.0" y2="9.0" stroke="#e4e3de" stroke-width="1"/>
+<text x="35" y="9.0" font-size="12" fill="#7b7f8a" text-anchor="end" dominant-baseline="middle">4.000</text>
+<text x="40.0" y="173" font-size="12" fill="#7b7f8a" text-anchor="middle">0</text>
+<text x="110.0" y="173" font-size="12" fill="#7b7f8a" text-anchor="middle">500</text>
+<text x="180.0" y="173" font-size="12" fill="#7b7f8a" text-anchor="middle">1.000</text>
+<text x="250.0" y="173" font-size="12" fill="#7b7f8a" text-anchor="middle">1.500</text>
+<text x="320.0" y="173" font-size="12" fill="#7b7f8a" text-anchor="middle">2.000</text>
+<g class="ln arm-base sub-all">
+<polyline points="47.0,151.2 61.0,150.4 75.0,147.7 89.0,145.2 103.0,141.7 117.0,144.8 131.0,145.1 145.0,151.0 159.0,148.9 173.0,145.9 187.0,146.0 201.0,154.6 215.0,153.9 229.0,149.7 243.0,152.4 257.0,151.1 271.0,154.0 285.0,148.2 299.0,153.6 313.0,153.1" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="313.0" cy="153.1" r="3.5" fill="#f47230" stroke="#fbfbf9" stroke-width="1.5"/>
+<rect x="326.0" y="141.5" width="8" height="3" rx="1.5" fill="#f47230"/>
+<text x="337.0" y="143.0" font-size="12" font-weight="600" fill="#4d5260" dominant-baseline="middle">80</text>
+</g>
+<g class="ln arm-so_esquecimento sub-all">
+<polyline points="47.0,153.1 61.0,149.8 75.0,143.7 89.0,143.0 103.0,138.1 117.0,139.8 131.0,143.0 145.0,143.2 159.0,145.0 173.0,145.3 187.0,148.5 201.0,150.3 215.0,152.9 229.0,142.4 243.0,142.8 257.0,148.0 271.0,147.8 285.0,143.5 299.0,151.6 313.0,142.1" fill="none" stroke="#519ced" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="313.0" cy="142.1" r="3.5" fill="#519ced" stroke="#fbfbf9" stroke-width="1.5"/>
+<rect x="326.0" y="115.5" width="8" height="3" rx="1.5" fill="#519ced"/>
+<text x="337.0" y="117.0" font-size="12" font-weight="600" fill="#4d5260" dominant-baseline="middle">379</text>
+</g>
+<g class="ln arm-so_tensao sub-all">
+<polyline points="47.0,151.3 61.0,150.7 75.0,148.1 89.0,146.3 103.0,146.5 117.0,148.7 131.0,148.9 145.0,148.5 159.0,149.5 173.0,151.9 187.0,153.2 201.0,151.7 215.0,155.4 229.0,155.6 243.0,152.5 257.0,155.3 271.0,155.4 285.0,156.0 299.0,154.7 313.0,155.8" fill="none" stroke="#006c10" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="313.0" cy="155.8" r="3.5" fill="#006c10" stroke="#fbfbf9" stroke-width="1.5"/>
+<rect x="326.0" y="154.5" width="8" height="3" rx="1.5" fill="#006c10"/>
+<text x="337.0" y="156.0" font-size="12" font-weight="600" fill="#4d5260" dominant-baseline="middle">5</text>
+</g>
+<g class="ln arm-os_dois sub-all">
+<polyline points="47.0,150.5 61.0,145.2 75.0,143.7 89.0,138.4 103.0,144.7 117.0,144.6 131.0,147.0 145.0,147.7 159.0,146.2 173.0,148.5 187.0,146.8 201.0,146.5 215.0,144.1 229.0,145.7 243.0,153.5 257.0,148.9 271.0,149.9 285.0,142.8 299.0,145.7 313.0,144.6" fill="none" stroke="#3b2390" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="313.0" cy="144.6" r="3.5" fill="#3b2390" stroke="#fbfbf9" stroke-width="1.5"/>
+<rect x="326.0" y="128.5" width="8" height="3" rx="1.5" fill="#3b2390"/>
+<text x="337.0" y="130.0" font-size="12" font-weight="600" fill="#4d5260" dominant-baseline="middle">311</text>
+</g>
+</svg>
+```
+:::
+
+::: {.cmp-p}
+[pior seed]{.cmp-t}
+
+```{=html}
+<svg xmlns="http://www.w3.org/2000/svg" class="cmp-svg" width="372" height="178" viewBox="0 0 372 178" font-family="Inter, system-ui, sans-serif">
+<line x1="40" x2="320" y1="156.0" y2="156.0" stroke="#e4e3de" stroke-width="1"/>
+<text x="35" y="156.0" font-size="12" fill="#7b7f8a" text-anchor="end" dominant-baseline="middle">0</text>
+<line x1="40" x2="320" y1="82.5" y2="82.5" stroke="#e4e3de" stroke-width="1"/>
+<text x="35" y="82.5" font-size="12" fill="#7b7f8a" text-anchor="end" dominant-baseline="middle">2.000</text>
+<line x1="40" x2="320" y1="9.0" y2="9.0" stroke="#e4e3de" stroke-width="1"/>
+<text x="35" y="9.0" font-size="12" fill="#7b7f8a" text-anchor="end" dominant-baseline="middle">4.000</text>
+<text x="40.0" y="173" font-size="12" fill="#7b7f8a" text-anchor="middle">0</text>
+<text x="110.0" y="173" font-size="12" fill="#7b7f8a" text-anchor="middle">500</text>
+<text x="180.0" y="173" font-size="12" fill="#7b7f8a" text-anchor="middle">1.000</text>
+<text x="250.0" y="173" font-size="12" fill="#7b7f8a" text-anchor="middle">1.500</text>
+<text x="320.0" y="173" font-size="12" fill="#7b7f8a" text-anchor="middle">2.000</text>
+<g class="ln arm-base sub-all">
+<polyline points="47.0,137.6 61.0,122.3 75.0,110.2 89.0,100.8 103.0,104.2 117.0,85.7 131.0,100.7 145.0,100.0 159.0,83.2 173.0,102.8 187.0,105.3 201.0,105.9 215.0,88.3 229.0,112.6 243.0,116.2 257.0,90.6 271.0,76.0 285.0,97.8 299.0,65.1 313.0,38.2" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="313.0" cy="38.2" r="3.5" fill="#f47230" stroke="#fbfbf9" stroke-width="1.5"/>
+<rect x="326.0" y="36.7" width="8" height="3" rx="1.5" fill="#f47230"/>
+<text x="337.0" y="38.2" font-size="12" font-weight="600" fill="#4d5260" dominant-baseline="middle">3.205</text>
+</g>
+<g class="ln arm-so_esquecimento sub-all">
+<polyline points="47.0,134.6 61.0,130.8 75.0,125.9 89.0,101.9 103.0,111.1 117.0,110.5 131.0,108.0 145.0,117.0 159.0,107.2 173.0,122.6 187.0,91.4 201.0,106.1 215.0,107.4 229.0,116.8 243.0,114.4 257.0,119.7 271.0,120.5 285.0,122.2 299.0,108.7 313.0,123.6" fill="none" stroke="#519ced" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="313.0" cy="123.6" r="3.5" fill="#519ced" stroke="#fbfbf9" stroke-width="1.5"/>
+<rect x="326.0" y="132.6" width="8" height="3" rx="1.5" fill="#519ced"/>
+<text x="337.0" y="134.1" font-size="12" font-weight="600" fill="#4d5260" dominant-baseline="middle">882</text>
+</g>
+<g class="ln arm-so_tensao sub-all">
+<polyline points="47.0,142.3 61.0,135.2 75.0,125.5 89.0,124.0 103.0,114.2 117.0,104.3 131.0,111.6 145.0,118.6 159.0,130.1 173.0,126.1 187.0,114.3 201.0,118.5 215.0,98.4 229.0,102.6 243.0,119.6 257.0,88.1 271.0,93.2 285.0,113.1 299.0,112.3 313.0,103.4" fill="none" stroke="#006c10" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="313.0" cy="103.4" r="3.5" fill="#006c10" stroke="#fbfbf9" stroke-width="1.5"/>
+<rect x="326.0" y="101.9" width="8" height="3" rx="1.5" fill="#006c10"/>
+<text x="337.0" y="103.4" font-size="12" font-weight="600" fill="#4d5260" dominant-baseline="middle">1.431</text>
+</g>
+<g class="ln arm-os_dois sub-all">
+<polyline points="47.0,127.3 61.0,121.6 75.0,115.7 89.0,108.7 103.0,110.5 117.0,110.7 131.0,120.7 145.0,112.1 159.0,104.1 173.0,123.2 187.0,121.3 201.0,119.3 215.0,122.7 229.0,126.0 243.0,112.2 257.0,125.9 271.0,123.1 285.0,119.1 299.0,121.7 313.0,121.1" fill="none" stroke="#3b2390" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="313.0" cy="121.1" r="3.5" fill="#3b2390" stroke="#fbfbf9" stroke-width="1.5"/>
+<rect x="326.0" y="119.6" width="8" height="3" rx="1.5" fill="#3b2390"/>
+<text x="337.0" y="121.1" font-size="12" font-weight="600" fill="#4d5260" dominant-baseline="middle">951</text>
+</g>
+</svg>
+```
+:::
+
+::: {.cmp-total}
+[total da corrida, somando as seeds]{.cmp-h2}
+
+```{=html}
+<svg xmlns="http://www.w3.org/2000/svg" class="cmp-svg" width="352" height="138" viewBox="0 0 352 138" font-family="Inter, system-ui, sans-serif">
+<g class="bar arm-base">
+<text x="110" y="16.0" font-size="13.5" fill="#4d5260" text-anchor="end" dominant-baseline="middle">base</text>
+<path d="M118,6.0 h155.7 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-155.7 z" fill="#f47230"/>
+<text x="283.7" y="16.0" font-size="13.5" font-weight="700" fill="#141a26" dominant-baseline="middle">105.328</text>
+</g>
+<g class="bar arm-so_esquecimento">
+<text x="110" y="50.0" font-size="13.5" fill="#4d5260" text-anchor="end" dominant-baseline="middle">só esquecimento</text>
+<path d="M118,40.0 h171.5 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-171.5 z" fill="#519ced"/>
+<text x="299.5" y="50.0" font-size="13.5" font-weight="700" fill="#141a26" dominant-baseline="middle">115.709</text>
+</g>
+<g class="bar arm-so_tensao">
+<text x="110" y="84.0" font-size="13.5" fill="#4d5260" text-anchor="end" dominant-baseline="middle">só tensão</text>
+<path d="M118,74.0 h124.0 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-124.0 z" fill="#006c10"/>
+<text x="252.0" y="84.0" font-size="13.5" font-weight="700" fill="#141a26" dominant-baseline="middle">84.412</text>
+</g>
+<g class="bar arm-os_dois">
+<text x="110" y="118.0" font-size="13.5" fill="#4d5260" text-anchor="end" dominant-baseline="middle">os dois</text>
+<path d="M118,108.0 h150.3 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-150.3 z" fill="#3b2390"/>
+<text x="278.3" y="118.0" font-size="13.5" font-weight="700" fill="#141a26" dominant-baseline="middle">101.728</text>
+</g>
+</svg>
+```
+:::
+
+:::
+
+::: notes
+**Como foi medido?** Cada vez que o braço passa a tocar a mesa, o cenário ou a si mesmo (envCollision ou selfCollision liga). Cada seed é lida no próprio log, episódio a episódio. → `tools/comparison_measures.py` (definições na docstring) e `tools/comparison_facts.py`.
+
+**Por que não há gráfico da média?** Com as mesmas {{< fato cmp.n_seeds >}} seeds em toda estratégia, a média é a soma dividida por {{< fato cmp.n_seeds >}}: a mesma linha em outra escala. → padrão de comparação de 08/12.
+
+**Como destacar uma estratégia?** Clique no nome dela na legenda: as outras apagam. Clicar de novo volta.
+
+**O que é a linha tracejada?** Quando aparece, é a janela a partir da qual todas as estratégias ficam a até {{< fato cmp.settle_pct >}} da mediana do resto da corrida, por pelo menos {{< fato cmp.settle_min >}} janelas. O número ao lado de cada linha é o valor da última janela. → `tools/comparison_facts.py`, `settle`.
+
+:::

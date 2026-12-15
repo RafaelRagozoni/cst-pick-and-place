@@ -1,0 +1,30 @@
+## No fim da tarefa, errar custa mais do que acertar paga {.prob fonte="entradas 52 e 59 · imagens: só esquecimento (ENV-01), seed 1, {{< fato ten.qui_ep >}}, {{< fato ten.qui_regra >}} · runs/2026-11-10_2342_…_env01-so-esquecimento"}
+
+::: eb
+Problema
+:::
+
+::: strip
+![[1]{.n}pega o cubo](/mudancas/2026-11-16-ten-01/media/esq_s1_quique_1.jpg){fig-alt="a garra fecha no cubo"}
+
+![[2]{.n}chega sobre o pad e abre a {{< fato ten.qui_altura >}} da mesa](/mudancas/2026-11-16-ten-01/media/esq_s1_quique_2.jpg){fig-alt="o braço segura o cubo alto, sobre o pad verde"}
+
+![[3]{.n}o cubo quica para fora do pad](/mudancas/2026-11-16-ten-01/media/esq_s1_quique_3.jpg){fig-alt="o cubo parado na mesa, fora do pad"}
+:::
+
+<div class="body" style="margin-top:14px;gap:20px">
+<div class="col" style="flex:.5;justify-content:center"><div class="to" style="font-size:54px;font-weight:800;color:var(--prob)">{{< fato ten.empate_hoje >}}</div><div class="small muted">de acertos para abrir a garra valer a pena; {{< fato ten.abaixo_hoje >}} seeds do só esquecimento acertam menos que isso</div></div>
+<div class="col">
+<div class="cause compacta"><b class="k">1</b><div><b>Acertar paga uma etapa; quicar tira o caminho todo.</b> No crédito da tarefa (Task), acertar vale {{< fato ten.ganho >}}; o cubo quicar, {{< fato ten.perda >}}, porque a etapa volta ao começo.</div></div>
+<div class="cause compacta"><b class="k">2</b><div><b>No fim, a tarefa fala baixo.</b> O impulso da tarefa está em {{< fato ten.task_fim >}} quando falta só soltar; no começo do episódio, em {{< fato ten.suc_inicio_task >}}.</div></div>
+<div class="cause compacta"><b class="k">3</b><div><b>O sinal do abrir decide os sucessos:</b> com o valor dele positivo, {{< fato ten.com_valor_pos >}} sucessos a cada 100 episódios; negativo, {{< fato ten.com_valor_neg >}}.</div></div> <!-- número digitado: "a cada 100 episódios" é a unidade da métrica -->
+</div>
+</div>
+
+::: notes
+**De onde vêm o {{< fato ten.ganho >}} e o {{< fato ten.perda >}}?** O crédito da Task é o nível dela antes menos o nível depois. Sobre o pad, o nível está em {{< fato ten.task_fim >}}: acertar leva a zero; o cubo quicar leva a etapa de volta ao reach, perto de 1. → entrada 52. <!-- número digitado: o nível máximo da Task, da definição -->
+
+**Por que {{< fato ten.abaixo_hoje >}} seeds, se a entrada 59 fala da s6 e da s9?** A fração de acerto por seed é aproximada (aberturas que caem em episódios de sucesso). Abaixo do empate ficam {{< fato ten.abaixo_hoje_lista >}}; a s6 ({{< fato ten.p_s6 >}}) e a s9 ({{< fato ten.p_s9 >}}) são as mais baixas e as que menos acertam ({{< fato ten.suc_s6 >}} e {{< fato ten.suc_s9 >}} sucessos, contra {{< fato ten.suc_s5 >}} e {{< fato ten.suc_s7 >}} das mais altas). → entrada 59, tabela 4. <!-- número digitado: número da tabela, referência -->
+
+**O quique é sempre de tão alto?** Não: este é o 1º da seed 1, escolhido por regra, e abriu a {{< fato ten.qui_altura >}}. Abrir mais baixo acerta mais (entrada 59, item 5), mas isso esta spec não resolve. <!-- número digitado: número do item, referência -->
+:::

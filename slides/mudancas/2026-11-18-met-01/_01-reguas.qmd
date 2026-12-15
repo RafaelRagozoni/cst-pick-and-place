@@ -1,0 +1,66 @@
+## Cada mudança foi julgada com uma régua própria, e o placar oficial parou em {{< fato met.ledger_ultima >}} {.prob fonte="bench/ledger.csv · specs BAS-01 (Métricas do boletim), ENV-01 (D7, D10) e TEN-01 (D8)"}
+
+<style>
+.met-rg { display: grid; grid-template-columns: 150px 1fr 330px; column-gap: 26px; row-gap: 22px; align-items: center; }
+.met-rg .nm { font-size: 22px; font-weight: 800; line-height: 1.1; }
+.met-rg .nm span { display: block; font-size: 15px; font-weight: 500; color: var(--ink3); margin-top: 3px; }
+.met-rg .tk { position: relative; height: 34px; background: #f0efea; border-radius: 6px; }
+.met-rg .tk i { position: absolute; top: 0; bottom: 0; border-radius: 6px; background: var(--prob); opacity: .85; }
+.met-rg .tk i.var { background: repeating-linear-gradient(90deg, #f4b596 0 10px, transparent 10px 16px); opacity: 1; left: 0; right: 0; }
+.met-rg .tk em { position: absolute; top: 7px; left: 12px; font-size: 15px; font-style: normal; font-weight: 700; color: #7a3a1c; }
+.met-rg .rr { font-size: 18px; line-height: 1.3; color: var(--ink2); }
+.met-rg .ax { position: relative; height: 18px; font-size: 14px; color: var(--ink3); }
+.met-rg .ax span { position: absolute; transform: translateX(-50%); }
+.met-q { font-size: 18px; line-height: 1.32; }
+.met-q b { color: var(--sol); display: block; font-size: 15px; letter-spacing: .05em; text-transform: uppercase; margin-bottom: 2px; }
+.met-tiers { display: flex; flex-direction: column; gap: 10px; }
+.met-tiers .t { border-radius: 10px; padding: 10px 14px; background: #fff; border: 2px solid var(--rule); }
+.met-tiers .t h3 { font-size: 19px; margin: 0 0 6px; }
+.met-tiers .t.dec { border-color: var(--sol); } .met-tiers .t.dec h3 { color: var(--sol); }
+.met-tiers .t.gua { border-color: #e2a33b; } .met-tiers .t.gua h3 { color: #a86c08; }
+.met-tiers .t span.c { display: inline-block; font-size: 15px; background: #eef0f4; color: var(--ink2); border-radius: 12px; padding: 2px 10px; margin: 0 4px 4px 0; }
+.met-st { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.met-st .stg { border-radius: 12px; background: #f6f5f1; padding: 10px 12px 12px; }
+.met-st .stg > h3 { font-size: 17px; margin: 0 0 8px; color: var(--sol); letter-spacing: .04em; text-transform: uppercase; }
+.met-st .qq { background: #fff; border: 1.5px solid var(--rule); border-radius: 9px; padding: 7px 10px; margin-bottom: 8px; display: flex; gap: 10px; align-items: flex-start; }
+.met-st .qq b.k { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--sol); color: #fff; text-align: center; line-height: 28px; font-size: 15px; }
+.met-st .qq .p { font-size: 18px; font-weight: 700; line-height: 1.15; }
+.met-st .qq .m { font-size: 15px; color: var(--ink2); line-height: 1.25; margin-top: 2px; }
+.met-hb { display: grid; grid-template-columns: 210px 1fr; column-gap: 14px; row-gap: 8px; align-items: center; font-size: 16px; }
+.met-hb .bar { height: 26px; border-radius: 4px; position: relative; }
+.met-hb .bar span { position: absolute; left: calc(100% + 8px); top: 1px; font-weight: 800; font-size: 17px; white-space: nowrap; }
+table.met-t { font-size: 17px; } table.met-t td, table.met-t th { padding: 7px 10px; vertical-align: top; }
+table.met-t th { font-size: 15px; color: var(--ink3); text-align: left; }
+table.met-t td.pp { font-weight: 800; white-space: nowrap; }
+</style>
+
+::: eb
+Problema · como comparamos hoje
+:::
+
+<div class="small muted" style="margin-bottom:18px">a janela de episódios que cada régua lê, sobre uma corrida de {{< fato met.n_eps >}} episódios</div>
+
+<div class="met-rg">
+<div class="nm">BAS-01<span>o placar oficial</span></div>
+<div class="tk"><i class="var"></i><em>depende do 1º sucesso de cada seed</em></div>
+<div class="rr"><b>M2 final:</b> os últimos {{< fato met.m2_ultimos >}} episódios da Fase 2. {{< fato met.ledger_linhas >}} baterias no ledger, a última em {{< fato met.ledger_ultima >}}</div>
+<div class="nm">ENV-01<span>o esquecimento</span></div>
+<div class="tk"><i style="left:{{< fato met.x_jan_env >}};width:{{< fato met.w_jan_env >}}"></i></div>
+<div class="rr"><b>{{< fato met.env_conds >}} condições</b>, eps. {{< fato met.env_janela >}}. Régua: a pior seed do controle <i>e</i> a média</div>
+<div class="nm">TEN-01<span>a tensão</span></div>
+<div class="tk"><i style="left:{{< fato met.x_jan_ten >}};width:{{< fato met.w_jan_ten >}}"></i></div>
+<div class="rr"><b>{{< fato met.ten_conds >}} condições</b>, eps. {{< fato met.janela >}}. Régua: nenhuma seed pior que a pior do gêmeo</div>
+<div></div>
+<div class="ax"><span style="left:0%">ep. 0</span><span style="left:50%">{{< fato met.fs_eixo_meio >}}</span><span style="left:100%">{{< fato met.fs_eixo_fim >}}</span></div>
+<div></div>
+</div>
+
+<div class="cause" style="margin-top:26px"><b class="k">!</b><div>Mudam a janela, a régua e até as medidas: o resultado de uma spec não se compara com o de outra, e <b>nenhum dos dois entrou no placar oficial</b>. O modo protocolo recusa o esquecimento e a tensão.</div></div>
+
+::: notes
+**Por que o placar oficial parou?** O `run_live.py` em modo protocolo (`protocol.FIXED`) recusa `--forgetting` e `--tension`. Desde o ENV-01, as baterias são exploratórias, por supervisor, até o ep. {{< fato met.n_eps >}}, e cada spec escreveu o seu `resultado.py`. → entrada 62, "Não feito".
+
+**As réguas estavam erradas?** Não: cada uma foi escrita antes de rodar, para a pergunta daquela spec. O problema é não haver uma régua comum: o ENV-01 e a TEN-01 não podem ser postos lado a lado. → specs ENV-01 (D7, D10) e TEN-01 (D8).
+
+**A M2 final ainda vale?** É a mesma ideia (taxa de sucesso depois de aprender), lida em só {{< fato met.m2_ultimos >}} episódios. As candidatas a seguir partem dela. → spec BAS-01, Métricas do boletim.
+:::

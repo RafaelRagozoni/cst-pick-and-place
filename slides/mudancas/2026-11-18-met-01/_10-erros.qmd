@@ -1,0 +1,30 @@
+## Quedas e colisões pegam o estrago, mas só onde a conta olha, e zero pode ser só não tentar {.sol fonte="entradas 61 e 62 · resultado.py e cara.py (log: o cubo sai da mão longe do pad) · resultado_lote2.py · código fe25a75"}
+
+::: eb
+Candidata · como erra?
+:::
+
+<div class="body" style="gap:40px">
+<div class="col" style="flex:1.2;gap:22px">
+<div>
+<div class="small" style="margin-bottom:10px"><b>s5 do "os dois", eps. {{< fato met.janela >}}:</b> onde o cubo cai</div>
+<div class="met-hb">
+<div>no transporte <span class="tiny">(a conta da segunda condição)</span></div><div><div class="bar" style="width:{{< fato met.w_s5_quedas >}};min-width:4px;background:#2a78d6"><span>{{< fato met.s5_quedas_1 >}}</span></div></div>
+<div>no recover, ao colidir <span class="tiny">(fora da conta)</span></div><div style="padding-right:50px"><div class="bar" style="width:{{< fato met.w_s5_rec >}};background:var(--prob)"><span>{{< fato met.s5_rec_1 >}}</span></div></div>
+</div>
+</div>
+<div class="kv" style="margin:0"><div class="what"><b>a base, {{< fato met.n_seeds >}} seeds:</b> quedas no transporte, e aberturas da garra no release em {{< fato met.janela_tam >}} episódios</div><div><span class="to">{{< fato met.base_quedas >}}</span> <span class="from">e {{< fato met.base_aberturas >}}</span></div></div>
+</div>
+<div class="col" style="justify-content:center;gap:12px">
+<div class="met-q"><b>Representa</b>o quanto o agente é desastrado: larga o cubo no caminho, bate na mesa ou em si mesmo.</div>
+<div class="met-q"><b>Por que escolher</b>são as guardas naturais. Uma mudança que acerta mais derrubando mais (o "farmar" da TEN-01) precisa aparecer.</div>
+<div class="cause compacta" style="font-size:17px"><b class="k">!</b><div><b>Só com ela, passa:</b> a conta só vê o que ela olha. A s5 largou o cubo {{< fato met.s5_rec_1 >}} vezes no recover, e a condição contou {{< fato met.s5_quedas_1 >}}. E a base tem zero quedas porque quase não abre a garra.</div></div>
+</div>
+</div>
+<div class="legend"><b>Queda:</b> o cubo sai da mão longe do pad (mais de 5 cm). <b>Recover:</b> o goal de afastar o braço depois de uma colisão. <b>Colisões:</b> vezes que o braço passa a tocar a mesa ou a si mesmo, a cada 100 episódios.</div> <!-- número digitado: o raio do pad (goals.py), uma definição -->
+
+::: notes
+**Por que a segunda condição não contou o recover?** Ela foi escrita para o "farmar" da tensão, que seria largar no transporte para pegar de novo. A queda ao colidir veio de outro lugar (a Segurança paga o abrir no recover) e ficou fora. A entrada 61 propôs contar as duas. → spec TEN-01, decisões em aberto.
+
+**Zero quedas na base é bom?** Não: sem o esquecimento, o abrir não volta a ser tentado, nem no transporte nem no release. Uma guarda de erros precisa andar junto de uma de tentativas (etapas ou aberturas). → entrada 59.
+:::

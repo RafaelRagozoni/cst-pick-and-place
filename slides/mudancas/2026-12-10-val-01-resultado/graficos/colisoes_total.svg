@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="cmp-svg" width="352" height="138" viewBox="0 0 352 138" font-family="Inter, system-ui, sans-serif">
+<g class="bar arm-base">
+<text x="120" y="16.0" font-size="13.5" fill="#4d5260" text-anchor="end" dominant-baseline="middle">base</text>
+<path d="M128,6.0 h147.0 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-147.0 z" fill="#f47230"/>
+<text x="285.0" y="16.0" font-size="13.5" font-weight="700" fill="#141a26" dominant-baseline="middle">105.328</text>
+</g>
+<g class="bar arm-os_dois">
+<text x="120" y="50.0" font-size="13.5" fill="#4d5260" text-anchor="end" dominant-baseline="middle">os dois</text>
+<path d="M128,40.0 h141.8 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-141.8 z" fill="#3b2390"/>
+<text x="279.8" y="50.0" font-size="13.5" font-weight="700" fill="#141a26" dominant-baseline="middle">101.728</text>
+</g>
+<g class="bar arm-garra_credito">
+<text x="120" y="84.0" font-size="13.5" fill="#4d5260" text-anchor="end" dominant-baseline="middle">garra no crédito</text>
+<path d="M128,74.0 h140.6 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-140.6 z" fill="#00a68a"/>
+<text x="278.6" y="84.0" font-size="13.5" font-weight="700" fill="#141a26" dominant-baseline="middle">100.887</text>
+</g>
+<g class="bar arm-garra_credito_novidade">
+<text x="120" y="118.0" font-size="12.5" fill="#4d5260" text-anchor="end" dominant-baseline="middle"><tspan x="120" dy="-7">garra no crédito</tspan><tspan x="120" dy="14">e na novidade</tspan></text>
+<path d="M128,108.0 h154.5 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-154.5 z" fill="#b0306a"/>
+<text x="292.5" y="118.0" font-size="13.5" font-weight="700" fill="#141a26" dominant-baseline="middle">110.549</text>
+</g>
+</svg>

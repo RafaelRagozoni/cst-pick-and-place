@@ -1,0 +1,35 @@
+{{< include /mudancas/2026-11-16-ten-01/_01-problema.qmd >}}
+
+{{< include /mudancas/2026-11-16-ten-01/_02-alternativas.qmd >}}
+
+{{< include /mudancas/2026-11-16-ten-01/_03-como-tensao.qmd >}}
+
+{{< include /mudancas/2026-11-16-ten-01/_04-como-quique.qmd >}}
+
+{{< include /mudancas/2026-11-16-ten-01/_05-como-abrir.qmd >}}
+
+{{< include /mudancas/2026-11-16-ten-01/_06-teste.qmd >}}
+
+{{< include /mudancas/2026-11-16-ten-01/_07-previsoes.qmd >}}
+
+{{< include /mudancas/2026-11-16-ten-01/_08-condicoes.qmd >}}
+
+{{< include /mudancas/2026-11-16-ten-01/_09-placar.qmd >}}
+
+{{< include /mudancas/2026-11-16-ten-01/_10-seeds.qmd >}}
+
+{{< include /mudancas/2026-11-16-ten-01/_11-seed6.qmd >}}
+
+{{< include /mudancas/2026-11-16-ten-01/_12-abrir.qmd >}}
+
+{{< include /mudancas/2026-11-16-ten-01/_13-quedas.qmd >}}
+
+{{< include /mudancas/2026-11-16-ten-01/_14-comeco.qmd >}}
+
+{{< include /mudancas/2026-11-16-ten-01/_15-cara.qmd >}}
+
+{{< include /mudancas/2026-11-16-ten-01/_16-antes.qmd >}}
+
+{{< include /mudancas/2026-11-16-ten-01/_17-previsto.qmd >}}
+
+{{< include /mudancas/2026-11-16-ten-01/_18-discutir.qmd >}}

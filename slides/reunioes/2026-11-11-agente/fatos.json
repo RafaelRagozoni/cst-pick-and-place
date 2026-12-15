@@ -1,0 +1,1297 @@
+{
+ "gerado_por": "python3 slides/reunioes/2026-11-11-agente/fatos.py",
+ "fatos": {
+  "ag.n_codelets": {
+   "valor": 8,
+   "texto": "8",
+   "fonte": "agent/codelets/*Codelet.java sem AgentCodelet (commit 5e7d22d)",
+   "manual": false
+  },
+  "ag.n_chamadas": {
+   "valor": 9,
+   "texto": "9",
+   "fonte": "AgentMind.java, schedule (commit 5e7d22d)",
+   "manual": false
+  },
+  "ag.tick_ms": {
+   "valor": 0.05,
+   "texto": "50 ms",
+   "fonte": "sim/StepCompletion.java, TICK_SECONDS (commit 5e7d22d)",
+   "manual": false
+  },
+  "ag.bin_cm": {
+   "valor": 0.05,
+   "texto": "5 cm",
+   "fonte": "motivation/Characterization.java, POS_BIN (commit 5e7d22d)",
+   "manual": false
+  },
+  "ag.disp_cm": {
+   "valor": 0.02,
+   "texto": "2 cm",
+   "fonte": "motivation/Characterization.java, DISP_BIN (commit 5e7d22d)",
+   "manual": false
+  },
+  "ag.bin_dims": {
+   "valor": 9,
+   "texto": "9",
+   "fonte": "motivation/Characterization.java, DIMS (commit 5e7d22d)",
+   "manual": false
+  },
+  "ag.n_drives": {
+   "valor": 4,
+   "texto": "4",
+   "fonte": "motivation/Drives.java, N (commit 5e7d22d)",
+   "manual": false
+  },
+  "ag.n_etapas": {
+   "valor": 4,
+   "texto": "4",
+   "fonte": "task/TaskStages.java, STAGES (commit 5e7d22d)",
+   "manual": false
+  },
+  "ag.ganhos": {
+   "valor": [
+    1.0,
+    1.0,
+    1.0,
+    0.0
+   ],
+   "texto": "1 / 1 / 1 / 0",
+   "fonte": "Config.java, gains (commit 5e7d22d)",
+   "manual": false
+  },
+  "ag.task_escala": {
+   "valor": 0.5,
+   "texto": "50 cm",
+   "fonte": "Config.java, taskDistanceScale (commit 5e7d22d)",
+   "manual": false
+  },
+  "ag.peso_etapa": {
+   "valor": 1.0,
+   "texto": "1",
+   "fonte": "Config.java, taskStageWeight (commit 5e7d22d)",
+   "manual": false
+  },
+  "ag.margem_seg": {
+   "valor": 0.2617993877991494,
+   "texto": "15°",
+   "fonte": "Config.java, safetyMargin (commit 5e7d22d)",
+   "manual": false
+  },
+  "ag.esforco_escala": {
+   "valor": 100.0,
+   "texto": "100",
+   "fonte": "Config.java, effortScale (commit 5e7d22d)",
+   "manual": false
+  },
+  "ag.ganho_fase2": {
+   "valor": 1.0,
+   "texto": "1",
+   "fonte": "Config.java, effortRefineGain (commit 5e7d22d)",
+   "manual": false
+  },
+  "ag.histerese": {
+   "valor": 0.1,
+   "texto": "0,1",
+   "fonte": "Config.java, goalHysteresis (commit 5e7d22d)",
+   "manual": false
+  },
+  "ag.seg_assume": {
+   "valor": 0.5,
+   "texto": "0,5",
+   "fonte": "Config.java, safetyOverride (commit 5e7d22d)",
+   "manual": false
+  },
+  "ag.cur_cumprido": {
+   "valor": 0.3,
+   "texto": "0,3",
+   "fonte": "Config.java, curiosityGoalMet (commit 5e7d22d)",
+   "manual": false
+  },
+  "ag.seg_cumprido": {
+   "valor": 0.2,
+   "texto": "0,2",
+   "fonte": "Config.java, safetyGoalMet (commit 5e7d22d)",
+   "manual": false
+  },
+  "ag.alcance_cm": {
+   "valor": 0.05,
+   "texto": "5 cm",
+   "fonte": "task/TaskStages.java, REACH_DIST (commit 5e7d22d)",
+   "manual": false
+  },
+  "ag.pad_cm": {
+   "valor": 0.05,
+   "texto": "5 cm",
+   "fonte": "task/TaskStages.java, TRANSPORT_XY (commit 5e7d22d)",
+   "manual": false
+  },
+  "ag.ergue_cm": {
+   "valor": 0.05,
+   "texto": "5 cm",
+   "fonte": "task/TaskStages.java, TRANSPORT_MIN_LIFT (commit 5e7d22d)",
+   "manual": false
+  },
+  "ag.parado_ticks": {
+   "valor": 10,
+   "texto": "10",
+   "fonte": "task/TaskStages.java, SETTLE_STEPS (commit 5e7d22d)",
+   "manual": false
+  },
+  "ag.prim_angulo": {
+   "valor": 0.017453292519943295,
+   "texto": "1°",
+   "fonte": "coppelia_environment/actions.py, PRIMITIVE_ANGLE (commit 5e7d22d)",
+   "manual": false
+  },
+  "ag.prim_vel": {
+   "valor": 0.4,
+   "texto": "0,4 rad/s",
+   "fonte": "coppelia_environment/actions.py, JOINT_SPEED (commit 5e7d22d)",
+   "manual": false
+  },
+  "ag.forca": {
+   "valor": 20.0,
+   "texto": "20 N",
+   "fonte": "coppelia_environment/actions.py, GRIP_FORCE_N (commit 5e7d22d)",
+   "manual": false
+  },
+  "ag.n_juntas": {
+   "valor": 6,
+   "texto": "6",
+   "fonte": "coppelia_environment/actions.py, primitive_repertoire (commit 5e7d22d)",
+   "manual": false
+  },
+  "ag.n_primitivos": {
+   "valor": 14,
+   "texto": "14",
+   "fonte": "coppelia_environment/actions.py, primitive_repertoire (commit 5e7d22d): duas por junta, mais abrir e fechar",
+   "manual": false
+  },
+  "ag.tol_angulo": {
+   "valor": 0.0017453292519943296,
+   "texto": "0,1°",
+   "fonte": "sim/StepCompletion.java, ANGLE_TOL (commit 5e7d22d)",
+   "manual": false
+  },
+  "ag.teto_ticks": {
+   "valor": 400,
+   "texto": "400",
+   "fonte": "sim/StepCompletion.java, STEP_TICK_CAP (commit 5e7d22d)",
+   "manual": false
+  },
+  "ag.garra_ticks": {
+   "valor": 3,
+   "texto": "3",
+   "fonte": "sim/StepCompletion.java, GRIP_MIN_TICKS (commit 5e7d22d)",
+   "manual": false
+  },
+  "ag.lambda": {
+   "valor": 0.5,
+   "texto": "0,5",
+   "fonte": "Config.java, lambda (commit 5e7d22d)",
+   "manual": false
+  },
+  "ag.piso": {
+   "valor": 0.01,
+   "texto": "0,01",
+   "fonte": "Config.java, traceFloor (commit 5e7d22d)",
+   "manual": false
+  },
+  "ag.traco_ciclos": {
+   "valor": 6,
+   "texto": "6",
+   "fonte": "maior k com λ^k ≥ piso (0,5 e 0,01, Config.java, commit 5e7d22d)",
+   "manual": false
+  },
+  "ag.peso_1": {
+   "valor": 0.5,
+   "texto": "0,50",
+   "fonte": "λ^1, λ de Config.java (commit 5e7d22d)",
+   "manual": false
+  },
+  "ag.peso_2": {
+   "valor": 0.25,
+   "texto": "0,25",
+   "fonte": "λ^2, λ de Config.java (commit 5e7d22d)",
+   "manual": false
+  },
+  "ag.peso_3": {
+   "valor": 0.125,
+   "texto": "0,125",
+   "fonte": "λ^3, λ de Config.java (commit 5e7d22d)",
+   "manual": false
+  },
+  "ag.n0": {
+   "valor": 2.0,
+   "texto": "2",
+   "fonte": "Config.java, contextPriorWeight (commit 5e7d22d)",
+   "manual": false
+  },
+  "ag.esq_regra": {
+   "valor": null,
+   "texto": "0,999 / 0,001 / 10",
+   "fonte": "spec ENV-01, D1; o braço testado (--forgetting 0.999,0.001,10, runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento)",
+   "manual": true
+  },
+  "ag.esq_100": {
+   "valor": 0.575834407204544,
+   "texto": "0,58",
+   "fonte": "W(100) = ∏ max(0, 0,999 − 0,001·⌊(k−1)/10⌋), a regra de credit/Forgetting.java (commit 5e7d22d)",
+   "manual": false
+  },
+  "ag.esq_idade_100": {
+   "valor": 100,
+   "texto": "100",
+   "fonte": "idades da tabela de credit/Forgetting.java",
+   "manual": false
+  },
+  "ag.esq_200": {
+   "valor": 0.1206937622862921,
+   "texto": "0,12",
+   "fonte": "W(200) = ∏ max(0, 0,999 − 0,001·⌊(k−1)/10⌋), a regra de credit/Forgetting.java (commit 5e7d22d)",
+   "manual": false
+  },
+  "ag.esq_idade_200": {
+   "valor": 200,
+   "texto": "200",
+   "fonte": "idades da tabela de credit/Forgetting.java",
+   "manual": false
+  },
+  "ag.esq_300": {
+   "valor": 0.009113401933393198,
+   "texto": "0,01",
+   "fonte": "W(300) = ∏ max(0, 0,999 − 0,001·⌊(k−1)/10⌋), a regra de credit/Forgetting.java (commit 5e7d22d)",
+   "manual": false
+  },
+  "ag.esq_idade_300": {
+   "valor": 300,
+   "texto": "300",
+   "fonte": "idades da tabela de credit/Forgetting.java",
+   "manual": false
+  },
+  "ag.max_macros": {
+   "valor": 100,
+   "texto": "100",
+   "fonte": "Config.java, maxActiveMacros (commit 5e7d22d)",
+   "manual": false
+  },
+  "ag.vel_min": {
+   "valor": 0.02,
+   "texto": "0,02 rad/s",
+   "fonte": "habit/SumRule.java, MINIMUM_JOINT_SPEED (commit 5e7d22d)",
+   "manual": false
+  },
+  "ag.copia_id": {
+   "valor": "macro_grasp_1",
+   "texto": "macro_grasp_1",
+   "fonte": "runs/2026-11-06_2025_C0_ucb-0.1_lp_macro-copy_emenda1/s1/checkpoint.json.gz",
+   "manual": false
+  },
+  "ag.copia_passos": {
+   "valor": 8,
+   "texto": "8",
+   "fonte": "runs/2026-11-06_2025_C0_ucb-0.1_lp_macro-copy_emenda1/s1/checkpoint.json.gz, stretchSteps de macro_grasp_1",
+   "manual": false
+  },
+  "ag.copia_seq": {
+   "valor": null,
+   "texto": "j5 +1° → j2 −1° → j5 +1° → j2 −1° → j4 +1° → abre → j2 −1° → fecha",
+   "fonte": "runs/2026-11-06_2025_C0_ucb-0.1_lp_macro-copy_emenda1/s1/checkpoint.json.gz, commands de macro_grasp_1",
+   "manual": false
+  },
+  "ag.copia_n": {
+   "valor": 8,
+   "texto": "8",
+   "fonte": "runs/2026-11-06_2025_C0_ucb-0.1_lp_macro-copy_emenda1/s1/checkpoint.json.gz, passos de macro_grasp_1",
+   "manual": false
+  },
+  "ag.soma_id": {
+   "valor": "macro_grasp_2",
+   "texto": "macro_grasp_2",
+   "fonte": "runs/2026-11-06_2025_C0_ucb-0.1_lp_macro-sum_emenda1/s1/checkpoint.json.gz",
+   "manual": false
+  },
+  "ag.soma_trecho": {
+   "valor": 10,
+   "texto": "10",
+   "fonte": "runs/2026-11-06_2025_C0_ucb-0.1_lp_macro-sum_emenda1/s1/checkpoint.json.gz, stretchSteps de macro_grasp_2",
+   "manual": false
+  },
+  "ag.soma_n": {
+   "valor": 2,
+   "texto": "2",
+   "fonte": "runs/2026-11-06_2025_C0_ucb-0.1_lp_macro-sum_emenda1/s1/checkpoint.json.gz, passos de macro_grasp_2",
+   "manual": false
+  },
+  "ag.soma_p0": {
+   "valor": null,
+   "texto": "j1 −4° + j3 −2° + j4 −1° + j5 −1° + abre",
+   "fonte": "runs/2026-11-06_2025_C0_ucb-0.1_lp_macro-sum_emenda1/s1/checkpoint.json.gz, passo 0 de macro_grasp_2",
+   "manual": false
+  },
+  "ag.soma_vel0": {
+   "valor": [
+    0.4,
+    0.2,
+    0.1,
+    0.1
+   ],
+   "texto": "0,4 / 0,2 / 0,1 / 0,1 rad/s",
+   "fonte": "runs/2026-11-06_2025_C0_ucb-0.1_lp_macro-sum_emenda1/s1/checkpoint.json.gz, velocidades do passo 0 de macro_grasp_2",
+   "manual": false
+  },
+  "ag.soma_p1": {
+   "valor": null,
+   "texto": "fecha",
+   "fonte": "runs/2026-11-06_2025_C0_ucb-0.1_lp_macro-sum_emenda1/s1/checkpoint.json.gz, passo 1 de macro_grasp_2",
+   "manual": false
+  },
+  "ag.chave_goal": {
+   "valor": "grasp",
+   "texto": "grasp",
+   "fonte": "runs/2026-11-06_2025_C0_ucb-0.1_lp_macro-sum_emenda1/s1/checkpoint.json.gz, initiation de macro_grasp_2",
+   "manual": false
+  },
+  "ag.chave_e": {
+   "valor": "4,-5,15",
+   "texto": "e4,-5,15",
+   "fonte": "runs/2026-11-06_2025_C0_ucb-0.1_lp_macro-sum_emenda1/s1/checkpoint.json.gz, initiation de macro_grasp_2",
+   "manual": false
+  },
+  "ag.chave_c": {
+   "valor": "3,-5,14",
+   "texto": "c3,-5,14",
+   "fonte": "runs/2026-11-06_2025_C0_ucb-0.1_lp_macro-sum_emenda1/s1/checkpoint.json.gz, initiation de macro_grasp_2",
+   "manual": false
+  },
+  "ag.chave_h": {
+   "valor": "0",
+   "texto": "h0",
+   "fonte": "runs/2026-11-06_2025_C0_ucb-0.1_lp_macro-sum_emenda1/s1/checkpoint.json.gz, initiation de macro_grasp_2",
+   "manual": false
+  },
+  "ag.chave_k": {
+   "valor": "0",
+   "texto": "k0",
+   "fonte": "runs/2026-11-06_2025_C0_ucb-0.1_lp_macro-sum_emenda1/s1/checkpoint.json.gz, initiation de macro_grasp_2",
+   "manual": false
+  },
+  "ag.chave_d": {
+   "valor": "0",
+   "texto": "d0",
+   "fonte": "runs/2026-11-06_2025_C0_ucb-0.1_lp_macro-sum_emenda1/s1/checkpoint.json.gz, initiation de macro_grasp_2",
+   "manual": false
+  },
+  "ag.soma_contexto": {
+   "valor": "grasp|e4,-5,15c3,-5,14h0k0d0",
+   "texto": "grasp|e4,-5,15c3,-5,14h0k0d0",
+   "fonte": "runs/2026-11-06_2025_C0_ucb-0.1_lp_macro-sum_emenda1/s1/checkpoint.json.gz, initiation de macro_grasp_2",
+   "manual": false
+  },
+  "ag.dec_ep": {
+   "valor": 914,
+   "texto": "ep. 914",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/agent.out: 1º sucesso",
+   "manual": false
+  },
+  "ag.dec_tick": {
+   "valor": 342,
+   "texto": "342",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 342",
+   "manual": false
+  },
+  "ag.dec_cur": {
+   "valor": 0.23558508515583143,
+   "texto": "0,24",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 342, drives.curiosity",
+   "manual": false
+  },
+  "ag.dec_task": {
+   "valor": 0.2170339643833425,
+   "texto": "0,22",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 342, drives.task",
+   "manual": false
+  },
+  "ag.dec_seg": {
+   "valor": 0.0,
+   "texto": "0,00",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 342, drives.safety",
+   "manual": false
+  },
+  "ag.dec_esf": {
+   "valor": 0.0,
+   "texto": "0,00",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 342, drives.effort",
+   "manual": false
+  },
+  "ag.dec_goal": {
+   "valor": "release",
+   "texto": "release",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 342, goal",
+   "manual": false
+  },
+  "ag.dec_fonte": {
+   "valor": "task",
+   "texto": "task",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 342, goalSource",
+   "manual": false
+  },
+  "ag.dec_candidatos": {
+   "valor": 14,
+   "texto": "14",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 342, choice.candidates",
+   "manual": false
+  },
+  "ag.dec_aqui": {
+   "valor": 0,
+   "texto": "0",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 342, choice.executionsHere",
+   "manual": false
+  },
+  "ag.dec_emprestado": {
+   "valor": 0.04976159445282176,
+   "texto": "0,05",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 342, choice.priorCount",
+   "manual": false
+  },
+  "ag.dec_nunca": {
+   "valor": 0,
+   "texto": "0",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 342, choice.untried",
+   "manual": false
+  },
+  "ag.dec_selecao": {
+   "valor": "ucb:0.1",
+   "texto": "ucb:0.1",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 342, selection",
+   "manual": false
+  },
+  "ag.dec_c_action": {
+   "valor": "GRAB",
+   "texto": "GRAB",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 342, action[0].action",
+   "manual": false
+  },
+  "ag.dec_c_joint": {
+   "valor": -1,
+   "texto": "−1",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 342, action[0].joint",
+   "manual": false
+  },
+  "ag.dec_c_angle": {
+   "valor": 0.0,
+   "texto": "0",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 342, action[0].angle",
+   "manual": false
+  },
+  "ag.dec_c_speed": {
+   "valor": 0.0,
+   "texto": "0",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 342, action[0].speed",
+   "manual": false
+  },
+  "ag.dec_c_force": {
+   "valor": -20.0,
+   "texto": "−20",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 342, action[0].force",
+   "manual": false
+  },
+  "ag.dec_c_step": {
+   "valor": 0,
+   "texto": "0",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 342, action[0].step",
+   "manual": false
+  },
+  "ag.dec_repertorio": {
+   "valor": 14,
+   "texto": "14",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 342, repertoire.size",
+   "manual": false
+  },
+  "ag.dec_plano": {
+   "valor": 314233,
+   "texto": "314.233",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 342, plan (número da escolha na vida da seed)",
+   "manual": false
+  },
+  "ag.abrir_ticks": {
+   "valor": 17,
+   "texto": "17",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 342: ticks até o passo do abrir acabar (a garra parar)",
+   "manual": false
+  },
+  "ag.tr0_habito": {
+   "valor": "grab_open",
+   "texto": "grab_open",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 342: o 1º hábito mais recente ao fim do abrir",
+   "manual": false
+  },
+  "ag.tr0_atras": {
+   "valor": 0,
+   "texto": "0",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 342: ticks entre o fim dele e o fim do abrir",
+   "manual": false
+  },
+  "ag.tr0_peso": {
+   "valor": 1.0,
+   "texto": "1,000",
+   "fonte": "λ^0 (λ de Config.java, commit 5e7d22d)",
+   "manual": false
+  },
+  "ag.tr0_fica": {
+   "valor": true,
+   "texto": "recebe",
+   "fonte": "λ^0 contra o piso traceFloor (Config.java, commit 5e7d22d)",
+   "manual": false
+  },
+  "ag.tr1_habito": {
+   "valor": "move_j1_pos",
+   "texto": "move_j1_pos",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 342: o 2º hábito mais recente ao fim do abrir",
+   "manual": false
+  },
+  "ag.tr1_atras": {
+   "valor": 17,
+   "texto": "17",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 342: ticks entre o fim dele e o fim do abrir",
+   "manual": false
+  },
+  "ag.tr1_peso": {
+   "valor": 7.62939453125e-06,
+   "texto": "< 0,001",
+   "fonte": "λ^17 (λ de Config.java, commit 5e7d22d)",
+   "manual": false
+  },
+  "ag.tr1_fica": {
+   "valor": false,
+   "texto": "sai (abaixo do piso)",
+   "fonte": "λ^17 contra o piso traceFloor (Config.java, commit 5e7d22d)",
+   "manual": false
+  },
+  "ag.tr2_habito": {
+   "valor": "move_j4_neg",
+   "texto": "move_j4_neg",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 342: o 3º hábito mais recente ao fim do abrir",
+   "manual": false
+  },
+  "ag.tr2_atras": {
+   "valor": 18,
+   "texto": "18",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 342: ticks entre o fim dele e o fim do abrir",
+   "manual": false
+  },
+  "ag.tr2_peso": {
+   "valor": 3.814697265625e-06,
+   "texto": "< 0,001",
+   "fonte": "λ^18 (λ de Config.java, commit 5e7d22d)",
+   "manual": false
+  },
+  "ag.tr2_fica": {
+   "valor": false,
+   "texto": "sai (abaixo do piso)",
+   "fonte": "λ^18 contra o piso traceFloor (Config.java, commit 5e7d22d)",
+   "manual": false
+  },
+  "ag.tr3_habito": {
+   "valor": "move_j4_pos",
+   "texto": "move_j4_pos",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 342: o 4º hábito mais recente ao fim do abrir",
+   "manual": false
+  },
+  "ag.tr3_atras": {
+   "valor": 19,
+   "texto": "19",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 342: ticks entre o fim dele e o fim do abrir",
+   "manual": false
+  },
+  "ag.tr3_peso": {
+   "valor": 1.9073486328125e-06,
+   "texto": "< 0,001",
+   "fonte": "λ^19 (λ de Config.java, commit 5e7d22d)",
+   "manual": false
+  },
+  "ag.tr3_fica": {
+   "valor": false,
+   "texto": "sai (abaixo do piso)",
+   "fonte": "λ^19 contra o piso traceFloor (Config.java, commit 5e7d22d)",
+   "manual": false
+  },
+  "ag.tr_n": {
+   "valor": 1,
+   "texto": "1",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 342: hábitos com peso ≥ piso ao fim do abrir",
+   "manual": false
+  },
+  "ag.mv_inicio_tick": {
+   "valor": 0,
+   "texto": "0",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 0, step",
+   "manual": false
+  },
+  "ag.mv_inicio_mao": {
+   "valor": [
+    0.21952128051676276,
+    0.009823571650691277,
+    1.0195389682774798
+   ],
+   "texto": "22 / 1 / 102",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 0, obs.innerSense.eef.pos, em cm",
+   "manual": false
+  },
+  "ag.mv_inicio_cubo": {
+   "valor": [
+    0.22000000000000003,
+    -0.22000000000000003,
+    0.7449999999999997
+   ],
+   "texto": "22 / −22 / 74",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 0, obs.vision.cube.pos, em cm",
+   "manual": false
+  },
+  "ag.mv_inicio_task": {
+   "valor": 0.9432149424391113,
+   "texto": "0,94",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 0, drives.task",
+   "manual": false
+  },
+  "ag.mv_inicio_e": {
+   "valor": "e4,0,20",
+   "texto": "e4,0,20",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 0: metrics.characterise (o par Python de Characterization.key)",
+   "manual": false
+  },
+  "ag.mv_inicio_e_cls": {
+   "valor": false,
+   "texto": "igual",
+   "fonte": "comparado com o momento anterior da tabela",
+   "manual": false
+  },
+  "ag.mv_inicio_c": {
+   "valor": "c4,-5,14",
+   "texto": "c4,-5,14",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 0: metrics.characterise (o par Python de Characterization.key)",
+   "manual": false
+  },
+  "ag.mv_inicio_c_cls": {
+   "valor": false,
+   "texto": "igual",
+   "fonte": "comparado com o momento anterior da tabela",
+   "manual": false
+  },
+  "ag.mv_inicio_h": {
+   "valor": "h0",
+   "texto": "h0",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 0: metrics.characterise (o par Python de Characterization.key)",
+   "manual": false
+  },
+  "ag.mv_inicio_h_cls": {
+   "valor": false,
+   "texto": "igual",
+   "fonte": "comparado com o momento anterior da tabela",
+   "manual": false
+  },
+  "ag.mv_inicio_k": {
+   "valor": "k0",
+   "texto": "k0",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 0: metrics.characterise (o par Python de Characterization.key)",
+   "manual": false
+  },
+  "ag.mv_inicio_k_cls": {
+   "valor": false,
+   "texto": "igual",
+   "fonte": "comparado com o momento anterior da tabela",
+   "manual": false
+  },
+  "ag.mv_inicio_d": {
+   "valor": "d0",
+   "texto": "d0",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 0: metrics.characterise (o par Python de Characterization.key)",
+   "manual": false
+  },
+  "ag.mv_inicio_d_cls": {
+   "valor": false,
+   "texto": "igual",
+   "fonte": "comparado com o momento anterior da tabela",
+   "manual": false
+  },
+  "ag.mv_chega_tick": {
+   "valor": 219,
+   "texto": "219",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 219, step",
+   "manual": false
+  },
+  "ag.mv_chega_mao": {
+   "valor": [
+    0.19903106006594015,
+    -0.2106344744435749,
+    0.7868343486040034
+   ],
+   "texto": "20 / −21 / 79",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 219, obs.innerSense.eef.pos, em cm",
+   "manual": false
+  },
+  "ag.mv_chega_cubo": {
+   "valor": [
+    0.22000000000000003,
+    -0.22000000000000003,
+    0.7449999999999997
+   ],
+   "texto": "22 / −22 / 74",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 219, obs.vision.cube.pos, em cm",
+   "manual": false
+  },
+  "ag.mv_chega_task": {
+   "valor": 0.6190893571773491,
+   "texto": "0,62",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 219, drives.task",
+   "manual": false
+  },
+  "ag.mv_chega_e": {
+   "valor": "e3,-5,15",
+   "texto": "e3,-5,15",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 219: metrics.characterise (o par Python de Characterization.key)",
+   "manual": false
+  },
+  "ag.mv_chega_e_cls": {
+   "valor": true,
+   "texto": "muda",
+   "fonte": "comparado com o momento anterior da tabela",
+   "manual": false
+  },
+  "ag.mv_chega_c": {
+   "valor": "c4,-5,14",
+   "texto": "c4,-5,14",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 219: metrics.characterise (o par Python de Characterization.key)",
+   "manual": false
+  },
+  "ag.mv_chega_c_cls": {
+   "valor": false,
+   "texto": "igual",
+   "fonte": "comparado com o momento anterior da tabela",
+   "manual": false
+  },
+  "ag.mv_chega_h": {
+   "valor": "h0",
+   "texto": "h0",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 219: metrics.characterise (o par Python de Characterization.key)",
+   "manual": false
+  },
+  "ag.mv_chega_h_cls": {
+   "valor": false,
+   "texto": "igual",
+   "fonte": "comparado com o momento anterior da tabela",
+   "manual": false
+  },
+  "ag.mv_chega_k": {
+   "valor": "k0",
+   "texto": "k0",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 219: metrics.characterise (o par Python de Characterization.key)",
+   "manual": false
+  },
+  "ag.mv_chega_k_cls": {
+   "valor": false,
+   "texto": "igual",
+   "fonte": "comparado com o momento anterior da tabela",
+   "manual": false
+  },
+  "ag.mv_chega_d": {
+   "valor": "d0",
+   "texto": "d0",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 219: metrics.characterise (o par Python de Characterization.key)",
+   "manual": false
+  },
+  "ag.mv_chega_d_cls": {
+   "valor": false,
+   "texto": "igual",
+   "fonte": "comparado com o momento anterior da tabela",
+   "manual": false
+  },
+  "ag.mv_pega_tick": {
+   "valor": 248,
+   "texto": "248",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 248, step",
+   "manual": false
+  },
+  "ag.mv_pega_mao": {
+   "valor": [
+    0.19971970244303677,
+    -0.21511509568017775,
+    0.7482840774039933
+   ],
+   "texto": "20 / −22 / 75",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 248, obs.innerSense.eef.pos, em cm",
+   "manual": false
+  },
+  "ag.mv_pega_cubo": {
+   "valor": [
+    0.19878091652107213,
+    -0.2174590328870889,
+    0.7449350747337435
+   ],
+   "texto": "20 / −22 / 74",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 248, obs.vision.cube.pos, em cm",
+   "manual": false
+  },
+  "ag.mv_pega_task": {
+   "valor": 0.5834545248293558,
+   "texto": "0,58",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 248, drives.task",
+   "manual": false
+  },
+  "ag.mv_pega_e": {
+   "valor": "e3,-5,14",
+   "texto": "e3,-5,14",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 248: metrics.characterise (o par Python de Characterization.key)",
+   "manual": false
+  },
+  "ag.mv_pega_e_cls": {
+   "valor": true,
+   "texto": "muda",
+   "fonte": "comparado com o momento anterior da tabela",
+   "manual": false
+  },
+  "ag.mv_pega_c": {
+   "valor": "c3,-5,14",
+   "texto": "c3,-5,14",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 248: metrics.characterise (o par Python de Characterization.key)",
+   "manual": false
+  },
+  "ag.mv_pega_c_cls": {
+   "valor": true,
+   "texto": "muda",
+   "fonte": "comparado com o momento anterior da tabela",
+   "manual": false
+  },
+  "ag.mv_pega_h": {
+   "valor": "h1",
+   "texto": "h1",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 248: metrics.characterise (o par Python de Characterization.key)",
+   "manual": false
+  },
+  "ag.mv_pega_h_cls": {
+   "valor": true,
+   "texto": "muda",
+   "fonte": "comparado com o momento anterior da tabela",
+   "manual": false
+  },
+  "ag.mv_pega_k": {
+   "valor": "k1",
+   "texto": "k1",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 248: metrics.characterise (o par Python de Characterization.key)",
+   "manual": false
+  },
+  "ag.mv_pega_k_cls": {
+   "valor": true,
+   "texto": "muda",
+   "fonte": "comparado com o momento anterior da tabela",
+   "manual": false
+  },
+  "ag.mv_pega_d": {
+   "valor": "d0",
+   "texto": "d0",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 248: metrics.characterise (o par Python de Characterization.key)",
+   "manual": false
+  },
+  "ag.mv_pega_d_cls": {
+   "valor": false,
+   "texto": "igual",
+   "fonte": "comparado com o momento anterior da tabela",
+   "manual": false
+  },
+  "ag.mv_abre_tick": {
+   "valor": 342,
+   "texto": "342",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 342, step",
+   "manual": false
+  },
+  "ag.mv_abre_mao": {
+   "valor": [
+    0.23426791743945524,
+    0.19964743560605738,
+    0.8605957008119869
+   ],
+   "texto": "23 / 20 / 86",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 342, obs.innerSense.eef.pos, em cm",
+   "manual": false
+  },
+  "ag.mv_abre_cubo": {
+   "valor": [
+    0.23422620095491514,
+    0.19986161627915866,
+    0.8563571239132709
+   ],
+   "texto": "23 / 20 / 86",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 342, obs.vision.cube.pos, em cm",
+   "manual": false
+  },
+  "ag.mv_abre_task": {
+   "valor": 0.2170339643833425,
+   "texto": "0,22",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 342, drives.task",
+   "manual": false
+  },
+  "ag.mv_abre_e": {
+   "valor": "e4,3,17",
+   "texto": "e4,3,17",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 342: metrics.characterise (o par Python de Characterization.key)",
+   "manual": false
+  },
+  "ag.mv_abre_e_cls": {
+   "valor": true,
+   "texto": "muda",
+   "fonte": "comparado com o momento anterior da tabela",
+   "manual": false
+  },
+  "ag.mv_abre_c": {
+   "valor": "c4,3,17",
+   "texto": "c4,3,17",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 342: metrics.characterise (o par Python de Characterization.key)",
+   "manual": false
+  },
+  "ag.mv_abre_c_cls": {
+   "valor": true,
+   "texto": "muda",
+   "fonte": "comparado com o momento anterior da tabela",
+   "manual": false
+  },
+  "ag.mv_abre_h": {
+   "valor": "h1",
+   "texto": "h1",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 342: metrics.characterise (o par Python de Characterization.key)",
+   "manual": false
+  },
+  "ag.mv_abre_h_cls": {
+   "valor": false,
+   "texto": "igual",
+   "fonte": "comparado com o momento anterior da tabela",
+   "manual": false
+  },
+  "ag.mv_abre_k": {
+   "valor": "k1",
+   "texto": "k1",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 342: metrics.characterise (o par Python de Characterization.key)",
+   "manual": false
+  },
+  "ag.mv_abre_k_cls": {
+   "valor": false,
+   "texto": "igual",
+   "fonte": "comparado com o momento anterior da tabela",
+   "manual": false
+  },
+  "ag.mv_abre_d": {
+   "valor": "d0",
+   "texto": "d0",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 342: metrics.characterise (o par Python de Characterization.key)",
+   "manual": false
+  },
+  "ag.mv_abre_d_cls": {
+   "valor": false,
+   "texto": "igual",
+   "fonte": "comparado com o momento anterior da tabela",
+   "manual": false
+  },
+  "ag.mov_ticks": {
+   "valor": 342,
+   "texto": "342",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 342: ticks do episódio até o abrir",
+   "manual": false
+  },
+  "ag.mov_mudou": {
+   "valor": 81,
+   "texto": "81",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 342: ticks em que a chave da situação mudou",
+   "manual": false
+  },
+  "ag.mov_distintas": {
+   "valor": 50,
+   "texto": "50",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 342: chaves diferentes até o abrir",
+   "manual": false
+  },
+  "ag.janela_quedas": {
+   "valor": 1024,
+   "texto": "1.024",
+   "fonte": "codelets/CreditAssignmentCodelet.java, DRIVE_CHANGE_WINDOW (commit 5e7d22d)",
+   "manual": false
+  },
+  "ag.buffer_obs": {
+   "valor": 64,
+   "texto": "64",
+   "fonte": "Config.java, sensoryBufferSize (commit 5e7d22d)",
+   "manual": false
+  },
+  "ag.json_cmd": {
+   "valor": {
+    "action": "GRAB",
+    "joint": -1,
+    "angle": 0.0,
+    "speed": 0.0,
+    "force": -20.0,
+    "step": 0
+   },
+   "texto": "{\"action\": \"GRAB\", \"joint\": -1, \"angle\": 0.0, \"speed\": 0.0, \"force\": -20.0, \"step\": 0}",
+   "fonte": "runs/2026-11-10_1015_C4_ucb-0.1_lp_forget0.999-0.001-10_capped_env01-esquecimento/s1/log.jsonl.gz, ep. 914, tick 342, action[0]: o JSON que vai ao simulador",
+   "manual": false
+  },
+  "ag.mc_origem": {
+   "valor": "macro",
+   "texto": "macro",
+   "fonte": "runs/2026-11-06_2025_C0_ucb-0.1_lp_macro-sum_emenda1/s1/checkpoint.json.gz, origin de macro_grasp_2",
+   "manual": false
+  },
+  "ag.mc_pais": {
+   "valor": [
+    "move_j3_neg",
+    "move_j1_neg",
+    "move_j5_neg",
+    "move_j4_neg",
+    "grab_open",
+    "grab_close"
+   ],
+   "texto": "move_j3_neg move_j1_neg move_j5_neg move_j4_neg grab_open grab_close",
+   "fonte": "runs/2026-11-06_2025_C0_ucb-0.1_lp_macro-sum_emenda1/s1/checkpoint.json.gz, parents de macro_grasp_2",
+   "manual": false
+  },
+  "ag.mc_unidades": {
+   "valor": 10.0,
+   "texto": "10,0",
+   "fonte": "runs/2026-11-06_2025_C0_ucb-0.1_lp_macro-sum_emenda1/s1/checkpoint.json.gz, stretchUnits de macro_grasp_2",
+   "manual": false
+  },
+  "ag.mc_aposentado": {
+   "valor": false,
+   "texto": "false",
+   "fonte": "runs/2026-11-06_2025_C0_ucb-0.1_lp_macro-sum_emenda1/s1/checkpoint.json.gz, retired de macro_grasp_2",
+   "manual": false
+  },
+  "ag.mc_n_cmds": {
+   "valor": 6,
+   "texto": "6",
+   "fonte": "runs/2026-11-06_2025_C0_ucb-0.1_lp_macro-sum_emenda1/s1/checkpoint.json.gz, commands de macro_grasp_2",
+   "manual": false
+  },
+  "ag.mc_r0_action": {
+   "valor": "MOVE",
+   "texto": "MOVE",
+   "fonte": "runs/2026-11-06_2025_C0_ucb-0.1_lp_macro-sum_emenda1/s1/checkpoint.json.gz, commands[0] de macro_grasp_2",
+   "manual": false
+  },
+  "ag.mc_r0_joint": {
+   "valor": 1,
+   "texto": "1",
+   "fonte": "runs/2026-11-06_2025_C0_ucb-0.1_lp_macro-sum_emenda1/s1/checkpoint.json.gz, commands[0] de macro_grasp_2",
+   "manual": false
+  },
+  "ag.mc_r0_angle": {
+   "valor": -0.06981317007977318,
+   "texto": "−0,070 (−4°)",
+   "fonte": "runs/2026-11-06_2025_C0_ucb-0.1_lp_macro-sum_emenda1/s1/checkpoint.json.gz, commands[0] de macro_grasp_2",
+   "manual": false
+  },
+  "ag.mc_r0_speed": {
+   "valor": 0.4,
+   "texto": "0,4",
+   "fonte": "runs/2026-11-06_2025_C0_ucb-0.1_lp_macro-sum_emenda1/s1/checkpoint.json.gz, commands[0] de macro_grasp_2",
+   "manual": false
+  },
+  "ag.mc_r0_force": {
+   "valor": 20.0,
+   "texto": "20",
+   "fonte": "runs/2026-11-06_2025_C0_ucb-0.1_lp_macro-sum_emenda1/s1/checkpoint.json.gz, commands[0] de macro_grasp_2",
+   "manual": false
+  },
+  "ag.mc_r0_step": {
+   "valor": 0,
+   "texto": "0",
+   "fonte": "runs/2026-11-06_2025_C0_ucb-0.1_lp_macro-sum_emenda1/s1/checkpoint.json.gz, commands[0] de macro_grasp_2",
+   "manual": false
+  },
+  "ag.mc_r1_action": {
+   "valor": "MOVE",
+   "texto": "MOVE",
+   "fonte": "runs/2026-11-06_2025_C0_ucb-0.1_lp_macro-sum_emenda1/s1/checkpoint.json.gz, commands[1] de macro_grasp_2",
+   "manual": false
+  },
+  "ag.mc_r1_joint": {
+   "valor": 3,
+   "texto": "3",
+   "fonte": "runs/2026-11-06_2025_C0_ucb-0.1_lp_macro-sum_emenda1/s1/checkpoint.json.gz, commands[1] de macro_grasp_2",
+   "manual": false
+  },
+  "ag.mc_r1_angle": {
+   "valor": -0.03490658503988659,
+   "texto": "−0,035 (−2°)",
+   "fonte": "runs/2026-11-06_2025_C0_ucb-0.1_lp_macro-sum_emenda1/s1/checkpoint.json.gz, commands[1] de macro_grasp_2",
+   "manual": false
+  },
+  "ag.mc_r1_speed": {
+   "valor": 0.2,
+   "texto": "0,2",
+   "fonte": "runs/2026-11-06_2025_C0_ucb-0.1_lp_macro-sum_emenda1/s1/checkpoint.json.gz, commands[1] de macro_grasp_2",
+   "manual": false
+  },
+  "ag.mc_r1_force": {
+   "valor": 20.0,
+   "texto": "20",
+   "fonte": "runs/2026-11-06_2025_C0_ucb-0.1_lp_macro-sum_emenda1/s1/checkpoint.json.gz, commands[1] de macro_grasp_2",
+   "manual": false
+  },
+  "ag.mc_r1_step": {
+   "valor": 0,
+   "texto": "0",
+   "fonte": "runs/2026-11-06_2025_C0_ucb-0.1_lp_macro-sum_emenda1/s1/checkpoint.json.gz, commands[1] de macro_grasp_2",
+   "manual": false
+  },
+  "ag.mc_r2_action": {
+   "valor": "MOVE",
+   "texto": "MOVE",
+   "fonte": "runs/2026-11-06_2025_C0_ucb-0.1_lp_macro-sum_emenda1/s1/checkpoint.json.gz, commands[2] de macro_grasp_2",
+   "manual": false
+  },
+  "ag.mc_r2_joint": {
+   "valor": 4,
+   "texto": "4",
+   "fonte": "runs/2026-11-06_2025_C0_ucb-0.1_lp_macro-sum_emenda1/s1/checkpoint.json.gz, commands[2] de macro_grasp_2",
+   "manual": false
+  },
+  "ag.mc_r2_angle": {
+   "valor": -0.017453292519943295,
+   "texto": "−0,017 (−1°)",
+   "fonte": "runs/2026-11-06_2025_C0_ucb-0.1_lp_macro-sum_emenda1/s1/checkpoint.json.gz, commands[2] de macro_grasp_2",
+   "manual": false
+  },
+  "ag.mc_r2_speed": {
+   "valor": 0.1,
+   "texto": "0,1",
+   "fonte": "runs/2026-11-06_2025_C0_ucb-0.1_lp_macro-sum_emenda1/s1/checkpoint.json.gz, commands[2] de macro_grasp_2",
+   "manual": false
+  },
+  "ag.mc_r2_force": {
+   "valor": 20.0,
+   "texto": "20",
+   "fonte": "runs/2026-11-06_2025_C0_ucb-0.1_lp_macro-sum_emenda1/s1/checkpoint.json.gz, commands[2] de macro_grasp_2",
+   "manual": false
+  },
+  "ag.mc_r2_step": {
+   "valor": 0,
+   "texto": "0",
+   "fonte": "runs/2026-11-06_2025_C0_ucb-0.1_lp_macro-sum_emenda1/s1/checkpoint.json.gz, commands[2] de macro_grasp_2",
+   "manual": false
+  },
+  "ag.mc_r3_action": {
+   "valor": "MOVE",
+   "texto": "MOVE",
+   "fonte": "runs/2026-11-06_2025_C0_ucb-0.1_lp_macro-sum_emenda1/s1/checkpoint.json.gz, commands[3] de macro_grasp_2",
+   "manual": false
+  },
+  "ag.mc_r3_joint": {
+   "valor": 5,
+   "texto": "5",
+   "fonte": "runs/2026-11-06_2025_C0_ucb-0.1_lp_macro-sum_emenda1/s1/checkpoint.json.gz, commands[3] de macro_grasp_2",
+   "manual": false
+  },
+  "ag.mc_r3_angle": {
+   "valor": -0.017453292519943295,
+   "texto": "−0,017 (−1°)",
+   "fonte": "runs/2026-11-06_2025_C0_ucb-0.1_lp_macro-sum_emenda1/s1/checkpoint.json.gz, commands[3] de macro_grasp_2",
+   "manual": false
+  },
+  "ag.mc_r3_speed": {
+   "valor": 0.1,
+   "texto": "0,1",
+   "fonte": "runs/2026-11-06_2025_C0_ucb-0.1_lp_macro-sum_emenda1/s1/checkpoint.json.gz, commands[3] de macro_grasp_2",
+   "manual": false
+  },
+  "ag.mc_r3_force": {
+   "valor": 20.0,
+   "texto": "20",
+   "fonte": "runs/2026-11-06_2025_C0_ucb-0.1_lp_macro-sum_emenda1/s1/checkpoint.json.gz, commands[3] de macro_grasp_2",
+   "manual": false
+  },
+  "ag.mc_r3_step": {
+   "valor": 0,
+   "texto": "0",
+   "fonte": "runs/2026-11-06_2025_C0_ucb-0.1_lp_macro-sum_emenda1/s1/checkpoint.json.gz, commands[3] de macro_grasp_2",
+   "manual": false
+  },
+  "ag.mc_r4_action": {
+   "valor": "GRAB",
+   "texto": "GRAB",
+   "fonte": "runs/2026-11-06_2025_C0_ucb-0.1_lp_macro-sum_emenda1/s1/checkpoint.json.gz, commands[4] de macro_grasp_2",
+   "manual": false
+  },
+  "ag.mc_r4_joint": {
+   "valor": -1,
+   "texto": "−1",
+   "fonte": "runs/2026-11-06_2025_C0_ucb-0.1_lp_macro-sum_emenda1/s1/checkpoint.json.gz, commands[4] de macro_grasp_2",
+   "manual": false
+  },
+  "ag.mc_r4_angle": {
+   "valor": 0.0,
+   "texto": "0,000",
+   "fonte": "runs/2026-11-06_2025_C0_ucb-0.1_lp_macro-sum_emenda1/s1/checkpoint.json.gz, commands[4] de macro_grasp_2",
+   "manual": false
+  },
+  "ag.mc_r4_speed": {
+   "valor": 0.0,
+   "texto": "0,0",
+   "fonte": "runs/2026-11-06_2025_C0_ucb-0.1_lp_macro-sum_emenda1/s1/checkpoint.json.gz, commands[4] de macro_grasp_2",
+   "manual": false
+  },
+  "ag.mc_r4_force": {
+   "valor": -20.0,
+   "texto": "−20",
+   "fonte": "runs/2026-11-06_2025_C0_ucb-0.1_lp_macro-sum_emenda1/s1/checkpoint.json.gz, commands[4] de macro_grasp_2",
+   "manual": false
+  },
+  "ag.mc_r4_step": {
+   "valor": 0,
+   "texto": "0",
+   "fonte": "runs/2026-11-06_2025_C0_ucb-0.1_lp_macro-sum_emenda1/s1/checkpoint.json.gz, commands[4] de macro_grasp_2",
+   "manual": false
+  },
+  "ag.mc_r5_action": {
+   "valor": "GRAB",
+   "texto": "GRAB",
+   "fonte": "runs/2026-11-06_2025_C0_ucb-0.1_lp_macro-sum_emenda1/s1/checkpoint.json.gz, commands[5] de macro_grasp_2",
+   "manual": false
+  },
+  "ag.mc_r5_joint": {
+   "valor": -1,
+   "texto": "−1",
+   "fonte": "runs/2026-11-06_2025_C0_ucb-0.1_lp_macro-sum_emenda1/s1/checkpoint.json.gz, commands[5] de macro_grasp_2",
+   "manual": false
+  },
+  "ag.mc_r5_angle": {
+   "valor": 0.0,
+   "texto": "0,000",
+   "fonte": "runs/2026-11-06_2025_C0_ucb-0.1_lp_macro-sum_emenda1/s1/checkpoint.json.gz, commands[5] de macro_grasp_2",
+   "manual": false
+  },
+  "ag.mc_r5_speed": {
+   "valor": 0.0,
+   "texto": "0,0",
+   "fonte": "runs/2026-11-06_2025_C0_ucb-0.1_lp_macro-sum_emenda1/s1/checkpoint.json.gz, commands[5] de macro_grasp_2",
+   "manual": false
+  },
+  "ag.mc_r5_force": {
+   "valor": 20.0,
+   "texto": "20",
+   "fonte": "runs/2026-11-06_2025_C0_ucb-0.1_lp_macro-sum_emenda1/s1/checkpoint.json.gz, commands[5] de macro_grasp_2",
+   "manual": false
+  },
+  "ag.mc_r5_step": {
+   "valor": 1,
+   "texto": "1",
+   "fonte": "runs/2026-11-06_2025_C0_ucb-0.1_lp_macro-sum_emenda1/s1/checkpoint.json.gz, commands[5] de macro_grasp_2",
+   "manual": false
+  },
+  "ag.commit": {
+   "valor": "5e7d22d",
+   "texto": "5e7d22d",
+   "fonte": "git -C ~/Mestrado/Simulation rev-parse --short HEAD",
+   "manual": false
+  }
+ }
+}

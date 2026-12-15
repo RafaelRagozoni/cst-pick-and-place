@@ -1,0 +1,116 @@
+## Quatro estratégias, {{< fato cmp.n_seeds >}} seeds, {{< fato cmp.n_eps >}} episódios {.res .cmp fonte="logs do ENV-01 e da TEN-01 (pastas e commits nas notas do 1º slide)"}
+
+```{=html}
+<style>
+section.sem-titulo > h2 { display: none; }
+.cmp-leg { display: flex; gap: 22px; font-size: 16px; color: var(--ink2); margin: 0 0 8px; align-items: center; }
+.cmp-leg span { display: inline-flex; align-items: center; gap: 7px; }
+.cmp-leg span[data-arm] { cursor: pointer; user-select: none; }
+.cmp-leg i { display: inline-block; width: 22px; height: 3px; border-radius: 2px; }
+.cmp-leg .cmp-modo2 { display: none; margin-left: auto; font-size: 14px; color: var(--ink3); }
+section[data-modo="2"] .cmp-leg .cmp-modo2 { display: inline-flex; }
+.cmp-grid { display: grid; grid-template-columns: repeat(3, 372px); column-gap: 22px; row-gap: 34px; }
+body:has(section.present.cmp) .apr-chrome .fonte { font-size: 11.5px; }
+.reveal .cmp-grid p { margin: 0; line-height: 1.25; }
+.cmp-p .cmp-t { display: block; font-size: 14.5px; font-weight: 700; color: var(--ink2); margin: 0 0 3px 40px; }
+.cmp-svg { display: block; overflow: visible; }
+.ln.sub-ok, .ln.sub-fail { display: none; }
+.ln, .bar { transition: opacity .2s; }
+section[data-foco] .ln, section[data-foco] .bar { opacity: .12; }
+section[data-foco] .cmp-leg span[data-arm] { opacity: .4; }
+section[data-foco="base"] .ln.arm-base, section[data-foco="base"] .bar.arm-base { opacity: 1; }
+section[data-foco="base"] .cmp-leg span[data-arm="base"] { opacity: 1; font-weight: 700; }
+section[data-foco="base"][data-modo="2"] .ln.arm-base.sub-all { display: none; }
+section[data-foco="base"][data-modo="2"] .ln.arm-base.sub-ok, section[data-foco="base"][data-modo="2"] .ln.arm-base.sub-fail { display: inline; }
+section[data-foco="so_esquecimento"] .ln.arm-so_esquecimento, section[data-foco="so_esquecimento"] .bar.arm-so_esquecimento { opacity: 1; }
+section[data-foco="so_esquecimento"] .cmp-leg span[data-arm="so_esquecimento"] { opacity: 1; font-weight: 700; }
+section[data-foco="so_esquecimento"][data-modo="2"] .ln.arm-so_esquecimento.sub-all { display: none; }
+section[data-foco="so_esquecimento"][data-modo="2"] .ln.arm-so_esquecimento.sub-ok, section[data-foco="so_esquecimento"][data-modo="2"] .ln.arm-so_esquecimento.sub-fail { display: inline; }
+section[data-foco="so_tensao"] .ln.arm-so_tensao, section[data-foco="so_tensao"] .bar.arm-so_tensao { opacity: 1; }
+section[data-foco="so_tensao"] .cmp-leg span[data-arm="so_tensao"] { opacity: 1; font-weight: 700; }
+section[data-foco="so_tensao"][data-modo="2"] .ln.arm-so_tensao.sub-all { display: none; }
+section[data-foco="so_tensao"][data-modo="2"] .ln.arm-so_tensao.sub-ok, section[data-foco="so_tensao"][data-modo="2"] .ln.arm-so_tensao.sub-fail { display: inline; }
+section[data-foco="os_dois"] .ln.arm-os_dois, section[data-foco="os_dois"] .bar.arm-os_dois { opacity: 1; }
+section[data-foco="os_dois"] .cmp-leg span[data-arm="os_dois"] { opacity: 1; font-weight: 700; }
+section[data-foco="os_dois"][data-modo="2"] .ln.arm-os_dois.sub-all { display: none; }
+section[data-foco="os_dois"][data-modo="2"] .ln.arm-os_dois.sub-ok, section[data-foco="os_dois"][data-modo="2"] .ln.arm-os_dois.sub-fail { display: inline; }
+.cmp-alvo { align-self: start; max-height: 100%; background: #fbe9f0; border: 1.5px solid #f1bfd2; border-radius: 10px; padding: 10px 14px; font-size: 15px; color: var(--ink2); overflow: hidden; display: flex; flex-direction: column; gap: 6px; }
+.cmp-alvo .cmp-h { display: block; font-size: 18px; font-weight: 800; color: #9e2f5a; }
+.cmp-alvo strong { color: var(--ink); }
+.cmp-alvo .cmp-fora { display: block; font-size: 14px; color: var(--ink3); }
+.cmp-total { align-self: start; background: #fff; border: 1px solid var(--rule); border-radius: 10px; padding: 9px 10px 6px; overflow: hidden; }
+.cmp-total .cmp-h2 { display: block; font-size: 14.5px; font-weight: 700; color: var(--ink2); margin-bottom: 8px; }
+.cmp-h3 { font-size: 19px; font-weight: 800; color: var(--ink); margin: 0 0 10px; }
+.cmp-arms { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.cmp-arm { background: #fff; border: 1px solid var(--rule); border-radius: 10px; padding: 12px 16px; }
+.cmp-arm h3 { font-size: 21px; margin: 0 0 4px; display: flex; align-items: center; gap: 10px; }
+.cmp-arm h3 i { display: inline-block; width: 28px; height: 4px; border-radius: 2px; }
+.cmp-arm div { font-size: 16px; color: var(--ink2); line-height: 1.3; }
+.reveal ul.cmp-lista { margin: 0 0 6px 22px; padding: 0; font-size: 20px; line-height: 1.6; }
+.cmp-janela { background: #fbe9f0; border: 1.5px solid #f1bfd2; border-radius: 10px; padding: 12px 16px; font-size: 16px; color: var(--ink2); }
+.cmp-janela b { display: block; font-size: 20px; color: #9e2f5a; margin-bottom: 4px; }
+table.cmp-tab { border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; margin: 0; width: 100%; }
+table.cmp-tab th, table.cmp-tab td { padding: 3px 4px; text-align: right; border: none; }
+table.cmp-tab thead th { font-size: 14px; color: var(--ink2); text-align: center; line-height: 1.15; vertical-align: bottom; }
+table.cmp-tab thead tr.k th { padding: 2px 4px 5px; }
+table.cmp-tab thead tr.k i { display: inline-block; width: 18px; height: 3px; border-radius: 2px; }
+table.cmp-tab td.s, table.cmp-tab th.s { text-align: left; font-weight: 700; color: var(--ink2); }
+table.cmp-tab .g1 { background: #f3f2ee; }
+table.cmp-tab tbody tr { border-top: 1px solid var(--rule); }
+</style>
+<script>
+document.addEventListener('click', function (event) {
+  var item = event.target.closest('.cmp-leg [data-arm]');
+  if (!item) return;
+  var slide = item.closest('section');
+  var arm = item.getAttribute('data-arm');
+  var hasSplit = slide.querySelector('.ln.sub-ok') !== null;
+  if (slide.getAttribute('data-foco') !== arm) {
+    slide.setAttribute('data-foco', arm);
+    slide.setAttribute('data-modo', '1');
+  } else if (slide.getAttribute('data-modo') === '1' && hasSplit) {
+    slide.setAttribute('data-modo', '2');
+  } else {
+    slide.removeAttribute('data-foco');
+    slide.removeAttribute('data-modo');
+  }
+});
+</script>
+```
+
+::: eb
+Comparação · como ler
+:::
+
+<div class="body" style="gap:44px">
+<div class="col" style="flex:1.2">
+<div class="cmp-h3">Estratégias comparadas</div>
+<div class="cmp-arms">
+<div class="cmp-arm"><h3><i style="background:#f47230"></i>base</h3><div>sem esquecimento e sem tensão (controle do ENV-01)</div></div>
+<div class="cmp-arm"><h3><i style="background:#519ced"></i>só esquecimento</h3><div>esquecimento {{< fato cmp.esquecimento >}} (ENV-01)</div></div>
+<div class="cmp-arm"><h3><i style="background:#006c10"></i>só tensão</h3><div>tensão de terminar (TEN-01)</div></div>
+<div class="cmp-arm"><h3><i style="background:#3b2390"></i>os dois</h3><div>esquecimento + tensão (TEN-01)</div></div>
+</div>
+</div>
+<div class="col">
+<div class="cmp-h3">Em cada slide, um valor alvo:</div>
+<ul class="cmp-lista">
+<li><b>soma / mediana</b></li>
+<li><b>mediana / média</b></li>
+<li><b>melhor seed</b></li>
+<li><b>pior seed</b></li>
+<li><b>total da corrida</b></li>
+</ul>
+<div class="cmp-janela"><b>Cada valor é medido de {{< fato cmp.janela >}} em {{< fato cmp.janela >}} episódios.</b>Em passos, energia e distância, cada seed entra com a mediana dos seus episódios na janela.</div>
+</div>
+</div>
+
+::: notes
+**Por que essas quatro estratégias?** São as quatro da TEN-01: a base, o esquecimento sozinho, a tensão sozinha e os dois juntos, todas com as mesmas {{< fato cmp.n_seeds >}} seeds até o fim da corrida. → spec TEN-01, Testing; entradas 58, 61 e 62.
+
+**Rodaram no mesmo código?** Não exatamente: a base e o só esquecimento rodaram no código do ENV-01, e a tensão no da TEN-01. Desligada, a tensão não muda nada (o golden master do só esquecimento passa sem ser regravado). base e só esquecimento: código do ENV-01 (5e7d22d; base s1–s3 em d1b4c3d); só tensão e os dois: código da TEN-01 (fe25a75). Medido por tools/comparison_measures.py e tools/comparison_facts.py. → entrada 60.
+
+**De quais pastas?** {{< fato cmp.runs_base >}} · {{< fato cmp.runs_so_esquecimento >}} · {{< fato cmp.runs_so_tensao >}} · {{< fato cmp.runs_os_dois >}}.
+
+**Como destacar uma estratégia?** Em qualquer slide de gráfico, clique no nome dela na legenda. → `tools/comparison_slides.py`.
+:::

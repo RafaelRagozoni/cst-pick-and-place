@@ -1,0 +1,35 @@
+{{< include /mudancas/2026-12-08-met-01-piloto/_00-leitura.qmd >}}
+
+{{< include /mudancas/2026-12-08-met-01-piloto/_01-tarefas.qmd >}}
+
+{{< include /mudancas/2026-12-08-met-01-piloto/_02-etapa1.qmd >}}
+
+{{< include /mudancas/2026-12-08-met-01-piloto/_03-etapa2.qmd >}}
+
+{{< include /mudancas/2026-12-08-met-01-piloto/_04-etapa3.qmd >}}
+
+{{< include /mudancas/2026-12-08-met-01-piloto/_05-etapa4.qmd >}}
+
+{{< include /mudancas/2026-12-08-met-01-piloto/_06-passos1.qmd >}}
+
+{{< include /mudancas/2026-12-08-met-01-piloto/_07-passos2.qmd >}}
+
+{{< include /mudancas/2026-12-08-met-01-piloto/_08-passos3.qmd >}}
+
+{{< include /mudancas/2026-12-08-met-01-piloto/_09-passos4.qmd >}}
+
+{{< include /mudancas/2026-12-08-met-01-piloto/_10-passos-tarefa.qmd >}}
+
+{{< include /mudancas/2026-12-08-met-01-piloto/_11-energia.qmd >}}
+
+{{< include /mudancas/2026-12-08-met-01-piloto/_12-precisao.qmd >}}
+
+{{< include /mudancas/2026-12-08-met-01-piloto/_13-colisoes.qmd >}}
+
+{{< include /mudancas/2026-12-08-met-01-piloto/_14-quedas.qmd >}}
+
+{{< include /mudancas/2026-12-08-met-01-piloto/_15-quiques.qmd >}}
+
+{{< include /mudancas/2026-12-08-met-01-piloto/_16-seeds-conclusoes.qmd >}}
+
+{{< include /mudancas/2026-12-08-met-01-piloto/_17-seeds-erros-gasto.qmd >}}

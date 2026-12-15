@@ -1,0 +1,30 @@
+## Antes de escrever a spec do placar, quatro escolhas ficam em aberto {.ctx .proximos fonte="este deck · entradas 61 e 62"}
+
+::: eb
+Próximos · para discutir
+:::
+
+<div class="body" style="gap:36px">
+<div class="col" style="flex:0.85">
+<div class="met-tiers">
+<div class="t dec"><h3>Decide</h3><span class="c">acertos na janela</span></div>
+<div class="t gua"><h3>Guardas</h3><span class="c">chegar ao cubo</span><span class="c">pegar</span><span class="c">levar ao pad</span><span class="c">quedas</span><span class="c">colisões</span></div>
+<div class="t"><h3 class="muted">Descrevem</h3><span class="c">1º sucesso</span><span class="c">curva e área</span><span class="c">passos do acerto</span><span class="c">armadilha</span></div>
+<div class="t" style="border-style:dashed"><h3 class="muted">Na spec</h3><span class="c">a peça agiu?</span></div>
+</div>
+</div>
+<div class="col">
+<div class="disc" style="margin-top:0"><b>Para discutir</b><ul class="small">
+<li><b>A ·</b> o que resume a métrica que decide: a soma, a mediana ou IQM, ou a probabilidade de melhora?</li>
+<li><b>B ·</b> a janela: os eps. {{< fato met.janela >}} para todas as seeds, ou os mesmos N episódios depois do 1º sucesso de cada seed?</li>
+<li><b>C ·</b> as guardas: com que margem podem piorar, e contra o quê (a pior seed do gêmeo, ou o conjunto das seeds)?</li>
+<li><b>D ·</b> a s9 variou {{< fato met.s9_razao >}} entre duas corridas iguais: mais seeds, ou repetir as mesmas seeds?</li>
+</ul></div>
+</div>
+</div>
+
+::: notes
+**Qual é a minha recomendação?** A: a mediana (ou IQM) como a que decide, com a soma e a probabilidade de melhora ao lado, porque uma seed não arrasta. B: os N episódios depois do 1º sucesso, porque toda mudança desde o ENV-01 age na Fase 2. C: margem sobre o conjunto das seeds, não a pior seed. D: mais seeds. Todas são escolhas suas. → este deck.
+
+**Quanto custa a escolha D?** Cada seed até o ep. {{< fato met.n_eps >}} leva horas; mais seeds por braço multiplica o tempo da bateria. → spec BAS-01, Quantos seeds.
+:::

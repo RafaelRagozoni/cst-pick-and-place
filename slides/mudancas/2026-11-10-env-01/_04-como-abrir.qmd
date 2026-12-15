@@ -1,0 +1,30 @@
+## Com o gradiente, o abrir volta sozinho, e um acerto passa a pesar mais que a falha antiga {.sol fonte="spec ENV-01, D1 · conta da regra com os créditos da entrada 52 · decisão real: C4, seed 1"}
+
+::: eb
+Como funciona · o abrir no release, antes e depois
+:::
+
+<div class="col" style="flex:none;gap:4px">
+<table class="compacta" style="font-size:19px">
+<tr><th></th><th>falhou</th><th>{{< fato env01.idade_ex >}} episódios sem uso</th><th>tenta de novo e acerta</th><th>o que acontece</th></tr>
+<tr class="fragment" data-fragment-index="1"><td><b>Antes</b></td><td>{{< fato env01.perda >}}</td><td>{{< fato env01.perda >}}</td><td class="no">{{< fato env01.hoje_acerto >}}</td><td>a falha antiga volta inteira; larga de novo</td></tr>
+<tr class="fragment" data-fragment-index="2"><td><b style="color:var(--sol)">Depois</b></td><td>{{< fato env01.perda >}}</td><td>{{< fato env01.abrir_ep200 >}}</td><td class="ok">{{< fato env01.abrir_acerto >}}</td><td>a falha pesa o que sobrou; o acerto, inteiro</td></tr>
+</table>
+<div class="small muted" style="margin:2px 0 14px">valor do abrir no crédito da tarefa (Task); acertar vale {{< fato env01.ganho >}}</div>
+</div>
+
+<div class="fragment" data-fragment-index="3">
+<div class="small" style="margin-bottom:6px"><b>Quando o abrir volta a ser escolhido sozinho</b> (episódios sem uso, na decisão real da seed 1)</div>
+<div class="body" style="gap:14px">
+<div class="kv"><div class="what">hoje</div><div class="to no" style="font-size:28px">nunca</div></div>
+<div class="kv"><div class="what">esquecer só a certeza</div><div class="to" style="font-size:28px">{{< fato env01.volta_desconto >}}</div></div>
+<div class="kv"><div class="what">ritmo fixo</div><div class="to" style="font-size:28px">{{< fato env01.volta_constante >}}</div></div>
+<div class="kv" style="border:2px solid var(--sol)"><div class="what">gradiente</div><div class="to" style="font-size:28px;color:var(--sol)">{{< fato env01.volta_gradiente >}}</div></div>
+</div>
+</div>
+
+::: notes
+**Como sai o "volta em {{< fato env01.volta_gradiente >}}"?** É a primeira idade em que a nota do abrir (o valor encolhido, pesado pelos impulsos) mais o empurrão do UCB passa a dos movimentos ({{< fato env01.movimentos >}}), com as entradas de uma decisão real da seed 1. É conta, não corrida: as exploratórias vão medir. → spec ENV-01, "As contas".
+
+**E se ele acertar só metade das vezes?** Volta a ficar negativo e é largado de novo: o esquecimento faz tentar, não muda o que ele aprende. Por isso o teste olha se os sucessos aumentam. → spec ENV-01, R1.
+:::

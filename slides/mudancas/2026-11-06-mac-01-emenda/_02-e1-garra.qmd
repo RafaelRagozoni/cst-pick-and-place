@@ -1,0 +1,29 @@
+## A garra fica só onde pegou ou soltou o cubo; o resto do abre/fecha sai do macro {.sol fonte="spec MAC-01, emenda 1, E1 · macro_reach_8 e macro_grasp_5 da soma, seed 1 (checkpoint de 03/11)"}
+
+::: eb
+E1 · a garra na soma
+:::
+
+<div class="cause compacta"><b class="k">?</b><div><b>Problema:</b> o reach da soma s1 (<code>macro_reach_8</code>) tem {{< fato em1.e1_passos >}} passos, {{< fato em1.e1_trocas >}} deles abrindo e fechando a garra à toa, porque no reach o cubo nunca é pego: {{< fato em1.e1_ticks_garra >}} dos {{< fato em1.e1_ticks_hoje >}} ticks.</div></div>
+
+<div class="alts compacta" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:20px">
+<div class="alt pick"><span class="badge">escolhida</span>
+<h3>Garra pelo efeito</h3><div class="tech">eliminação de ações sem efeito (Fink &amp; Yang 1992) · keyframes (Akgun et al. 2012)</div>
+<div class="hw">Só fica o comando da garra depois do qual o “segurando” mudou. O giro entre dois desses vira um passo, com o estado da garra junto.</div>
+<div class="tgt">reach: {{< fato em1.e1_ticks_hoje >}} → {{< fato em1.e1_ticks_depois >}} ticks · grasp: {{< fato em1.e1_grasp_hoje >}} → {{< fato em1.e1_grasp_depois >}}, e continua pegando</div></div>
+<div class="alt fragment riscar" data-fragment-index="1">
+<h3>Só o estado final da garra</h3><div class="tech">um comando no fim do trecho</div>
+<div class="hw">Tira todos os abre/fecha, menos o último.</div>
+<div class="why"><b>Por que não:</b> o grasp que começa com a garra fechada perde o “abrir”, fecha uma garra já fechada e não pega.</div></div>
+<div class="alt fragment riscar" data-fragment-index="2">
+<h3>Como hoje, com a garra junto do giro</h3><div class="tech">cada troca em paralelo</div>
+<div class="hw">Mantém todas as trocas, cada uma rodando junto do giro vizinho.</div>
+<div class="why"><b>Por que não:</b> as trocas à toa continuam: o reach fica em {{< fato em1.e1_paralelo >}} ticks.</div></div>
+</div>
+<div class="plan fragment" data-fragment-index="3"><b>Esperamos:</b> o reach por macro da soma em {{< fato em1.e1_previsao >}} ticks (em 03/11: {{< fato em1.reach_soma >}}).</div>
+
+::: notes
+**Como o agente sabe que o "segurando" mudou?** Ele já está no contexto de cada passo (a marca `h` da chave de estado); nada novo é ligado. → spec MAC-01, E1.
+
+**E se a garra precisava estar aberta no meio do caminho, sem pegar nada?** O macro faz o caminho todo no último estado da garra daquele trecho. É o risco R10, vigiado pelas colisões dentro dos macros.
+:::

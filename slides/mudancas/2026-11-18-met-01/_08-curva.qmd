@@ -1,0 +1,31 @@
+## A curva mostra quando a diferença surge; a janela fixa dá Fase 2 desigual às seeds {.sol fonte="entradas 61 e 62 · resultado.py, resultado_lote2.py (agent.out) · código fe25a75"}
+
+::: eb
+Candidata · como evoluiu?
+:::
+
+<div class="body" style="gap:40px">
+<div class="col" style="flex:1.25">
+<div class="small muted" style="margin-bottom:30px">acertos por bloco de episódios, somando as {{< fato met.n_seeds >}} seeds</div>
+<div class="gchart" style="height:270px">
+<div class="grp"><div class="b" style="height:{{< fato met.h_bloco_esq_0 >}};background:#9a9994"><span class="v">{{< fato met.bloco_esq_0 >}}</span></div><div class="b" style="height:{{< fato met.h_bloco_osd_0 >}};background:#2a78d6"><span class="v">{{< fato met.bloco_osd_0 >}}</span></div></div>
+<div class="grp"><div class="b" style="height:{{< fato met.h_bloco_esq_1 >}};background:#9a9994"><span class="v">{{< fato met.bloco_esq_1 >}}</span></div><div class="b" style="height:{{< fato met.h_bloco_osd_1 >}};background:#2a78d6"><span class="v">{{< fato met.bloco_osd_1 >}}</span></div></div>
+<div class="grp"><div class="b" style="height:{{< fato met.h_bloco_esq_2 >}};background:#9a9994"><span class="v">{{< fato met.bloco_esq_2 >}}</span></div><div class="b" style="height:{{< fato met.h_bloco_osd_2 >}};background:#2a78d6"><span class="v">{{< fato met.bloco_osd_2 >}}</span></div></div>
+<div class="grp"><div class="b" style="height:{{< fato met.h_bloco_esq_3 >}};background:#9a9994"><span class="v">{{< fato met.bloco_esq_3 >}}</span></div><div class="b" style="height:{{< fato met.h_bloco_osd_3 >}};background:#2a78d6"><span class="v">{{< fato met.bloco_osd_3 >}}</span></div></div>
+</div>
+<div class="gxl"><span>eps. {{< fato met.bloco_eixo_0 >}}</span><span>{{< fato met.bloco_eixo_1 >}}</span><span>{{< fato met.bloco_eixo_2 >}}</span><span>{{< fato met.bloco_eixo_3 >}}</span></div>
+<div class="leg"><span><i style="background:#9a9994"></i>só esquecimento</span><span><i style="background:#2a78d6"></i>os dois: esquecimento + tensão</span><span style="margin-left:auto">área sob a curva: {{< fato met.area_esq >}} → {{< fato met.area_osd >}}</span></div>
+</div>
+<div class="col" style="justify-content:center;gap:12px">
+<div class="met-q"><b>Representa</b>o caminho inteiro: a largada, a velocidade e o nível no fim. A soma dos blocos é a área sob a curva.</div>
+<div class="met-q"><b>Por que escolher</b>separa uma mudança que só acelera de uma que sobe o teto (Taylor & Stone).</div>
+<div class="cause compacta" style="font-size:17px"><b class="k">!</b><div><b>Só com ela, passa:</b> a janela {{< fato met.janela >}} é a mesma para todas as seeds, mas a Fase 2 não. A s9 do só tensão acertou pela 1ª vez no ep. {{< fato met.s9_ten_fs >}} e teve só {{< fato met.s9_ten_fase2 >}} episódios de Fase 2 na janela. A da base, que começou no ep. {{< fato met.s9_base_fs >}}, teve todos os {{< fato met.janela_tam >}}.</div></div>
+</div>
+</div>
+<div class="legend"><b>Fase 2:</b> os episódios depois do 1º sucesso de cada seed, quando o Effort passa a pesar. <b>Bloco:</b> {{< fato met.bloco_tam >}} episódios seguidos, somando as seeds.</div>
+
+::: notes
+**Qual a alternativa à janela fixa?** Contar os N episódios depois do 1º sucesso de cada seed, como a Fase 2 do BAS-01. Assim, toda seed tem o mesmo tempo de Fase 2, mas uma seed que acerta tarde precisa de corrida mais longa. É a escolha B do último slide. → spec BAS-01, protocolo P1.
+
+**A área não resolve tudo?** Ela soma a velocidade e o nível, mas não diz qual dos dois mudou: duas curvas diferentes podem ter a mesma área. Por isso a curva é mostrada, não só a área. → Taylor & Stone 2009.
+:::

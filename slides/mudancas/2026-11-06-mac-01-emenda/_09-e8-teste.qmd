@@ -1,0 +1,40 @@
+## As exploratórias repetem o desenho e o critério de 03/11, para comparar antes e depois da emenda {.res fonte="spec MAC-01, emenda 1, E8 · critério fixado em 03/11 · macro_report e995493, eps. 400–499"}
+
+::: eb
+E8 · como vamos testar
+:::
+
+<div class="small muted">C0, seeds 1, 2 e 3, {{< fato em1.e8_episodios >}} episódios, cópia e soma, contra o C4 do P1 nos episódios {{< fato em1.janela >}}.</div>
+
+<div class="body" style="flex:none;gap:24px;margin-top:8px">
+<div class="col" style="flex:1.25">
+<table class="compacta">
+<tr><th>a soma passa se, nas três seeds</th><th>limite</th><th>em 03/11 (s1 / s2 / s3)</th></tr>
+<tr><td>é usada: cria um macro de reach e ele é escolhido</td><td>—</td><td class="ok">✓ ✓ ✓</td></tr>
+<tr><td>reach por macro mais rápido que o da cópia e o do C4</td><td>&lt; {{< fato em1.reach_c4 >}} ticks</td><td class="no">✗ {{< fato em1.e8_reach >}}</td></tr>
+<tr><td>grasps a cada 100 episódios</td><td>≥ {{< fato em1.e8_lim_grasps >}}</td><td>{{< fato em1.e8_grasps >}}</td></tr>
+<tr><td>transportes a cada 100</td><td>≥ {{< fato em1.e8_lim_transp >}}</td><td>{{< fato em1.e8_transp >}}</td></tr>
+<tr><td>colisões a cada 100</td><td>≤ {{< fato em1.e8_lim_colisoes >}}</td><td>{{< fato em1.e8_colisoes >}}</td></tr>
+</table>
+</div>
+<div class="col">
+<div class="row" style="padding:10px 16px"><h3>Previsões dos mecanismos</h3>
+<div style="margin-top:6px;line-height:1.4;font-size:17px">
+<b>E1</b> reach por macro da soma em {{< fato em1.e1_previsao >}} ticks<br>
+<b>E2</b> a cópia s1 tem reach no fim da corrida<br>
+<b>E3</b> nenhum macro trocado por si mesmo<br>
+<b>E4</b> quase nenhuma troca por um tick<br>
+<b>E7</b> na soma, os quase acertos somem; na cópia, ficam
+</div></div>
+<div class="tiny">não decidem o “passou”; estão escritas para poderem dar errado</div>
+</div>
+</div>
+
+<div class="legend">Mesmo critério de 03/11, sem mudança: mexer na régua depois de ver o resultado seria mover o gol. O agente sem macros não muda, então o C4 continua valendo. Se passar, o padrão vira <code>sum</code> e roda o P1.</div>
+<div class="small fragment" style="margin-top:8px"><b>Fora:</b> <s>mais seeds</s> ({{< fato em1.e8_custo >}} mais caro, e as seeds novas não têm 03/11 para comparar) · <s>só a soma</s> (perde o controle, e é na cópia que a E2, a trava da s1, se testa)</div>
+
+::: notes
+**Por que não relaxar o critério, já que a soma s1 fez a tarefa inteira?** Porque ele foi fixado antes de rodar; mudar depois de ver o resultado tiraria o valor da comparação. → spec MAC-01, E8 e o critério em Testing.
+
+**Quanto tempo leva?** Em 03/11, as duas exploratórias rodaram em paralelo em cerca de duas horas.
+:::

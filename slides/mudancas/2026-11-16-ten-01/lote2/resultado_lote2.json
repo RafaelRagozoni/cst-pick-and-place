@@ -1,0 +1,1794 @@
+{
+ "arms": {
+  "base": {
+   "1": {
+    "antes": {
+     "collisions": 310.4,
+     "grasps": 42.4,
+     "last": 124,
+     "reach": 166.0,
+     "transports": 20.0
+    },
+    "firstSuccess": null,
+    "nextEpisode": 2000,
+    "open_task_credit": -0.7429988447417248,
+    "open_tension_credit": null,
+    "tension_by_goal": {},
+    "tension_by_habit": {},
+    "windows": {
+     "0-499": {
+      "collisions": 696.8,
+      "drops": 1,
+      "grasps": 53.6,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": 40.48500510483321,
+      "opens": 1,
+      "reach": 96.0,
+      "releases": 1,
+      "successes": 0,
+      "transports": 20.4
+     },
+     "1000-1499": {
+      "collisions": 863.8,
+      "drops": 0,
+      "grasps": 69.8,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": null,
+      "opens": 0,
+      "reach": 92.0,
+      "releases": 0,
+      "successes": 0,
+      "transports": 57.0
+     },
+     "1000-1999": {
+      "collisions": 650.7,
+      "drops": 0,
+      "grasps": 74.0,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": null,
+      "opens": 0,
+      "reach": 88.0,
+      "releases": 0,
+      "successes": 0,
+      "transports": 66.5
+     },
+     "1500-1999": {
+      "collisions": 437.6,
+      "drops": 0,
+      "grasps": 78.2,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": null,
+      "opens": 0,
+      "reach": 86.0,
+      "releases": 0,
+      "successes": 0,
+      "transports": 76.0
+     },
+     "500-999": {
+      "collisions": 840.8,
+      "drops": 0,
+      "grasps": 66.4,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": null,
+      "opens": 0,
+      "reach": 93.0,
+      "releases": 0,
+      "successes": 0,
+      "transports": 30.0
+     }
+    }
+   },
+   "2": {
+    "antes": {
+     "collisions": 203.0,
+     "grasps": 32.1,
+     "last": 133,
+     "reach": 140.0,
+     "transports": 0.0
+    },
+    "firstSuccess": 203,
+    "nextEpisode": 2000,
+    "open_task_credit": -0.23561226317226594,
+    "open_tension_credit": null,
+    "tension_by_goal": {},
+    "tension_by_habit": {},
+    "windows": {
+     "0-499": {
+      "collisions": 385.8,
+      "drops": 2,
+      "grasps": 52.8,
+      "hits": 1,
+      "hits_open": 1,
+      "open_height": 32.27746555290671,
+      "opens": 2,
+      "reach": 104.0,
+      "releases": 2,
+      "successes": 11,
+      "transports": 8.6
+     },
+     "1000-1499": {
+      "collisions": 235.8,
+      "drops": 0,
+      "grasps": 19.6,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": null,
+      "opens": 0,
+      "reach": 87.0,
+      "releases": 0,
+      "successes": 0,
+      "transports": 5.0
+     },
+     "1000-1999": {
+      "collisions": 190.9,
+      "drops": 0,
+      "grasps": 18.3,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": null,
+      "opens": 0,
+      "reach": 86.0,
+      "releases": 0,
+      "successes": 0,
+      "transports": 4.8
+     },
+     "1500-1999": {
+      "collisions": 146.0,
+      "drops": 0,
+      "grasps": 17.0,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": null,
+      "opens": 0,
+      "reach": 85.0,
+      "releases": 0,
+      "successes": 0,
+      "transports": 4.6
+     },
+     "500-999": {
+      "collisions": 531.6,
+      "drops": 0,
+      "grasps": 38.6,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": null,
+      "opens": 0,
+      "reach": 91.0,
+      "releases": 0,
+      "successes": 0,
+      "transports": 7.4
+     }
+    }
+   },
+   "3": {
+    "antes": {
+     "collisions": 346.1,
+     "grasps": 36.3,
+     "last": 192,
+     "reach": 198.0,
+     "transports": 0.0
+    },
+    "firstSuccess": 630,
+    "nextEpisode": 2000,
+    "open_task_credit": -0.6641847400366705,
+    "open_tension_credit": null,
+    "tension_by_goal": {},
+    "tension_by_habit": {},
+    "windows": {
+     "0-499": {
+      "collisions": 428.0,
+      "drops": 1,
+      "grasps": 54.2,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": 23.536721219063672,
+      "opens": 1,
+      "reach": 124.0,
+      "releases": 1,
+      "successes": 0,
+      "transports": 2.2
+     },
+     "1000-1499": {
+      "collisions": 349.0,
+      "drops": 0,
+      "grasps": 60.4,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": null,
+      "opens": 0,
+      "reach": 86.0,
+      "releases": 0,
+      "successes": 1,
+      "transports": 13.2
+     },
+     "1000-1999": {
+      "collisions": 301.3,
+      "drops": 0,
+      "grasps": 46.7,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": null,
+      "opens": 0,
+      "reach": 85.0,
+      "releases": 0,
+      "successes": 10,
+      "transports": 13.6
+     },
+     "1500-1999": {
+      "collisions": 253.6,
+      "drops": 0,
+      "grasps": 33.0,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": null,
+      "opens": 0,
+      "reach": 84.0,
+      "releases": 0,
+      "successes": 9,
+      "transports": 14.0
+     },
+     "500-999": {
+      "collisions": 342.2,
+      "drops": 0,
+      "grasps": 65.0,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": null,
+      "opens": 0,
+      "reach": 94.0,
+      "releases": 0,
+      "successes": 1,
+      "transports": 5.6
+     }
+    }
+   },
+   "4": {
+    "antes": {
+     "collisions": 218.9,
+     "grasps": 42.9,
+     "last": 402,
+     "reach": 122.0,
+     "transports": 25.3
+    },
+    "firstSuccess": 378,
+    "nextEpisode": 2000,
+    "open_task_credit": -0.780280772759332,
+    "open_tension_credit": null,
+    "tension_by_goal": {},
+    "tension_by_habit": {},
+    "windows": {
+     "0-499": {
+      "collisions": 268.4,
+      "drops": 1,
+      "grasps": 44.6,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": 55.00620677661241,
+      "opens": 1,
+      "reach": 115.0,
+      "releases": 1,
+      "successes": 1,
+      "transports": 26.0
+     },
+     "1000-1499": {
+      "collisions": 351.2,
+      "drops": 0,
+      "grasps": 17.6,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": null,
+      "opens": 0,
+      "reach": 85.0,
+      "releases": 0,
+      "successes": 0,
+      "transports": 7.0
+     },
+     "1000-1999": {
+      "collisions": 450.6,
+      "drops": 0,
+      "grasps": 19.0,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": null,
+      "opens": 0,
+      "reach": 84.0,
+      "releases": 0,
+      "successes": 0,
+      "transports": 8.0
+     },
+     "1500-1999": {
+      "collisions": 550.0,
+      "drops": 0,
+      "grasps": 20.4,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": null,
+      "opens": 0,
+      "reach": 84.0,
+      "releases": 0,
+      "successes": 0,
+      "transports": 9.0
+     },
+     "500-999": {
+      "collisions": 363.8,
+      "drops": 0,
+      "grasps": 41.4,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": null,
+      "opens": 0,
+      "reach": 87.0,
+      "releases": 0,
+      "successes": 4,
+      "transports": 24.8
+     }
+    }
+   },
+   "5": {
+    "antes": {
+     "collisions": 1219.6,
+     "grasps": 26.4,
+     "last": 734,
+     "reach": 133.0,
+     "transports": 5.0
+    },
+    "firstSuccess": 225,
+    "nextEpisode": 2000,
+    "open_task_credit": -0.07565799644195229,
+    "open_tension_credit": null,
+    "tension_by_goal": {},
+    "tension_by_habit": {},
+    "windows": {
+     "0-499": {
+      "collisions": 1024.4,
+      "drops": 1,
+      "grasps": 25.8,
+      "hits": 5,
+      "hits_open": 5,
+      "open_height": 8.032792786635843,
+      "opens": 8,
+      "reach": 145.0,
+      "releases": 8,
+      "successes": 5,
+      "transports": 3.2
+     },
+     "1000-1499": {
+      "collisions": 509.8,
+      "drops": 0,
+      "grasps": 36.4,
+      "hits": 1,
+      "hits_open": 1,
+      "open_height": 8.853344489534518,
+      "opens": 4,
+      "reach": 91.0,
+      "releases": 4,
+      "successes": 1,
+      "transports": 19.8
+     },
+     "1000-1999": {
+      "collisions": 436.8,
+      "drops": 0,
+      "grasps": 46.1,
+      "hits": 1,
+      "hits_open": 1,
+      "open_height": 8.853344489534518,
+      "opens": 4,
+      "reach": 88.0,
+      "releases": 4,
+      "successes": 1,
+      "transports": 33.9
+     },
+     "1500-1999": {
+      "collisions": 363.8,
+      "drops": 0,
+      "grasps": 55.8,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": null,
+      "opens": 0,
+      "reach": 87.0,
+      "releases": 0,
+      "successes": 0,
+      "transports": 48.0
+     },
+     "500-999": {
+      "collisions": 1106.2,
+      "drops": 0,
+      "grasps": 24.0,
+      "hits": 7,
+      "hits_open": 7,
+      "open_height": 8.89818492393765,
+      "opens": 11,
+      "reach": 110.0,
+      "releases": 11,
+      "successes": 7,
+      "transports": 6.6
+     }
+    }
+   },
+   "6": {
+    "antes": {
+     "collisions": 228.3,
+     "grasps": 41.4,
+     "last": 151,
+     "reach": 129.0,
+     "transports": 25.0
+    },
+    "firstSuccess": 60,
+    "nextEpisode": 2000,
+    "open_task_credit": -0.32586722059651435,
+    "open_tension_credit": null,
+    "tension_by_goal": {},
+    "tension_by_habit": {},
+    "windows": {
+     "0-499": {
+      "collisions": 423.2,
+      "drops": 1,
+      "grasps": 37.8,
+      "hits": 1,
+      "hits_open": 1,
+      "open_height": 52.40512514484735,
+      "opens": 2,
+      "reach": 98.0,
+      "releases": 2,
+      "successes": 2,
+      "transports": 12.0
+     },
+     "1000-1499": {
+      "collisions": 369.2,
+      "drops": 0,
+      "grasps": 28.8,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": null,
+      "opens": 0,
+      "reach": 83.0,
+      "releases": 0,
+      "successes": 2,
+      "transports": 13.8
+     },
+     "1000-1999": {
+      "collisions": 339.3,
+      "drops": 0,
+      "grasps": 27.0,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": null,
+      "opens": 0,
+      "reach": 82.0,
+      "releases": 0,
+      "successes": 4,
+      "transports": 13.8
+     },
+     "1500-1999": {
+      "collisions": 309.4,
+      "drops": 0,
+      "grasps": 25.2,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": null,
+      "opens": 0,
+      "reach": 81.0,
+      "releases": 0,
+      "successes": 2,
+      "transports": 13.8
+     },
+     "500-999": {
+      "collisions": 371.6,
+      "drops": 0,
+      "grasps": 31.8,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": null,
+      "opens": 0,
+      "reach": 87.0,
+      "releases": 0,
+      "successes": 3,
+      "transports": 10.6
+     }
+    }
+   },
+   "7": {
+    "antes": {
+     "collisions": 112.8,
+     "grasps": 7.7,
+     "last": 38,
+     "reach": 205.0,
+     "transports": 0.0
+    },
+    "firstSuccess": 58,
+    "nextEpisode": 2000,
+    "open_task_credit": -0.637902101838599,
+    "open_tension_credit": null,
+    "tension_by_goal": {},
+    "tension_by_habit": {},
+    "windows": {
+     "0-499": {
+      "collisions": 839.8,
+      "drops": 2,
+      "grasps": 49.0,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": 16.874077684466382,
+      "opens": 1,
+      "reach": 90.0,
+      "releases": 1,
+      "successes": 1,
+      "transports": 6.2
+     },
+     "1000-1499": {
+      "collisions": 240.8,
+      "drops": 0,
+      "grasps": 28.8,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": null,
+      "opens": 0,
+      "reach": 85.0,
+      "releases": 0,
+      "successes": 0,
+      "transports": 9.4
+     },
+     "1000-1999": {
+      "collisions": 191.4,
+      "drops": 0,
+      "grasps": 30.7,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": null,
+      "opens": 0,
+      "reach": 85.0,
+      "releases": 0,
+      "successes": 0,
+      "transports": 10.6
+     },
+     "1500-1999": {
+      "collisions": 142.0,
+      "drops": 0,
+      "grasps": 32.6,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": null,
+      "opens": 0,
+      "reach": 85.0,
+      "releases": 0,
+      "successes": 0,
+      "transports": 11.8
+     },
+     "500-999": {
+      "collisions": 450.2,
+      "drops": 0,
+      "grasps": 32.2,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": null,
+      "opens": 0,
+      "reach": 85.0,
+      "releases": 0,
+      "successes": 0,
+      "transports": 7.0
+     }
+    }
+   },
+   "8": {
+    "antes": {
+     "collisions": 468.5,
+     "grasps": 15.1,
+     "last": 72,
+     "reach": 261.0,
+     "transports": 0.0
+    },
+    "firstSuccess": null,
+    "nextEpisode": 2000,
+    "open_task_credit": -0.7319409796011367,
+    "open_tension_credit": null,
+    "tension_by_goal": {},
+    "tension_by_habit": {},
+    "windows": {
+     "0-499": {
+      "collisions": 890.8,
+      "drops": 1,
+      "grasps": 33.6,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": 36.85651658993756,
+      "opens": 1,
+      "reach": 149.0,
+      "releases": 1,
+      "successes": 0,
+      "transports": 11.8
+     },
+     "1000-1499": {
+      "collisions": 1369.6,
+      "drops": 0,
+      "grasps": 17.0,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": null,
+      "opens": 0,
+      "reach": 108.0,
+      "releases": 0,
+      "successes": 0,
+      "transports": 10.0
+     },
+     "1000-1999": {
+      "collisions": 1806.6,
+      "drops": 0,
+      "grasps": 19.6,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": null,
+      "opens": 0,
+      "reach": 109.0,
+      "releases": 0,
+      "successes": 0,
+      "transports": 13.8
+     },
+     "1500-1999": {
+      "collisions": 2243.6,
+      "drops": 0,
+      "grasps": 22.2,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": null,
+      "opens": 0,
+      "reach": 110.0,
+      "releases": 0,
+      "successes": 0,
+      "transports": 17.6
+     },
+     "500-999": {
+      "collisions": 1385.6,
+      "drops": 0,
+      "grasps": 21.8,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": null,
+      "opens": 0,
+      "reach": 120.0,
+      "releases": 0,
+      "successes": 0,
+      "transports": 11.2
+     }
+    }
+   },
+   "9": {
+    "antes": {
+     "collisions": 480.1,
+     "grasps": 61.5,
+     "last": 1564,
+     "reach": 93.0,
+     "transports": 33.7
+    },
+    "firstSuccess": 986,
+    "nextEpisode": 2000,
+    "open_task_credit": -0.722620122305693,
+    "open_tension_credit": null,
+    "tension_by_goal": {},
+    "tension_by_habit": {},
+    "windows": {
+     "0-499": {
+      "collisions": 587.8,
+      "drops": 1,
+      "grasps": 48.6,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": 34.316392760071345,
+      "opens": 1,
+      "reach": 125.0,
+      "releases": 1,
+      "successes": 0,
+      "transports": 8.4
+     },
+     "1000-1499": {
+      "collisions": 410.0,
+      "drops": 0,
+      "grasps": 78.0,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": null,
+      "opens": 0,
+      "reach": 87.0,
+      "releases": 0,
+      "successes": 21,
+      "transports": 54.8
+     },
+     "1000-1999": {
+      "collisions": 491.7,
+      "drops": 0,
+      "grasps": 80.2,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": null,
+      "opens": 0,
+      "reach": 86.0,
+      "releases": 0,
+      "successes": 54,
+      "transports": 55.1
+     },
+     "1500-1999": {
+      "collisions": 573.4,
+      "drops": 0,
+      "grasps": 82.4,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": null,
+      "opens": 0,
+      "reach": 85.0,
+      "releases": 0,
+      "successes": 33,
+      "transports": 55.4
+     },
+     "500-999": {
+      "collisions": 410.0,
+      "drops": 1,
+      "grasps": 54.2,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": null,
+      "opens": 0,
+      "reach": 90.0,
+      "releases": 0,
+      "successes": 1,
+      "transports": 35.6
+     }
+    }
+   }
+  },
+  "os_dois_repete": {
+   "5": {
+    "antes": {
+     "collisions": 513.2,
+     "grasps": 28.2,
+     "last": 588,
+     "reach": 190.0,
+     "transports": 2.9
+    },
+    "firstSuccess": 589,
+    "nextEpisode": 2000,
+    "open_task_credit": 0.10712225371166974,
+    "open_tension_credit": 0.6522173730316191,
+    "tension_by_goal": {
+     "release|h0": 0.7867551587064175,
+     "release|h1": 25.852012824619955
+    },
+    "tension_by_habit": {
+     "grab_open": 25.852012824619955,
+     "move_j1_pos": 0.7867551587064175
+    },
+    "windows": {
+     "0-499": {
+      "collisions": 426.0,
+      "drops": 2,
+      "grasps": 25.2,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": 44.87074905052051,
+      "opens": 1,
+      "reach": 194.0,
+      "releases": 1,
+      "successes": 0,
+      "transports": 3.4
+     },
+     "1000-1499": {
+      "collisions": 1170.2,
+      "drops": 3,
+      "grasps": 43.2,
+      "hits": 33,
+      "hits_open": 33,
+      "open_height": 7.314608606806666,
+      "opens": 38,
+      "reach": 114.0,
+      "releases": 38,
+      "successes": 33,
+      "transports": 7.6
+     },
+     "1000-1999": {
+      "collisions": 1045.8,
+      "drops": 6,
+      "grasps": 42.4,
+      "hits": 63,
+      "hits_open": 63,
+      "open_height": 7.127950448522416,
+      "opens": 74,
+      "reach": 117.0,
+      "releases": 74,
+      "successes": 63,
+      "transports": 7.4
+     },
+     "1500-1999": {
+      "collisions": 921.4,
+      "drops": 3,
+      "grasps": 41.6,
+      "hits": 30,
+      "hits_open": 30,
+      "open_height": 6.930922392555709,
+      "opens": 36,
+      "reach": 119.0,
+      "releases": 36,
+      "successes": 30,
+      "transports": 7.2
+     },
+     "500-999": {
+      "collisions": 1209.4,
+      "drops": 2,
+      "grasps": 44.4,
+      "hits": 17,
+      "hits_open": 17,
+      "open_height": 10.27814890925883,
+      "opens": 24,
+      "reach": 122.0,
+      "releases": 24,
+      "successes": 17,
+      "transports": 4.8
+     }
+    }
+   },
+   "9": {
+    "antes": {
+     "collisions": 474.2,
+     "grasps": 36.1,
+     "last": 96,
+     "reach": 208.0,
+     "transports": 4.1
+    },
+    "firstSuccess": 97,
+    "nextEpisode": 2000,
+    "open_task_credit": 0.01711053809578554,
+    "open_tension_credit": 0.5800152820590662,
+    "tension_by_goal": {
+     "explore|h0": 2.4306243701620533,
+     "explore|h1": 0.7921679163276145,
+     "release|h0": 7.238631601740906,
+     "release|h1": 89.8219171309781
+    },
+    "tension_by_habit": {
+     "grab_close": 4.73926451825482,
+     "grab_open": 90.61408504730571,
+     "move_j0_neg": 0.8221644441539676,
+     "move_j0_pos": 0.39797755029879556,
+     "move_j1_neg": 0.8331759704410089,
+     "move_j1_pos": 1.0320378956956453,
+     "move_j2_pos": 0.22222737090367642,
+     "move_j3_neg": 0.049338443502500426,
+     "move_j4_pos": 0.4932780606739644,
+     "move_j5_pos": 1.0797917179785808
+    },
+    "windows": {
+     "0-499": {
+      "collisions": 442.8,
+      "drops": 3,
+      "grasps": 38.0,
+      "hits": 31,
+      "hits_open": 31,
+      "open_height": 16.62673971277745,
+      "opens": 49,
+      "reach": 127.0,
+      "releases": 49,
+      "successes": 33,
+      "transports": 13.0
+     },
+     "1000-1499": {
+      "collisions": 626.2,
+      "drops": 2,
+      "grasps": 37.4,
+      "hits": 96,
+      "hits_open": 96,
+      "open_height": 7.064703402899067,
+      "opens": 124,
+      "reach": 100.0,
+      "releases": 124,
+      "successes": 96,
+      "transports": 23.8
+     },
+     "1000-1999": {
+      "collisions": 680.6,
+      "drops": 5,
+      "grasps": 39.9,
+      "hits": 200,
+      "hits_open": 200,
+      "open_height": 6.869578383143188,
+      "opens": 264,
+      "reach": 102.0,
+      "releases": 264,
+      "successes": 200,
+      "transports": 25.5
+     },
+     "1500-1999": {
+      "collisions": 735.0,
+      "drops": 3,
+      "grasps": 42.4,
+      "hits": 104,
+      "hits_open": 104,
+      "open_height": 6.696753365645124,
+      "opens": 140,
+      "reach": 104.0,
+      "releases": 140,
+      "successes": 104,
+      "transports": 27.2
+     },
+     "500-999": {
+      "collisions": 431.6,
+      "drops": 3,
+      "grasps": 38.6,
+      "hits": 35,
+      "hits_open": 35,
+      "open_height": 9.471819050369264,
+      "opens": 53,
+      "reach": 113.0,
+      "releases": 53,
+      "successes": 35,
+      "transports": 10.8
+     }
+    }
+   }
+  },
+  "so_tensao": {
+   "1": {
+    "antes": {
+     "collisions": 261.6,
+     "grasps": 41.6,
+     "last": 124,
+     "reach": 174.0,
+     "transports": 10.4
+    },
+    "firstSuccess": 125,
+    "nextEpisode": 2000,
+    "open_task_credit": -0.7429133590105665,
+    "open_tension_credit": 0.0,
+    "tension_by_goal": {
+     "explore|h0": 2.9733836251342627,
+     "explore|h1": 19.994627531722998,
+     "release|h0": 1.5712723671314826
+    },
+    "tension_by_habit": {
+     "grab_open": 23.14586819773848,
+     "move_j1_pos": 0.5952224494253708,
+     "move_j5_neg": 0.7981928768248887
+    },
+    "windows": {
+     "0-499": {
+      "collisions": 424.0,
+      "drops": 2,
+      "grasps": 50.2,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": 40.48500510483321,
+      "opens": 1,
+      "reach": 102.0,
+      "releases": 1,
+      "successes": 29,
+      "transports": 16.8
+     },
+     "1000-1499": {
+      "collisions": 277.0,
+      "drops": 0,
+      "grasps": 19.8,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": null,
+      "opens": 0,
+      "reach": 83.0,
+      "releases": 0,
+      "successes": 0,
+      "transports": 7.4
+     },
+     "1000-1999": {
+      "collisions": 150.8,
+      "drops": 0,
+      "grasps": 11.4,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": null,
+      "opens": 0,
+      "reach": 83.0,
+      "releases": 0,
+      "successes": 0,
+      "transports": 4.3
+     },
+     "1500-1999": {
+      "collisions": 24.6,
+      "drops": 0,
+      "grasps": 3.0,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": null,
+      "opens": 0,
+      "reach": 83.0,
+      "releases": 0,
+      "successes": 0,
+      "transports": 1.2
+     },
+     "500-999": {
+      "collisions": 573.2,
+      "drops": 0,
+      "grasps": 53.2,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": null,
+      "opens": 0,
+      "reach": 96.0,
+      "releases": 0,
+      "successes": 1,
+      "transports": 13.8
+     }
+    }
+   },
+   "2": {
+    "antes": {
+     "collisions": 259.0,
+     "grasps": 43.3,
+     "last": 133,
+     "reach": 177.0,
+     "transports": 3.0
+    },
+    "firstSuccess": 134,
+    "nextEpisode": 2000,
+    "open_task_credit": -0.7308675394691121,
+    "open_tension_credit": 0.0,
+    "tension_by_goal": {
+     "explore|h0": 2.6799792875665145,
+     "explore|h1": 7.147383826172338,
+     "recover|h0": 1.1953152973113963,
+     "recover|h1": 0.9879433658562096,
+     "release|h0": 1.7879248424996632
+    },
+    "tension_by_habit": {
+     "grab_close": 0.7909185913767888,
+     "grab_open": 9.132333443151424,
+     "move_j0_pos": 0.1982509094163828,
+     "move_j2_neg": 1.1945760205221454,
+     "move_j3_pos": 0.0991254547081914,
+     "move_j4_neg": 0.3984384324371321,
+     "move_j4_pos": 1.191900130128528,
+     "move_j5_neg": 0.7930036376655312
+    },
+    "windows": {
+     "0-499": {
+      "collisions": 620.4,
+      "drops": 2,
+      "grasps": 53.2,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": 38.83443038174492,
+      "opens": 1,
+      "reach": 106.0,
+      "releases": 1,
+      "successes": 11,
+      "transports": 8.8
+     },
+     "1000-1499": {
+      "collisions": 148.6,
+      "drops": 0,
+      "grasps": 9.4,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": null,
+      "opens": 0,
+      "reach": 85.0,
+      "releases": 0,
+      "successes": 0,
+      "transports": 2.8
+     },
+     "1000-1999": {
+      "collisions": 100.5,
+      "drops": 0,
+      "grasps": 8.9,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": null,
+      "opens": 0,
+      "reach": 84.0,
+      "releases": 0,
+      "successes": 0,
+      "transports": 3.4
+     },
+     "1500-1999": {
+      "collisions": 52.4,
+      "drops": 0,
+      "grasps": 8.4,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": null,
+      "opens": 0,
+      "reach": 84.0,
+      "releases": 0,
+      "successes": 0,
+      "transports": 4.0
+     },
+     "500-999": {
+      "collisions": 522.4,
+      "drops": 0,
+      "grasps": 56.6,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": null,
+      "opens": 0,
+      "reach": 89.0,
+      "releases": 0,
+      "successes": 4,
+      "transports": 12.6
+     }
+    }
+   },
+   "3": {
+    "antes": {
+     "collisions": 269.9,
+     "grasps": 36.3,
+     "last": 192,
+     "reach": 166.0,
+     "transports": 6.7
+    },
+    "firstSuccess": 193,
+    "nextEpisode": 2000,
+    "open_task_credit": -0.7820094963910524,
+    "open_tension_credit": 0.0,
+    "tension_by_goal": {
+     "release|h0": 1.5952061963026911
+    },
+    "tension_by_habit": {
+     "grab_close": 1.5952061963026911
+    },
+    "windows": {
+     "0-499": {
+      "collisions": 507.2,
+      "drops": 2,
+      "grasps": 43.4,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": 58.31573453249388,
+      "opens": 1,
+      "reach": 114.0,
+      "releases": 1,
+      "successes": 2,
+      "transports": 8.2
+     },
+     "1000-1499": {
+      "collisions": 752.2,
+      "drops": 0,
+      "grasps": 28.8,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": null,
+      "opens": 0,
+      "reach": 90.0,
+      "releases": 0,
+      "successes": 0,
+      "transports": 10.0
+     },
+     "1000-1999": {
+      "collisions": 912.2,
+      "drops": 0,
+      "grasps": 28.0,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": null,
+      "opens": 0,
+      "reach": 89.0,
+      "releases": 0,
+      "successes": 0,
+      "transports": 13.0
+     },
+     "1500-1999": {
+      "collisions": 1072.2,
+      "drops": 0,
+      "grasps": 27.2,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": null,
+      "opens": 0,
+      "reach": 88.0,
+      "releases": 0,
+      "successes": 0,
+      "transports": 16.0
+     },
+     "500-999": {
+      "collisions": 732.8,
+      "drops": 0,
+      "grasps": 34.2,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": null,
+      "opens": 0,
+      "reach": 93.0,
+      "releases": 0,
+      "successes": 0,
+      "transports": 8.0
+     }
+    }
+   },
+   "4": {
+    "antes": {
+     "collisions": 347.1,
+     "grasps": 46.7,
+     "last": 402,
+     "reach": 115.0,
+     "transports": 0.5
+    },
+    "firstSuccess": 403,
+    "nextEpisode": 2000,
+    "open_task_credit": -0.16292315328789317,
+    "open_tension_credit": 0.4067285030106752,
+    "tension_by_goal": {
+     "release|h0": 6.393806278534186,
+     "release|h1": 64.66983197869737
+    },
+    "tension_by_habit": {
+     "grab_close": 0.7899630670634037,
+     "grab_open": 65.4599298307283,
+     "move_j0_neg": 0.03707935645236286,
+     "move_j1_neg": 0.1981221188846094,
+     "move_j1_pos": 0.7924884755384376,
+     "move_j2_neg": 0.049251997976116395,
+     "move_j2_pos": 0.12338823049192447,
+     "move_j3_neg": 0.7880319676178623,
+     "move_j3_pos": 0.049532713916667526,
+     "move_j4_neg": 0.7925234226666804,
+     "move_j5_neg": 0.9882512367695077,
+     "move_j5_pos": 0.9950758391256829
+    },
+    "windows": {
+     "0-499": {
+      "collisions": 368.8,
+      "drops": 1,
+      "grasps": 47.2,
+      "hits": 1,
+      "hits_open": 1,
+      "open_height": 17.844610052931476,
+      "opens": 1,
+      "reach": 115.0,
+      "releases": 1,
+      "successes": 1,
+      "transports": 0.6
+     },
+     "1000-1499": {
+      "collisions": 1010.8,
+      "drops": 0,
+      "grasps": 51.4,
+      "hits": 25,
+      "hits_open": 25,
+      "open_height": 21.549831966429775,
+      "opens": 52,
+      "reach": 95.0,
+      "releases": 52,
+      "successes": 25,
+      "transports": 10.6
+     },
+     "1000-1999": {
+      "collisions": 1146.3,
+      "drops": 0,
+      "grasps": 45.0,
+      "hits": 59,
+      "hits_open": 59,
+      "open_height": 15.770952959308053,
+      "opens": 107,
+      "reach": 95.0,
+      "releases": 107,
+      "successes": 59,
+      "transports": 10.5
+     },
+     "1500-1999": {
+      "collisions": 1281.8,
+      "drops": 0,
+      "grasps": 38.6,
+      "hits": 34,
+      "hits_open": 34,
+      "open_height": 10.30728553439297,
+      "opens": 55,
+      "reach": 94.0,
+      "releases": 55,
+      "successes": 34,
+      "transports": 10.4
+     },
+     "500-999": {
+      "collisions": 530.0,
+      "drops": 0,
+      "grasps": 47.0,
+      "hits": 27,
+      "hits_open": 27,
+      "open_height": 23.21011428619946,
+      "opens": 51,
+      "reach": 95.0,
+      "releases": 51,
+      "successes": 27,
+      "transports": 10.6
+     }
+    }
+   },
+   "5": {
+    "antes": {
+     "collisions": 412.5,
+     "grasps": 60.4,
+     "last": 734,
+     "reach": 120.0,
+     "transports": 0.0
+    },
+    "firstSuccess": 735,
+    "nextEpisode": 2000,
+    "open_task_credit": -0.1321104633445565,
+    "open_tension_credit": 0.4270962412907369,
+    "tension_by_goal": {
+     "explore|h1": 3.1494510414730987,
+     "release|h0": 22.205000630829456,
+     "release|h1": 102.07600166848607
+    },
+    "tension_by_habit": {
+     "grab_close": 5.502598586569409,
+     "grab_open": 109.54367161742219,
+     "move_j0_neg": 1.6738397033038024,
+     "move_j0_pos": 3.267321860876568,
+     "move_j1_neg": 0.8400046212968824,
+     "move_j1_pos": 0.3935427202352812,
+     "move_j2_neg": 0.40605065436784205,
+     "move_j2_pos": 0.7902004551222188,
+     "move_j3_neg": 0.5862689078186925,
+     "move_j3_pos": 0.7860153890169314,
+     "move_j4_neg": 0.3951002275611094,
+     "move_j4_pos": 0.781719310757415,
+     "move_j5_neg": 1.5787154386997897,
+     "move_j5_pos": 0.885403847740478
+    },
+    "windows": {
+     "0-499": {
+      "collisions": 429.8,
+      "drops": 1,
+      "grasps": 56.6,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": null,
+      "opens": 0,
+      "reach": 129.0,
+      "releases": 0,
+      "successes": 0,
+      "transports": 0.0
+     },
+     "1000-1499": {
+      "collisions": 522.0,
+      "drops": 0,
+      "grasps": 37.8,
+      "hits": 72,
+      "hits_open": 72,
+      "open_height": 17.099545993143156,
+      "opens": 111,
+      "reach": 99.0,
+      "releases": 111,
+      "successes": 72,
+      "transports": 21.8
+     },
+     "1000-1999": {
+      "collisions": 418.3,
+      "drops": 0,
+      "grasps": 30.2,
+      "hits": 102,
+      "hits_open": 102,
+      "open_height": 16.143982957739052,
+      "opens": 165,
+      "reach": 97.0,
+      "releases": 165,
+      "successes": 102,
+      "transports": 16.3
+     },
+     "1500-1999": {
+      "collisions": 314.6,
+      "drops": 0,
+      "grasps": 22.6,
+      "hits": 30,
+      "hits_open": 30,
+      "open_height": 14.179770051630623,
+      "opens": 54,
+      "reach": 94.0,
+      "releases": 54,
+      "successes": 30,
+      "transports": 10.8
+     },
+     "500-999": {
+      "collisions": 463.8,
+      "drops": 0,
+      "grasps": 63.8,
+      "hits": 46,
+      "hits_open": 46,
+      "open_height": 23.318849836113987,
+      "opens": 74,
+      "reach": 111.0,
+      "releases": 74,
+      "successes": 51,
+      "transports": 17.4
+     }
+    }
+   },
+   "6": {
+    "antes": {
+     "collisions": 361.2,
+     "grasps": 44.7,
+     "last": 151,
+     "reach": 149.0,
+     "transports": 16.4
+    },
+    "firstSuccess": 152,
+    "nextEpisode": 2000,
+    "open_task_credit": -0.7175776628998423,
+    "open_tension_credit": 0.0,
+    "tension_by_goal": {
+     "recover|h0": 1.3958566194305841,
+     "recover|h1": 8.05805649736396,
+     "release|h0": 0.7836329191304683
+    },
+    "tension_by_habit": {
+     "grab_open": 8.841689416494429,
+     "move_j1_neg": 0.3988161769801669,
+     "move_j3_neg": 0.19940808849008346,
+     "move_j5_neg": 0.7976323539603338
+    },
+    "windows": {
+     "0-499": {
+      "collisions": 471.0,
+      "drops": 2,
+      "grasps": 51.8,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": 33.371916791093085,
+      "opens": 1,
+      "reach": 106.0,
+      "releases": 1,
+      "successes": 2,
+      "transports": 17.8
+     },
+     "1000-1499": {
+      "collisions": 411.0,
+      "drops": 0,
+      "grasps": 55.2,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": null,
+      "opens": 0,
+      "reach": 87.0,
+      "releases": 0,
+      "successes": 3,
+      "transports": 20.2
+     },
+     "1000-1999": {
+      "collisions": 468.4,
+      "drops": 0,
+      "grasps": 57.5,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": null,
+      "opens": 0,
+      "reach": 87.0,
+      "releases": 0,
+      "successes": 6,
+      "transports": 20.1
+     },
+     "1500-1999": {
+      "collisions": 525.8,
+      "drops": 0,
+      "grasps": 59.8,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": null,
+      "opens": 0,
+      "reach": 86.0,
+      "releases": 0,
+      "successes": 3,
+      "transports": 20.0
+     },
+     "500-999": {
+      "collisions": 587.8,
+      "drops": 0,
+      "grasps": 54.4,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": null,
+      "opens": 0,
+      "reach": 89.0,
+      "releases": 0,
+      "successes": 4,
+      "transports": 21.2
+     }
+    }
+   },
+   "7": {
+    "antes": {
+     "collisions": 41.0,
+     "grasps": 7.7,
+     "last": 38,
+     "reach": 231.0,
+     "transports": 2.6
+    },
+    "firstSuccess": 39,
+    "nextEpisode": 2000,
+    "open_task_credit": -0.743270218645808,
+    "open_tension_credit": 0.0,
+    "tension_by_goal": {
+     "explore|h0": 0.7948547488632084,
+     "release|h0": 0.3974273744316042
+    },
+    "tension_by_habit": {
+     "grab_open": 0.3974273744316042,
+     "move_j5_pos": 0.7948547488632084
+    },
+    "windows": {
+     "0-499": {
+      "collisions": 388.4,
+      "drops": 1,
+      "grasps": 28.2,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": 41.07722133008536,
+      "opens": 1,
+      "reach": 95.0,
+      "releases": 1,
+      "successes": 0,
+      "transports": 5.8
+     },
+     "1000-1499": {
+      "collisions": 201.4,
+      "drops": 0,
+      "grasps": 19.0,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": null,
+      "opens": 0,
+      "reach": 85.0,
+      "releases": 0,
+      "successes": 0,
+      "transports": 10.0
+     },
+     "1000-1999": {
+      "collisions": 148.2,
+      "drops": 0,
+      "grasps": 19.5,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": null,
+      "opens": 0,
+      "reach": 83.0,
+      "releases": 0,
+      "successes": 0,
+      "transports": 10.7
+     },
+     "1500-1999": {
+      "collisions": 95.0,
+      "drops": 0,
+      "grasps": 20.0,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": null,
+      "opens": 0,
+      "reach": 82.0,
+      "releases": 0,
+      "successes": 0,
+      "transports": 11.4
+     },
+     "500-999": {
+      "collisions": 200.4,
+      "drops": 0,
+      "grasps": 18.8,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": null,
+      "opens": 0,
+      "reach": 84.0,
+      "releases": 0,
+      "successes": 0,
+      "transports": 11.0
+     }
+    }
+   },
+   "8": {
+    "antes": {
+     "collisions": 411.0,
+     "grasps": 19.2,
+     "last": 72,
+     "reach": 226.0,
+     "transports": 2.7
+    },
+    "firstSuccess": 73,
+    "nextEpisode": 2000,
+    "open_task_credit": -0.62383020567358,
+    "open_tension_credit": 0.0,
+    "tension_by_goal": {
+     "explore|h0": 2.950193873777478,
+     "recover|h0": 2.1950907720621644,
+     "recover|h1": 2.0898739252481544,
+     "release|h0": 0.7840110889590418
+    },
+    "tension_by_habit": {
+     "grab_open": 3.862485217725582,
+     "move_j0_neg": 0.19787476614337712,
+     "move_j1_pos": 0.09893738307168856,
+     "move_j2_neg": 0.9877155790881613,
+     "move_j3_neg": 0.04946869153584428,
+     "move_j3_pos": 0.024637642368109655,
+     "move_j4_neg": 1.1929936255213636,
+     "move_j4_pos": 0.3942022778897545,
+     "move_j5_neg": 0.799913608901598,
+     "move_j5_pos": 0.4109408678013594
+    },
+    "windows": {
+     "0-499": {
+      "collisions": 607.8,
+      "drops": 1,
+      "grasps": 40.0,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": 13.635797591645238,
+      "opens": 1,
+      "reach": 103.0,
+      "releases": 1,
+      "successes": 2,
+      "transports": 2.8
+     },
+     "1000-1499": {
+      "collisions": 740.2,
+      "drops": 0,
+      "grasps": 41.6,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": null,
+      "opens": 0,
+      "reach": 86.0,
+      "releases": 0,
+      "successes": 1,
+      "transports": 18.6
+     },
+     "1000-1999": {
+      "collisions": 516.3,
+      "drops": 0,
+      "grasps": 24.3,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": null,
+      "opens": 0,
+      "reach": 97.0,
+      "releases": 0,
+      "successes": 2,
+      "transports": 10.9
+     },
+     "1500-1999": {
+      "collisions": 292.4,
+      "drops": 0,
+      "grasps": 7.0,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": null,
+      "opens": 0,
+      "reach": 181.0,
+      "releases": 0,
+      "successes": 1,
+      "transports": 3.2
+     },
+     "500-999": {
+      "collisions": 882.2,
+      "drops": 0,
+      "grasps": 45.0,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": null,
+      "opens": 0,
+      "reach": 90.0,
+      "releases": 0,
+      "successes": 2,
+      "transports": 13.0
+     }
+    }
+   },
+   "9": {
+    "antes": {
+     "collisions": 212.3,
+     "grasps": 61.3,
+     "last": 1564,
+     "reach": 98.0,
+     "transports": 19.4
+    },
+    "firstSuccess": 1565,
+    "nextEpisode": 2000,
+    "open_task_credit": -0.7884017218885255,
+    "open_tension_credit": 0.0,
+    "tension_by_goal": {
+     "recover|h1": 1.5951595830399516,
+     "release|h0": 0.8368460869934802
+    },
+    "tension_by_habit": {
+     "grab_close": 0.7993753666803393,
+     "grab_open": 1.5951595830399516,
+     "move_j2_pos": 0.024980480208760602,
+     "move_j5_neg": 0.012490240104380301
+    },
+    "windows": {
+     "0-499": {
+      "collisions": 204.8,
+      "drops": 1,
+      "grasps": 64.4,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": 68.41208768257738,
+      "opens": 1,
+      "reach": 115.0,
+      "releases": 1,
+      "successes": 0,
+      "transports": 7.4
+     },
+     "1000-1499": {
+      "collisions": 171.0,
+      "drops": 0,
+      "grasps": 61.4,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": null,
+      "opens": 0,
+      "reach": 91.0,
+      "releases": 0,
+      "successes": 0,
+      "transports": 35.8
+     },
+     "1000-1999": {
+      "collisions": 185.8,
+      "drops": 1,
+      "grasps": 66.1,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": null,
+      "opens": 0,
+      "reach": 92.0,
+      "releases": 0,
+      "successes": 3,
+      "transports": 37.3
+     },
+     "1500-1999": {
+      "collisions": 200.6,
+      "drops": 1,
+      "grasps": 70.8,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": null,
+      "opens": 0,
+      "reach": 92.0,
+      "releases": 0,
+      "successes": 3,
+      "transports": 38.8
+     },
+     "500-999": {
+      "collisions": 274.0,
+      "drops": 0,
+      "grasps": 57.6,
+      "hits": 0,
+      "hits_open": 0,
+      "open_height": null,
+      "opens": 0,
+      "reach": 97.0,
+      "releases": 0,
+      "successes": 0,
+      "transports": 10.2
+     }
+    }
+   }
+  }
+ },
+ "batches": {
+  "base": [
+   "runs/2026-11-10_1003_C4_ucb-0.1_lp_env01-controle",
+   "runs/2026-11-10_1725_C4_ucb-0.1_lp_env01-controle-s456",
+   "runs/2026-11-10_2302_C4_ucb-0.1_lp_env01-controle-s789"
+  ],
+  "os_dois_repete": [
+   "runs/2026-11-17_2036_C4_ucb-0.1_lp_forget0.999-0.001-10_tension_ten01-os-dois-s59-repete"
+  ],
+  "so_tensao": [
+   "runs/2026-11-17_2036_C4_ucb-0.1_lp_tension_ten01-so-tensao"
+  ]
+ },
+ "read": "1000-1999",
+ "windows": [
+  "0-499",
+  "500-999",
+  "1000-1499",
+  "1500-1999",
+  "1000-1999"
+ ]
+}

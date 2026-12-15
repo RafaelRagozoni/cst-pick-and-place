@@ -1,0 +1,47 @@
+## Seis jeitos de fazer terminar valer a pena {.sol fonte="spec TEN-01, alternativas · vault Pontuação da tarefa — prior art · contas sobre o release, crédito da entrada 52"}
+
+::: eb
+Alternativas · da mais simples à mais elaborada
+:::
+
+<div class="alts compacta" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
+<div class="alt fragment riscar" data-fragment-index="1">
+<svg class="ic" viewBox="0 0 200 40" style="height:34px"><rect x="60" y="26" width="80" height="10" rx="2" fill="#9a9994"/><rect x="88" y="4" width="24" height="18" rx="2" fill="#4d5260"/></svg>
+<h3>Não cobrar o abrir sobre o pad</h3><div class="tech">o remendo do robosuite</div>
+<div class="hw">Sobre o pad, abrir não perde a etapa, mesmo que o cubo quique.</div>
+<div class="why"><b>Por que não:</b> o empate cai a {{< fato ten.v_remendo_empate >}}: abre de qualquer jeito e nunca aprende a soltar bem. É regra feita à mão para esta tarefa.</div></div>
+<div class="alt fragment riscar" data-fragment-index="2">
+<svg class="ic" viewBox="0 0 200 40" style="height:34px"><path d="M70 14 h14 l14 -10 v32 l-14 -10 h-14z" fill="#9a9994"/><path d="M110 10 q10 10 0 20 M120 4 q18 16 0 32" stroke="#4d5260" stroke-width="3" fill="none"/></svg>
+<h3>Aumentar o volume da tarefa no fim</h3><div class="tech">um modificador da Task</div>
+<div class="hw">A fração feita só multiplica o peso da Task.</div>
+<div class="why"><b>Por que não:</b> o abrir fica {{< fato ten.v_modif_acerto >}} / {{< fato ten.v_modif_quique >}}: o mesmo sinal e o mesmo empate de {{< fato ten.v_modif_empate >}}, só mais alto.</div></div>
+<div class="alt fragment riscar" data-fragment-index="3">
+<svg class="ic" viewBox="0 0 200 40" style="height:34px"><g fill="#9a9994"><rect x="40" y="26" width="22" height="10" rx="2"/><rect x="72" y="26" width="22" height="10" rx="2"/><rect x="104" y="26" width="22" height="10" rx="2"/></g><rect x="136" y="4" width="22" height="32" rx="2" fill="#4d5260"/></svg>
+<h3>Dar mais valor ao fim</h3><div class="tech">reequilibrar as etapas (reward machines)</div>
+<div class="hw">Soltar passa a valer mais que as outras etapas.</div>
+<div class="why"><b>Por que não:</b> o que vai para o fim sai do começo. Para o empate cair a {{< fato ten.v_reeq_empate >}}, completar o reach cai de {{< fato ten.reach_hoje >}} para {{< fato ten.reeq_reach >}}.</div></div>
+<div class="alt fragment riscar" data-fragment-index="4">
+<svg class="ic" viewBox="0 0 200 40" style="height:34px"><path d="M40 34 L80 10 L120 34 L160 10" stroke="#9a9994" stroke-width="4" fill="none"/><circle cx="160" cy="10" r="5" fill="#4d5260"/></svg>
+<h3>Impulso "fração feita"</h3><div class="tech">a ideia ao pé da letra</div>
+<div class="hw">Um impulso interno igual a quanto da tarefa já foi feito.</div>
+<div class="why"><b>Por que não:</b> o quique também o faz cair, e cair paga: quicar rende {{< fato ten.v_ingenua_quique >}}. Abrir vale a pena com {{< fato ten.v_ingenua_empate >}} de acerto.</div></div>
+<div class="alt pick"><span class="badge">✓</span>
+<svg class="ic" viewBox="0 0 200 40" style="height:34px"><path d="M30 36 L70 24 L100 12 L130 12 L160 12" stroke="#2a78d6" stroke-width="4" fill="none"/><path d="M160 12 L160 36" stroke="#2a78d6" stroke-width="4" stroke-dasharray="4 3"/><circle cx="160" cy="36" r="5" fill="#2a78d6"/></svg>
+<h3>Tensão até o momento</h3><div class="tech">tensão de Lewin (Zeigarnik, Ovsiankina)</div>
+<div class="hw">Sobe com o melhor ponto do episódio, não cai se o cubo cair e só paga quando a tarefa termina.</div>
+<div class="tgt">ataca as causas 1 e 2</div></div> <!-- número digitado: números das causas -->
+<div class="alt fragment riscar" data-fragment-index="5">
+<svg class="ic" viewBox="0 0 200 40" style="height:34px"><g fill="#9a9994"><circle cx="50" cy="20" r="8"/><circle cx="100" cy="20" r="8"/><circle cx="150" cy="20" r="8"/></g><path d="M140 12 Q100 -4 60 12 M90 12 Q75 4 60 12" stroke="#4d5260" stroke-width="2.5" fill="none"/></svg>
+<h3>Aprender quanto vale cada estado</h3><div class="tech">bootstrapping (TD, MAXQ)</div>
+<div class="hw">O agente olha à frente: quanto vale estar aqui, até o fim da tarefa.</div>
+<div class="why"><b>Por que não agora:</b> é a correção de livro, mas mexe no crédito inteiro. Fica para depois do WP4.</div></div>
+</div>
+<div class="plan fragment" data-fragment-index="6"><b>Plano:</b> a tensão, com chave própria e desligada por padrão, testada com e sem o esquecimento (quatro braços).</div>
+
+::: notes
+**Qual era a alternativa mais forte?** Dar mais valor ao fim: continua sendo uma diferença de potencial, então não abre nenhum laço. Perdeu porque acerto e quique somam sempre perto de 1: tudo o que vai para o soltar sai das etapas de antes. A tensão não tira nada do começo, mas não tem a garantia teórica (spec TEN-01, R1). → spec TEN-01, alternativas. <!-- número digitado: o nível máximo da Task, da definição -->
+
+**De onde veio a tensão?** A proposta de um impulso interno de "preciso terminar" veio da reunião de 11/11; a forma "até o momento" vem da tensão de Lewin: uma tarefa começada cria uma tensão que só descarrega ao terminar, e que fica se a tarefa é interrompida. → vault, Pontuação da tarefa — prior art.
+
+**Existe método pronto?** Não encontrei um que pague "a fração feita ao terminar" a um agente sem bootstrapping. O mais próximo é o crítico interno do h-DQN, que paga só quando a submeta é cumprida. → prior art.
+:::

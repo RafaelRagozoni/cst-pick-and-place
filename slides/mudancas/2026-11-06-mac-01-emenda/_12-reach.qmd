@@ -1,0 +1,19 @@
+## A macro-soma chega ao cubo em menos de um terço do tempo do agente base, nas três seeds {.res fonte="spec MAC-01, emenda 1, resultado · macro_report d1b4c3d, eps. 400–499 · runs/2026-10-28_1803_C4_ucb-0.1_lp_P1"}
+
+::: eb
+Resultado · comparação · ticks até chegar ao cubo (mediana)
+:::
+
+<div class="gchart" style="height:330px;margin-top:40px">
+<div class="ref" style="bottom:{{< fato r1.h_previsto_reach >}};border-color:#2a78d6"><span style="color:#2a78d6">previsto para a soma: menos de {{< fato r1.previsto_reach >}}</span></div>
+<div class="grp"><div class="b" style="height:{{< fato r1.h_reach_c4_s1 >}};background:#9a9994"><span class="v">{{< fato r1.reach_c4_s1 >}}</span></div><div class="b" style="height:{{< fato r1.h_reach_copia_s1 >}};background:#9cc3ee"><span class="v">{{< fato r1.reach_copia_s1 >}}</span></div><div class="b" style="height:{{< fato r1.h_reach_soma_s1 >}};background:#2a78d6"><span class="v">{{< fato r1.reach_soma_s1 >}}</span></div></div>
+<div class="grp"><div class="b" style="height:{{< fato r1.h_reach_c4_s2 >}};background:#9a9994"><span class="v">{{< fato r1.reach_c4_s2 >}}</span></div><div class="b" style="height:{{< fato r1.h_reach_copia_s2 >}};background:#9cc3ee"><span class="v">{{< fato r1.reach_copia_s2 >}}</span></div><div class="b" style="height:{{< fato r1.h_reach_soma_s2 >}};background:#2a78d6"><span class="v">{{< fato r1.reach_soma_s2 >}}</span></div></div>
+<div class="grp"><div class="b" style="height:{{< fato r1.h_reach_c4_s3 >}};background:#9a9994"><span class="v">{{< fato r1.reach_c4_s3 >}}</span></div><div class="b" style="height:{{< fato r1.h_reach_copia_s3 >}};background:#9cc3ee"><span class="v">{{< fato r1.reach_copia_s3 >}}</span></div><div class="b" style="height:{{< fato r1.h_reach_soma_s3 >}};background:#2a78d6"><span class="v">{{< fato r1.reach_soma_s3 >}}</span></div></div>
+</div>
+<div class="gxl"><span>seed 1</span><span>seed 2</span><span>seed 3</span></div>
+<div class="leg"><span><i style="background:#9a9994"></i>agente base, sem macros (C4)</span><span><i style="background:#9cc3ee"></i>macro-cópia: repete cada passo</span><span><i style="background:#2a78d6"></i>macro-soma: um passo com o giro líquido</span><span><i class="tracejado" style="border-color:#2a78d6"></i>previsto</span></div>
+<div class="hint" style="margin-top:8px">eixo de zero a {{< fato r1.eixo_reach >}} ticks · em 03/11, sem a emenda, a soma levava {{< fato em1.e8_reach >}} ticks: as trocas da garra à toa</div>
+
+::: notes
+**O que mudou de 03/11 para cá?** A garra pelo efeito (E1) tirou do macro de reach os abre/fecha da exploração; o giro líquido, sozinho, leva poucas dezenas de ticks. → spec MAC-01, E1.
+:::

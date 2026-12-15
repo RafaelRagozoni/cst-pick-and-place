@@ -1,0 +1,27 @@
+{{< include /mudancas/2026-11-06-mac-01-emenda/_01-problema.qmd >}}
+
+{{< include /mudancas/2026-11-06-mac-01-emenda/_02-e1-garra.qmd >}}
+
+{{< include /mudancas/2026-11-06-mac-01-emenda/_03-e2-credito.qmd >}}
+
+{{< include /mudancas/2026-11-06-mac-01-emenda/_04-e3-proprio-macro.qmd >}}
+
+{{< include /mudancas/2026-11-06-mac-01-emenda/_05-e4-mais-curto.qmd >}}
+
+{{< include /mudancas/2026-11-06-mac-01-emenda/_06-e5-ja-existe.qmd >}}
+
+{{< include /mudancas/2026-11-06-mac-01-emenda/_07-e6-travado.qmd >}}
+
+{{< include /mudancas/2026-11-06-mac-01-emenda/_08-e7-um-fio.qmd >}}
+
+{{< include /mudancas/2026-11-06-mac-01-emenda/_09-e8-teste.qmd >}}
+
+{{< include /mudancas/2026-11-06-mac-01-emenda/_10-criterio.qmd >}}
+
+{{< include /mudancas/2026-11-06-mac-01-emenda/_11-previsoes.qmd >}}
+
+{{< include /mudancas/2026-11-06-mac-01-emenda/_12-reach.qmd >}}
+
+{{< include /mudancas/2026-11-06-mac-01-emenda/_13-release.qmd >}}
+
+{{< include /mudancas/2026-11-06-mac-01-emenda/_14-fechamento.qmd >}}

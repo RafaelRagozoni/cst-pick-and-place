@@ -1,0 +1,46 @@
+## A novidade faz a garra chegar fechada e fechar longe do cubo; a pegada só alcança o "os dois" no fim {.res .cmp fonte="garra.py e fatos.py deste deck (logs das 4 estratégias) · fumaça: entrada 68"}
+
+::: eb
+Resultado · a garra perto do cubo
+:::
+
+```{=html}
+<div class="cmp-leg"><span data-arm="base"><i style="background:#f47230"></i>base</span><span data-arm="os_dois"><i style="background:#3b2390"></i>os dois</span><span data-arm="garra_credito"><i style="background:#00a68a"></i>garra no crédito</span><span data-arm="garra_credito_novidade"><i style="background:#b0306a"></i>garra no crédito e na novidade</span></div>
+```
+
+::: {.cmp-grid style="grid-template-rows: 230px auto"}
+::: {.cmp-p}
+[chegadas ao cubo com a garra aberta (%)]{.cmp-t}
+
+```{=html}
+{{< include /mudancas/2026-12-10-val-01-resultado/graficos/val_aberta.svg >}}
+```
+:::
+::: {.cmp-p}
+[fechar a garra longe do cubo, por episódio]{.cmp-t}
+
+```{=html}
+{{< include /mudancas/2026-12-10-val-01-resultado/graficos/val_longe.svg >}}
+```
+:::
+::: {.cmp-p}
+[episódios que chegam ao cubo e o pegam (%)]{.cmp-t}
+
+```{=html}
+{{< include /mudancas/2026-12-10-val-01-resultado/graficos/val_pega.svg >}}
+```
+:::
+::: {.cmp-alvo style="grid-column: 1 / span 3"}
+[Como ler]{.cmp-h}
+
+**Chegada:** a mão entra a ≤ {{< fato cmp.raio >}} do cubo antes de pegá-lo; conta a garra comandada aberta nesse instante. **Fechar longe:** escolhas de fechar com a mão a mais de {{< fato cmp.raio >}} e nada na garra. **Pegam:** dos episódios que chegam, os que seguram o cubo. Somando as {{< fato cmp.n_seeds >}} seeds, de {{< fato cmp.janela >}} em {{< fato cmp.janela >}} episódios.
+:::
+:::
+
+::: notes
+**O que a novidade muda?** A Curiosity passa a contar o estado da garra como algo novo; fechar longe do cubo cria estados novos, então é recompensado. No fim da corrida, ela ainda fecha longe {{< fato val.val_longe.ultima.garra_credito_novidade >}} vezes por episódio ("os dois": {{< fato val.val_longe.ultima.os_dois >}}). → entrada 68 (a fumaça já mostrava isso).
+
+**E a garra só no crédito?** Passa a chegar com a garra aberta ({{< fato val.val_aberta.ultima.garra_credito >}} na última janela; "os dois": {{< fato val.val_aberta.ultima.os_dois >}}), e a pegada sobe no começo; depois volta ao nível do "os dois" ({{< fato val.val_pega.ultima.garra_credito >}} contra {{< fato val.val_pega.ultima.os_dois >}}).
+
+**A novidade aprende a pegar?** Sim, devagar: na última janela, {{< fato val.val_pega.ultima.garra_credito_novidade >}} dos episódios que chegam terminam em pegada, o nível das outras. O atraso está antes (chegar menos, chegar fechada) e depois (levar o cubo). → `garra.py`.
+:::

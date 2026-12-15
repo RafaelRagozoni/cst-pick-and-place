@@ -1,0 +1,11 @@
+{{< include /mudancas/2026-12-08-val-01/_01-problema.qmd >}}
+
+{{< include /mudancas/2026-12-08-val-01/_02-alternativas.qmd >}}
+
+{{< include /mudancas/2026-12-08-val-01/_03-como-garra.qmd >}}
+
+{{< include /mudancas/2026-12-08-val-01/_04-como-valor.qmd >}}
+
+{{< include /mudancas/2026-12-08-val-01/_05-teste.qmd >}}
+
+{{< include /mudancas/2026-12-08-val-01/_06-previsoes.qmd >}}

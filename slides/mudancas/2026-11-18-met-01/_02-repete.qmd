@@ -1,0 +1,32 @@
+## Mesmo código, mesma seed, veredito oposto: na segunda corrida, a s9 acertou {{< fato met.s9_razao >}} mais {.prob fonte="entradas 61 e 62 · resultado.py, resultado_lote2.py, cara.py (macro_report --window 1000 1999; agent.out) · código fe25a75"}
+
+::: eb
+Problema · uma corrida por seed é pouco para julgar seed a seed
+:::
+
+<div class="body" style="gap:40px">
+<div class="col" style="flex:1.45">
+<div class="small muted" style="margin-bottom:8px">s9 do "os dois", eps. {{< fato met.janela >}}, rodada duas vezes</div>
+<table class="conds compacta" style="font-size:18px">
+<tr><th>medida</th><th>limite: pior seed do gêmeo</th><th>1ª vez</th><th>de novo</th></tr>
+<tr><td><b>acertos</b></td><td class="muted">—</td><td>{{< fato met.s9_suc_1 >}}</td><td><b>{{< fato met.s9_suc_2 >}}</b></td></tr>
+<tr><td><b>chegar ao cubo</b> (passos)</td><td>até {{< fato met.lim_reach >}}</td><td class="{{< fato met.s9_reach_cls_1 >}}">{{< fato met.s9_reach_1 >}}</td><td class="{{< fato met.s9_reach_cls_2 >}}">{{< fato met.s9_reach_2 >}}</td></tr>
+<tr><td><b>levar ao pad</b> (a cada 100)</td><td>pelo menos {{< fato met.lim_tr >}}</td><td class="{{< fato met.s9_tr_cls_1 >}}">{{< fato met.s9_tr_1 >}}</td><td class="{{< fato met.s9_tr_cls_2 >}}">{{< fato met.s9_tr_2 >}}</td></tr>
+<tr><td><b>a terceira condição</b></td><td class="muted">não piora o começo?</td><td class="mk {{< fato met.s9_cls_1 >}}">{{< fato met.s9_marca_1 >}}</td><td class="mk {{< fato met.s9_cls_2 >}}">{{< fato met.s9_marca_2 >}}</td></tr>
+</table>
+<div class="legend"><b>Chegar ao cubo:</b> mediana de passos do início do episódio até alcançar o cubo. <b>Levar ao pad:</b> transportes completos a cada 100 episódios. <b>Gêmeo:</b> o braço "só esquecimento".</div>
+</div>
+<div class="col" style="justify-content:center;gap:12px">
+<div class="kv" style="flex-direction:column;align-items:flex-start;gap:4px;margin:0"><div class="what">s5, a outra seed repetida: acertos</div><div><span class="from">{{< fato met.s5_suc_1 >}} →</span> <span class="to">{{< fato met.s5_suc_2 >}}</span></div></div>
+<div class="kv" style="flex-direction:column;align-items:flex-start;gap:4px;margin:0"><div class="what">s5: vezes que larga o cubo no recover</div><div><span class="from">{{< fato met.s5_rec_1 >}} →</span> <span class="to">{{< fato met.s5_rec_2 >}}</span></div></div>
+<div class="cause compacta" style="font-size:17px"><b class="k">!</b><div>A simulação ao vivo não repete a corrida. Uma regra que julga <b>cada seed por uma corrida só</b> pode virar o veredito por sorte.</div></div>
+</div>
+</div>
+
+::: notes
+**Por que a mesma seed dá corridas diferentes?** O Bullet, no CoppeliaSim ao vivo, não é determinístico: as duas corridas se separam nos primeiros passos, e a seed só fixa o sorteio do agente. → entrada 07; spec BAS-01, Mesmo código.
+
+**Então a s9 da 1ª vez foi azar?** Sim: na repetição, chegou ao cubo e levou ao pad como as outras. A s5 repetiu a lentidão (é a armadilha do Effort), mas a queda no recover sumiu. → entrada 62.
+
+**O que muda para o placar?** Comparar seed com seed, corrida contra corrida, mede sobretudo a sorte. Os resumos das seeds (mediana, IQM, probabilidade de melhora) e as margens existem para isso. → slides seguintes; rliable.
+:::

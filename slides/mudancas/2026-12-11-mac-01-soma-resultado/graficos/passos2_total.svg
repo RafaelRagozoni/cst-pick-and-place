@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="cmp-svg" width="352" height="138" viewBox="0 0 352 138" font-family="Inter, system-ui, sans-serif">
+<g class="bar arm-base">
+<text x="110" y="16.0" font-size="13.5" fill="#4d5260" text-anchor="end" dominant-baseline="middle">base</text>
+<path d="M118,6.0 h152.2 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-152.2 z" fill="#f47230"/>
+<text x="280.2" y="16.0" font-size="13.5" font-weight="700" fill="#141a26" dominant-baseline="middle">103</text>
+</g>
+<g class="bar arm-base_soma">
+<text x="110" y="50.0" font-size="13.5" fill="#4d5260" text-anchor="end" dominant-baseline="middle">base + soma</text>
+<path d="M118,40.0 h35.4 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-35.4 z" fill="#8a6a00"/>
+<text x="163.4" y="50.0" font-size="13.5" font-weight="700" fill="#141a26" dominant-baseline="middle">26</text>
+</g>
+<g class="bar arm-ten01">
+<text x="110" y="84.0" font-size="13.5" fill="#4d5260" text-anchor="end" dominant-baseline="middle">TEN-01</text>
+<path d="M118,74.0 h170.4 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-170.4 z" fill="#3b2390"/>
+<text x="298.4" y="84.0" font-size="13.5" font-weight="700" fill="#141a26" dominant-baseline="middle">115</text>
+</g>
+<g class="bar arm-ten01_soma">
+<text x="110" y="118.0" font-size="13.5" fill="#4d5260" text-anchor="end" dominant-baseline="middle">TEN-01 + soma</text>
+<path d="M118,108.0 h38.5 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-38.5 z" fill="#0e9fb8"/>
+<text x="166.5" y="118.0" font-size="13.5" font-weight="700" fill="#141a26" dominant-baseline="middle">28</text>
+</g>
+</svg>

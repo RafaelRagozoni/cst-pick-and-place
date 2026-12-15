@@ -1,0 +1,27 @@
+## Sem o teto do grupo, o esquecimento acerta {{< fato env01r.p_so_esquecimento_successes >}} vezes por seed, contra {{< fato env01r.p_esquecimento_successes >}} com o teto; mas bate mais {.res fonte="entrada 56 · resultado.py (macro_report --window 500 999) · runs/2026-11-10_2342_C4_ucb-0.1_lp_forget0.999-0.001-10_env01-so-esquecimento"}
+
+::: eb
+Resultado · qual peça faz o efeito · seeds {{< fato env01r.seeds_sozinho >}}
+:::
+
+<div class="small muted" style="margin-bottom:10px">um braço a mais, rodado depois de ver as primeiras seeds, para separar as duas peças: o esquecimento e o teto do empréstimo do grupo · seeds {{< fato env01r.seeds_sozinho >}} · episódios {{< fato env01r.janela >}} · média das seeds</div>
+
+<table class="compacta" style="font-size:18px">
+<tr><th>braço</th><th>esquece</th><th>teto do grupo</th><th>sucessos</th><th>colisões a cada 100</th><th>pegas a cada 100</th><th>transportes a cada 100</th><th>ticks até o cubo</th><th>o abrir voltou</th></tr>
+<tr><td>controle</td><td>não</td><td>não</td><td>{{< fato env01r.p_controle_successes >}}</td><td>{{< fato env01r.p_controle_collisions >}}</td><td>{{< fato env01r.p_controle_grasps >}}</td><td>{{< fato env01r.p_controle_transports >}}</td><td>{{< fato env01r.p_controle_reach >}}</td><td>{{< fato env01r.p_controle_voltou >}}</td></tr>
+<tr><td>só o grupo</td><td>não</td><td>sim</td><td>{{< fato env01r.p_so_grupo_successes >}}</td><td>{{< fato env01r.p_so_grupo_collisions >}}</td><td>{{< fato env01r.p_so_grupo_grasps >}}</td><td>{{< fato env01r.p_so_grupo_transports >}}</td><td>{{< fato env01r.p_so_grupo_reach >}}</td><td>{{< fato env01r.p_so_grupo_voltou >}}</td></tr>
+<tr><td><b>só o esquecimento</b></td><td>sim</td><td>não</td><td><b>{{< fato env01r.p_so_esquecimento_successes >}}</b></td><td><b>{{< fato env01r.p_so_esquecimento_collisions >}}</b></td><td><b>{{< fato env01r.p_so_esquecimento_grasps >}}</b></td><td><b>{{< fato env01r.p_so_esquecimento_transports >}}</b></td><td><b>{{< fato env01r.p_so_esquecimento_reach >}}</b></td><td><b>{{< fato env01r.p_so_esquecimento_voltou >}}</b></td></tr>
+<tr><td>esquecimento + grupo</td><td>sim</td><td>sim</td><td>{{< fato env01r.p_esquecimento_successes >}}</td><td>{{< fato env01r.p_esquecimento_collisions >}}</td><td>{{< fato env01r.p_esquecimento_grasps >}}</td><td>{{< fato env01r.p_esquecimento_transports >}}</td><td>{{< fato env01r.p_esquecimento_reach >}}</td><td>{{< fato env01r.p_esquecimento_voltou >}}</td></tr>
+</table>
+
+<div class="legend" style="margin-top:14px"><b>Teto do grupo:</b> numa situação nova, o hábito parte da média das situações parecidas, com peso de no máximo 2 tentativas e nunca mais que a experiência do grupo (com o esquecimento, a experiência que sobrou). Sem o teto, a média pesa como 2 tentativas sempre, como hoje. <b>Voltou:</b> abriu a garra no release com o cubo na mão {{< fato env01r.volta_gap >}} ou mais episódios depois da abertura anterior.</div> <!-- número digitado: o teto da D2, regra da spec -->
+
+::: notes
+**Por que esse braço não estava no teste?** O teste fixado tinha três braços. Este foi rodado depois de ver as primeiras seeds, quando o "só o grupo" ficou sem sucessos, para saber se o esquecimento precisa do teto. Por isso tem só {{< fato env01r.n_sozinho >}} seeds e não decide nada sozinho. → entrada 56.
+
+**Então o teto atrapalha?** Nestas seeds, sim: sem o teto, {{< fato env01r.p_so_esquecimento_successes_seeds >}} sucessos; com o teto, {{< fato env01r.p_esquecimento_successes_seeds >}}. E o teto sem o esquecimento zera os sucessos (slide anterior). Ainda não sei por quê. Uma hipótese: com o teto, o peso emprestado também encolhe, e numa situação nova todo hábito volta a parecer pouco testado, então o agente explora demais. → spec ENV-01, R6.
+
+**E as colisões?** Sobem: {{< fato env01r.p_so_esquecimento_collisions_seeds >}} a cada 100 episódios, contra {{< fato env01r.p_controle_collisions_seeds >}} no controle. Pelo limite do teste como foi fixado (o pior controle das seeds {{< fato env01r.seeds_sozinho >}}, {{< fato env01r.pior3_collisions >}}), passam as {{< fato env01r.so_esq_collisions_pior3_seeds >}}; pelo pior controle das {{< fato env01r.n_seeds >}} seeds ({{< fato env01r.pior_collisions >}}), nenhuma. Pegas e transportes ficam dentro dos dois limites.
+
+**O que isso muda?** Se o esquecimento seguir sem o teto, a próxima corrida é ele nas seeds que faltam, para ler as três condições com {{< fato env01r.n_seeds >}} seeds, ou direto o P1. → entrada 56.
+:::
