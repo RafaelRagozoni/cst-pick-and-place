@@ -1,0 +1,19 @@
+## Três previsões se confirmaram, uma em parte, e a dos quase acertos da cópia errou {.res fonte="spec MAC-01, emenda 1, E8 (previsões) e resultado · entrada 51 · macro_report d1b4c3d"}
+
+::: eb
+Resultado · previsto × aconteceu, por decisão
+:::
+
+<table class="compacta" style="font-size:17px">
+<tr><th>decisão</th><th>previsto (escrito antes)</th><th>aconteceu</th><th></th></tr>
+<tr><td><b>E1</b> garra pelo efeito</td><td>reach por macro da soma em {{< fato em1.e1_previsao >}} ticks</td><td>{{< fato r1.reach_soma >}} ticks</td><td class="ok">✓</td></tr>
+<tr><td><b>E2</b> crédito por unidade</td><td>a cópia s1 não trava</td><td>chega ao cubo em {{< fato r1.copia_s1_reach >}} ticks no fim da corrida</td><td class="ok">✓</td></tr>
+<tr><td><b>E3</b> o próprio macro rodando</td><td>nenhum macro trocado por si mesmo</td><td>nenhum; “rodou” {{< fato r1.ran_soma >}} vezes na soma</td><td class="ok">✓</td></tr>
+<tr><td><b>E4</b> mais curto em unidades</td><td>quase nenhuma troca por um tick</td><td>{{< fato r1.trocas_1_unidade >}} das trocas da soma por até uma unidade</td><td class="muted">em parte</td></tr>
+<tr><td><b>E7</b> o quase acerto</td><td>na soma, somem; na cópia, continuam</td><td>soma {{< fato r1.quase_soma >}} (transporte da s1: {{< fato r1.quase_s1_transp >}}); na cópia, também sumiram</td><td><span class="ok">✓</span> / <span class="no">✗</span></td></tr>
+</table>
+<div class="legend"><b>unidade</b>: um tick de giro, ou um abrir/fechar da garra; um primitivo vale uma · <b>quase acerto</b>: o macro acaba sem o goal, e o goal se cumpre até dois ticks depois, pelo hábito seguinte · <b>trocar</b>: um trecho mais curto aposenta o macro do contexto e entra no lugar</div>
+
+::: notes
+**Por que a cópia também perdeu os quase acertos?** Os macros de reach da cópia mudaram: com o crédito por unidade e a troca por unidades, outros trechos viraram macro, e nenhum ficou parando a um fio do goal. A previsão supôs os macros antigos. → entrada 51.
+:::

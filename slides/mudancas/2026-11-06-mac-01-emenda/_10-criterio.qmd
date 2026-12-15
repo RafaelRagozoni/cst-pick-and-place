@@ -1,0 +1,24 @@
+## Com a emenda, a soma passa em quatro dos cinco testes nas três seeds; as colisões da seed 1 a reprovam {.res fonte="spec MAC-01, emenda 1, E8 e resultado · entrada 51 · runs/2026-11-06_2025_C0_ucb-0.1_lp_macro-*_emenda1 · macro_report d1b4c3d"}
+
+::: eb
+Resultado · o critério fixado antes de rodar · exploratória
+:::
+
+<div class="small muted" style="margin-bottom:8px"><b>macro-soma</b>: a garra pelo efeito (E1) e o crédito por unidade (E2) · <b>macro-cópia</b>: repete cada passo · <b>agente base</b>: o C4 do P1, sem macros · episódios {{< fato em1.janela >}}, seeds 1, 2 e 3</div>
+
+<table class="compacta" style="font-size:17px">
+<tr><th>a soma passa se, nas três seeds</th><th>limite</th><th>em 03/11, sem a emenda</th><th>com a emenda</th></tr>
+<tr><td>é usada: cria um macro de reach e ele é escolhido</td><td>—</td><td class="ok">✓ ✓ ✓</td><td class="ok">✓ ✓ ✓</td></tr>
+<tr><td>chega ao cubo mais rápido que a cópia e o agente base (ticks)</td><td>&lt; {{< fato r1.reach_copia >}} e &lt; {{< fato em1.reach_c4 >}}</td><td class="no">✗ {{< fato em1.e8_reach >}}</td><td class="ok">✓ <b>{{< fato r1.reach_soma >}}</b></td></tr>
+<tr><td>grasps a cada 100 episódios</td><td>≥ {{< fato em1.e8_lim_grasps >}}</td><td>{{< fato em1.e8_grasps >}}</td><td class="ok">✓ {{< fato r1.grasps_soma >}}</td></tr>
+<tr><td>transportes a cada 100</td><td>≥ {{< fato em1.e8_lim_transp >}}</td><td>{{< fato em1.e8_transp >}}</td><td class="ok">✓ {{< fato r1.transp_soma >}}</td></tr>
+<tr><td>colisões a cada 100</td><td>≤ {{< fato em1.e8_lim_colisoes >}}</td><td>{{< fato em1.e8_colisoes >}}</td><td><span class="no">✗ {{< fato r1.colisoes_s1 >}}</span> / ✓ / ✓</td></tr>
+</table>
+
+<div class="cause compacta" style="margin-top:14px"><b class="k">!</b><div><b>Não passa:</b> o critério pede as três seeds. Pela regra, o padrão continua sem macros e o P1 com a soma não roda. As colisões da seed 1 vêm quase todas de primitivos ({{< fato r1.colisoes_primitivos >}} começos de colisão, contra {{< fato r1.colisoes_macros >}} em macros) e variam de {{< fato r1.colisoes_blocos >}} por bloco de 100 episódios.</div></div>
+
+::: notes
+**Por que não passar com quatro de cinco?** O critério foi fixado antes de rodar e pede as três seeds; relaxá-lo depois seria mover o gol. → spec MAC-01, E8.
+
+**As colisões são culpa dos macros?** Na seed 1, a maior parte começa depois de um primitivo sob a Task, e o agente base também fica nessa faixa. → entrada 51.
+:::

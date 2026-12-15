@@ -10,6 +10,7 @@ into the spec, decision by decision; here they are typed by hand, marked manual,
 section. The pass-test numbers of E8 are tools/macro_report.py --window 400 499 --seeds 1 2 3 at
 e995493 (the terminal-collision fix). Examples marked "ilustrativo" are illustrations, not data.
 """
+import json
 import os
 import sys
 
@@ -102,10 +103,70 @@ MANUAL = [
 ]
 
 
+RESULT = 'spec MAC-01, emenda 1, "Resultado das exploratórias da emenda" (entrada 51; macro_report d1b4c3d, eps. 400–499)'
+# (key, text, source): the exploratory runs of 2026-11-06, runs/2026-11-06_2025_C0_ucb-0.1_lp_macro-*_emenda1
+RESULTS = [
+    ('r1.reach_soma', '27 / 18 / 29', RESULT),
+    ('r1.reach_copia', '88 / 93 / 92', RESULT),
+    ('r1.grasps_soma', '96 / 98 / 98', RESULT),
+    ('r1.transp_soma', '81 / 94 / 98', RESULT),
+    ('r1.colisoes_soma', '867 / 73 / 16', RESULT),
+    ('r1.colisoes_s1', '867', RESULT),
+    ('r1.ran_soma', '735 / 884 / 952', RESULT + ', eventos "ran"'),
+    ('r1.trocas_1_unidade', '~15%', RESULT + ' (10 / 5 / 13 de 65 / 54 / 77 trocas da soma)'),
+    ('r1.quase_soma', '≤ 1%', RESULT + ' (goal cumprido logo depois do macro)'),
+    ('r1.quase_s1_transp', '10%', RESULT + ' (soma s1, transporte)'),
+    ('r1.copia_s1_reach', '88', RESULT + ' (cópia s1)'),
+    ('r1.primeiro_soma', '44 / 78 / 59', 'code_notes entrada 51 (1º episódio com sucesso)'),
+    ('r1.primeiro_copia', '41 / 130 / 308', 'code_notes entrada 51'),
+    ('r1.primeiro_c4', '194–741', 'code_notes entrada 42 (9 seeds do P1 da emenda do CRE-01, uma sem nenhum)'),
+    ('r1.sucesso_soma', '0,19 / 0 / 0', 'code_notes entrada 51 (sucesso nos últimos 100 episódios)'),
+    ('r1.sucesso_copia', '0 / 0 / 0', 'code_notes entrada 51'),
+    ('r1.ultimos', '100', 'code_notes entrada 51 (a janela do sucesso: os últimos episódios da corrida)'),
+    ('r1.altura', '~0,55 m', 'code_notes entrada 51 (cubo a z ≈ 1,27 m, pad a ~0,72 m)'),
+    ('r1.abrir_vezes', '3', 'checkpoint da soma s2: grab_open em contextos de release com o cubo'),
+    ('r1.abrir_task', '−0,115', 'checkpoint da soma s2: Task médio do grab_open no release com o cubo'),
+    ('r1.giros_task', '−0,002 a −0,003', 'checkpoint da soma s2: move_j4_pos, move_j1_pos no release com o cubo'),
+    ('r1.teto', '100', 'spec MAC-01, D10'),
+    ('r1.abrir_ganho', '+0,22', 'checkpoints da soma: grab_open no release, sucesso (s2: +0,218 e +0,220)'),
+    ('r1.abrir_perda', '−0,78', 'checkpoints da soma: grab_open no release, o cubo quicou para fora (−0,772, −0,783, −0,777)'),
+    ('r1.empate', '~78%', 'acertos para o abrir valer zero: 0,22 p = 0,78 (1 − p)'),
+    ('r1.quiques', '3 de 6', 'logs da soma, 3 seeds: aberturas no release de ~0,3 a 0,57 m em que o cubo saiu do pad'),
+    ('r1.c4_s2_abrir', '10 de 13', 'C4 do P1, seed 2: aberturas no release com o cubo que acertaram'),
+    ('r1.c4_s2_credito', '−0,061', 'checkpoint do C4 do P1, seed 2: grab_open em release|h1'),
+    ('r1.recusas_soma', '630 / 760 / 319', RESULT + ', eventos "refused"'),
+    ('r1.recusas_copia', '380 / 417 / 58', RESULT + ', eventos "refused"'),
+    ('r1.colisoes_primitivos', '2.800', 'code_notes entrada 51 (soma s1, começos de colisão sob a Task)'),
+    ('r1.colisoes_macros', '634', 'code_notes entrada 51 (soma s1)'),
+    ('r1.colisoes_blocos', '253–867', 'code_notes entrada 51 (soma s1, por bloco de 100 episódios)'),
+]
+# reach ticks per seed, for the grouped bars (top of the axis: CHART_TOP ticks)
+REACH = {'c4': (93, 95, 100), 'copia': (88, 93, 92), 'soma': (27, 18, 29)}
+PREDICTED_REACH = 50
+CHART_TOP = 110.0
+VIDEO = os.path.join(HERE, 'media', 'soma_s2_release.mp4.json')
+
+
 def main():
     facts = sf.FactSheet()
-    for key, text, source in MANUAL:
+    for key, text, source in MANUAL + RESULTS:
         facts.add_manual(key, text, source)
+    for series, values in REACH.items():
+        for seed, value in enumerate(values, 1):
+            facts.add('r1.reach_%s_s%d' % (series, seed), value, sf.fmt_number(value), RESULT)
+            facts.add('r1.h_reach_%s_s%d' % (series, seed), value, '%.1f%%' % (100.0 * value / CHART_TOP),
+                      'altura da barra: r1.reach_%s_s%d sobre %d ticks' % (series, seed, CHART_TOP))
+    facts.add('r1.previsto_reach', PREDICTED_REACH, sf.fmt_number(PREDICTED_REACH), SPEC + ', E8, previsões')
+    facts.add('r1.h_previsto_reach', PREDICTED_REACH, '%.1f%%' % (100.0 * PREDICTED_REACH / CHART_TOP),
+              'posição da linha: r1.previsto_reach sobre %d ticks' % CHART_TOP)
+    facts.add('r1.eixo_reach', CHART_TOP, sf.fmt_number(CHART_TOP), 'o topo do eixo do gráfico')
+    with open(VIDEO, encoding='utf-8') as f:
+        video = json.load(f)
+    facts.add('r1.video_ep', video['episode'], 'ep. %d' % video['episode'], 'media/soma_s2_release.mp4.json (midia.sh)')
+    facts.add('r1.video_regra', video['rule'], video['rule'], 'media/soma_s2_release.mp4.json (midia.sh)')
+    facts.add('r1.video_vel', video['stride'], '%d×' % video['stride'], 'media/soma_s2_release.mp4.json, stride')
+    facts.add('r1.video_transporte', video['fired']['transport'], 'tick %d' % video['fired']['transport'],
+              'media/soma_s2_release.mp4.json, fired')
     facts.write(os.path.join(HERE, 'fatos.json'),
                 'python3 slides/mudancas/2026-11-06-mac-01-emenda/fatos.py')
     for key, fact in facts.facts.items():

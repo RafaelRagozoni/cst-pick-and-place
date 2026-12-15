@@ -1,0 +1,22 @@
+## O 1º sucesso veio cedo, mas não se sustenta: no release, o agente deixa de tentar abrir a garra {.res fonte="entrada 51 · checkpoint e log da soma s2 · runs/2026-11-06_2025_C0_ucb-0.1_lp_macro-sum_emenda1"}
+
+::: eb
+Resultado · o que apareceu de novo
+:::
+
+<div class="body" style="gap:30px">
+<div class="col" style="flex:1.1"><video src="../mudancas/2026-11-06-mac-01-emenda/media/soma_s2_release.mp4" controls preload="metadata"></video>
+<figcaption>macro-soma, seed 2, {{< fato r1.video_ep >}}: o transporte se cumpre no {{< fato r1.video_transporte >}}, com o cubo {{< fato r1.altura >}} acima do pad; depois, só giros, e a garra nunca abre · {{< fato r1.video_regra >}} · {{< fato r1.video_vel >}}</figcaption></div>
+<div class="col">
+<div class="kv"><div class="what">1º sucesso (episódio): soma · cópia<br><span class="tiny">agente base: {{< fato r1.primeiro_c4 >}}</span></div><div class="to" style="font-size:24px">{{< fato r1.primeiro_soma >}}<br>{{< fato r1.primeiro_copia >}}</div></div>
+<div class="kv"><div class="what">sucesso nos últimos {{< fato r1.ultimos >}} episódios: soma · cópia</div><div class="to" style="font-size:24px">{{< fato r1.sucesso_soma >}}<br>{{< fato r1.sucesso_copia >}}</div></div>
+<div class="cause compacta"><b class="k">?</b><div><b>Por quê:</b> de {{< fato r1.altura >}} acima do pad, o cubo quicou para fora em {{< fato r1.quiques >}}. Acertar vale {{< fato r1.abrir_ganho >}}; quicar custa {{< fato r1.abrir_perda >}} (volta ao reach): o abrir só valeria com {{< fato r1.empate >}} de acertos. O empréstimo do CRE-01 espalha a média ruim, e o abrir não volta.</div></div>
+<div class="tiny" style="margin-top:6px">o mesmo no agente base (C4, seed 2): o abrir acertou {{< fato r1.c4_s2_abrir >}}, ficou com {{< fato r1.c4_s2_credito >}}, e tentativas e sucessos pararam juntos</div>
+</div>
+</div>
+
+::: notes
+**Então é trauma?** É o efeito do fogão quente (Denrell e March): uma estimativa ruim que nunca é corrigida porque o comportamento evita a experiência que a corrigiria. Aqui ainda é agravada pela conta: perder custa mais que ganhar, e soltar alto erra muito. → entrada 52.
+
+**Isso é da emenda?** O empréstimo vem do CRE-01 (emenda de 28/10), que já congelava a exploração com o cubo na mão. A emenda do MAC-01 fez o agente chegar ao release muito mais vezes, e o problema apareceu ali. → entrada 51.
+:::

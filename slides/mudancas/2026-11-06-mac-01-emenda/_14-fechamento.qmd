@@ -1,0 +1,26 @@
+## A emenda resolveu a lentidão dos macros; o que falta agora é o release e o teto de macros {.ctx .proximos fonte="spec MAC-01, emenda 1 · entradas 49, 50 e 51"}
+
+::: eb
+Fechamento · onde estamos e o que vem
+:::
+
+<div class="body" style="gap:30px">
+<div class="col">
+<div class="kv"><div class="what">chegar ao cubo, macro-soma (ticks)</div><div class="from">{{< fato em1.e8_reach >}}</div><div class="to" style="font-size:26px">→ {{< fato r1.reach_soma >}}</div><div class="mark ok">✓</div></div>
+<div class="kv"><div class="what">1º sucesso, macro-soma (episódio)</div><div class="from">base {{< fato r1.primeiro_c4 >}}</div><div class="to" style="font-size:26px">→ {{< fato r1.primeiro_soma >}}</div><div class="mark ok">✓</div></div>
+<div class="kv"><div class="what">sucesso nos últimos {{< fato r1.ultimos >}} episódios</div><div class="to" style="font-size:26px">{{< fato r1.sucesso_soma >}}</div><div class="mark no">✗</div></div>
+<div class="kv"><div class="what">macros ativos: o teto de {{< fato r1.teto >}} encheu nas seis corridas · recusas da soma</div><div class="to" style="font-size:22px">{{< fato r1.recusas_soma >}}</div><div class="mark no">✗</div></div>
+</div>
+<div class="col">
+<div class="disc"><b>Para discutir</b>
+<ul>
+<li>No release, abrir rende {{< fato r1.abrir_ganho >}} quando acerta e {{< fato r1.abrir_perda >}} quando o cubo quica: o abrir some, também no agente sem macros. Mexer no crédito, na altura de soltar, ou esperar o valor do estado seguinte (depois do WP4)?</li>
+<li>O teto de macros encheu (cópia: {{< fato r1.recusas_copia >}} recusas): adiantar a remoção (REM-01) ou subir o teto?</li>
+<li>As colisões da seed 1 ({{< fato r1.colisoes_s1 >}} a cada 100) pedem investigação antes de rodar de novo?</li>
+</ul></div>
+</div>
+</div>
+
+::: notes
+**O que muda no plano do WP3?** A soma não passou, então o padrão segue sem macros. As três perguntas decidem a próxima rodada; a remoção (REM-01) já era peça do WP3. → spec do WP3, plano e acompanhamento.
+:::
