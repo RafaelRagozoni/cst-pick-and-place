@@ -125,6 +125,7 @@ public final class AgentMind {
         learner = new HabitLearnerCodelet(cfg, mind);
         learner.addInput(creditMO);
         learner.addInput(executionMO);
+        learner.addInput(driveMO);
         learner.addOutput(pool);
 
         behavior = new BehaviorGeneratorCodelet(cfg, seed);

@@ -20,9 +20,9 @@ Each seed gets its own CoppeliaSim (bridge.py --launch headless), its own bridge
 nothing is shared, so the seeds are independent samples. Seeds beyond --jobs wait their turn.
 
 Everything lands in runs/<date>_<condition>_<selection>[_<curiosity>][_stage<w>][_prior<n0>][_macro-<rule>]
-[_forget<start-step-every>][_capped][_tension][_gripper-<where>][_value<discount>][_<tag>]/ (the
+[_challenger][_forget<start-step-every>][_capped][_tension][_gripper-<where>][_value<discount>][_<tag>]/ (the
 curiosity yield named only when it is not none; --task-stage-weight and --context-prior-weight, vault
-spec CRE-01, --macro, vault spec MAC-01, --forgetting and --borrowed-weight-capped, vault spec ENV-01,
+spec CRE-01, --macro, vault spec MAC-01, --macro-challenger, vault spec MAC-02, --forgetting and --borrowed-weight-capped, vault spec ENV-01,
 --tension, vault spec TEN-01, and --gripper-in-context and --context-value-discount, vault spec
 VAL-01, only when given):
     agent/                 the compiled agent this batch ran -- a snapshot, so editing or
@@ -138,7 +138,7 @@ def run_seed(a, seed, batch, agent_bin, fp, lock, resume):
         os.makedirs(d)
         meta = {'condition': a.condition, 'selection': a.selection, 'curiosity': a.curiosity,
                 **cre01_weights_given(a), **({'macro': a.macro} if a.macro else {}),
-                **env01_given(a), **ten01_given(a), **val01_given(a),
+                **env01_given(a), **ten01_given(a), **val01_given(a), **mac02_given(a),
                 'seed': seed, 'emax': a.emax,
                 'eref': a.eref, 'stepLimit': a.step_limit, 'commit': git_commit(fp),
                 'protocol': fp['protocol'] and fp['protocol']['name'], 'fingerprint': fp,
@@ -164,6 +164,8 @@ def run_seed(a, seed, batch, agent_bin, fp, lock, resume):
                ((flag, str(meta[key])) if key in meta else ())]
             # Only batches that set it (MAC-01's exploratory runs) have this key.
             + (['--macro', meta['macro']] if 'macro' in meta else [])
+            # Only batches that set it (MAC-02's) have this key.
+            + (['--macro-challenger', 'on'] if meta.get('macroChallenger') else [])
             # Only batches that set them (ENV-01's exploratory runs) have these keys.
             + (['--forgetting', meta['forgetting']] if 'forgetting' in meta else [])
             + (['--borrowed-weight-capped', 'true'] if meta.get('borrowedWeightCapped') else [])
@@ -211,6 +213,11 @@ def env01_given(a):
 def ten01_given(a):
     """Vault spec TEN-01's switch, as a batch records it: only when given."""
     return {'tension': True} if a.tension else {}
+
+
+def mac02_given(a):
+    """Vault spec MAC-02's switch, as a batch records it: only when given."""
+    return {'macroChallenger': True} if a.macro_challenger else {}
 
 
 def val01_given(a):
@@ -278,6 +285,9 @@ def main():
     ap.add_argument('--macro', choices=('none', 'copy', 'sum'),
                     help='how a Task goal\'s steps become a macro (vault spec MAC-01); default the '
                          'agent\'s, none')
+    ap.add_argument('--macro-challenger', action='store_const', const=True, default=None,
+                    help='every starting point gets a challenger\'s slot, so a new macro competes with '
+                         'the current one (vault spec MAC-02); needs --macro; default the agent\'s, off')
     ap.add_argument('--forgetting', metavar='START,STEP,EVERY',
                     help='the memory of an unused habit fades (vault spec ENV-01, D1), e.g. '
                          '0.999,0.001,10; default the agent\'s, none')
@@ -315,7 +325,7 @@ def main():
         if a.resume:
             if (a.condition or a.selection or a.curiosity or a.step_limit or a.tag or a.protocol
                     or cre01_weights_given(a) or a.macro or env01_given(a) or ten01_given(a)
-                    or val01_given(a)):
+                    or val01_given(a) or mac02_given(a)):
                 ap.error('--resume continues a batch with its own condition, selection, curiosity, '
                          'CRE-01 weights, macro rule, ENV-01 switches, TEN-01 tension, VAL-01 '
                          'switches, step limit and protocol')
@@ -357,6 +367,7 @@ def main():
         weights = ''.join('_%s%g' % (label, v) for label, v in
                           (('stage', a.task_stage_weight), ('prior', a.context_prior_weight))
                           if v is not None) + ('_macro-' + a.macro if a.macro else '') \
+            + ('_challenger' if a.macro_challenger else '') \
             + ('_forget' + a.forgetting.replace(',', '-') if a.forgetting else '') \
             + ('_capped' if a.borrowed_weight_capped else '') \
             + ('_tension' if a.tension else '') \

@@ -37,7 +37,9 @@ import java.util.Set;
  * spec CRE-01 (Config.taskStageWeight, contextPriorWeight; 0 turns each off), for the runs that
  * test one change without the other; agent.json records them either way. {@code --macro} (none, copy,
  * sum; default none) picks how a Task goal's steps become a macro (vault spec MAC-01,
- * Config.macroRule); C2, C4 and C6 refuse any but none. {@code --forgetting START,STEP,EVERY} (or
+ * Config.macroRule); C2, C4 and C6 refuse any but none. {@code --macro-challenger on} (off by default)
+ * gives every starting point a challenger's slot, so a new macro competes with the current one
+ * (vault spec MAC-02, Config.macroChallenger). {@code --forgetting START,STEP,EVERY} (or
  * none, the default) makes the memory of an unused habit fade, and {@code --borrowed-weight-capped
  * true} caps the borrowed weight by what the lender knows (vault spec ENV-01, Config.forgetting and
  * borrowedWeightCapped). {@code --tension true} turns on the tension of finishing, a fifth drive
@@ -80,6 +82,9 @@ public final class AgentMain {
         }
         if (a.containsKey("macro")) {
             cfg.withMacroRule(a.get("macro"));
+        }
+        if (a.containsKey("macro-challenger")) {
+            cfg.macroChallenger = parseOnOff(a.get("macro-challenger"));
         }
         if (a.containsKey("forgetting")) {
             Forgetting.byName(a.get("forgetting"));
@@ -229,10 +234,18 @@ public final class AgentMain {
 
     /** Every flag main() reads. A name outside it is a typo, refused rather than ignored. */
     static final Set<String> FLAGS = Set.of("host", "port", "condition", "selection", "curiosity",
-            "task-stage-weight", "context-prior-weight", "macro", "forgetting", "borrowed-weight-capped",
+            "task-stage-weight", "context-prior-weight", "macro", "macro-challenger", "forgetting", "borrowed-weight-capped",
             "tension", "gripper-in-context", "context-value-discount", "seed", "emax", "eref",
             "checkpoint",
             "keep-every", "describe", "resume", "shutdown");
+
+    /** "on" or "off" (vault spec MAC-02, D12), refusing anything else rather than reading it as off. */
+    static boolean parseOnOff(String text) {
+        if (!text.equals("on") && !text.equals("off")) {
+            throw new IllegalArgumentException("expected on or off, got " + text);
+        }
+        return text.equals("on");
+    }
 
     /** "true" or "false", refusing anything else rather than reading it as false. */
     static boolean parseBoolean(String text) {

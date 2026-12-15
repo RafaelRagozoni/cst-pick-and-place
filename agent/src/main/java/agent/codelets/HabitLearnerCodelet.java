@@ -1,13 +1,17 @@
 package agent.codelets;
 
 import agent.Config;
+import agent.credit.CreditSnapshot;
 import agent.credit.CreditTable;
+import agent.credit.Forgetting;
+import agent.habit.ChallengerSlot;
 import agent.habit.Command;
 import agent.habit.HabitIdeas;
 import agent.habit.MacroRule;
 import agent.memory.CreditUpdate;
 import agent.memory.ExecutionBuffer;
 import agent.memory.Goal;
+import agent.motivation.Drives;
 import br.unicamp.cst.core.entities.Memory;
 import br.unicamp.cst.core.entities.MemoryContainer;
 import br.unicamp.cst.core.entities.MemoryObject;
@@ -58,6 +62,14 @@ import java.util.Set;
  * </ol>
  * Each of these is a macro event, which the run log carries ({@link #macroEvents}).
  *
+ * <p>With the challenger's slot on (vault spec MAC-02, {@code Config.macroChallenger}), step 4 has no
+ * length test: a macro new to a starting point that already has a current macro becomes its
+ * challenger, or waits as its next one, unless it equals the current one, the challenger, the
+ * waiting one or a remembered loser (D5, D6). The challenger is chosen like any macro there; after
+ * its tenth use the one that completed the stage more often stays, a tie going to the credit without
+ * Curiosity (D9); the loser is retired and remembered, fading with the visits to the starting point
+ * (D7, D8, D10). Only current macros count toward the cap (D11). See {@link ChallengerSlot}.
+ *
  * <p>What it does not do yet (WP3): mutation, parallel fusion, culling.
  *
  * <p>Inputs: CreditMO, ExecutionBuffer. Output: HabitPoolMC.
@@ -71,6 +83,14 @@ public final class HabitLearnerCodelet extends AgentCodelet {
     public static final String EMPTY = "empty";
     public static final String REFUSED = "refused";
     public static final String RAN = "ran";
+    /** MAC-02: a new macro took the challenger's slot (from the waiting place or straight in). */
+    public static final String CHALLENGER = "challenger";
+    /** MAC-02: a new macro waits for the slot (D5); "detail" says whether it replaced another. */
+    public static final String QUEUED = "queued";
+    /** MAC-02: a duel was decided (D9); "macro" the winner, "retired" the loser, "detail" the scores. */
+    public static final String DUEL = "duel";
+    /** MAC-02: a loser left the list, faded (D10) or pushed out by the cap (D8). */
+    public static final String FORGOTTEN = "forgotten";
 
     /**
      * What happened at one Task goal mark. {@code macro} is the macro created, or the habit already
@@ -78,7 +98,12 @@ public final class HabitLearnerCodelet extends AgentCodelet {
      * macro a shorter stretch replaced.
      */
     public record MacroEvent(String kind, String goal, String initiation, int stretchSteps,
-                             double stretchUnits, String macro, String retired) {
+                             double stretchUnits, String macro, String retired, JsonObject detail) {
+
+        public MacroEvent(String kind, String goal, String initiation, int stretchSteps,
+                          double stretchUnits, String macro, String retired) {
+            this(kind, goal, initiation, stretchSteps, stretchUnits, macro, retired, null);
+        }
 
         public JsonObject toJson() {
             JsonObject event = new JsonObject();
@@ -89,6 +114,9 @@ public final class HabitLearnerCodelet extends AgentCodelet {
             event.addProperty("stretchUnits", stretchUnits);
             event.addProperty("macro", macro);
             event.addProperty("retired", retired);
+            if (detail != null) {
+                event.add("detail", detail);
+            }
             return event;
         }
     }
@@ -108,6 +136,31 @@ public final class HabitLearnerCodelet extends AgentCodelet {
     private final Map<String, Idea> activeMacroByInitiation = new HashMap<>();
     private final Map<String, Integer> macrosBuiltByGoal = new HashMap<>();
     private final List<MacroEvent> macroEvents = new ArrayList<>();
+    /** MAC-02: the slot of every starting point with a current macro; empty with the switch off. */
+    private final Map<String, ChallengerSlot> slotsByInitiation = new LinkedHashMap<>();
+    /** MAC-02: how a loser's memory fades with visits (D7): the credit's, or ENV-01's if off. */
+    private final Forgetting loserForgetting;
+    /** MAC-02: the execution of a current macro or challenger being followed, or null. */
+    private MacroUse openUse;
+    private Memory driveMO;
+
+    /** One execution of a slot's macro, from its first step until another plan's step. */
+    private static final class MacroUse {
+        final String initiation;
+        final String macroId;
+        final long instance;
+        final int episode;
+        boolean completed;
+        /** Whether the last entry read was a step of this execution: a goal mark then is its doing. */
+        boolean lastEntryWasMine = true;
+
+        MacroUse(String initiation, String macroId, long instance, int episode) {
+            this.initiation = initiation;
+            this.macroId = macroId;
+            this.instance = instance;
+            this.episode = episode;
+        }
+    }
 
     public HabitLearnerCodelet(Config cfg, Mind mind) {
         super("HabitLearner");
@@ -115,6 +168,13 @@ public final class HabitLearnerCodelet extends AgentCodelet {
         this.mind = mind;
         boolean buildsMacros = !cfg.macroRule.equals("none") && cfg.generation && cfg.fusion;
         this.macroRule = buildsMacros ? MacroRule.byName(cfg.macroRule) : null;
+        Forgetting creditForgetting = Forgetting.byName(cfg.forgetting);
+        this.loserForgetting = creditForgetting.isOff() ? new Forgetting(0.999, 0.001, 10)
+                : creditForgetting;
+    }
+
+    private boolean challengerOn() {
+        return macroRule != null && cfg.macroChallenger;
     }
 
     @Override
@@ -123,6 +183,7 @@ public final class HabitLearnerCodelet extends AgentCodelet {
             creditMO = in("CreditMO");
             executionMO = in("ExecutionBuffer");
             habitPool = (MemoryContainer) out("HabitPoolMC");
+            driveMO = getInput("DriveMO");              // only the duel's tie reads it (MAC-02)
         }
     }
 
@@ -178,6 +239,9 @@ public final class HabitLearnerCodelet extends AgentCodelet {
         }
         ExecutionBuffer executionBuffer = (ExecutionBuffer) executionMO.getI();
         for (ExecutionBuffer.Entry entry : executionBuffer.since(nextUnreadSeq)) {
+            if (challengerOn()) {
+                followSlots(entry);
+            }
             if (entry instanceof ExecutionBuffer.Step step) {
                 startStretchIfNewEpisode(step.episode());
                 stretch.add(step);
@@ -217,7 +281,17 @@ public final class HabitLearnerCodelet extends AgentCodelet {
                     HabitIdeas.id(activeMacro), null));
             return;
         }
-        if (activeMacro != null && stretchUnits >= HabitIdeas.stretchUnits(activeMacro)) {
+        ChallengerSlot slot = challengerOn() ? slotsByInitiation.get(initiation) : null;
+        if (slot != null && slot.challengerMacroId != null) {
+            Idea challenger = habitsById.get(slot.challengerMacroId);
+            if (isOneWholeExecutionOf(challenger)) {
+                macroEvents.add(new MacroEvent(RAN, goal, initiation, stretchSteps, stretchUnits,
+                        slot.challengerMacroId, null));
+                return;
+            }
+        }
+        if (!challengerOn() && activeMacro != null
+                && stretchUnits >= HabitIdeas.stretchUnits(activeMacro)) {
             macroEvents.add(new MacroEvent(REPEATED, goal, initiation, stretchSteps, stretchUnits,
                     HabitIdeas.id(activeMacro), null));
             return;
@@ -234,6 +308,11 @@ public final class HabitLearnerCodelet extends AgentCodelet {
         if (macroCommands.isEmpty()) {
             macroEvents.add(new MacroEvent(EMPTY, goal, initiation, stretchSteps, stretchUnits, null,
                     null));
+            return;
+        }
+        if (slot != null) {
+            admitToSlot(slot, goal, initiation, stretchSteps, stretchUnits, macroCommands,
+                    new ArrayList<>(parents), stretch.get(0).episode());
             return;
         }
         Idea sameHabit = habitWithCommands(macroCommands, initiation);
@@ -255,9 +334,282 @@ public final class HabitLearnerCodelet extends AgentCodelet {
         }
         add(macro);
         activeMacroByInitiation.put(initiation, macro);
+        if (challengerOn()) {
+            slotsByInitiation.put(initiation, new ChallengerSlot(HabitIdeas.id(macro)));
+        }
         macroEvents.add(new MacroEvent(activeMacro == null ? CREATED : REPLACED, goal, initiation,
                 stretchSteps, stretchUnits, HabitIdeas.id(macro),
                 activeMacro == null ? null : HabitIdeas.id(activeMacro)));
+    }
+
+
+    // --- the challenger's slot (vault spec MAC-02) ------------------------------------------------
+
+    /**
+     * D5, D6: a macro new to a starting point with a current macro. Equal to the current one, the
+     * challenger or a remembered loser, or to a primitive: nothing new. Equal to the waiting one: it
+     * waits from now on. Otherwise it takes the slot if open, or the waiting place, the newest
+     * replacing the one there.
+     */
+    private void admitToSlot(ChallengerSlot slot, String goal, String initiation, int stretchSteps,
+                             double stretchUnits, List<Command> macroCommands, List<String> parents,
+                             int episode) {
+        Idea samePrimitive = primitiveWithCommands(macroCommands);
+        String sameMacroId = samePrimitive != null ? HabitIdeas.id(samePrimitive)
+                : sameCommands(slot.currentMacroId, macroCommands) ? slot.currentMacroId
+                : sameCommands(slot.challengerMacroId, macroCommands) ? slot.challengerMacroId
+                : null;
+        if (sameMacroId != null) {
+            macroEvents.add(new MacroEvent(EXISTS, goal, initiation, stretchSteps, stretchUnits,
+                    sameMacroId, null));
+            return;
+        }
+        ChallengerSlot.Loser sameLoser = slot.loserWithCommands(macroCommands);
+        if (sameLoser != null) {
+            JsonObject detail = new JsonObject();
+            detail.addProperty("loser", true);
+            macroEvents.add(new MacroEvent(EXISTS, goal, initiation, stretchSteps, stretchUnits,
+                    sameLoser.macroId, null, detail));
+            return;
+        }
+        ChallengerSlot.WaitingMacro arrival = new ChallengerSlot.WaitingMacro(macroCommands, parents,
+                stretchSteps, stretchUnits, episode);
+        if (slot.waiting != null && slot.waiting.commands().equals(macroCommands)) {
+            JsonObject detail = new JsonObject();
+            detail.addProperty("refreshed", true);
+            detail.addProperty("waitingSince", slot.waiting.episode());
+            slot.waiting = arrival;
+            macroEvents.add(new MacroEvent(QUEUED, goal, initiation, stretchSteps, stretchUnits, null,
+                    null, detail));
+            return;
+        }
+        if (slot.slotOpen()) {
+            Idea challenger = createChallenger(slot, goal, initiation, arrival);
+            macroEvents.add(new MacroEvent(CHALLENGER, goal, initiation, stretchSteps, stretchUnits,
+                    HabitIdeas.id(challenger), null));
+            return;
+        }
+        JsonObject detail = new JsonObject();
+        detail.addProperty("refreshed", false);
+        if (slot.waiting != null) {
+            detail.addProperty("replacedWaitingFrom", slot.waiting.episode());
+        }
+        detail.addProperty("slot", slot.challengerMacroId != null ? "duel" : "cooldown");
+        slot.waiting = arrival;
+        macroEvents.add(new MacroEvent(QUEUED, goal, initiation, stretchSteps, stretchUnits, null,
+                null, detail));
+    }
+
+    private boolean sameCommands(String macroId, List<Command> commands) {
+        return macroId != null && HabitIdeas.commands(habitsById.get(macroId)).equals(commands);
+    }
+
+    private Idea primitiveWithCommands(List<Command> commands) {
+        for (Idea habit : habitsById.values()) {
+            if (!HabitIdeas.isMacro(habit) && HabitIdeas.commands(habit).equals(commands)) {
+                return habit;
+            }
+        }
+        return null;
+    }
+
+    private Idea createChallenger(ChallengerSlot slot, String goal, String initiation,
+                                  ChallengerSlot.WaitingMacro macroToBuild) {
+        int number = macrosBuiltByGoal.merge(goal, 1, Integer::sum);
+        Idea challenger = HabitIdeas.createMacro(HabitIdeas.MACRO_ID_PREFIX + goal + "_" + number,
+                macroToBuild.parents(), macroToBuild.commands(), initiation,
+                macroToBuild.stretchSteps(), macroToBuild.stretchUnits());
+        add(challenger);
+        slot.challengerMacroId = HabitIdeas.id(challenger);
+        slot.challengerOutcomes.clear();
+        slot.currentOutcomesDuringDuel.clear();
+        return challenger;
+    }
+
+    /**
+     * Follow the uses of every slot's current macro and challenger, and the visits to each starting
+     * point. A use is one execution, from its first step until a step of another plan; it completed
+     * the stage when a Task goal mark of the macro's goal comes right after one of its steps, as
+     * macro_report counts "goal met". A visit is an episode with a decision (a plan's first step) in
+     * the starting point (D7).
+     */
+    private void followSlots(ExecutionBuffer.Entry entry) {
+        if (entry instanceof ExecutionBuffer.Step step) {
+            if (openUse != null && (step.instance() != openUse.instance
+                    || step.episode() != openUse.episode)) {
+                closeUse(step.episode());
+            }
+            if (openUse != null) {
+                openUse.lastEntryWasMine = true;
+            }
+            if (step.stepIndex() == 0) {
+                visit(step.context(), step.episode());
+            }
+            if (openUse == null) {
+                ChallengerSlot slot = slotsByInitiation.get(step.context());
+                if (slot != null && (step.habit().equals(slot.currentMacroId)
+                        || step.habit().equals(slot.challengerMacroId))) {
+                    openUse = new MacroUse(step.context(), step.habit(), step.instance(),
+                            step.episode());
+                }
+            }
+        } else if (entry instanceof ExecutionBuffer.GoalMark goalMark && openUse != null) {
+            if (Goal.TASK.equals(goalMark.source()) && openUse.lastEntryWasMine
+                    && goalMark.episode() == openUse.episode
+                    && goalMark.goal().equals(goalOf(openUse.initiation))) {
+                openUse.completed = true;
+                closeUse(goalMark.episode());
+            } else {
+                openUse.lastEntryWasMine = false;
+            }
+        }
+    }
+
+    private static String goalOf(String initiation) {
+        return initiation.substring(0, initiation.indexOf('|'));
+    }
+
+    private void closeUse(int episode) {
+        MacroUse use = openUse;
+        openUse = null;
+        ChallengerSlot slot = slotsByInitiation.get(use.initiation);
+        if (use.macroId.equals(slot.currentMacroId)) {
+            slot.recordCurrentUse(use.completed);
+        } else if (use.macroId.equals(slot.challengerMacroId)) {
+            slot.challengerOutcomes.add(use.completed);
+            if (slot.challengerOutcomes.size() >= ChallengerSlot.USES_PER_DUEL) {
+                duel(slot, use.initiation, episode);
+            }
+        }
+    }
+
+    /**
+     * One visit to a starting point (D7, D10): its losers age by one visit and a faded one is
+     * forgotten; the cooldown counts down; an open slot takes the waiting macro.
+     */
+    private void visit(String initiation, int episode) {
+        ChallengerSlot slot = slotsByInitiation.get(initiation);
+        if (slot == null || slot.lastVisitedEpisode == episode) {
+            return;
+        }
+        slot.lastVisitedEpisode = episode;
+        for (java.util.Iterator<ChallengerSlot.Loser> losers = slot.losers.iterator();
+             losers.hasNext(); ) {
+            ChallengerSlot.Loser loser = losers.next();
+            loser.visitsSinceLoss++;
+            if (loserForgetting.weightAfter(loser.visitsSinceLoss)
+                    < ChallengerSlot.LOSER_FORGOTTEN_BELOW) {
+                losers.remove();
+                JsonObject detail = new JsonObject();
+                detail.addProperty("reason", "faded");
+                detail.addProperty("visitsSinceLoss", loser.visitsSinceLoss);
+                macroEvents.add(new MacroEvent(FORGOTTEN, goalOf(initiation), initiation, 0, 0.0,
+                        loser.macroId, null, detail));
+            }
+        }
+        if (slot.cooldownVisitsLeft > 0) {
+            slot.cooldownVisitsLeft--;
+        }
+        if (slot.slotOpen() && slot.waiting != null) {
+            ChallengerSlot.WaitingMacro waiting = slot.waiting;
+            slot.waiting = null;
+            Idea challenger = createChallenger(slot, goalOf(initiation), initiation, waiting);
+            JsonObject detail = new JsonObject();
+            detail.addProperty("fromWaiting", true);
+            detail.addProperty("waitingSince", waiting.episode());
+            macroEvents.add(new MacroEvent(CHALLENGER, goalOf(initiation), initiation,
+                    waiting.stretchSteps(), waiting.stretchUnits(), HabitIdeas.id(challenger), null,
+                    detail));
+        }
+    }
+
+    /**
+     * D9: the challenger's tenth use decides. The share of uses that completed the stage first; a tie
+     * (within one in ten) goes to the credit without Curiosity, read as the Behavior Generator reads
+     * it here -- each drive's level times the credit for that drive, summed over Task, Safety, Effort
+     * and Tension. The loser is retired and remembered; the cooldown starts (D10).
+     */
+    private void duel(ChallengerSlot slot, String initiation, int episode) {
+        Idea challenger = habitsById.get(slot.challengerMacroId);
+        Idea current = habitsById.get(slot.currentMacroId);
+        List<Boolean> challengerUses = new ArrayList<>(slot.challengerOutcomes);
+        List<Boolean> currentUses = slot.currentSample();
+        double[] driveLevels = driveLevels();
+        double[] challengerCredit = creditHere(challenger, initiation, episode);
+        double[] currentCredit = creditHere(current, initiation, episode);
+        double challengerScore = scoreWithoutCuriosity(challengerCredit, driveLevels);
+        double currentScore = scoreWithoutCuriosity(currentCredit, driveLevels);
+        ChallengerSlot.DuelOutcome outcome = ChallengerSlot.decide(challengerUses, currentUses,
+                challengerScore, currentScore);
+        Idea winner = outcome.challengerWins() ? challenger : current;
+        Idea loser = outcome.challengerWins() ? current : challenger;
+        HabitIdeas.retire(loser);
+        if (outcome.challengerWins()) {
+            activeMacroByInitiation.put(initiation, challenger);
+        }
+        ChallengerSlot.Loser pushedOut = slot.settle(outcome, HabitIdeas.commands(loser));
+
+        JsonObject detail = new JsonObject();
+        detail.addProperty("challenger", HabitIdeas.id(challenger));
+        detail.addProperty("current", HabitIdeas.id(current));
+        detail.addProperty("decidedBy", outcome.decidedBy());
+        detail.addProperty("challengerCompleted", outcome.challengerCompletions());
+        detail.addProperty("challengerUses", outcome.challengerUses());
+        detail.addProperty("currentCompleted", outcome.currentCompletions());
+        detail.addProperty("currentUses", outcome.currentUses());
+        detail.add("challengerCredit", byDrive(challengerCredit));
+        detail.add("currentCredit", byDrive(currentCredit));
+        detail.add("driveLevels", byDrive(driveLevels));
+        detail.addProperty("challengerScore", challengerScore);
+        detail.addProperty("currentScore", currentScore);
+        macroEvents.add(new MacroEvent(DUEL, goalOf(initiation), initiation, 0, 0.0,
+                HabitIdeas.id(winner), HabitIdeas.id(loser), detail));
+        if (pushedOut != null) {
+            JsonObject capDetail = new JsonObject();
+            capDetail.addProperty("reason", "cap");
+            capDetail.addProperty("visitsSinceLoss", pushedOut.visitsSinceLoss);
+            macroEvents.add(new MacroEvent(FORGOTTEN, goalOf(initiation), initiation, 0, 0.0,
+                    pushedOut.macroId, null, capDetail));
+        }
+    }
+
+    private double[] driveLevels() {
+        Drives drives = driveMO == null ? null : Drives.of(driveMO);
+        if (drives != null) {
+            return drives.levels();
+        }
+        double[] equalLevels = new double[Drives.N];
+        java.util.Arrays.fill(equalLevels, 1.0);
+        return equalLevels;
+    }
+
+    private double[] creditHere(Idea macro, String initiation, int episode) {
+        CreditSnapshot credit = HabitIdeas.credit(macro);
+        return credit.valueAt(initiation, cfg.creditRead, cfg.contextPriorWeight,
+                cfg.borrowedWeightCapped, episode);
+    }
+
+    public static double scoreWithoutCuriosity(double[] creditByDrive, double[] driveLevels) {
+        double score = 0.0;
+        for (int drive = 0; drive < Drives.N; drive++) {
+            if (drive != Drives.CURIOSITY) {
+                score += driveLevels[drive] * creditByDrive[drive];
+            }
+        }
+        return score;
+    }
+
+    private static JsonObject byDrive(double[] values) {
+        JsonObject json = new JsonObject();
+        for (int drive = 0; drive < Drives.N && drive < values.length; drive++) {
+            json.addProperty(Drives.NAMES[drive], values[drive]);
+        }
+        return json;
+    }
+
+    /** MAC-02: the slots, for tests and reports. */
+    public Map<String, ChallengerSlot> slots() {
+        return Collections.unmodifiableMap(slotsByInitiation);
     }
 
     /**
@@ -323,6 +675,21 @@ public final class HabitLearnerCodelet extends AgentCodelet {
         stateJson.add("built", built);
         stateJson.add("macrosBuiltByGoal", numbering);
         stateJson.addProperty("readSeq", nextUnreadSeq);
+        if (challengerOn()) {
+            JsonObject slotsJson = new JsonObject();
+            slotsByInitiation.forEach((initiation, slot) -> slotsJson.add(initiation, slot.toJson()));
+            stateJson.add("challengerSlots", slotsJson);
+            if (openUse != null) {
+                JsonObject useJson = new JsonObject();
+                useJson.addProperty("initiation", openUse.initiation);
+                useJson.addProperty("macro", openUse.macroId);
+                useJson.addProperty("instance", openUse.instance);
+                useJson.addProperty("episode", openUse.episode);
+                useJson.addProperty("completed", openUse.completed);
+                useJson.addProperty("lastEntryWasMine", openUse.lastEntryWasMine);
+                stateJson.add("openUse", useJson);
+            }
+        }
         return stateJson;
     }
 
@@ -359,5 +726,21 @@ public final class HabitLearnerCodelet extends AgentCodelet {
         stateJson.getAsJsonObject("macrosBuiltByGoal").entrySet()
                 .forEach(entry -> macrosBuiltByGoal.put(entry.getKey(), entry.getValue().getAsInt()));
         nextUnreadSeq = stateJson.get("readSeq").getAsLong();
+        if (stateJson.has("challengerSlots")) {
+            for (Map.Entry<String, JsonElement> slotEntry
+                    : stateJson.getAsJsonObject("challengerSlots").entrySet()) {
+                ChallengerSlot slot = ChallengerSlot.fromJson(slotEntry.getValue().getAsJsonObject());
+                slotsByInitiation.put(slotEntry.getKey(), slot);
+                activeMacroByInitiation.put(slotEntry.getKey(), habitsById.get(slot.currentMacroId));
+            }
+        }
+        if (stateJson.has("openUse")) {
+            JsonObject useJson = stateJson.getAsJsonObject("openUse");
+            openUse = new MacroUse(useJson.get("initiation").getAsString(),
+                    useJson.get("macro").getAsString(), useJson.get("instance").getAsLong(),
+                    useJson.get("episode").getAsInt());
+            openUse.completed = useJson.get("completed").getAsBoolean();
+            openUse.lastEntryWasMine = useJson.get("lastEntryWasMine").getAsBoolean();
+        }
     }
 }

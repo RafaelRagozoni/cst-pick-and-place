@@ -114,13 +114,18 @@ class CheckpointTest {
      * meets its first Task goal in episode 7 (MacroIntegrationTest).
      */
     @ParameterizedTest
-    @CsvSource({"sum", "copy"})
-    void aResumedRunWithMacrosIsTheRunThatNeverStopped(String rule, @TempDir Path dir) {
+    @CsvSource({"sum, false", "copy, false", "sum, true", "copy, true"})
+    void aResumedRunWithMacrosIsTheRunThatNeverStopped(String rule, boolean challenger,
+                                                       @TempDir Path dir) {
         int seed = 7;
         int pause = 20;
         int episodes = 30;
-        java.util.function.Supplier<Config> config = () -> Config.forCondition("C0")
-                .withSelection("ucb:0.1").withCuriosity("lp").withMacroRule(rule);
+        java.util.function.Supplier<Config> config = () -> {
+            Config macros = Config.forCondition("C0").withSelection("ucb:0.1").withCuriosity("lp")
+                    .withMacroRule(rule);
+            macros.macroChallenger = challenger;                    // vault spec MAC-02
+            return macros;
+        };
         FakeEnvironment straightEnv = FakeEnvironment.startingOverTheCube(300);
         AgentMind straight = new AgentMind(config.get(), straightEnv, seed);
         for (int e = 0; e < episodes; e++) {

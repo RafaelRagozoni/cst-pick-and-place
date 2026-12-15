@@ -248,6 +248,14 @@ public final class Config {
      * refused for it is logged (macro event "refused").
      */
     public int maxActiveMacros = 100;
+    /**
+     * The challenger's slot (vault spec MAC-02): every starting point keeps its current macro, at most
+     * one challenger, one waiting macro and the losers it remembers, and a macro new to a starting
+     * point that already has one competes instead of being dropped unless shorter (MAC-01 D4). Only
+     * the current macros count toward maxActiveMacros (D11). Needs a macro rule. --macro-challenger
+     * on the command line (D12: off by default, the agent of MAC-01).
+     */
+    public boolean macroChallenger = false;
 
     // --- buffers -------------------------------------------------------------------
     public int executionBufferSize = 4096;
@@ -265,6 +273,10 @@ public final class Config {
             throw new IllegalArgumentException("macro rule '" + macroRule + "' needs generation and "
                     + "fusion on, and " + condition + " turns " + (generation ? "fusion" : "generation")
                     + " off: the rule would build nothing");
+        }
+        if (macroChallenger && macroRule.equals("none")) {
+            throw new IllegalArgumentException("the challenger's slot (MAC-02) needs a macro rule: "
+                    + "set --macro copy or sum");
         }
         if (maxActiveMacros < 0) {
             throw new IllegalArgumentException("maxActiveMacros needs >= 0, got " + maxActiveMacros);
