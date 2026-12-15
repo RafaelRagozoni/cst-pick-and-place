@@ -147,7 +147,35 @@ $presentation-heading-margin-bottom: 0;
   .leg { display: flex; gap: 6px 18px; flex-wrap: wrap; font-size: 15px; color: var(--ink2); margin-top: 8px; }
   .leg i.tracejado { width: 22px; height: 0; border-radius: 0; border-top: 2px dashed; vertical-align: 4px; }
   .gchart .b.vazio .v { background: rgba(251,251,249,.92); z-index: 3; }
+  .gchart.miudo .b .v { font-size: 13px; }
   .leg i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; margin-right: 6px; vertical-align: -2px; }
+  /* dots per seed (one row per seed, one column per measure): grey = the reference arm, blue = the
+     new arm, red when past the dashed limit; positions come from facts (TEN-01 result) */
+  .dots { display: grid; grid-template-columns: 34px repeat(var(--cols, 3), 1fr); column-gap: 34px; }
+  .dots .dh { font-size: 16px; color: var(--ink2); text-align: center; line-height: 1.2; padding-bottom: 8px; }
+  .dots .ds { font-size: 15px; font-weight: 700; color: var(--ink2); line-height: 30px; }
+  .dots .dtr { position: relative; height: 30px; }
+  .dots .dtr::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid #e4e3de; }
+  .dots .lim { position: absolute; top: 0; bottom: 0; border-left: 2px dashed var(--bad); }
+  .dots .dseg { position: absolute; top: calc(50% - 2px); height: 4px; background: #cfcec8; }
+  .dots .d { position: absolute; top: 50%; width: 15px; height: 15px; border-radius: 50%; transform: translate(-50%, -50%); z-index: 2; }
+  .dots .d.base { background: #9a9994; } .dots .d.novo { background: #2a78d6; } .dots .d.novo.fora { background: var(--bad); }
+  .dots .d .v { position: absolute; left: 20px; top: -4px; font-size: 14px; font-weight: 800; color: var(--bad); white-space: nowrap; }
+  .dots .d.dentro .v { display: none; }
+  .dots .dax { position: relative; height: 22px; font-size: 13px; color: var(--ink3); border-top: 1.5px solid #b9b8b2; }
+  .dots .dax span { position: absolute; top: 3px; transform: translateX(-50%); white-space: nowrap; }
+  .dots .dax span.limv { color: var(--bad); font-weight: 700; }
+  .leg i.ponto { border-radius: 50%; }
+  /* the conditions of a result, one per row, with a big mark (TEN-01 result) */
+  table.conds { font-size: 21px; width: 100%; }
+  table.conds td { padding: 13px 10px; vertical-align: middle; }
+  table.conds b.k { display: inline-block; width: 34px; height: 34px; border-radius: 50%; background: var(--res); color: #fff; text-align: center; line-height: 34px; }
+  table.conds td.mk { font-size: 36px; font-weight: 800; text-align: center; width: 50px; }
+  table.conds td:nth-child(4) { white-space: nowrap; }
+  /* a labelled time line row: the label at the left, the .tl filling the rest */
+  .tlr { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+  .tlr .tll { width: 70px; font-size: 15px; color: var(--ink2); text-align: right; }
+  .tlr .tl { flex: 1; margin-top: 0; height: 28px; }
   /* an episode as a time line, one colour per stage, with a marker for a reference tick */
   .tl { position: relative; display: flex; height: 32px; margin-top: 30px; font-size: 14px; font-weight: 700; color: #fff; }
   .tl .seg { display: flex; align-items: center; padding-left: 10px; white-space: nowrap; overflow: hidden; }
