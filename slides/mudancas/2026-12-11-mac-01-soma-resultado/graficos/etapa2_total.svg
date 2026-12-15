@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="cmp-svg" width="352" height="138" viewBox="0 0 352 138" font-family="Inter, system-ui, sans-serif">
+<g class="bar arm-base">
+<text x="110" y="16.0" font-size="13.5" fill="#4d5260" text-anchor="end" dominant-baseline="middle">base</text>
+<path d="M118,6.0 h56.9 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-56.9 z" fill="#f47230"/>
+<text x="184.9" y="16.0" font-size="13.5" font-weight="700" fill="#141a26" dominant-baseline="middle">7.493<tspan fill="#7b7f8a" font-weight="500"> / 18.000</tspan></text>
+</g>
+<g class="bar arm-base_soma">
+<text x="110" y="50.0" font-size="13.5" fill="#4d5260" text-anchor="end" dominant-baseline="middle">base + soma</text>
+<path d="M118,40.0 h104.5 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-104.5 z" fill="#8a6a00"/>
+<text x="232.5" y="50.0" font-size="13.5" font-weight="700" fill="#141a26" dominant-baseline="middle">13.336<tspan fill="#7b7f8a" font-weight="500"> / 18.000</tspan></text>
+</g>
+<g class="bar arm-ten01">
+<text x="110" y="84.0" font-size="13.5" fill="#4d5260" text-anchor="end" dominant-baseline="middle">TEN-01</text>
+<path d="M118,74.0 h49.2 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-49.2 z" fill="#3b2390"/>
+<text x="177.2" y="84.0" font-size="13.5" font-weight="700" fill="#141a26" dominant-baseline="middle">6.536<tspan fill="#7b7f8a" font-weight="500"> / 18.000</tspan></text>
+</g>
+<g class="bar arm-ten01_soma">
+<text x="110" y="118.0" font-size="13.5" fill="#4d5260" text-anchor="end" dominant-baseline="middle">TEN-01 + soma</text>
+<path d="M118,108.0 h97.6 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-97.6 z" fill="#0e9fb8"/>
+<text x="225.6" y="118.0" font-size="13.5" font-weight="700" fill="#141a26" dominant-baseline="middle">12.491<tspan fill="#7b7f8a" font-weight="500"> / 18.000</tspan></text>
+</g>
+</svg>

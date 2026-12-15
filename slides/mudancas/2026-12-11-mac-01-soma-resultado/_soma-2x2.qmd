@@ -1,0 +1,36 @@
+## A soma multiplica as tarefas, mas em poucas seeds; com a TEN-01, nenhuma seed fica sem acertar {.res .cmp fonte="episodios.json.gz e fatos.py deste deck · entradas 51, 58 e 62"}
+
+::: eb
+Resultado · as quatro estratégias, duas peças
+:::
+
+<div class="body" style="gap:26px">
+<div class="col" style="flex:1.45">
+<table class="cmp-tab" style="font-size:15.5px">
+<thead><tr><th class="s"></th><th colspan="2">sem a TEN-01</th><th colspan="2" class="g1">com a TEN-01</th></tr>
+<tr class="k"><th class="s"></th><th class=""><i style="background:#f47230"></i><br>base</th><th class=""><i style="background:#8a6a00"></i><br>base + soma</th><th class="g1"><i style="background:#3b2390"></i><br>TEN-01</th><th class="g1"><i style="background:#0e9fb8"></i><br>TEN-01 + soma</th></tr></thead>
+<tbody>
+<tr><td class="s" style="font-weight:600">tarefas completas</td><td class="" style="font-size:20px;font-weight:800">{{< fato soma.tarefas.base >}}</td><td class="" style="font-size:20px;font-weight:800">{{< fato soma.tarefas.base_soma >}}</td><td class="g1" style="font-size:20px;font-weight:800">{{< fato soma.tarefas.ten01 >}}</td><td class="g1" style="font-size:20px;font-weight:800">{{< fato soma.tarefas.ten01_soma >}}</td></tr>
+<tr><td class="s" style="font-weight:600">seed mediana</td><td class="">{{< fato soma.mediana.base >}}</td><td class="">{{< fato soma.mediana.base_soma >}}</td><td class="g1">{{< fato soma.mediana.ten01 >}}</td><td class="g1">{{< fato soma.mediana.ten01_soma >}}</td></tr>
+<tr><td class="s" style="font-weight:600">seeds com alguma tarefa</td><td class="">{{< fato soma.com_sucesso.base >}}</td><td class="">{{< fato soma.com_sucesso.base_soma >}}</td><td class="g1">{{< fato soma.com_sucesso.ten01 >}}</td><td class="g1">{{< fato soma.com_sucesso.ten01_soma >}}</td></tr>
+<tr><td class="s" style="font-weight:600">seeds que acertam com frequência</td><td class="">{{< fato soma.fortes.base >}}</td><td class="">{{< fato soma.fortes.base_soma >}}</td><td class="g1">{{< fato soma.fortes.ten01 >}}</td><td class="g1">{{< fato soma.fortes.ten01_soma >}}</td></tr>
+<tr><td class="s" style="font-weight:600">seeds que pararam de acertar</td><td class="">{{< fato soma.pararam_n.base >}}</td><td class="">{{< fato soma.pararam_n.base_soma >}}</td><td class="g1">{{< fato soma.pararam_n.ten01 >}}</td><td class="g1">{{< fato soma.pararam_n.ten01_soma >}}</td></tr>
+<tr><td class="s" style="font-weight:600">tarefas nos últimos {{< fato cmp.janela >}} episódios</td><td class="">{{< fato soma.ultimos.base >}}</td><td class="">{{< fato soma.ultimos.base_soma >}}</td><td class="g1">{{< fato soma.ultimos.ten01 >}}</td><td class="g1">{{< fato soma.ultimos.ten01_soma >}}</td></tr>
+</tbody>
+</table>
+<div class="muted" style="font-size:13.5px;margin-top:8px">eps. {{< fato cmp.tudo >}}, {{< fato cmp.n_seeds >}} seeds · acertam com frequência: ao menos {{< fato soma.forte >}} tarefas nos eps. {{< fato soma.meia >}} · pararam: ao menos {{< fato soma.parou_min >}} tarefas na 1ª metade e nenhuma na 2ª</div>
+</div>
+<div class="col" style="gap:10px">
+<div class="cause compacta good"><b class="k">1</b><div><b>A soma multiplica:</b> {{< fato soma.ganho_soma_base >}} as tarefas da base e {{< fato soma.ganho_soma_ten01 >}} as da TEN-01. Mas o ganho vem de poucas seeds: {{< fato soma.fortes_parte.ten01_soma >}} das tarefas da TEN-01 + soma são de {{< fato soma.fortes.ten01_soma >}} seeds.</div></div>
+<div class="cause compacta good"><b class="k">2</b><div><b>A TEN-01 segura o piso:</b> com ela, as {{< fato cmp.n_seeds >}} seeds completam a tarefa, e nenhuma para de acertar. Sem ela, {{< fato soma.pararam.base_soma >}} da base + soma acertavam e pararam: o soltar que trava, já visto em novembro.</div></div>
+<div class="cause compacta"><b class="k">3</b><div><b>Juntas, a seed típica piora:</b> a seed mediana da TEN-01 + soma completou {{< fato soma.mediana.ten01_soma >}} tarefas, contra {{< fato soma.mediana.ten01 >}} na TEN-01.</div></div>
+</div>
+</div>
+
+::: notes
+**A seed 9 boa de uma estratégia é a mesma seed 9 da outra?** Não. A simulação não é determinística: a mesma seed diverge já no primeiro episódio. Compare as estratégias pelo conjunto das seeds, não seed a seed. → entrada 60.
+
+**Por que a base para de acertar?** Sem o esquecimento, depois de algumas tentativas de abrir a garra que deram errado, abrir fica com nota negativa e não é mais tentado; a TEN-01 dá a nova chance (esquecimento) e paga o acerto (tensão). → entradas 52, 58 e 62.
+
+**De onde vem "seed mediana"?** Das tarefas completas de cada seed nos {{< fato cmp.n_eps >}} episódios; a do meio das {{< fato cmp.n_seeds >}}. A tabela por seed está nos slides seguintes. → `fatos.py` deste deck.
+:::

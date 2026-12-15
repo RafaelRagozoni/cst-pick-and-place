@@ -1,0 +1,28 @@
+## Com a soma, a pegada dobrou, mas não chegou ao previsto, e soltar o cubo virou o novo gargalo {.res fonte="previsões ditas em 10/12, antes das baterias (entrada 70) · entrada 51 · fatos.py deste deck"}
+
+::: eb
+Resultado · previsto antes de rodar × aconteceu
+:::
+
+<div class="muted" style="font-size:15px;margin-bottom:6px">Tudo medido na 2ª metade da corrida (eps. {{< fato soma.meia >}}), nas {{< fato cmp.n_seeds >}} seeds juntas. <b>Soma</b>: os giros que levaram a uma etapa cumprida viram um passo só, um <b>macro</b>, que o agente pode repetir.</div>
+
+<table class="compacta" style="font-size:15px;margin:0">
+<tr><th style="width:34%">previsto</th><th style="width:21%">sem a soma</th><th>com a soma</th><th></th></tr>
+<tr><td><b>TEN-01 + soma:</b> as pegadas sobem para perto de {{< fato soma.prev_pegada >}} episódios</td><td>TEN-01: {{< fato soma.pegada_meia.ten01 >}} dos episódios com pegada</td><td>{{< fato soma.pegada_meia.ten01_soma >}} (seed mediana: {{< fato soma.pegada_meia_mediana.ten01_soma >}}); {{< fato soma.tipo_n.ten01_soma.nao_pega >}} seeds quase não pegam</td><td class="no">✗</td></tr>
+<tr><td><b>TEN-01 + soma:</b> o sucesso passa a depender só de soltar o cubo</td><td>TEN-01: {{< fato soma.falha_depois.ten01 >}} dos episódios sem sucesso chegaram a transportar</td><td>{{< fato soma.falha_depois.ten01_soma >}}: soltar pesa muito mais, mas a maioria das falhas ainda vem antes</td><td class="no">✗</td></tr>
+<tr><td><b>base + soma:</b> continua travando ao soltar, como na exploratória de novembro</td><td>novembro, sucesso nos últimos {{< fato cmp.janela >}} episódios: {{< fato soma.prev_novembro >}}</td><td>{{< fato soma.solta.base_soma >}} dos transportes terminam em sucesso; {{< fato soma.pararam.base_soma >}} acertavam e pararam</td><td class="ok">✓</td></tr>
+<tr><td><b>Com a TEN-01,</b> pegar e soltar funcionam juntos</td><td>base + soma: {{< fato soma.solta.base_soma >}} dos transportes terminam em sucesso</td><td>TEN-01 + soma: {{< fato soma.solta.ten01_soma >}} (a TEN-01 sem soma: {{< fato soma.solta.ten01 >}}); só {{< fato soma.fortes.ten01_soma >}} seeds acertam com frequência</td><td class="no">✗</td></tr>
+</table>
+
+<div class="body" style="gap:20px;margin-top:10px;font-size:16px">
+<div class="cause compacta good" style="font-size:16.5px"><b class="k">+</b><div><b>O que melhorou:</b> a TEN-01 + soma completou {{< fato soma.ganho_soma_ten01 >}} as tarefas da TEN-01, e uma tarefa completa leva {{< fato soma.passos.ten01_soma >}} passos em vez de {{< fato soma.passos.ten01 >}} (mediana).</div></div>
+<div class="cause compacta" style="font-size:16.5px"><b class="k">?</b><div><b>Por que soltar travou com a soma:</b> ainda não sei. As seeds que levam e não soltam estão no slide das seeds; investigar é o próximo passo proposto.</div></div>
+</div>
+
+::: notes
+**Essas previsões estavam numa spec?** Não: a soma é a mesma do MAC-01 (primeira emenda), sem spec nova. Foram ditas na véspera, antes de disparar as baterias, e registradas na entrada 70. → entrada 70.
+
+**O que conta como "acertar com frequência"?** Ao menos {{< fato soma.forte >}} tarefas completas na 2ª metade da corrida (uma a cada dez episódios). A TEN-01 sem soma tem {{< fato soma.fortes.ten01 >}} seeds assim. → `fatos.py` deste deck, STRONG.
+
+**"Transportes que terminam em sucesso" mede o quê?** Dos episódios em que a etapa transporte foi cumprida (o cubo chegou sobre o pad), a fração que terminou com a tarefa completa. O que falta para completar é abrir a garra sobre o pad. → `fatos.py`, `solta`.
+:::

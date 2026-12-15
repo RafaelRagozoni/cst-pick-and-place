@@ -1,0 +1,24 @@
+## A soma deu o maior ganho até aqui, mas tudo ou nada; falta entender o que separa as seeds {.res fonte="este deck · spec MAC-01 (primeira emenda) · entradas 51, 64 e 70"}
+
+::: eb
+Resultado · o que fica e para discutir
+:::
+
+<div class="body" style="gap:30px">
+<div class="col" style="gap:10px">
+<div class="cause compacta good"><b class="k">+</b><div><b>TEN-01 + soma:</b> {{< fato soma.tarefas.ten01_soma >}} tarefas completas contra {{< fato soma.tarefas.ten01 >}} da TEN-01; a melhor seed termina acertando {{< fato soma.melhor_ultimos.ten01_soma >}} de {{< fato cmp.janela >}} episódios, e uma tarefa leva {{< fato soma.passos.ten01_soma >}} passos em vez de {{< fato soma.passos.ten01 >}}.</div></div>
+<div class="cause compacta"><b class="k">−</b><div><b>Tudo ou nada:</b> só {{< fato soma.fortes.ten01_soma >}} das {{< fato cmp.n_seeds >}} seeds acertam com frequência; a seed mediana cai de {{< fato soma.mediana.ten01 >}} para {{< fato soma.mediana.ten01_soma >}} tarefas. As outras não pegam, ou levam e não soltam.</div></div>
+<div class="cause compacta"><b class="k">?</b><div><b>Por que uma seed cai de um lado ou do outro:</b> ainda não investigado. O teto de macros, sozinho, não explica: na TEN-01 + soma, encheu em todas, boas e ruins.</div></div>
+</div>
+<div class="col">
+<div class="disc" style="margin-top:0"><b>Para discutir</b><ul><li>Qual passa a ser a referência dos próximos testes: a TEN-01 ou a TEN-01 + soma?</li><li>Investigar o que separa as seeds boas das ruins antes de testar outra regra de macro (tolerância, laços, crédito)?</li><li>O teto de macros encheu cedo em todas as seeds da TEN-01 + soma: subir o teto, ou fazer antes a poda (REM-01)?</li></ul></div>
+</div>
+</div>
+
+::: notes
+**Por que não dizer qual é melhor?** O padrão de comparação mostra as estratégias juntas e quem julga é você; aqui estão os fatos dos dois lados: mais tarefas no total e no fim da corrida, mas a seed típica pior. → entrada 64.
+
+**O que seria investigar as seeds?** Só ler os logs que já existem: nas seeds que levam e não soltam, o que o agente escolhe depois do transporte; nas que não pegam, o que os macros de pegar fazem. Nenhuma corrida nova. → proposta de 11/12, entrada 70.
+
+**As outras regras de macro estão prontas?** Não: a soma é a única implementada. Tolerância (RDP), laços por efeito e por crédito estão no plano do WP3. → vault, WP3 HabitLearner — plano e acompanhamento.
+:::
