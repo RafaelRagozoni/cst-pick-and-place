@@ -1,0 +1,19 @@
+{{< include /mudancas/2026-11-10-env-01/_01-problema.qmd >}}
+
+{{< include /mudancas/2026-11-10-env-01/_02-alternativas.qmd >}}
+
+{{< include /mudancas/2026-11-10-env-01/_03-como-gradiente.qmd >}}
+
+{{< include /mudancas/2026-11-10-env-01/_04-como-abrir.qmd >}}
+
+{{< include /mudancas/2026-11-10-env-01/_05-como-grupo.qmd >}}
+
+{{< include /mudancas/2026-11-10-env-01/_06-teste.qmd >}}
+
+{{< include /mudancas/2026-11-10-env-01/_07-resultado.qmd >}}
+
+{{< include /mudancas/2026-11-10-env-01/_08-previsoes.qmd >}}
+
+{{< include /mudancas/2026-11-10-env-01/_09-tempo.qmd >}}
+
+{{< include /mudancas/2026-11-10-env-01/_10-pecas.qmd >}}

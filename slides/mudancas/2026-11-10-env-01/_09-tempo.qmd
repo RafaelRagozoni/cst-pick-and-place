@@ -1,0 +1,32 @@
+## Com o esquecimento, os sucessos crescem com o tempo; só com o grupo, eles somem depois do começo {.res fonte="entrada 56 · resultado.py (agent.out: episódios com sucesso) · commit 5e7d22d"}
+
+::: eb
+Resultado · comparação dos três braços
+:::
+
+<div class="body" style="gap:34px">
+<div class="col" style="flex:1.6">
+<div class="small muted" style="margin-bottom:28px">sucessos a cada {{< fato env01r.bloco_tam >}} episódios, somados nas {{< fato env01r.n_seeds >}} seeds</div>
+<div class="gchart">
+<div class="grp"><div class="b" style="height:{{< fato env01r.h_bloco_controle_0 >}};background:#9a9994"><span class="v">{{< fato env01r.bloco_controle_0 >}}</span></div><div class="b" style="height:{{< fato env01r.h_bloco_so_grupo_0 >}};background:#9fc0e8"><span class="v">{{< fato env01r.bloco_so_grupo_0 >}}</span></div><div class="b" style="height:{{< fato env01r.h_bloco_esquecimento_0 >}};background:#2a78d6"><span class="v">{{< fato env01r.bloco_esquecimento_0 >}}</span></div></div>
+<div class="grp"><div class="b" style="height:{{< fato env01r.h_bloco_controle_1 >}};background:#9a9994"><span class="v">{{< fato env01r.bloco_controle_1 >}}</span></div><div class="b" style="height:{{< fato env01r.h_bloco_so_grupo_1 >}};background:#9fc0e8"><span class="v">{{< fato env01r.bloco_so_grupo_1 >}}</span></div><div class="b" style="height:{{< fato env01r.h_bloco_esquecimento_1 >}};background:#2a78d6"><span class="v">{{< fato env01r.bloco_esquecimento_1 >}}</span></div></div>
+<div class="grp"><div class="b" style="height:{{< fato env01r.h_bloco_controle_2 >}};background:#9a9994"><span class="v">{{< fato env01r.bloco_controle_2 >}}</span></div><div class="b" style="height:{{< fato env01r.h_bloco_so_grupo_2 >}};background:#9fc0e8"><span class="v">{{< fato env01r.bloco_so_grupo_2 >}}</span></div><div class="b" style="height:{{< fato env01r.h_bloco_esquecimento_2 >}};background:#2a78d6"><span class="v">{{< fato env01r.bloco_esquecimento_2 >}}</span></div></div>
+<div class="grp"><div class="b" style="height:{{< fato env01r.h_bloco_controle_3 >}};background:#9a9994"><span class="v">{{< fato env01r.bloco_controle_3 >}}</span></div><div class="b" style="height:{{< fato env01r.h_bloco_so_grupo_3 >}};background:#9fc0e8"><span class="v">{{< fato env01r.bloco_so_grupo_3 >}}</span></div><div class="b" style="height:{{< fato env01r.h_bloco_esquecimento_3 >}};background:#2a78d6"><span class="v">{{< fato env01r.bloco_esquecimento_3 >}}</span></div></div>
+<div class="grp"><div class="b" style="height:{{< fato env01r.h_bloco_controle_4 >}};background:#9a9994"><span class="v">{{< fato env01r.bloco_controle_4 >}}</span></div><div class="b" style="height:{{< fato env01r.h_bloco_so_grupo_4 >}};background:#9fc0e8"><span class="v">{{< fato env01r.bloco_so_grupo_4 >}}</span></div><div class="b" style="height:{{< fato env01r.h_bloco_esquecimento_4 >}};background:#2a78d6"><span class="v">{{< fato env01r.bloco_esquecimento_4 >}}</span></div></div>
+</div>
+<div class="gxl"><span>eps. {{< fato env01r.bloco_eixo_0 >}}</span><span>{{< fato env01r.bloco_eixo_1 >}}</span><span>{{< fato env01r.bloco_eixo_2 >}}</span><span>{{< fato env01r.bloco_eixo_3 >}}</span><span>{{< fato env01r.bloco_eixo_4 >}}</span></div>
+<div class="leg"><span><i style="background:#9a9994"></i>controle: o agente de hoje</span><span><i style="background:#9fc0e8"></i>só o grupo: o empréstimo com teto, sem esquecer</span><span><i style="background:#2a78d6"></i>esquecimento + grupo</span></div>
+</div>
+<div class="col" style="gap:12px">
+<div class="kv" style="flex-direction:column;align-items:flex-start;gap:2px"><div class="what">sucessos, 1ª metade → 2ª metade (somados)</div><div class="small">controle: {{< fato env01r.metade1_controle >}} → {{< fato env01r.metade2_controle >}}</div><div class="small">só o grupo: {{< fato env01r.metade1_so_grupo >}} → {{< fato env01r.metade2_so_grupo >}}</div><div class="small"><b>esquecimento: {{< fato env01r.metade1_esquecimento >}} → {{< fato env01r.metade2_esquecimento >}}</b></div></div>
+<div class="legend" style="margin-top:0">Ainda é pouco: nos episódios {{< fato env01r.janela >}}, o esquecimento acerta {{< fato env01r.media_esquecimento_successes >}} vezes por seed, em média, em {{< fato env01r.n_eps_janela >}} episódios (a melhor seed, {{< fato env01r.melhor_esquecimento >}}). Ele volta a tentar, mas não fixa o abrir: tenta em rajadas e larga de novo.</div>
+</div>
+</div>
+
+::: notes
+**Por que o "só o grupo" acerta mais que todos no começo e depois some?** Nos primeiros {{< fato env01r.bloco_tam >}} episódios ele acerta {{< fato env01r.bloco_so_grupo_0 >}} vezes, somando as seeds; nos episódios {{< fato env01r.janela >}}, {{< fato env01r.soma_so_grupo_successes >}}. Ainda não sei por quê: o teto do empréstimo não foi feito para mudar isso. Fica para investigar antes de ligar a D2 por padrão. → spec ENV-01, R6.
+
+**Por que o controle acerta mais no começo e depois cai?** É o problema que motivou a spec: ele acha o abrir, falha uma vez e larga. O esquecimento faz voltar a tentar. → entrada 52, spec ENV-01.
+
+**Por que ele não fixa o abrir?** Acertar vale {{< fato env01.ganho >}} e o cubo quicar {{< fato env01.perda >}}: com metade de acertos, o valor do abrir volta a ficar negativo, e ele larga de novo até esquecer. É o ciclo que a spec previa (R1); a saída é a spec separada "o acerto vale a tarefa inteira" (D6). → entrada 55.
+:::

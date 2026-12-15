@@ -1,0 +1,1766 @@
+{
+ "gerado_por": "python3 slides/mudancas/2026-11-10-env-01/fatos.py",
+ "fatos": {
+  "env01.ganho": {
+   "valor": null,
+   "texto": "+0,22",
+   "fonte": "code_notes entrada 52 (soma: +0,218 e +0,220 nos acertos)",
+   "manual": true
+  },
+  "env01.perda": {
+   "valor": null,
+   "texto": "−0,78",
+   "fonte": "code_notes entrada 52 (o cubo quica para fora: −0,772 a −0,783)",
+   "manual": true
+  },
+  "env01.empate": {
+   "valor": null,
+   "texto": "~78%",
+   "fonte": "acertos para o abrir valer zero: 0,22 p = 0,78 (1 − p)",
+   "manual": true
+  },
+  "env01.seeds_falha": {
+   "valor": null,
+   "texto": "5 das 9",
+   "fonte": "code_notes entrada 52, tabela do C4: s1, s3, s5, s8, s9 abriram uma vez no release com o cubo, falharam, e o abrir não voltou",
+   "manual": true
+  },
+  "env01.seeds_total": {
+   "valor": null,
+   "texto": "9",
+   "fonte": "code_notes entrada 52, C4 do P1 da emenda do CRE-01",
+   "manual": true
+  },
+  "env01.valor_abrir": {
+   "valor": null,
+   "texto": "−0,18",
+   "fonte": "spec ENV-01 (vault Rafael/Specs), nota da correção: s1, ep. 203, valor emprestado pesado pelos drives",
+   "manual": true
+  },
+  "env01.aberturas": {
+   "valor": null,
+   "texto": "25.004",
+   "fonte": "spec ENV-01 (vault Rafael/Specs), nota da correção: amostras do grab_open no checkpoint da s1",
+   "manual": true
+  },
+  "env01.spread": {
+   "valor": null,
+   "texto": "0,0055",
+   "fonte": "spec ENV-01 (vault Rafael/Specs), nota da correção: spread do grab_open com os pesos da decisão",
+   "manual": true
+  },
+  "env01.c": {
+   "valor": null,
+   "texto": "0,1",
+   "fonte": "runs/2026-10-28_1803_C4_ucb-0.1_lp_P1/protocol.json, selection ucb:0.1",
+   "manual": true
+  },
+  "env01.ctl_sucessos": {
+   "valor": null,
+   "texto": "0 / 0 / 1",
+   "fonte": "log do C4, seeds 1–3, sucessos nos eps. 500–999 (c4_release_timing.py, 10/11)",
+   "manual": true
+  },
+  "env01.ctl_colisoes": {
+   "valor": null,
+   "texto": "266 / 614 / 342",
+   "fonte": "tools/macro_report.py runs/2026-10-28_1803_C4_ucb-0.1_lp_P1 --window 500 999 --seeds 1 2 3",
+   "manual": true
+  },
+  "env01.ctl_pegas": {
+   "valor": null,
+   "texto": "62 / 39 / 65",
+   "fonte": "tools/macro_report.py runs/2026-10-28_1803_C4_ucb-0.1_lp_P1 --window 500 999 --seeds 1 2 3",
+   "manual": true
+  },
+  "env01.ctl_transportes": {
+   "valor": null,
+   "texto": "24 / 8 / 6",
+   "fonte": "tools/macro_report.py runs/2026-10-28_1803_C4_ucb-0.1_lp_P1 --window 500 999 --seeds 1 2 3",
+   "manual": true
+  },
+  "env01.ctl_s2_fim": {
+   "valor": null,
+   "texto": "ep. 722",
+   "fonte": "runs/2026-10-28_1803_C4_ucb-0.1_lp_P1/s2: o protocolo encerra 500 episódios depois do 1º sucesso (ep. 222)",
+   "manual": true
+  },
+  "env01.n_seeds": {
+   "valor": null,
+   "texto": "3",
+   "fonte": "spec ENV-01 (vault Rafael/Specs), D7",
+   "manual": true
+  },
+  "env01.n_eps": {
+   "valor": null,
+   "texto": "1000",
+   "fonte": "spec ENV-01 (vault Rafael/Specs), D7 (--emax 1000 --eref 1000)",
+   "manual": true
+  },
+  "env01.n_corridas": {
+   "valor": null,
+   "texto": "9",
+   "fonte": "spec ENV-01 (vault Rafael/Specs), D7 (3 braços × 3 seeds)",
+   "manual": true
+  },
+  "env01.janela": {
+   "valor": null,
+   "texto": "500–999",
+   "fonte": "spec ENV-01 (vault Rafael/Specs), D7",
+   "manual": true
+  },
+  "env01.ep500": {
+   "valor": null,
+   "texto": "500",
+   "fonte": "spec ENV-01 (vault Rafael/Specs), D7 (uma exploratória mais curta)",
+   "manual": true
+  },
+  "env01.movimentos": {
+   "valor": null,
+   "texto": "~0",
+   "fonte": "checkpoint da s1: média da Task dos movimentos nos bins do release com o cubo, ±0,001 (release_ucb.py, 10/11)",
+   "manual": true
+  },
+  "env01.peso_hoje": {
+   "valor": null,
+   "texto": "2",
+   "fonte": "Config.contextPriorWeight (CRE-01): o peso fixo do grupo hoje",
+   "manual": true
+  },
+  "env01.fator_inicio": {
+   "valor": 0.999,
+   "texto": "0,999",
+   "fonte": "spec ENV-01 (vault Rafael/Specs), D1",
+   "manual": false
+  },
+  "env01.fator_passo": {
+   "valor": 0.001,
+   "texto": "0,001",
+   "fonte": "spec ENV-01 (vault Rafael/Specs), D1",
+   "manual": false
+  },
+  "env01.fator_n": {
+   "valor": 10,
+   "texto": "10",
+   "fonte": "spec ENV-01 (vault Rafael/Specs), D1",
+   "manual": false
+  },
+  "env01.constante": {
+   "valor": 0.995,
+   "texto": "0,995",
+   "fonte": "spec ENV-01 (vault Rafael/Specs), alternativa \"esquecimento constante\"",
+   "manual": false
+  },
+  "env01.idade_10": {
+   "valor": 10,
+   "texto": "10",
+   "fonte": "episódios sem uso (eixo)",
+   "manual": false
+  },
+  "env01.w_grad_10": {
+   "valor": 0.9900448802097482,
+   "texto": "0,99",
+   "fonte": "regra da D1: fator 0.999, −0.001 a cada 10 episódios sem uso",
+   "manual": false
+  },
+  "env01.w_const_10": {
+   "valor": 0.9511101304657719,
+   "texto": "0,95",
+   "fonte": "γ = 0.995 por episódio sem uso",
+   "manual": false
+  },
+  "env01.h_grad_10": {
+   "valor": 0.9900448802097482,
+   "texto": "99.0%",
+   "fonte": "altura da barra: env01.w_grad_10",
+   "manual": false
+  },
+  "env01.h_const_10": {
+   "valor": 0.9511101304657719,
+   "texto": "95.1%",
+   "fonte": "altura da barra: env01.w_const_10",
+   "manual": false
+  },
+  "env01.idade_50": {
+   "valor": 50,
+   "texto": "50",
+   "fonte": "episódios sem uso (eixo)",
+   "manual": false
+  },
+  "env01.w_grad_50": {
+   "valor": 0.8604706668071875,
+   "texto": "0,86",
+   "fonte": "regra da D1: fator 0.999, −0.001 a cada 10 episódios sem uso",
+   "manual": false
+  },
+  "env01.w_const_50": {
+   "valor": 0.7783125570686419,
+   "texto": "0,78",
+   "fonte": "γ = 0.995 por episódio sem uso",
+   "manual": false
+  },
+  "env01.h_grad_50": {
+   "valor": 0.8604706668071875,
+   "texto": "86.0%",
+   "fonte": "altura da barra: env01.w_grad_50",
+   "manual": false
+  },
+  "env01.h_const_50": {
+   "valor": 0.7783125570686419,
+   "texto": "77.8%",
+   "fonte": "altura da barra: env01.w_const_50",
+   "manual": false
+  },
+  "env01.idade_100": {
+   "valor": 100,
+   "texto": "100",
+   "fonte": "episódios sem uso (eixo)",
+   "manual": false
+  },
+  "env01.w_grad_100": {
+   "valor": 0.575834407204544,
+   "texto": "0,58",
+   "fonte": "regra da D1: fator 0.999, −0.001 a cada 10 episódios sem uso",
+   "manual": false
+  },
+  "env01.w_const_100": {
+   "valor": 0.6057704364907279,
+   "texto": "0,61",
+   "fonte": "γ = 0.995 por episódio sem uso",
+   "manual": false
+  },
+  "env01.h_grad_100": {
+   "valor": 0.575834407204544,
+   "texto": "57.6%",
+   "fonte": "altura da barra: env01.w_grad_100",
+   "manual": false
+  },
+  "env01.h_const_100": {
+   "valor": 0.6057704364907279,
+   "texto": "60.6%",
+   "fonte": "altura da barra: env01.w_const_100",
+   "manual": false
+  },
+  "env01.idade_200": {
+   "valor": 200,
+   "texto": "200",
+   "fonte": "episódios sem uso (eixo)",
+   "manual": false
+  },
+  "env01.w_grad_200": {
+   "valor": 0.1206937622862921,
+   "texto": "0,12",
+   "fonte": "regra da D1: fator 0.999, −0.001 a cada 10 episódios sem uso",
+   "manual": false
+  },
+  "env01.w_const_200": {
+   "valor": 0.36695782172616703,
+   "texto": "0,37",
+   "fonte": "γ = 0.995 por episódio sem uso",
+   "manual": false
+  },
+  "env01.h_grad_200": {
+   "valor": 0.1206937622862921,
+   "texto": "12.1%",
+   "fonte": "altura da barra: env01.w_grad_200",
+   "manual": false
+  },
+  "env01.h_const_200": {
+   "valor": 0.36695782172616703,
+   "texto": "36.7%",
+   "fonte": "altura da barra: env01.w_const_200",
+   "manual": false
+  },
+  "env01.idade_300": {
+   "valor": 300,
+   "texto": "300",
+   "fonte": "episódios sem uso (eixo)",
+   "manual": false
+  },
+  "env01.w_grad_300": {
+   "valor": 0.009113401933393198,
+   "texto": "0,01",
+   "fonte": "regra da D1: fator 0.999, −0.001 a cada 10 episódios sem uso",
+   "manual": false
+  },
+  "env01.w_const_300": {
+   "valor": 0.22229219984074694,
+   "texto": "0,22",
+   "fonte": "γ = 0.995 por episódio sem uso",
+   "manual": false
+  },
+  "env01.h_grad_300": {
+   "valor": 0.009113401933393198,
+   "texto": "0.9%",
+   "fonte": "altura da barra: env01.w_grad_300",
+   "manual": false
+  },
+  "env01.h_const_300": {
+   "valor": 0.22229219984074694,
+   "texto": "22.2%",
+   "fonte": "altura da barra: env01.w_const_300",
+   "manual": false
+  },
+  "env01.abrir_ep200": {
+   "valor": -0.09414113458330783,
+   "texto": "−0,09",
+   "fonte": "−0,78 × W(200), regra da D1: fator 0.999, −0.001 a cada 10 episódios sem uso",
+   "manual": false
+  },
+  "env01.abrir_acerto": {
+   "valor": 0.11230442218214141,
+   "texto": "+0,11",
+   "fonte": "(−0,78 W(200) + 0,22) / (W(200) + 1)",
+   "manual": false
+  },
+  "env01.hoje_acerto": {
+   "valor": -0.28,
+   "texto": "−0,28",
+   "fonte": "(−0,78 + 0,22) / 2: a falha antiga volta inteira",
+   "manual": false
+  },
+  "env01.idade_ex": {
+   "valor": 200,
+   "texto": "200",
+   "fonte": "o exemplo: 200 episódios sem uso",
+   "manual": false
+  },
+  "env01.bonus_hoje": {
+   "valor": 0.0010563550704519129,
+   "texto": "0,001",
+   "fonte": "c · spread · √(2 ln N / 2), N = 40",
+   "manual": false
+  },
+  "env01.bonus_desconto": {
+   "valor": 0.0040813652206746764,
+   "texto": "0,004",
+   "fonte": "o mesmo com n = 0,99^200 (desconto + D2 no ep. 200)",
+   "manual": false
+  },
+  "env01.vezes_hoje": {
+   "valor": 167.93595729521851,
+   "texto": "170×",
+   "fonte": "valor ÷ bônus de hoje",
+   "manual": false
+  },
+  "env01.vezes_desconto": {
+   "valor": 43.46584792298363,
+   "texto": "43×",
+   "fonte": "valor ÷ bônus com o desconto",
+   "manual": false
+  },
+  "env01.volta_desconto": {
+   "valor": 1907,
+   "texto": "~1.900",
+   "fonte": "primeira idade em que valor + bônus ≥ 0 (os movimentos), entradas da decisão da s1 ep. 203, N = 40",
+   "manual": false
+  },
+  "env01.volta_constante": {
+   "valor": 636,
+   "texto": "~640",
+   "fonte": "primeira idade em que valor + bônus ≥ 0 (os movimentos), entradas da decisão da s1 ep. 203, N = 40",
+   "manual": false
+  },
+  "env01.volta_gradiente": {
+   "valor": 247,
+   "texto": "~250",
+   "fonte": "primeira idade em que valor + bônus ≥ 0 (os movimentos), entradas da decisão da s1 ep. 203, N = 40",
+   "manual": false
+  },
+  "env01.volta_sem_d2": {
+   "valor": 314,
+   "texto": "~310",
+   "fonte": "primeira idade em que valor + bônus ≥ 0 (os movimentos), entradas da decisão da s1 ep. 203, N = 40",
+   "manual": false
+  },
+  "env01.grupo_cont_0": {
+   "valor": 1.0,
+   "texto": "1,00",
+   "fonte": "contagem do grupo, regra da D1: fator 0.999, −0.001 a cada 10 episódios sem uso",
+   "manual": false
+  },
+  "env01.grupo_peso_0": {
+   "valor": 1.0,
+   "texto": "1,00",
+   "fonte": "min(2, contagem do grupo), spec ENV-01, D2",
+   "manual": false
+  },
+  "env01.grupo_cont_1": {
+   "valor": 0.1206937622862921,
+   "texto": "0,12",
+   "fonte": "contagem do grupo, regra da D1: fator 0.999, −0.001 a cada 10 episódios sem uso",
+   "manual": false
+  },
+  "env01.grupo_peso_1": {
+   "valor": 0.1206937622862921,
+   "texto": "0,12",
+   "fonte": "min(2, contagem do grupo), spec ENV-01, D2",
+   "manual": false
+  },
+  "env01.grupo_cont_2": {
+   "valor": 1.120693762286292,
+   "texto": "1,12",
+   "fonte": "contagem do grupo, regra da D1: fator 0.999, −0.001 a cada 10 episódios sem uso",
+   "manual": false
+  },
+  "env01.grupo_peso_2": {
+   "valor": 1.120693762286292,
+   "texto": "1,12",
+   "fonte": "min(2, contagem do grupo), spec ENV-01, D2",
+   "manual": false
+  },
+  "env01.grupo_cont_3": {
+   "valor": 2.120693762286292,
+   "texto": "2,12",
+   "fonte": "contagem do grupo, regra da D1: fator 0.999, −0.001 a cada 10 episódios sem uso",
+   "manual": false
+  },
+  "env01.grupo_peso_3": {
+   "valor": 2.0,
+   "texto": "2,00",
+   "fonte": "min(2, contagem do grupo), spec ENV-01, D2",
+   "manual": false
+  },
+  "env01.grupo_cont_4": {
+   "valor": 1.2211684354685013,
+   "texto": "1,22",
+   "fonte": "contagem do grupo, regra da D1: fator 0.999, −0.001 a cada 10 episódios sem uso",
+   "manual": false
+  },
+  "env01.grupo_peso_4": {
+   "valor": 1.2211684354685013,
+   "texto": "1,22",
+   "fonte": "min(2, contagem do grupo), spec ENV-01, D2",
+   "manual": false
+  },
+  "env01.video_ep": {
+   "valor": 1998,
+   "texto": "ep. 1998",
+   "fonte": "media/c4_s1_release.mp4.json (midia.sh)",
+   "manual": false
+  },
+  "env01.video_regra": {
+   "valor": "o último episódio deste seed que chegou a 'levar ao pad'",
+   "texto": "o último episódio deste seed que chegou a 'levar ao pad'",
+   "fonte": "media/c4_s1_release.mp4.json (midia.sh)",
+   "manual": false
+  },
+  "env01.video_vel": {
+   "valor": 2,
+   "texto": "2×",
+   "fonte": "media/c4_s1_release.mp4.json (midia.sh), stride",
+   "manual": false
+  },
+  "env01.video_transporte": {
+   "valor": 300,
+   "texto": "tick 300",
+   "fonte": "media/c4_s1_release.mp4.json (midia.sh), fired",
+   "manual": false
+  },
+  "env01r.n_seeds": {
+   "valor": 9,
+   "texto": "9",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log): seeds com o ep. 999 nos três braços",
+   "manual": false
+  },
+  "env01r.seeds": {
+   "valor": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+   ],
+   "texto": "1–9",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log)",
+   "manual": false
+  },
+  "env01r.janela": {
+   "valor": [
+    500,
+    999
+   ],
+   "texto": "500–999",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log)",
+   "manual": false
+  },
+  "env01r.n_eps_janela": {
+   "valor": 500,
+   "texto": "500",
+   "fonte": "episódios da janela",
+   "manual": false
+  },
+  "env01r.media_controle_successes": {
+   "valor": 1.7777777777777777,
+   "texto": "1,8",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), média das seeds",
+   "manual": false
+  },
+  "env01r.media_controle_collisions": {
+   "valor": 644.6666666666666,
+   "texto": "645",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), média das seeds",
+   "manual": false
+  },
+  "env01r.media_controle_grasps": {
+   "valor": 41.711111111111116,
+   "texto": "41,7",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), média das seeds",
+   "manual": false
+  },
+  "env01r.media_controle_transports": {
+   "valor": 15.422222222222222,
+   "texto": "15,4",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), média das seeds",
+   "manual": false
+  },
+  "env01r.media_controle_reach": {
+   "valor": 95.22222222222223,
+   "texto": "95",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), média das seeds",
+   "manual": false
+  },
+  "env01r.melhor_controle": {
+   "valor": 7,
+   "texto": "7",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), a seed com mais sucessos",
+   "manual": false
+  },
+  "env01r.media_so_grupo_successes": {
+   "valor": 0,
+   "texto": "0,0",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), média das seeds",
+   "manual": false
+  },
+  "env01r.media_so_grupo_collisions": {
+   "valor": 456.31111111111113,
+   "texto": "456",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), média das seeds",
+   "manual": false
+  },
+  "env01r.media_so_grupo_grasps": {
+   "valor": 44.733333333333334,
+   "texto": "44,7",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), média das seeds",
+   "manual": false
+  },
+  "env01r.media_so_grupo_transports": {
+   "valor": 15.022222222222222,
+   "texto": "15,0",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), média das seeds",
+   "manual": false
+  },
+  "env01r.media_so_grupo_reach": {
+   "valor": 91.55555555555556,
+   "texto": "92",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), média das seeds",
+   "manual": false
+  },
+  "env01r.melhor_so_grupo": {
+   "valor": 0,
+   "texto": "0",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), a seed com mais sucessos",
+   "manual": false
+  },
+  "env01r.media_esquecimento_successes": {
+   "valor": 6.666666666666667,
+   "texto": "6,7",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), média das seeds",
+   "manual": false
+  },
+  "env01r.media_esquecimento_collisions": {
+   "valor": 703.9555555555555,
+   "texto": "704",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), média das seeds",
+   "manual": false
+  },
+  "env01r.media_esquecimento_grasps": {
+   "valor": 43.68888888888889,
+   "texto": "43,7",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), média das seeds",
+   "manual": false
+  },
+  "env01r.media_esquecimento_transports": {
+   "valor": 14.355555555555556,
+   "texto": "14,4",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), média das seeds",
+   "manual": false
+  },
+  "env01r.media_esquecimento_reach": {
+   "valor": 113.33333333333333,
+   "texto": "113",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), média das seeds",
+   "manual": false
+  },
+  "env01r.melhor_esquecimento": {
+   "valor": 20,
+   "texto": "20",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), a seed com mais sucessos",
+   "manual": false
+  },
+  "env01r.pior_collisions": {
+   "valor": 1385.6,
+   "texto": "1.386",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), a pior seed do controle",
+   "manual": false
+  },
+  "env01r.pior_grasps": {
+   "valor": 21.8,
+   "texto": "21,8",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), a pior seed do controle",
+   "manual": false
+  },
+  "env01r.pior_transports": {
+   "valor": 5.6,
+   "texto": "5,6",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), a pior seed do controle",
+   "manual": false
+  },
+  "env01r.pior_collisions_seed": {
+   "valor": "8",
+   "texto": "seed 8",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), a pior seed do controle em collisions",
+   "manual": false
+  },
+  "env01r.pior_grasps_seed": {
+   "valor": "8",
+   "texto": "seed 8",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), a pior seed do controle em grasps",
+   "manual": false
+  },
+  "env01r.pior_transports_seed": {
+   "valor": "3",
+   "texto": "seed 3",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), a pior seed do controle em transports",
+   "manual": false
+  },
+  "env01r.reach_mais_lento": {
+   "valor": 7,
+   "texto": "7 de 9",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), seeds em que o esquecimento chega ao cubo mais devagar que o controle",
+   "manual": false
+  },
+  "env01r.pior3_collisions": {
+   "valor": 840.8,
+   "texto": "841",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), a pior seed do controle entre as seeds 1-3",
+   "manual": false
+  },
+  "env01r.pior3_grasps": {
+   "valor": 38.6,
+   "texto": "38,6",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), a pior seed do controle entre as seeds 1-3",
+   "manual": false
+  },
+  "env01r.pior3_transports": {
+   "valor": 5.6,
+   "texto": "5,6",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), a pior seed do controle entre as seeds 1-3",
+   "manual": false
+  },
+  "env01r.soma_controle_successes": {
+   "valor": 16,
+   "texto": "16",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), soma das seeds",
+   "manual": false
+  },
+  "env01r.com_sucesso_controle": {
+   "valor": 5,
+   "texto": "5 de 9",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), seeds com algum sucesso",
+   "manual": false
+  },
+  "env01r.soma_so_grupo_successes": {
+   "valor": 0,
+   "texto": "0",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), soma das seeds",
+   "manual": false
+  },
+  "env01r.com_sucesso_so_grupo": {
+   "valor": 0,
+   "texto": "0 de 9",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), seeds com algum sucesso",
+   "manual": false
+  },
+  "env01r.soma_esquecimento_successes": {
+   "valor": 60,
+   "texto": "60",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), soma das seeds",
+   "manual": false
+  },
+  "env01r.com_sucesso_esquecimento": {
+   "valor": 9,
+   "texto": "9 de 9",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), seeds com algum sucesso",
+   "manual": false
+  },
+  "env01r.c1_so_grupo": {
+   "valor": 0,
+   "texto": "0 de 9",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), mesma seed",
+   "manual": false
+  },
+  "env01r.c1_so_grupo_marca": {
+   "valor": false,
+   "texto": "✗",
+   "fonte": "precisa de 6",
+   "manual": false
+  },
+  "env01r.c1_esquecimento": {
+   "valor": 8,
+   "texto": "8 de 9",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), mesma seed",
+   "manual": false
+  },
+  "env01r.c1_esquecimento_marca": {
+   "valor": true,
+   "texto": "✓",
+   "fonte": "precisa de 6",
+   "manual": false
+  },
+  "env01r.c1_precisa": {
+   "valor": 6,
+   "texto": "6",
+   "fonte": "spec ENV-01, D7: 2 de 3 seeds, na mesma proporção",
+   "manual": false
+  },
+  "env01r.c1_media_marca": {
+   "valor": true,
+   "texto": "✓",
+   "fonte": "média de sucessos",
+   "manual": false
+  },
+  "env01r.c_collisions_so_grupo_seeds": {
+   "valor": [],
+   "texto": "nenhuma",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log)",
+   "manual": false
+  },
+  "env01r.c_collisions_so_grupo_pior_marca": {
+   "valor": true,
+   "texto": "✓",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log)",
+   "manual": false
+  },
+  "env01r.c_collisions_so_grupo_media_marca": {
+   "valor": true,
+   "texto": "✓",
+   "fonte": "média contra média",
+   "manual": false
+  },
+  "env01r.c_collisions_esquecimento_seeds": {
+   "valor": [],
+   "texto": "nenhuma",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log)",
+   "manual": false
+  },
+  "env01r.c_collisions_esquecimento_pior_marca": {
+   "valor": true,
+   "texto": "✓",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log)",
+   "manual": false
+  },
+  "env01r.c_collisions_esquecimento_media_marca": {
+   "valor": false,
+   "texto": "✗",
+   "fonte": "média contra média",
+   "manual": false
+  },
+  "env01r.c_grasps_so_grupo_seeds": {
+   "valor": [
+    "3"
+   ],
+   "texto": "seed 3",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log)",
+   "manual": false
+  },
+  "env01r.c_grasps_so_grupo_pior_marca": {
+   "valor": false,
+   "texto": "✗",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log)",
+   "manual": false
+  },
+  "env01r.c_grasps_so_grupo_media_marca": {
+   "valor": true,
+   "texto": "✓",
+   "fonte": "média contra média",
+   "manual": false
+  },
+  "env01r.c_grasps_esquecimento_seeds": {
+   "valor": [
+    "6"
+   ],
+   "texto": "seed 6",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log)",
+   "manual": false
+  },
+  "env01r.c_grasps_esquecimento_pior_marca": {
+   "valor": false,
+   "texto": "✗",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log)",
+   "manual": false
+  },
+  "env01r.c_grasps_esquecimento_media_marca": {
+   "valor": true,
+   "texto": "✓",
+   "fonte": "média contra média",
+   "manual": false
+  },
+  "env01r.c_transports_so_grupo_seeds": {
+   "valor": [
+    "3",
+    "6"
+   ],
+   "texto": "seeds 3, 6",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log)",
+   "manual": false
+  },
+  "env01r.c_transports_so_grupo_pior_marca": {
+   "valor": false,
+   "texto": "✗",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log)",
+   "manual": false
+  },
+  "env01r.c_transports_so_grupo_media_marca": {
+   "valor": false,
+   "texto": "✗",
+   "fonte": "média contra média",
+   "manual": false
+  },
+  "env01r.c_transports_esquecimento_seeds": {
+   "valor": [
+    "6"
+   ],
+   "texto": "seed 6",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log)",
+   "manual": false
+  },
+  "env01r.c_transports_esquecimento_pior_marca": {
+   "valor": false,
+   "texto": "✗",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log)",
+   "manual": false
+  },
+  "env01r.c_transports_esquecimento_media_marca": {
+   "valor": false,
+   "texto": "✗",
+   "fonte": "média contra média",
+   "manual": false
+  },
+  "env01r.c3_so_grupo_seeds": {
+   "valor": [
+    "3",
+    "6"
+   ],
+   "texto": "seeds 3, 6",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), pegas ou transportes abaixo do limite",
+   "manual": false
+  },
+  "env01r.c3_esquecimento_seeds": {
+   "valor": [
+    "6"
+   ],
+   "texto": "seed 6",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), pegas ou transportes abaixo do limite",
+   "manual": false
+  },
+  "env01r.c3_frase": {
+   "valor": [
+    [
+     "6"
+    ],
+    [
+     "pelos transportes"
+    ]
+   ],
+   "texto": "falha pela seed 6 e, na média, pelos transportes",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), a terceira condição nas duas colunas (D10)",
+   "manual": false
+  },
+  "env01r.esq_s6_successes": {
+   "valor": 6,
+   "texto": "6",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), esquecimento, seed 6",
+   "manual": false
+  },
+  "env01r.ctl_s6_successes": {
+   "valor": 3,
+   "texto": "3",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), controle, seed 6",
+   "manual": false
+  },
+  "env01r.esq_s6_collisions": {
+   "valor": 375.4,
+   "texto": "375",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), esquecimento, seed 6",
+   "manual": false
+  },
+  "env01r.ctl_s6_collisions": {
+   "valor": 371.6,
+   "texto": "372",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), controle, seed 6",
+   "manual": false
+  },
+  "env01r.esq_s6_grasps": {
+   "valor": 19.6,
+   "texto": "19,6",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), esquecimento, seed 6",
+   "manual": false
+  },
+  "env01r.ctl_s6_grasps": {
+   "valor": 31.8,
+   "texto": "31,8",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), controle, seed 6",
+   "manual": false
+  },
+  "env01r.esq_s6_transports": {
+   "valor": 3.8,
+   "texto": "3,8",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), esquecimento, seed 6",
+   "manual": false
+  },
+  "env01r.ctl_s6_transports": {
+   "valor": 10.6,
+   "texto": "10,6",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), controle, seed 6",
+   "manual": false
+  },
+  "env01r.esq_s6_reach": {
+   "valor": 104.0,
+   "texto": "104",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), esquecimento, seed 6",
+   "manual": false
+  },
+  "env01r.ctl_s6_reach": {
+   "valor": 87.0,
+   "texto": "87",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), controle, seed 6",
+   "manual": false
+  },
+  "env01r.voltou_controle": {
+   "valor": 1,
+   "texto": "1 de 9",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), seeds em que o abrir voltou depois de 100+ episódios sem uso",
+   "manual": false
+  },
+  "env01r.aberturas_controle": {
+   "valor": 29,
+   "texto": "29",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), episódios com o abrir no release com o cubo, eps. 0–999",
+   "manual": false
+  },
+  "env01r.intervalo_controle": {
+   "valor": [
+    110
+   ],
+   "texto": "110",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), intervalos de 100+ episódios entre aberturas",
+   "manual": false
+  },
+  "env01r.intervalo_med_controle": {
+   "valor": 110,
+   "texto": "110",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), mediana dos intervalos",
+   "manual": false
+  },
+  "env01r.voltou_so_grupo": {
+   "valor": 1,
+   "texto": "1 de 9",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), seeds em que o abrir voltou depois de 100+ episódios sem uso",
+   "manual": false
+  },
+  "env01r.aberturas_so_grupo": {
+   "valor": 17,
+   "texto": "17",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), episódios com o abrir no release com o cubo, eps. 0–999",
+   "manual": false
+  },
+  "env01r.intervalo_so_grupo": {
+   "valor": [
+    740
+   ],
+   "texto": "740",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), intervalos de 100+ episódios entre aberturas",
+   "manual": false
+  },
+  "env01r.intervalo_med_so_grupo": {
+   "valor": 740,
+   "texto": "740",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), mediana dos intervalos",
+   "manual": false
+  },
+  "env01r.voltou_esquecimento": {
+   "valor": 9,
+   "texto": "9 de 9",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), seeds em que o abrir voltou depois de 100+ episódios sem uso",
+   "manual": false
+  },
+  "env01r.aberturas_esquecimento": {
+   "valor": 113,
+   "texto": "113",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), episódios com o abrir no release com o cubo, eps. 0–999",
+   "manual": false
+  },
+  "env01r.intervalo_esquecimento": {
+   "valor": [
+    239,
+    206,
+    180,
+    186,
+    174,
+    260,
+    168,
+    171,
+    208,
+    227,
+    278,
+    236,
+    168,
+    163,
+    304,
+    219,
+    241,
+    252,
+    177,
+    196,
+    233,
+    136,
+    173,
+    175,
+    233,
+    151,
+    163
+   ],
+   "texto": "136–304",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), intervalos de 100+ episódios entre aberturas",
+   "manual": false
+  },
+  "env01r.intervalo_med_esquecimento": {
+   "valor": 196,
+   "texto": "196",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), mediana dos intervalos",
+   "manual": false
+  },
+  "env01r.volta_gap": {
+   "valor": 100,
+   "texto": "100",
+   "fonte": "regra desta contagem: 100+ episódios entre aberturas",
+   "manual": false
+  },
+  "env01r.prev_volta_marca": {
+   "valor": true,
+   "texto": "✓",
+   "fonte": "voltou em 2 de cada 3 seeds",
+   "manual": false
+  },
+  "env01r.prev_grupo_menos": {
+   "valor": 5,
+   "texto": "5 de 5",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), seeds com menos sucessos que o controle, entre as que não empatam",
+   "manual": false
+  },
+  "env01r.prev_grupo_mais": {
+   "valor": 0,
+   "texto": "0 de 5",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), seeds com mais sucessos que o controle, entre as que não empatam",
+   "manual": false
+  },
+  "env01r.prev_grupo_empates": {
+   "valor": 4,
+   "texto": "4 de 9",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), seeds que empatam",
+   "manual": false
+  },
+  "env01r.prev_grupo_marca": {
+   "valor": false,
+   "texto": "✗",
+   "fonte": "igual = nenhum lado vence em 2 de cada 3 das seeds que não empatam",
+   "manual": false
+  },
+  "env01r.prev_colisoes_marca": {
+   "valor": true,
+   "texto": "✓",
+   "fonte": "subiram na média, nenhuma seed acima do limite",
+   "manual": false
+  },
+  "env01r.prev_colisoes_texto": {
+   "valor": true,
+   "texto": "subiram",
+   "fonte": "média contra média",
+   "manual": false
+  },
+  "env01r.bloco_controle_0": {
+   "valor": 5,
+   "texto": "5",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), soma das seeds, eps. 0–199",
+   "manual": false
+  },
+  "env01r.h_bloco_controle_0": {
+   "valor": 5,
+   "texto": "15.6%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "env01r.bloco_controle_1": {
+   "valor": 17,
+   "texto": "17",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), soma das seeds, eps. 200–399",
+   "manual": false
+  },
+  "env01r.h_bloco_controle_1": {
+   "valor": 17,
+   "texto": "53.1%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "env01r.bloco_controle_2": {
+   "valor": 3,
+   "texto": "3",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), soma das seeds, eps. 400–599",
+   "manual": false
+  },
+  "env01r.h_bloco_controle_2": {
+   "valor": 3,
+   "texto": "9.4%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "env01r.bloco_controle_3": {
+   "valor": 9,
+   "texto": "9",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), soma das seeds, eps. 600–799",
+   "manual": false
+  },
+  "env01r.h_bloco_controle_3": {
+   "valor": 9,
+   "texto": "28.1%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "env01r.bloco_controle_4": {
+   "valor": 6,
+   "texto": "6",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), soma das seeds, eps. 800–999",
+   "manual": false
+  },
+  "env01r.h_bloco_controle_4": {
+   "valor": 6,
+   "texto": "18.8%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "env01r.bloco_so_grupo_0": {
+   "valor": 29,
+   "texto": "29",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), soma das seeds, eps. 0–199",
+   "manual": false
+  },
+  "env01r.h_bloco_so_grupo_0": {
+   "valor": 29,
+   "texto": "90.6%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "env01r.bloco_so_grupo_1": {
+   "valor": 4,
+   "texto": "4",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), soma das seeds, eps. 200–399",
+   "manual": false
+  },
+  "env01r.h_bloco_so_grupo_1": {
+   "valor": 4,
+   "texto": "12.5%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "env01r.bloco_so_grupo_2": {
+   "valor": 0,
+   "texto": "0",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), soma das seeds, eps. 400–599",
+   "manual": false
+  },
+  "env01r.h_bloco_so_grupo_2": {
+   "valor": 0,
+   "texto": "0.0%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "env01r.bloco_so_grupo_3": {
+   "valor": 0,
+   "texto": "0",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), soma das seeds, eps. 600–799",
+   "manual": false
+  },
+  "env01r.h_bloco_so_grupo_3": {
+   "valor": 0,
+   "texto": "0.0%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "env01r.bloco_so_grupo_4": {
+   "valor": 0,
+   "texto": "0",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), soma das seeds, eps. 800–999",
+   "manual": false
+  },
+  "env01r.h_bloco_so_grupo_4": {
+   "valor": 0,
+   "texto": "0.0%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "env01r.bloco_esquecimento_0": {
+   "valor": 3,
+   "texto": "3",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), soma das seeds, eps. 0–199",
+   "manual": false
+  },
+  "env01r.h_bloco_esquecimento_0": {
+   "valor": 3,
+   "texto": "9.4%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "env01r.bloco_esquecimento_1": {
+   "valor": 8,
+   "texto": "8",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), soma das seeds, eps. 200–399",
+   "manual": false
+  },
+  "env01r.h_bloco_esquecimento_1": {
+   "valor": 8,
+   "texto": "25.0%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "env01r.bloco_esquecimento_2": {
+   "valor": 9,
+   "texto": "9",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), soma das seeds, eps. 400–599",
+   "manual": false
+  },
+  "env01r.h_bloco_esquecimento_2": {
+   "valor": 9,
+   "texto": "28.1%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "env01r.bloco_esquecimento_3": {
+   "valor": 25,
+   "texto": "25",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), soma das seeds, eps. 600–799",
+   "manual": false
+  },
+  "env01r.h_bloco_esquecimento_3": {
+   "valor": 25,
+   "texto": "78.1%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "env01r.bloco_esquecimento_4": {
+   "valor": 32,
+   "texto": "32",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), soma das seeds, eps. 800–999",
+   "manual": false
+  },
+  "env01r.h_bloco_esquecimento_4": {
+   "valor": 32,
+   "texto": "100.0%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "env01r.metade1_controle": {
+   "valor": 24,
+   "texto": "24",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), eps. 0–499, soma das seeds",
+   "manual": false
+  },
+  "env01r.metade2_controle": {
+   "valor": 16,
+   "texto": "16",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), eps. 500–999, soma das seeds",
+   "manual": false
+  },
+  "env01r.metade1_so_grupo": {
+   "valor": 33,
+   "texto": "33",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), eps. 0–499, soma das seeds",
+   "manual": false
+  },
+  "env01r.metade2_so_grupo": {
+   "valor": 0,
+   "texto": "0",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), eps. 500–999, soma das seeds",
+   "manual": false
+  },
+  "env01r.metade1_esquecimento": {
+   "valor": 17,
+   "texto": "17",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), eps. 0–499, soma das seeds",
+   "manual": false
+  },
+  "env01r.metade2_esquecimento": {
+   "valor": 60,
+   "texto": "60",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), eps. 500–999, soma das seeds",
+   "manual": false
+  },
+  "env01r.bloco_tam": {
+   "valor": 200,
+   "texto": "200",
+   "fonte": "tamanho do bloco do gráfico",
+   "manual": false
+  },
+  "env01r.bloco_eixo_0": {
+   "valor": 0,
+   "texto": "0–199",
+   "fonte": "eixo",
+   "manual": false
+  },
+  "env01r.bloco_eixo_1": {
+   "valor": 1,
+   "texto": "200–399",
+   "fonte": "eixo",
+   "manual": false
+  },
+  "env01r.bloco_eixo_2": {
+   "valor": 2,
+   "texto": "400–599",
+   "fonte": "eixo",
+   "manual": false
+  },
+  "env01r.bloco_eixo_3": {
+   "valor": 3,
+   "texto": "600–799",
+   "fonte": "eixo",
+   "manual": false
+  },
+  "env01r.bloco_eixo_4": {
+   "valor": 4,
+   "texto": "800–999",
+   "fonte": "eixo",
+   "manual": false
+  },
+  "env01r.n_sozinho": {
+   "valor": 3,
+   "texto": "3",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), seeds do só esquecimento com o ep. 999",
+   "manual": false
+  },
+  "env01r.seeds_sozinho": {
+   "valor": [
+    "1",
+    "2",
+    "3"
+   ],
+   "texto": "1–3",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log)",
+   "manual": false
+  },
+  "env01r.p_controle_successes": {
+   "valor": 0.3333333333333333,
+   "texto": "0,3",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), média das seeds 1, 2, 3",
+   "manual": false
+  },
+  "env01r.p_controle_collisions": {
+   "valor": 571.5333333333333,
+   "texto": "572",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), média das seeds 1, 2, 3",
+   "manual": false
+  },
+  "env01r.p_controle_grasps": {
+   "valor": 56.66666666666667,
+   "texto": "56,7",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), média das seeds 1, 2, 3",
+   "manual": false
+  },
+  "env01r.p_controle_transports": {
+   "valor": 14.333333333333334,
+   "texto": "14,3",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), média das seeds 1, 2, 3",
+   "manual": false
+  },
+  "env01r.p_controle_reach": {
+   "valor": 92.66666666666667,
+   "texto": "93",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), média das seeds 1, 2, 3",
+   "manual": false
+  },
+  "env01r.p_controle_successes_seeds": {
+   "valor": [
+    0,
+    0,
+    1
+   ],
+   "texto": "0 / 0 / 1",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), sucessos por seed (1, 2, 3)",
+   "manual": false
+  },
+  "env01r.p_controle_collisions_seeds": {
+   "valor": [
+    840.8,
+    531.6,
+    342.2
+   ],
+   "texto": "841 / 532 / 342",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), colisões por seed (1, 2, 3)",
+   "manual": false
+  },
+  "env01r.p_controle_voltou": {
+   "valor": 0,
+   "texto": "0 de 3",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), seeds em que o abrir voltou",
+   "manual": false
+  },
+  "env01r.p_so_grupo_successes": {
+   "valor": 0,
+   "texto": "0,0",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), média das seeds 1, 2, 3",
+   "manual": false
+  },
+  "env01r.p_so_grupo_collisions": {
+   "valor": 289.79999999999995,
+   "texto": "290",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), média das seeds 1, 2, 3",
+   "manual": false
+  },
+  "env01r.p_so_grupo_grasps": {
+   "valor": 27.333333333333332,
+   "texto": "27,3",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), média das seeds 1, 2, 3",
+   "manual": false
+  },
+  "env01r.p_so_grupo_transports": {
+   "valor": 8.733333333333334,
+   "texto": "8,7",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), média das seeds 1, 2, 3",
+   "manual": false
+  },
+  "env01r.p_so_grupo_reach": {
+   "valor": 87.0,
+   "texto": "87",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), média das seeds 1, 2, 3",
+   "manual": false
+  },
+  "env01r.p_so_grupo_successes_seeds": {
+   "valor": [
+    0,
+    0,
+    0
+   ],
+   "texto": "0 / 0 / 0",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), sucessos por seed (1, 2, 3)",
+   "manual": false
+  },
+  "env01r.p_so_grupo_collisions_seeds": {
+   "valor": [
+    336.4,
+    404.4,
+    128.6
+   ],
+   "texto": "336 / 404 / 129",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), colisões por seed (1, 2, 3)",
+   "manual": false
+  },
+  "env01r.p_so_grupo_voltou": {
+   "valor": 0,
+   "texto": "0 de 3",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), seeds em que o abrir voltou",
+   "manual": false
+  },
+  "env01r.p_esquecimento_successes": {
+   "valor": 3.3333333333333335,
+   "texto": "3,3",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), média das seeds 1, 2, 3",
+   "manual": false
+  },
+  "env01r.p_esquecimento_collisions": {
+   "valor": 560.3333333333334,
+   "texto": "560",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), média das seeds 1, 2, 3",
+   "manual": false
+  },
+  "env01r.p_esquecimento_grasps": {
+   "valor": 45.733333333333334,
+   "texto": "45,7",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), média das seeds 1, 2, 3",
+   "manual": false
+  },
+  "env01r.p_esquecimento_transports": {
+   "valor": 12.133333333333333,
+   "texto": "12,1",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), média das seeds 1, 2, 3",
+   "manual": false
+  },
+  "env01r.p_esquecimento_reach": {
+   "valor": 120.66666666666667,
+   "texto": "121",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), média das seeds 1, 2, 3",
+   "manual": false
+  },
+  "env01r.p_esquecimento_successes_seeds": {
+   "valor": [
+    1,
+    6,
+    3
+   ],
+   "texto": "1 / 6 / 3",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), sucessos por seed (1, 2, 3)",
+   "manual": false
+  },
+  "env01r.p_esquecimento_collisions_seeds": {
+   "valor": [
+    478.0,
+    680.8,
+    522.2
+   ],
+   "texto": "478 / 681 / 522",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), colisões por seed (1, 2, 3)",
+   "manual": false
+  },
+  "env01r.p_esquecimento_voltou": {
+   "valor": 3,
+   "texto": "3 de 3",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), seeds em que o abrir voltou",
+   "manual": false
+  },
+  "env01r.p_so_esquecimento_successes": {
+   "valor": 40.333333333333336,
+   "texto": "40,3",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), média das seeds 1, 2, 3",
+   "manual": false
+  },
+  "env01r.p_so_esquecimento_collisions": {
+   "valor": 957.5333333333333,
+   "texto": "958",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), média das seeds 1, 2, 3",
+   "manual": false
+  },
+  "env01r.p_so_esquecimento_grasps": {
+   "valor": 49.199999999999996,
+   "texto": "49,2",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), média das seeds 1, 2, 3",
+   "manual": false
+  },
+  "env01r.p_so_esquecimento_transports": {
+   "valor": 17.133333333333333,
+   "texto": "17,1",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), média das seeds 1, 2, 3",
+   "manual": false
+  },
+  "env01r.p_so_esquecimento_reach": {
+   "valor": 106.66666666666667,
+   "texto": "107",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), média das seeds 1, 2, 3",
+   "manual": false
+  },
+  "env01r.p_so_esquecimento_successes_seeds": {
+   "valor": [
+    36,
+    28,
+    57
+   ],
+   "texto": "36 / 28 / 57",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), sucessos por seed (1, 2, 3)",
+   "manual": false
+  },
+  "env01r.p_so_esquecimento_collisions_seeds": {
+   "valor": [
+    648.2,
+    1152.6,
+    1071.8
+   ],
+   "texto": "648 / 1.153 / 1.072",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), colisões por seed (1, 2, 3)",
+   "manual": false
+  },
+  "env01r.p_so_esquecimento_voltou": {
+   "valor": 3,
+   "texto": "3 de 3",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), seeds em que o abrir voltou",
+   "manual": false
+  },
+  "env01r.so_esq_collisions_pior3_seeds": {
+   "valor": [
+    "2",
+    "3"
+   ],
+   "texto": "seeds 2, 3",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), só esquecimento contra o limite pior3",
+   "manual": false
+  },
+  "env01r.so_esq_grasps_pior3_seeds": {
+   "valor": [],
+   "texto": "nenhuma",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), só esquecimento contra o limite pior3",
+   "manual": false
+  },
+  "env01r.so_esq_transports_pior3_seeds": {
+   "valor": [],
+   "texto": "nenhuma",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), só esquecimento contra o limite pior3",
+   "manual": false
+  },
+  "env01r.so_esq_collisions_pior_seeds": {
+   "valor": [],
+   "texto": "nenhuma",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), só esquecimento contra o limite pior",
+   "manual": false
+  },
+  "env01r.so_esq_grasps_pior_seeds": {
+   "valor": [],
+   "texto": "nenhuma",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), só esquecimento contra o limite pior",
+   "manual": false
+  },
+  "env01r.so_esq_transports_pior_seeds": {
+   "valor": [],
+   "texto": "nenhuma",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), só esquecimento contra o limite pior",
+   "manual": false
+  },
+  "env01r.c1_so_grupo_cls": {
+   "valor": false,
+   "texto": "no",
+   "fonte": "classe da marca env01r.c1_so_grupo_marca",
+   "manual": false
+  },
+  "env01r.c1_esquecimento_cls": {
+   "valor": true,
+   "texto": "ok",
+   "fonte": "classe da marca env01r.c1_esquecimento_marca",
+   "manual": false
+  },
+  "env01r.c1_media_cls": {
+   "valor": true,
+   "texto": "ok",
+   "fonte": "classe da marca env01r.c1_media_marca",
+   "manual": false
+  },
+  "env01r.c_collisions_so_grupo_pior_cls": {
+   "valor": true,
+   "texto": "ok",
+   "fonte": "classe da marca env01r.c_collisions_so_grupo_pior_marca",
+   "manual": false
+  },
+  "env01r.c_collisions_so_grupo_media_cls": {
+   "valor": true,
+   "texto": "ok",
+   "fonte": "classe da marca env01r.c_collisions_so_grupo_media_marca",
+   "manual": false
+  },
+  "env01r.c_collisions_esquecimento_pior_cls": {
+   "valor": true,
+   "texto": "ok",
+   "fonte": "classe da marca env01r.c_collisions_esquecimento_pior_marca",
+   "manual": false
+  },
+  "env01r.c_collisions_esquecimento_media_cls": {
+   "valor": false,
+   "texto": "no",
+   "fonte": "classe da marca env01r.c_collisions_esquecimento_media_marca",
+   "manual": false
+  },
+  "env01r.c_grasps_so_grupo_pior_cls": {
+   "valor": false,
+   "texto": "no",
+   "fonte": "classe da marca env01r.c_grasps_so_grupo_pior_marca",
+   "manual": false
+  },
+  "env01r.c_grasps_so_grupo_media_cls": {
+   "valor": true,
+   "texto": "ok",
+   "fonte": "classe da marca env01r.c_grasps_so_grupo_media_marca",
+   "manual": false
+  },
+  "env01r.c_grasps_esquecimento_pior_cls": {
+   "valor": false,
+   "texto": "no",
+   "fonte": "classe da marca env01r.c_grasps_esquecimento_pior_marca",
+   "manual": false
+  },
+  "env01r.c_grasps_esquecimento_media_cls": {
+   "valor": true,
+   "texto": "ok",
+   "fonte": "classe da marca env01r.c_grasps_esquecimento_media_marca",
+   "manual": false
+  },
+  "env01r.c_transports_so_grupo_pior_cls": {
+   "valor": false,
+   "texto": "no",
+   "fonte": "classe da marca env01r.c_transports_so_grupo_pior_marca",
+   "manual": false
+  },
+  "env01r.c_transports_so_grupo_media_cls": {
+   "valor": false,
+   "texto": "no",
+   "fonte": "classe da marca env01r.c_transports_so_grupo_media_marca",
+   "manual": false
+  },
+  "env01r.c_transports_esquecimento_pior_cls": {
+   "valor": false,
+   "texto": "no",
+   "fonte": "classe da marca env01r.c_transports_esquecimento_pior_marca",
+   "manual": false
+  },
+  "env01r.c_transports_esquecimento_media_cls": {
+   "valor": false,
+   "texto": "no",
+   "fonte": "classe da marca env01r.c_transports_esquecimento_media_marca",
+   "manual": false
+  },
+  "env01r.prev_volta_cls": {
+   "valor": true,
+   "texto": "ok",
+   "fonte": "classe da marca env01r.prev_volta_marca",
+   "manual": false
+  },
+  "env01r.prev_grupo_cls": {
+   "valor": false,
+   "texto": "no",
+   "fonte": "classe da marca env01r.prev_grupo_marca",
+   "manual": false
+  },
+  "env01r.prev_colisoes_cls": {
+   "valor": true,
+   "texto": "ok",
+   "fonte": "classe da marca env01r.prev_colisoes_marca",
+   "manual": false
+  },
+  "env01r.ctl_s1_sucessos": {
+   "valor": 0,
+   "texto": "0",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), controle, seed 1",
+   "manual": false
+  },
+  "env01r.video_ep": {
+   "valor": 914,
+   "texto": "ep. 914",
+   "fonte": "media/esq_s1_sucesso.mp4.json (midia.sh)",
+   "manual": false
+  },
+  "env01r.video_regra": {
+   "valor": "o 1º sucesso deste seed",
+   "texto": "o 1º sucesso deste seed",
+   "fonte": "media/esq_s1_sucesso.mp4.json (midia.sh)",
+   "manual": false
+  },
+  "env01r.video_vel": {
+   "valor": 2,
+   "texto": "2×",
+   "fonte": "media/esq_s1_sucesso.mp4.json (midia.sh), stride",
+   "manual": false
+  },
+  "env01r.video_pausa": {
+   "valor": 239,
+   "texto": "239",
+   "fonte": "resultado.json (resultado.py: macro_report --window 500 999, agent.out, log), episódios entre a abertura anterior da seed 1 e o do vídeo",
+   "manual": false
+  }
+ }
+}

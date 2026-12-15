@@ -1,0 +1,29 @@
+## O abrir voltou sozinho em {{< fato env01r.voltou_esquecimento >}} seeds, depois de uma pausa mediana de {{< fato env01r.intervalo_med_esquecimento >}} episódios {.res fonte="entrada 56 · resultado.py (log: grab_open sob o goal de release com o cubo na mão) · media/esq_s1_sucesso.mp4"}
+
+::: eb
+Resultado · previsto × aconteceu
+:::
+
+<div class="body" style="gap:24px">
+<div class="col" style="flex:1.25">
+<table class="small">
+<tr><th>previsto na spec, antes de rodar</th><th>aconteceu</th><th></th></tr>
+<tr><td>com o esquecimento, o abrir volta no release ~250 episódios depois do último uso</td><td>voltou em {{< fato env01r.voltou_esquecimento >}} seeds, depois de {{< fato env01r.intervalo_esquecimento >}} episódios sem abrir (mediana {{< fato env01r.intervalo_med_esquecimento >}}); no controle, {{< fato env01r.voltou_controle >}}</td><td class="{{< fato env01r.prev_volta_cls >}}">{{< fato env01r.prev_volta_marca >}}</td></tr> <!-- número digitado: a previsão da spec (~250), escrita antes de rodar -->
+<tr><td>"só o grupo" fica igual ao controle</td><td>nos episódios {{< fato env01r.janela >}}, {{< fato env01r.soma_so_grupo_successes >}} sucessos somando as {{< fato env01r.n_seeds >}} seeds, contra {{< fato env01r.soma_controle_successes >}} do controle; menos que o controle em {{< fato env01r.prev_grupo_menos >}} seeds que não empatam</td><td class="{{< fato env01r.prev_grupo_cls >}}">{{< fato env01r.prev_grupo_marca >}}</td></tr>
+<tr><td>as colisões sobem um pouco, sem passar do limite</td><td>{{< fato env01r.prev_colisoes_texto >}}: {{< fato env01r.media_controle_collisions >}} → {{< fato env01r.media_esquecimento_collisions >}} a cada 100 episódios, em média; seeds acima do limite: {{< fato env01r.c_collisions_esquecimento_seeds >}}</td><td class="{{< fato env01r.prev_colisoes_cls >}}">{{< fato env01r.prev_colisoes_marca >}}</td></tr> <!-- número digitado: unidade da métrica -->
+</table>
+<div class="legend"><b>Voltar</b> = abrir a garra no release, com o cubo na mão, {{< fato env01r.volta_gap >}} ou mais episódios depois da abertura anterior. No total, o abrir foi escolhido no release com o cubo em {{< fato env01r.aberturas_esquecimento >}} episódios com o esquecimento, {{< fato env01r.aberturas_controle >}} no controle e {{< fato env01r.aberturas_so_grupo >}} só com o grupo (episódios 0–999, {{< fato env01r.n_seeds >}} seeds).</div> <!-- número digitado: a janela inteira da corrida, nome do intervalo -->
+</div>
+<div class="col"><video src="../mudancas/2026-11-10-env-01/media/esq_s1_sucesso.mp4" controls preload="metadata"></video>
+<figcaption>esquecimento + grupo, seed 1, {{< fato env01r.video_ep >}}: {{< fato env01r.video_regra >}}, {{< fato env01r.video_pausa >}} episódios depois da abertura anterior · replay do log · {{< fato env01r.video_vel >}} · sucessos da seed 1 do controle nos episódios {{< fato env01r.janela >}}: {{< fato env01r.ctl_s1_sucessos >}}</figcaption></div>
+</div>
+
+::: notes
+**O vídeo é o melhor caso?** Não: é o 1º sucesso da seed 1, escolhido por essa regra. Ele veio depois de {{< fato env01r.video_pausa >}} episódios sem abrir no release; a prova é a tabela, com as {{< fato env01r.n_seeds >}} seeds.
+
+**Por que o "só o grupo" ficou pior que o controle?** Ainda não sei. Com o teto, um grupo com pouca experiência empresta pouco peso, e cada bin novo do release volta a parecer "pouco testado". Não foi previsto; fica para investigar. → spec ENV-01, R6.
+
+**Como "igual" foi lido?** Só nas seeds em que os dois braços não empatam: uma seed com zero e zero não diz nada. Falha se um lado ganha em dois terços delas, a proporção da primeira condição. Empataram {{< fato env01r.prev_grupo_empates >}} seeds.
+
+**As colisões subiram: ficou perigoso?** Subiram na média, como previsto: esquecer que algo bateu faz tentar de novo. Mas nenhuma seed passou do pior controle, que é a segunda condição. → entrada 56.
+:::

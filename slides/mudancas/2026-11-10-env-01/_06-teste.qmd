@@ -1,0 +1,34 @@
+## O teste: três condições fixadas antes de rodar, em {{< fato env01.n_eps >}} episódios {.res fonte="spec ENV-01, D7 · controle antigo: macro_report --window 500 999 --seeds 1 2 3 e log, runs/2026-10-28_1803_C4_ucb-0.1_lp_P1"}
+
+::: eb
+O teste · exploratória, fixado antes de rodar
+:::
+
+<div class="small muted" style="margin-bottom:6px">agente base (C4), sem macros · seeds 1, 2 e 3 × {{< fato env01.n_eps >}} episódios · braços: <b>controle</b> (tudo desligado), <b>só o grupo</b>, <b>esquecimento</b> (gradiente + grupo) · {{< fato env01.n_corridas >}} corridas · medido nos episódios {{< fato env01.janela >}}</div> <!-- número digitado: os números das seeds são nomes -->
+
+<table class="compacta" style="font-size:16px">
+<tr><th>o esquecimento passa se (as três)</th><th>controle antigo, referência</th></tr>
+<tr><td><b>1. Funciona:</b> mais sucessos que o controle em pelo menos 2 das 3 seeds</td><td>{{< fato env01.ctl_sucessos >}}</td></tr> <!-- número digitado: regra do critério, na spec (D7) -->
+<tr><td><b>2. Não ficou mais perigoso:</b> colisões a cada 100 episódios, nenhuma seed acima da pior do controle <span class="muted">(esquecer faz voltar a tentar o que bateu)</span></td><td>{{< fato env01.ctl_colisoes >}}</td></tr> <!-- número digitado: "a cada 100 episódios" é a unidade da métrica -->
+<tr><td><b>3. Não esqueceu o que sabia:</b> pegas e transportes a cada 100, nenhuma seed abaixo da pior do controle <span class="muted">(o bom deixado de lado também encolhe)</span></td><td>pegas {{< fato env01.ctl_pegas >}} · transportes {{< fato env01.ctl_transportes >}}</td></tr> <!-- número digitado: unidade da métrica -->
+</table>
+
+<div class="body" style="gap:16px;margin-top:10px">
+<div class="col">
+<table class="compacta" style="font-size:14px">
+<tr><th>resultado</th><th>próximo passo</th></tr>
+<tr><td>passa nas três</td><td>bateria completa (P1)</td></tr>
+<tr><td>falha só na 1: volta a abrir, mas larga de novo</td><td>spec "o acerto vale a tarefa inteira"</td></tr> <!-- número digitado: número da condição -->
+<tr><td>falha na 2 ou na 3: esqueceu demais</td><td>ajustar o ritmo do esquecimento</td></tr> <!-- número digitado: números das condições -->
+</table>
+</div>
+<div class="col">
+<div class="legend" style="margin-top:0;font-size:14px"><b>Previsões (não são condições):</b> o abrir volta {{< fato env01.volta_gradiente >}} episódios depois do último uso; "só o grupo" fica igual ao controle; as colisões sobem um pouco, sem passar do limite. <b>O controle é rodado de novo:</b> o antigo para 500 episódios depois do 1º sucesso (a seed 2 acabou no {{< fato env01.ctl_s2_fim >}}).</div> <!-- número digitado: regra do protocolo (E_ref) -->
+</div>
+</div>
+
+::: notes
+**Por que {{< fato env01.n_eps >}} episódios e não {{< fato env01.ep500 >}}?** Pela conta, o abrir volta ~250 episódios depois do último uso; no agente base, as últimas aberturas no release foram por volta dos episódios 300 a 650. Com {{< fato env01.ep500 >}} episódios não se veria nada. → spec ENV-01, D7. <!-- número digitado: faixa aproximada do script c4_release_timing.py, sem filtrar se o cubo estava na mão -->
+
+**Os limites são os números da última coluna?** Não: valem os do controle novo, lidos antes de olhar os outros braços. Os da tabela são do controle antigo, só como referência. → spec ENV-01, Testing.
+:::

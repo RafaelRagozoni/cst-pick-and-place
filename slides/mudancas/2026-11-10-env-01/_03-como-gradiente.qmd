@@ -1,0 +1,35 @@
+## Sem uso, a lembrança enfraquece devagar no começo e rápido depois {.sol fonte="spec ENV-01, D1 · conta da regra, sem corrida"}
+
+::: eb
+Como funciona · o gradiente de esquecimento
+:::
+
+<div class="body" style="gap:34px">
+<div class="col" style="flex:1.4">
+<div class="small muted" style="margin-bottom:28px">quanto sobra da lembrança de um hábito depois de X episódios sem uso (o topo = inteira)</div>
+<div class="gchart">
+<div class="ref" style="bottom:100%;border-color:#9a9994"><span style="left:auto;right:6px">hoje: nunca enfraquece</span></div>
+<div class="grp"><div class="b fragment" data-fragment-index="1" style="height:{{< fato env01.h_const_10 >}};background:#b9b8b2"><span class="v">{{< fato env01.w_const_10 >}}</span></div><div class="b fragment" data-fragment-index="2" style="height:{{< fato env01.h_grad_10 >}};background:#2a78d6"><span class="v">{{< fato env01.w_grad_10 >}}</span></div></div>
+<div class="grp"><div class="b fragment" data-fragment-index="1" style="height:{{< fato env01.h_const_50 >}};background:#b9b8b2"><span class="v">{{< fato env01.w_const_50 >}}</span></div><div class="b fragment" data-fragment-index="2" style="height:{{< fato env01.h_grad_50 >}};background:#2a78d6"><span class="v">{{< fato env01.w_grad_50 >}}</span></div></div>
+<div class="grp"><div class="b fragment" data-fragment-index="1" style="height:{{< fato env01.h_const_100 >}};background:#b9b8b2"><span class="v">{{< fato env01.w_const_100 >}}</span></div><div class="b fragment" data-fragment-index="2" style="height:{{< fato env01.h_grad_100 >}};background:#2a78d6"><span class="v">{{< fato env01.w_grad_100 >}}</span></div></div>
+<div class="grp"><div class="b fragment" data-fragment-index="1" style="height:{{< fato env01.h_const_200 >}};background:#b9b8b2"><span class="v">{{< fato env01.w_const_200 >}}</span></div><div class="b fragment" data-fragment-index="2" style="height:{{< fato env01.h_grad_200 >}};background:#2a78d6"><span class="v">{{< fato env01.w_grad_200 >}}</span></div></div>
+<div class="grp"><div class="b fragment" data-fragment-index="1" style="height:{{< fato env01.h_const_300 >}};background:#b9b8b2"><span class="v">{{< fato env01.w_const_300 >}}</span></div><div class="b fragment" data-fragment-index="2" style="height:{{< fato env01.h_grad_300 >}};background:#2a78d6"><span class="v">{{< fato env01.w_grad_300 >}}</span></div></div>
+</div>
+<div class="gxl"><span>{{< fato env01.idade_10 >}}</span><span>{{< fato env01.idade_50 >}}</span><span>{{< fato env01.idade_100 >}}</span><span>{{< fato env01.idade_200 >}}</span><span>{{< fato env01.idade_300 >}}</span></div>
+<div class="leg"><span><i class="tracejado" style="border-color:#9a9994"></i>hoje</span><span><i style="background:#b9b8b2"></i>ritmo fixo ({{< fato env01.constante >}} por episódio)</span><span><i style="background:#2a78d6"></i>gradiente (o escolhido)</span></div>
+</div>
+<div class="col" style="gap:12px">
+<div class="cause compacta"><b class="k">1</b><div>A cada episódio sem uso, o valor é multiplicado por um fator. Ele começa em <b>{{< fato env01.fator_inicio >}}</b> e cai <b>{{< fato env01.fator_passo >}}</b> a cada <b>{{< fato env01.fator_n >}}</b> episódios sem uso.</div></div>
+<div class="cause compacta"><b class="k">2</b><div>O valor encolhe <b>em direção a zero</b>: o ruim fica menos ruim, o bom menos bom.</div></div>
+<div class="cause compacta"><b class="k">3</b><div>Quem é usado <b>não encolhe</b>: a conta recomeça a cada uso.</div></div>
+<div class="cause compacta"><b class="k">4</b><div>Ao tentar de novo, a lembrança antiga entra com o peso que sobrou; o resultado novo, com peso inteiro.</div></div>
+</div>
+</div>
+
+::: notes
+**Por que não um piso para o fator (0,8, por exemplo)?** Um piso só faz diferença perto de 0,999: o fator só chega a 0,8 depois de ~2.000 episódios sem uso, quando a lembrança já pesa ~0. O piso fica só como proteção técnica (o fator nunca negativo). → spec ENV-01, D1, "O piso do fator". <!-- número digitado: valores discutidos na decisão, na spec -->
+
+**Tem custo de processamento?** Não passa por tudo a cada episódio: guarda o episódio do último uso e aplica o fator na hora de ler. → spec ENV-01, "Onde muda".
+
+**Os números são ajustáveis?** Os três são opções na linha de comando, desligadas por padrão; com elas desligadas, o agente é o de hoje. → spec ENV-01, D4.
+:::

@@ -1,0 +1,29 @@
+## Depois de uma falha no release, o agente nunca mais abre a garra {.prob fonte="entrada 52 · imagens: agente base (C4), seed 1, {{< fato env01.video_ep >}}, {{< fato env01.video_regra >}} · runs/2026-10-28_1803_C4_ucb-0.1_lp_P1"}
+
+::: eb
+Problema
+:::
+
+::: strip
+![[1]{.n}pega o cubo](/mudancas/2026-11-10-env-01/media/c4_s1_1.jpg){fig-alt="a garra fecha no cubo"}
+
+![[2]{.n}chega sobre o pad](/mudancas/2026-11-10-env-01/media/c4_s1_2.jpg){fig-alt="o braço leva o cubo para cima do pad verde"}
+
+![[3]{.n}fim do episódio: não abriu](/mudancas/2026-11-10-env-01/media/c4_s1_3.jpg){fig-alt="o episódio acaba com o cubo ainda na garra"}
+:::
+
+<div class="body" style="margin-top:14px;gap:20px">
+<div class="col" style="flex:.55;justify-content:center"><div class="to" style="font-size:54px;font-weight:800;color:var(--prob)">{{< fato env01.seeds_falha >}}</div><div class="small muted">seeds do agente base abriram a garra uma vez no release, o cubo quicou, e o abrir nunca mais voltou</div></div>
+<div class="col">
+<div class="cause compacta"><b class="k">1</b><div><b>Errar custa mais do que acertar paga.</b> Acertar vale {{< fato env01.ganho >}} (uma etapa); o cubo quicar, {{< fato env01.perda >}} (volta ao começo). Só compensa com {{< fato env01.empate >}} de acertos.</div></div>
+<div class="cause compacta"><b class="k">2</b><div><b>Nada traz o abrir de volta.</b> A nota dele fica em {{< fato env01.valor_abrir >}}; o empurrão que a escolha dá ao pouco testado vale {{< fato env01.bonus_hoje >}}, {{< fato env01.vezes_hoje >}} menor.</div></div>
+</div>
+</div>
+
+::: notes
+**É trauma?** É o efeito do fogão quente (Denrell e March 2001): uma estimativa ruim que nunca é corrigida, porque o agente evita a experiência que a corrigiria. → entrada 52.
+
+**De onde vem o {{< fato env01.valor_abrir >}}?** É a nota do abrir numa decisão real (seed 1, release com o cubo), já pesada pelos impulsos do momento; os movimentos ali valem {{< fato env01.movimentos >}}. O empurrão é o bônus do UCB: c ({{< fato env01.c >}}) × a variação normal do abrir ({{< fato env01.spread >}}, de {{< fato env01.aberturas >}} aberturas, quase todas valendo {{< fato env01.movimentos >}}). → spec ENV-01, nota "Por que a primeira D1 foi trocada".
+
+**Isso é dos macros?** Não: o mesmo acontece no agente base, sem macros. → entrada 52.
+:::

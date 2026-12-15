@@ -1,0 +1,35 @@
+## O esquecimento acerta mais em {{< fato env01r.c1_esquecimento >}} seeds; a terceira condição {{< fato env01r.c3_frase >}} {.res fonte="entradas 55 e 56 · resultado.py (macro_report --window 500 999) · commit 5e7d22d"}
+
+::: eb
+Resultado · exploratória, {{< fato env01r.n_seeds >}} seeds, fora do protocolo
+:::
+
+<div class="small muted" style="margin-bottom:6px">agente base (C4), sem macros · seeds {{< fato env01r.seeds >}} · medido nos episódios {{< fato env01r.janela >}} · fixado com {{< fato env01.n_seeds >}} seeds (passou na 1 e na 2, falhou na 3 por pouco); estendido a {{< fato env01r.n_seeds >}} para separar acaso de efeito</div> <!-- número digitado: números das condições -->
+
+<table class="compacta" style="font-size:16px">
+<tr><th>condição, fixada antes de rodar</th><th>limite: pior seed do controle</th><th>esquecimento + grupo, seed a seed</th><th></th><th>média: controle → esquecimento</th><th></th></tr>
+<tr><td><b>1. Funciona:</b> mais sucessos que o controle, na mesma seed, em 2 de cada 3</td><td>≥ {{< fato env01r.c1_precisa >}} de {{< fato env01r.n_seeds >}} seeds</td><td>{{< fato env01r.c1_esquecimento >}}</td><td class="{{< fato env01r.c1_esquecimento_cls >}}">{{< fato env01r.c1_esquecimento_marca >}}</td><td>{{< fato env01r.media_controle_successes >}} → {{< fato env01r.media_esquecimento_successes >}} sucessos</td><td></td></tr> <!-- número digitado: regra do critério (spec, D7) -->
+<tr><td><b>2. Não ficou mais perigoso:</b> colisões a cada 100 episódios</td><td>≤ {{< fato env01r.pior_collisions >}}</td><td>acima: {{< fato env01r.c_collisions_esquecimento_seeds >}}</td><td class="{{< fato env01r.c_collisions_esquecimento_pior_cls >}}">{{< fato env01r.c_collisions_esquecimento_pior_marca >}}</td><td>{{< fato env01r.media_controle_collisions >}} → {{< fato env01r.media_esquecimento_collisions >}}</td><td></td></tr> <!-- número digitado: unidade da métrica -->
+<tr><td><b>3. Não esqueceu o que sabia:</b> pegas a cada 100</td><td>≥ {{< fato env01r.pior_grasps >}}</td><td>abaixo: {{< fato env01r.c_grasps_esquecimento_seeds >}}</td><td class="{{< fato env01r.c_grasps_esquecimento_pior_cls >}}">{{< fato env01r.c_grasps_esquecimento_pior_marca >}}</td><td>{{< fato env01r.media_controle_grasps >}} → {{< fato env01r.media_esquecimento_grasps >}}</td><td class="{{< fato env01r.c_grasps_esquecimento_media_cls >}}">{{< fato env01r.c_grasps_esquecimento_media_marca >}}</td></tr> <!-- número digitado: unidade da métrica -->
+<tr><td><b>3.</b> transportes a cada 100</td><td>≥ {{< fato env01r.pior_transports >}}</td><td>abaixo: {{< fato env01r.c_transports_esquecimento_seeds >}}</td><td class="{{< fato env01r.c_transports_esquecimento_pior_cls >}}">{{< fato env01r.c_transports_esquecimento_pior_marca >}}</td><td>{{< fato env01r.media_controle_transports >}} → {{< fato env01r.media_esquecimento_transports >}}</td><td class="{{< fato env01r.c_transports_esquecimento_media_cls >}}">{{< fato env01r.c_transports_esquecimento_media_marca >}}</td></tr> <!-- número digitado: unidade da métrica -->
+</table>
+<div class="tiny muted" style="margin-top:4px">a média só decide a terceira condição (D10); nas outras duas, é para ler junto</div>
+
+<div class="body" style="gap:16px;margin-top:10px">
+<div class="col">
+<div class="kv" style="margin:0"><div class="what">fora das condições: ticks até chegar ao cubo <span class="tiny">(média das seeds; mais devagar em {{< fato env01r.reach_mais_lento >}})</span></div><div class="from">{{< fato env01r.media_controle_reach >}} →</div><div class="to no" style="font-size:30px">{{< fato env01r.media_esquecimento_reach >}}</div></div>
+</div>
+<div class="col">
+<div class="legend" style="margin-top:0;font-size:14px"><b>Sucesso:</b> o cubo levado no alto até o pad e solto, parado em cima dele. <b>Pega</b> e <b>transporte:</b> as etapas "pegar" e "levar ao pad" cumpridas. <b>Colisão:</b> o braço passa a tocar a mesa ou a si mesmo. Tudo contado nos {{< fato env01r.n_eps_janela >}} episódios da janela.</div>
+</div>
+</div>
+
+::: notes
+**Por que {{< fato env01r.n_seeds >}} seeds, se o teste era de {{< fato env01.n_seeds >}}?** Com {{< fato env01.n_seeds >}}, a terceira condição falhou por pouco numa seed, e o braço "só o grupo", sem esquecimento, também ficou abaixo. Para separar acaso de efeito, as mesmas três versões rodaram nas seeds seguintes. → entrada 55, spec ENV-01, D9 e D10.
+
+**Então o esquecimento passa ou não?** Pela regra fixada, não. Pela pior seed, falha: a {{< fato env01r.c3_esquecimento_seeds >}} pega {{< fato env01r.esq_s6_grasps >}} e leva {{< fato env01r.esq_s6_transports >}} a cada 100 (o controle, na mesma seed, {{< fato env01r.ctl_s6_grasps >}} e {{< fato env01r.ctl_s6_transports >}}), e ainda assim acerta {{< fato env01r.esq_s6_successes >}} vezes contra {{< fato env01r.ctl_s6_successes >}}. Pela média, as pegas sobem ({{< fato env01r.media_controle_grasps >}} → {{< fato env01r.media_esquecimento_grasps >}}) e os transportes caem um pouco ({{< fato env01r.media_controle_transports >}} → {{< fato env01r.media_esquecimento_transports >}}). Nos transportes, as duas leituras dizem que falha; nas pegas, discordam, e a spec deixou essa leitura para você. Pela tabela da spec, falhar na terceira condição quer dizer "esqueceu demais: ajustar o n". → spec ENV-01, decisões em aberto.
+
+**Por que o limite ficou mais frouxo?** Com mais seeds, o pior controle fica pior: a {{< fato env01r.pior_collisions_seed >}} do controle bate {{< fato env01r.pior_collisions >}} vezes a cada 100 episódios e pega {{< fato env01r.pior_grasps >}}. Com as {{< fato env01.n_seeds >}} primeiras seeds, os limites eram {{< fato env01r.pior3_collisions >}} e {{< fato env01r.pior3_grasps >}}. Por isso a média também conta. → entrada 56.
+
+**E o caminho mais lento até o cubo?** Não estava nas condições. O esquecimento também encolhe o que funcionava antes de chegar ao cubo, e o agente volta a testar movimentos piores. → entrada 56.
+:::

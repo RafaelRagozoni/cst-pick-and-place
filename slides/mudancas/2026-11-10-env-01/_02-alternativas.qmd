@@ -1,0 +1,42 @@
+## Cinco jeitos de fazer o agente voltar a tentar, do mais simples ao mais elaborado {.sol fonte="spec ENV-01, seção de alternativas"}
+
+::: eb
+Alternativas · cada clique mostra o que ficou de fora e por quê
+:::
+
+<div class="alts compacta">
+<div class="alt fragment riscar" data-fragment-index="1">
+<svg class="ic" viewBox="0 0 200 64"><g fill="#9a9994"><rect x="14" y="8" width="26" height="50" rx="3"/><rect x="50" y="17" width="26" height="41" rx="3"/><rect x="86" y="25" width="26" height="33" rx="3"/><rect x="122" y="31" width="26" height="27" rx="3"/><rect x="158" y="36" width="26" height="22" rx="3"/></g></svg>
+<h3>Esquecer num ritmo fixo</h3><div class="tech">fator constante por episódio sem uso</div>
+<div class="hw">Cada episódio sem uso tira a mesma fração do valor.</div>
+<div class="why"><b>Por que não:</b> o abrir só volta perto de {{< fato env01.volta_constante >}} episódios sem uso, e um hábito que fica {{< fato env01.idade_10 >}} episódios de lado já cai para {{< fato env01.w_const_10 >}}.</div></div>
+<div class="alt fragment riscar" data-fragment-index="2">
+<svg class="ic" viewBox="0 0 200 64"><rect x="30" y="6" width="60" height="52" rx="4" fill="#fff" stroke="#9a9994" stroke-width="3" stroke-dasharray="6 4"/><rect x="120" y="48" width="44" height="10" rx="3" fill="#9a9994"/><text x="60" y="38" font-size="15" text-anchor="middle" fill="#4d5260" font-weight="700">buraco</text><text x="142" y="40" font-size="13" text-anchor="middle" fill="#4d5260" font-weight="700">bônus</text></svg>
+<h3>Esquecer só a certeza</h3><div class="tech">UCB com desconto (Garivier e Moulines 2011)</div>
+<div class="hw">O valor fica; cai a confiança nele, e o empurrão cresce.</div>
+<div class="why"><b>Por que não:</b> o empurrão cresce, mas segue {{< fato env01.vezes_desconto >}} menor que o buraco; o abrir voltaria perto de {{< fato env01.volta_desconto >}} episódios sem uso.</div></div>
+<div class="alt fragment riscar" data-fragment-index="3">
+<svg class="ic" viewBox="0 0 200 64"><circle cx="60" cy="32" r="24" fill="#fff" stroke="#9a9994" stroke-width="3"/><line x1="60" y1="32" x2="60" y2="16" stroke="#4d5260" stroke-width="3"/><line x1="60" y1="32" x2="72" y2="38" stroke="#4d5260" stroke-width="3"/><path d="M120 50 L150 18 L180 50" stroke="#9a9994" stroke-width="4" fill="none"/></svg>
+<h3>Empurrão que cresce com o tempo</h3><div class="tech">Dyna-Q+ (Sutton 1990)</div>
+<div class="hw">Quanto mais tempo sem tentar, maior o empurrão para tentar.</div>
+<div class="why"><b>Por que não:</b> faz tentar, mas a falha antiga volta inteira: um acerto deixa o abrir em {{< fato env01.hoje_acerto >}}, e ele larga de novo.</div></div>
+<div class="alt pick"><span class="badge">✓</span>
+<svg class="ic" viewBox="0 0 200 64"><g fill="#2a78d6"><rect x="14" y="8" width="26" height="50" rx="3"/><rect x="50" y="10" width="26" height="48" rx="3"/><rect x="86" y="17" width="26" height="41" rx="3"/><rect x="122" y="38" width="26" height="20" rx="3"/><rect x="158" y="54" width="26" height="4" rx="2"/></g></svg>
+<h3>Esquecer devagar, depois rápido</h3><div class="tech">esquecimento em gradiente (ideia do Rafael)</div>
+<div class="hw">O valor de quem fica sem uso encolhe até zerar; o encolhimento acelera com o tempo. Quem é usado não encolhe.</div>
+<div class="tgt">ataca a causa 2</div></div>
+<div class="alt fragment riscar" data-fragment-index="4">
+<svg class="ic" viewBox="0 0 200 64"><path d="M14 52 C50 50, 70 12, 110 14 S170 30, 188 10" stroke="#9a9994" stroke-width="3" fill="none"/><g fill="#4d5260"><circle cx="40" cy="48" r="5"/><circle cx="96" cy="16" r="5"/><circle cx="150" cy="24" r="5"/></g></svg>
+<h3>Aprender a curva de cada hábito</h3><div class="tech">recovering bandits (NeurIPS 2019)</div>
+<div class="hw">Aprende, para cada hábito, quanto ele vale depois de tanto tempo sem uso.</div>
+<div class="why"><b>Por que não:</b> aprende quando o agente volta ao hábito, e o nosso problema é justamente que ele não volta.</div></div>
+</div>
+<div class="plan fragment" data-fragment-index="5"><b>Plano:</b> o gradiente, mais "o grupo não finge saber" (próximos slides), cada um com a sua chave, desligados por padrão. A causa 1 fica para outra spec, só se o esquecimento não bastar.</div>
+
+::: notes
+**Por que não o mais elaborado (recovering bandits)?** Ele precisa de várias voltas ao hábito para aprender a curva, e um processo gaussiano por hábito e por situação. O nosso ganha por ser barato (um número por situação: a última vez que foi usado) e por funcionar sem o agente voltar; perde porque a curva é fixa à mão, igual para todos. → spec ENV-01, alternativas.
+
+**De quem foi a ideia?** O valor encolher, o gradiente e o piso só como proteção foram do Rafael; a primeira versão (só a certeza) foi trocada no mesmo dia. → entrada 53.
+
+**Existe método pronto com essa forma?** Não encontrei. As curvas de esquecimento da psicologia fazem o contrário: caem rápido no começo e devagar depois. O mais próximo é o Space-sampled Value Decay (arXiv), que puxa para uma base os valores com informação velha. → spec ENV-01.
+:::
