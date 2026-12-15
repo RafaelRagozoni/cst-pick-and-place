@@ -1,0 +1,24 @@
+## A garra no crédito completou mais tarefas sem mudar a pegada; a novidade atrasou tudo {.res fonte="este deck · spec VAL-01 · entradas 64, 65 e 68"}
+
+::: eb
+Resultado · o que fica e para discutir
+:::
+
+<div class="body" style="gap:30px">
+<div class="col" style="gap:10px">
+<div class="cause compacta good"><b class="k">+</b><div><b>Garra no crédito:</b> {{< fato val.tarefas.garra_credito >}} tarefas completas contra {{< fato val.tarefas.os_dois >}} do "os dois"; seis seeds melhores, três piores (duas presas em pegar e soltar).</div></div>
+<div class="cause compacta"><b class="k">−</b><div><b>Garra no crédito e na novidade:</b> {{< fato val.tarefas.garra_credito_novidade >}} tarefas. A novidade faz a garra chegar fechada e fechar longe do cubo; a pegada só alcança as outras no fim.</div></div>
+<div class="cause compacta"><b class="k">?</b><div><b>As previsões não se cumpriram:</b> sem o valor da situação, o agente não passou a fechar perto do cubo. Elas contavam com ele.</div></div>
+</div>
+<div class="col">
+<div class="disc" style="margin-top:0"><b>Para discutir</b><ul><li>Qual estratégia passa a ser a referência dos próximos testes: o "os dois" ou o "os dois" com a garra no crédito?</li><li>O valor da situação: guardar, tentar com desconto (as situações de longe valem menos) ou só na tensão?</li><li>A queda no recover (pegar e soltar longe do pad): vale uma spec própria, ou primeiro contá-la nas comparações?</li></ul></div>
+</div>
+</div>
+
+::: notes
+**Por que não dizer qual é melhor?** O padrão de comparação mostra as estratégias juntas e quem julga é você; aqui estão os fatos dos dois lados. → entrada 64.
+
+**O que muda se a garra no crédito virar a referência?** As próximas baterias rodam com `--gripper-in-context credit`; as corridas do "os dois" continuam válidas para comparar, porque desligado nada muda. → entrada 67.
+
+**O valor da situação tem conserto conhecido?** O problema medido foi o ruído: o valor de cada situação varia mais que o progresso de um passo. Desconto e valor só na tensão são as opções guardadas na spec (Deferred). → entrada 68; spec VAL-01.
+:::

@@ -1,0 +1,28 @@
+## Sem o valor da situação, o agente não passou a fechar a garra perto do cubo, mas completou mais tarefas {.res fonte="spec VAL-01, Testing (previsões) · garra.py e fatos.py deste deck · entradas 65 e 68"}
+
+::: eb
+Resultado · previsto antes de rodar × aconteceu
+:::
+
+<div class="muted" style="font-size:15px;margin-bottom:6px">Previsões escritas para baterias <b>com o valor da situação</b>, que saiu depois da fumaça (entrada 68). Fim da corrida: eps. {{< fato val.fim >}}; 2ª metade: eps. {{< fato val.meia >}}.</div>
+
+<table class="compacta" style="font-size:15px;margin:0">
+<tr><th style="width:31%">previsto</th><th style="width:17%">antes (spec)</th><th>garra no crédito</th><th></th><th>garra no crédito e na novidade</th><th></th></tr>
+<tr><td>a pegada (% dos episódios) sai da faixa de antes, na 2ª metade</td><td>{{< fato val.pegada_hoje >}}</td><td>{{< fato val.pegada_meia.garra_credito >}} ("os dois": {{< fato val.pegada_meia.os_dois >}})</td><td class="no">✗</td><td>{{< fato val.pegada_meia.garra_credito_novidade >}}</td><td class="no">✗</td></tr>
+<tr><td>giros de pulso, no fim da corrida, nos episódios que chegam e não pegam: bem abaixo de antes</td><td>{{< fato val.pulso_hoje >}}</td><td>{{< fato val.pulso.garra_credito >}}</td><td class="no">✗</td><td>{{< fato val.pulso.garra_credito_novidade >}}, mas trocados por outras juntas, não por fechar</td><td class="ok">✓</td></tr>
+<tr><td>com a garra aberta perto do cubo, a escolha mais comum passa a ser fechar</td><td>{{< fato val.escolha.os_dois >}} ({{< fato val.escolha_pct.os_dois >}})</td><td>{{< fato val.escolha.garra_credito >}} ({{< fato val.escolha_pct.garra_credito >}}); fechar: {{< fato val.fechar_pct.garra_credito >}}</td><td class="no">✗</td><td>{{< fato val.escolha.garra_credito_novidade >}} ({{< fato val.escolha_pct.garra_credito_novidade >}}); fechar: {{< fato val.fechar_pct.garra_credito_novidade >}}</td><td class="no">✗</td></tr>
+<tr><td>as tarefas completas sobem junto com a pegada</td><td>"os dois": {{< fato val.tarefas.os_dois >}}</td><td>{{< fato val.tarefas.garra_credito >}}, com a pegada igual</td><td class="no">✗</td><td>{{< fato val.tarefas.garra_credito_novidade >}}</td><td class="no">✗</td></tr>
+</table>
+
+<div class="body" style="gap:20px;margin-top:10px;font-size:16px">
+<div class="cause compacta good" style="font-size:16.5px"><b class="k">+</b><div><b>O que melhorou:</b> a garra no crédito completou {{< fato val.ganho >}} mais tarefas que o "os dois", e a pegada subiu no começo da corrida, sem a escolha de fechar mudar.</div></div>
+<div class="cause compacta" style="font-size:16.5px"><b class="k">?</b><div><b>Por que a escolha não mudou:</b> era o valor da situação que puxaria o fechar. Sem ele, o crédito separa "aberta" de "fechando", mas nada leva de uma à outra.</div></div>
+</div>
+
+::: notes
+**De onde vêm os números de "antes"?** Da spec, medidos nas quatro estratégias da TEN-01 (entrada 65). Neste deck, as mesmas medidas no "os dois" dão {{< fato val.pegada.os_dois >}} de pegada e {{< fato val.pulso.os_dois >}} de giros de pulso, dentro das faixas: a medida foi reproduzida. → `garra.py`, `fatos.py` deste deck.
+
+**Por que sem o valor não muda a escolha?** A nota de um hábito só olha a situação atual. Crédito em "garra fechando" não volta para o fechar que levou até ela: isso é o que o valor da situação faria. → entrada 65, item 8; spec VAL-01, a regra. <!-- número digitado: o número do item na entrada -->
+
+**Então por que rodar sem o valor?** Na fumaça, o valor derrubou a chegada ao cubo nas três seeds; a garra sozinha ficou bem. Você decidiu rodar as duas variantes sem ele. → entrada 68.
+:::

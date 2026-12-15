@@ -11,8 +11,8 @@ import os, sys, json, gzip, collections as C, zlib
 from multiprocessing import Pool
 HERE=os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', '..', '..', 'tools'))
-sys.path.insert(0, os.path.join(HERE, '..', '2026-12-08-met-01-piloto'))
-import runlog, medidas
+PILOT=os.path.join(HERE, '..', '2026-12-08-met-01-piloto')   # its four TEN-01 strategies
+import runlog, comparison_measures as measures
 def gstate(g):
     if g['commanded_open']: return 'aberta'
     if g['isHolding']: return 'segurando'
@@ -43,7 +43,7 @@ def scan(job):
     except (EOFError, zlib.error, OSError) as e: print(arm, seed, e, file=sys.stderr)
     return arm, {('|'.join(k)):v for k,v in acc.items()}
 if __name__=='__main__':
-    with Pool(12) as p: out=p.map(scan, medidas.seed_runs())
+    with Pool(12) as p: out=p.map(scan, measures.seed_runs(measures.read_strategies(PILOT)))
     tot=C.defaultdict(lambda: C.defaultdict(lambda:[0,0.0,0.0]))
     for arm,acc in out:
         for k,v in acc.items():

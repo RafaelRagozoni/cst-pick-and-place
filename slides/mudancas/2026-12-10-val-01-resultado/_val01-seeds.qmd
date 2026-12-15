@@ -1,0 +1,39 @@
+## Das três seeds que pioraram com a garra no crédito, duas passaram a pegar o cubo e soltá-lo longe do pad {.res .cmp fonte="episodios.json.gz e fatos.py deste deck · carry_report.py (quedas por abrir a garra) · goal recover: GoalGeneratorCodelet"}
+
+::: eb
+Resultado · seed a seed, "os dois" × garra no crédito
+:::
+
+<div class="body" style="gap:26px">
+<div class="col" style="flex:1.35">
+<table class="cmp-tab">
+<thead><tr><th class="s" rowspan="2">seed</th><th colspan="2" class="g1">tarefas completas</th><th colspan="2">quedas por episódio com pegada</th><th colspan="2" class="g1">transportes na primeira metade</th></tr>
+<tr class="k"><th class="g1"><i style="background:#3b2390"></i></th><th class="g1"><i style="background:#00a68a"></i></th><th><i style="background:#3b2390"></i></th><th><i style="background:#00a68a"></i></th><th class="g1"><i style="background:#3b2390"></i></th><th class="g1"><i style="background:#00a68a"></i></th></tr></thead>
+<tbody>
+<tr><td class="s">s1</td><td class="g1">{{< fato cmp.seed.tarefas.os_dois.1 >}}</td><td class="g1">{{< fato cmp.seed.tarefas.garra_credito.1 >}}</td><td>{{< fato val.quedas_pegada.os_dois.1 >}}</td><td>{{< fato val.quedas_pegada.garra_credito.1 >}}</td><td class="g1">{{< fato val.transp_ini.os_dois.1 >}}</td><td class="g1">{{< fato val.transp_ini.garra_credito.1 >}}</td></tr>
+<tr><td class="s">s2</td><td class="g1">{{< fato cmp.seed.tarefas.os_dois.2 >}}</td><td class="g1">{{< fato cmp.seed.tarefas.garra_credito.2 >}}</td><td>{{< fato val.quedas_pegada.os_dois.2 >}}</td><td>{{< fato val.quedas_pegada.garra_credito.2 >}}</td><td class="g1">{{< fato val.transp_ini.os_dois.2 >}}</td><td class="g1">{{< fato val.transp_ini.garra_credito.2 >}}</td></tr>
+<tr><td class="s">s3</td><td class="g1">{{< fato cmp.seed.tarefas.os_dois.3 >}}</td><td class="g1">{{< fato cmp.seed.tarefas.garra_credito.3 >}}</td><td>{{< fato val.quedas_pegada.os_dois.3 >}}</td><td>{{< fato val.quedas_pegada.garra_credito.3 >}}</td><td class="g1">{{< fato val.transp_ini.os_dois.3 >}}</td><td class="g1">{{< fato val.transp_ini.garra_credito.3 >}}</td></tr>
+<tr style="background:#fbe9f0"><td class="s">s4</td><td class="g1">{{< fato cmp.seed.tarefas.os_dois.4 >}}</td><td class="g1"><b>{{< fato cmp.seed.tarefas.garra_credito.4 >}}</b></td><td>{{< fato val.quedas_pegada.os_dois.4 >}}</td><td><b>{{< fato val.quedas_pegada.garra_credito.4 >}}</b></td><td class="g1">{{< fato val.transp_ini.os_dois.4 >}}</td><td class="g1">{{< fato val.transp_ini.garra_credito.4 >}}</td></tr>
+<tr><td class="s">s5</td><td class="g1">{{< fato cmp.seed.tarefas.os_dois.5 >}}</td><td class="g1">{{< fato cmp.seed.tarefas.garra_credito.5 >}}</td><td><b>{{< fato val.quedas_pegada.os_dois.5 >}}</b></td><td>{{< fato val.quedas_pegada.garra_credito.5 >}}</td><td class="g1">{{< fato val.transp_ini.os_dois.5 >}}</td><td class="g1">{{< fato val.transp_ini.garra_credito.5 >}}</td></tr>
+<tr style="background:#fbe9f0"><td class="s">s6</td><td class="g1">{{< fato cmp.seed.tarefas.os_dois.6 >}}</td><td class="g1"><b>{{< fato cmp.seed.tarefas.garra_credito.6 >}}</b></td><td>{{< fato val.quedas_pegada.os_dois.6 >}}</td><td>{{< fato val.quedas_pegada.garra_credito.6 >}}</td><td class="g1">{{< fato val.transp_ini.os_dois.6 >}}</td><td class="g1"><b>{{< fato val.transp_ini.garra_credito.6 >}}</b></td></tr>
+<tr><td class="s">s7</td><td class="g1">{{< fato cmp.seed.tarefas.os_dois.7 >}}</td><td class="g1">{{< fato cmp.seed.tarefas.garra_credito.7 >}}</td><td>{{< fato val.quedas_pegada.os_dois.7 >}}</td><td>{{< fato val.quedas_pegada.garra_credito.7 >}}</td><td class="g1">{{< fato val.transp_ini.os_dois.7 >}}</td><td class="g1">{{< fato val.transp_ini.garra_credito.7 >}}</td></tr>
+<tr style="background:#fbe9f0"><td class="s">s8</td><td class="g1">{{< fato cmp.seed.tarefas.os_dois.8 >}}</td><td class="g1"><b>{{< fato cmp.seed.tarefas.garra_credito.8 >}}</b></td><td>{{< fato val.quedas_pegada.os_dois.8 >}}</td><td><b>{{< fato val.quedas_pegada.garra_credito.8 >}}</b></td><td class="g1">{{< fato val.transp_ini.os_dois.8 >}}</td><td class="g1">{{< fato val.transp_ini.garra_credito.8 >}}</td></tr>
+<tr><td class="s">s9</td><td class="g1">{{< fato cmp.seed.tarefas.os_dois.9 >}}</td><td class="g1">{{< fato cmp.seed.tarefas.garra_credito.9 >}}</td><td>{{< fato val.quedas_pegada.os_dois.9 >}}</td><td><b>{{< fato val.quedas_pegada.garra_credito.9 >}}</b></td><td class="g1">{{< fato val.transp_ini.os_dois.9 >}}</td><td class="g1">{{< fato val.transp_ini.garra_credito.9 >}}</td></tr>
+</tbody>
+</table>
+<div class="muted" style="font-size:14px;margin-top:6px">em rosa: menos tarefas que no "os dois" · transportes: episódios com a etapa transport, eps. {{< fato val.inicio >}}</div>
+</div>
+<div class="col" style="gap:10px">
+<div class="cause compacta"><b class="k">1</b><div><b>s4 e s8: pegam e soltam.</b> O cubo cai da garra longe do pad mais de uma vez por episódio com pegada; {{< fato val.quedas_recover.garra_credito >}} das quedas são no goal recover, quando a Segurança assume e o agente abre a garra.</div></div>
+<div class="cause compacta"><b class="k">2</b><div><b>s6: começa devagar.</b> Leva o cubo bem menos vezes nos primeiros mil episódios e não recupera a diferença.</div></div> <!-- número digitado: "mil" é a metade da corrida, eps. 0–999 da tabela -->
+<div class="cause compacta good"><b class="k">+</b><div><b>A armadilha já existia:</b> no "os dois", a s5 caía nela; com a garra no crédito, a s5 não caiu, e a s9 caiu no começo e saiu.</div></div>
+</div>
+</div>
+
+::: notes
+**O que é o goal recover?** É o objetivo que a Segurança dá quando ela é o drive mais forte; não aponta para o cubo nem para o pad. Abrir a garra ali solta o cubo onde estiver. → `GoalGeneratorCodelet.chooseGoalSource`; no "os dois", {{< fato val.quedas_recover.os_dois >}} das quedas também são no recover.
+
+**As quedas são o cubo escorregando?** Não: segundo o carry_report, todas as quedas longe do pad vêm logo depois de um comando de abrir a garra. → `tools/carry_report.py` nas duas baterias.
+
+**Por que a garra no crédito pegaria mais essa armadilha?** Ainda não sei; três seeds de nove podem ser acaso. A mesma s5 do "os dois", rodada de novo, largou o cubo no recover uma vez em vez de centenas: a armadilha depende do caminho, não só da seed. Contar essa queda está em aberto desde a TEN-01. → entrada 62.
+:::

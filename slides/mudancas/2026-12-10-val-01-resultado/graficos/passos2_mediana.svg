@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="cmp-svg" width="372" height="178" viewBox="0 0 372 178" font-family="Inter, system-ui, sans-serif">
+<line x1="40" x2="320" y1="156.0" y2="156.0" stroke="#e4e3de" stroke-width="1"/>
+<text x="35" y="156.0" font-size="12" fill="#7b7f8a" text-anchor="end" dominant-baseline="middle">0</text>
+<line x1="40" x2="320" y1="82.5" y2="82.5" stroke="#e4e3de" stroke-width="1"/>
+<text x="35" y="82.5" font-size="12" fill="#7b7f8a" text-anchor="end" dominant-baseline="middle">200</text>
+<line x1="40" x2="320" y1="9.0" y2="9.0" stroke="#e4e3de" stroke-width="1"/>
+<text x="35" y="9.0" font-size="12" fill="#7b7f8a" text-anchor="end" dominant-baseline="middle">400</text>
+<text x="40.0" y="173" font-size="12" fill="#7b7f8a" text-anchor="middle">0</text>
+<text x="110.0" y="173" font-size="12" fill="#7b7f8a" text-anchor="middle">500</text>
+<text x="180.0" y="173" font-size="12" fill="#7b7f8a" text-anchor="middle">1.000</text>
+<text x="250.0" y="173" font-size="12" fill="#7b7f8a" text-anchor="middle">1.500</text>
+<text x="320.0" y="173" font-size="12" fill="#7b7f8a" text-anchor="middle">2.000</text>
+<g class="ln arm-base sub-all">
+<polyline points="47.0,142.0 61.0,142.8 75.0,143.5 89.0,144.1 103.0,143.1 117.0,129.5 131.0,129.2 145.0,91.0 159.0,63.8 173.0,79.0 187.0,81.6 201.0,58.1 215.0,97.9 229.0,64.7 243.0,79.6 257.0,61.6 271.0,53.1 285.0,56.4 299.0,62.8 313.0,64.5" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="313.0" cy="64.5" r="3.5" fill="#f47230" stroke="#fbfbf9" stroke-width="1.5"/>
+<rect x="326.0" y="63.0" width="8" height="3" rx="1.5" fill="#f47230"/>
+<text x="337.0" y="64.5" font-size="12" font-weight="600" fill="#4d5260" dominant-baseline="middle">249</text>
+</g>
+<g class="ln arm-os_dois sub-all">
+<polyline points="47.0,135.1 61.0,141.3 75.0,139.8 89.0,133.9 103.0,118.5 117.0,96.1 131.0,95.4 145.0,93.5 159.0,89.1 173.0,97.9 187.0,102.7 201.0,93.0 215.0,89.7 229.0,91.0 243.0,89.1 257.0,84.0 271.0,97.6 285.0,117.8 299.0,89.1 313.0,90.6" fill="none" stroke="#3b2390" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="313.0" cy="90.6" r="3.5" fill="#3b2390" stroke="#fbfbf9" stroke-width="1.5"/>
+<rect x="326.0" y="89.1" width="8" height="3" rx="1.5" fill="#3b2390"/>
+<text x="337.0" y="90.6" font-size="12" font-weight="600" fill="#4d5260" dominant-baseline="middle">178</text>
+</g>
+<g class="ln arm-garra_credito sub-all">
+<polyline points="47.0,138.2 61.0,142.8 75.0,139.1 89.0,135.1 103.0,117.4 117.0,109.0 131.0,96.1 145.0,92.8 159.0,87.6 173.0,95.7 187.0,114.5 201.0,94.1 215.0,77.9 229.0,79.2 243.0,85.4 257.0,84.9 271.0,91.1 285.0,94.1 299.0,95.7 313.0,107.1" fill="none" stroke="#00a68a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="313.0" cy="107.1" r="3.5" fill="#00a68a" stroke="#fbfbf9" stroke-width="1.5"/>
+<rect x="326.0" y="105.6" width="8" height="3" rx="1.5" fill="#00a68a"/>
+<text x="337.0" y="107.1" font-size="12" font-weight="600" fill="#4d5260" dominant-baseline="middle">133</text>
+</g>
+<g class="ln arm-garra_credito_novidade sub-all">
+<polyline points="47.0,140.2 61.0,135.4 75.0,140.9 89.0,133.4 103.0,138.2 117.0,135.6 131.0,131.6 145.0,133.6 159.0,138.4 173.0,132.1 187.0,133.2 201.0,128.8 215.0,136.2 229.0,132.8 243.0,130.3 257.0,130.6 271.0,134.7 285.0,130.3 299.0,126.2 313.0,133.2" fill="none" stroke="#b0306a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="313.0" cy="133.2" r="3.5" fill="#b0306a" stroke="#fbfbf9" stroke-width="1.5"/>
+<rect x="326.0" y="131.7" width="8" height="3" rx="1.5" fill="#b0306a"/>
+<text x="337.0" y="133.2" font-size="12" font-weight="600" fill="#4d5260" dominant-baseline="middle">62</text>
+</g>
+<g class="ln arm-base sub-ok">
+<polyline points="47.0,138.5 61.0,143.5 75.0,145.4 89.0,148.3 103.0,113.9 117.0,146.4 131.0,146.6 145.0,135.9 159.0,113.5 173.0,123.4 187.0,149.4 201.0,74.0 215.0,148.8 229.0,148.3 243.0,120.3 257.0,149.2 271.0,149.2 285.0,113.2 299.0,149.0 313.0,148.7" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="313.0" cy="148.7" r="3.5" fill="#f47230" stroke="#fbfbf9" stroke-width="1.5"/>
+<rect x="326.0" y="147.2" width="8" height="3" rx="1.5" fill="#f47230"/>
+<text x="337.0" y="148.7" font-size="12" font-weight="600" fill="#4d5260" dominant-baseline="middle">20</text>
+</g>
+<g class="ln arm-base sub-fail">
+<polyline points="47.0,142.0 61.0,142.8 75.0,143.5 89.0,144.1 103.0,143.1 117.0,129.5 131.0,123.1 145.0,91.0 159.0,63.4 173.0,79.0 187.0,81.6 201.0,54.9 215.0,97.9 229.0,64.7 243.0,75.7 257.0,61.6 271.0,53.1 285.0,56.4 299.0,62.8 313.0,64.5" fill="none" stroke="#f8c1a5" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="313.0" cy="64.5" r="3.5" fill="#f8c1a5" stroke="#fbfbf9" stroke-width="1.5"/>
+<rect x="326.0" y="63.0" width="8" height="3" rx="1.5" fill="#f8c1a5"/>
+<text x="337.0" y="64.5" font-size="12" font-weight="600" fill="#4d5260" dominant-baseline="middle">249</text>
+</g>
+<g class="ln arm-os_dois sub-ok">
+<polyline points="61.0,143.0 75.0,144.8 89.0,144.6 103.0,141.9 117.0,117.0 131.0,142.4 145.0,126.9 159.0,117.8 173.0,127.3 187.0,125.3 201.0,129.4 215.0,116.7 229.0,134.7 243.0,115.6 257.0,111.7 271.0,99.0 285.0,143.5 299.0,116.7 313.0,131.6" fill="none" stroke="#3b2390" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="313.0" cy="131.6" r="3.5" fill="#3b2390" stroke="#fbfbf9" stroke-width="1.5"/>
+<rect x="326.0" y="130.1" width="8" height="3" rx="1.5" fill="#3b2390"/>
+<text x="337.0" y="131.6" font-size="12" font-weight="600" fill="#4d5260" dominant-baseline="middle">66</text>
+</g>
+<g class="ln arm-os_dois sub-fail">
+<polyline points="47.0,135.1 61.0,141.3 75.0,139.6 89.0,133.9 103.0,113.4 117.0,92.1 131.0,87.8 145.0,75.1 159.0,77.7 173.0,89.5 187.0,92.4 201.0,82.5 215.0,75.9 229.0,76.1 243.0,82.9 257.0,70.0 271.0,80.8 285.0,87.3 299.0,65.6 313.0,79.9" fill="none" stroke="#aaa0cd" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="313.0" cy="79.9" r="3.5" fill="#aaa0cd" stroke="#fbfbf9" stroke-width="1.5"/>
+<rect x="326.0" y="78.4" width="8" height="3" rx="1.5" fill="#aaa0cd"/>
+<text x="337.0" y="79.9" font-size="12" font-weight="600" fill="#4d5260" dominant-baseline="middle">207</text>
+</g>
+<g class="ln arm-garra_credito sub-ok">
+<polyline points="47.0,144.2 61.0,144.0 75.0,145.3 89.0,145.0 103.0,118.4 117.0,127.2 131.0,103.7 145.0,91.0 159.0,105.5 173.0,120.9 187.0,122.3 201.0,104.0 215.0,111.5 229.0,98.9 243.0,108.4 257.0,102.0 271.0,109.0 285.0,101.6 299.0,121.1 313.0,118.1" fill="none" stroke="#00a68a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="313.0" cy="118.1" r="3.5" fill="#00a68a" stroke="#fbfbf9" stroke-width="1.5"/>
+<rect x="326.0" y="116.6" width="8" height="3" rx="1.5" fill="#00a68a"/>
+<text x="337.0" y="118.1" font-size="12" font-weight="600" fill="#4d5260" dominant-baseline="middle">103</text>
+</g>
+<g class="ln arm-garra_credito sub-fail">
+<polyline points="47.0,138.2 61.0,142.8 75.0,139.1 89.0,135.1 103.0,115.6 117.0,99.2 131.0,86.2 145.0,79.6 159.0,81.8 173.0,82.9 187.0,86.2 201.0,75.7 215.0,74.8 229.0,77.7 243.0,65.6 257.0,69.8 271.0,79.2 285.0,80.5 299.0,75.9 313.0,81.4" fill="none" stroke="#92d7ca" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="313.0" cy="81.4" r="3.5" fill="#92d7ca" stroke="#fbfbf9" stroke-width="1.5"/>
+<rect x="326.0" y="79.9" width="8" height="3" rx="1.5" fill="#92d7ca"/>
+<text x="337.0" y="81.4" font-size="12" font-weight="600" fill="#4d5260" dominant-baseline="middle">203</text>
+</g>
+<g class="ln arm-garra_credito_novidade sub-ok">
+<polyline points="61.0,145.8 75.0,144.1 89.0,140.7 103.0,145.3 117.0,144.6 131.0,139.8 145.0,121.7 159.0,129.5 173.0,138.5 187.0,144.6 201.0,140.6 215.0,140.0 229.0,139.1 243.0,140.2 257.0,135.8 271.0,140.7 285.0,137.6 299.0,141.3 313.0,140.6" fill="none" stroke="#b0306a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="313.0" cy="140.6" r="3.5" fill="#b0306a" stroke="#fbfbf9" stroke-width="1.5"/>
+<rect x="326.0" y="139.1" width="8" height="3" rx="1.5" fill="#b0306a"/>
+<text x="337.0" y="140.6" font-size="12" font-weight="600" fill="#4d5260" dominant-baseline="middle">42</text>
+</g>
+<g class="ln arm-garra_credito_novidade sub-fail">
+<polyline points="47.0,140.2 61.0,127.3 75.0,140.9 89.0,133.4 103.0,138.0 117.0,133.2 131.0,129.9 145.0,133.6 159.0,138.4 173.0,134.7 187.0,130.3 201.0,125.9 215.0,135.4 229.0,132.8 243.0,125.7 257.0,128.8 271.0,125.1 285.0,120.7 299.0,120.7 313.0,118.9" fill="none" stroke="#dca6bd" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="313.0" cy="118.9" r="3.5" fill="#dca6bd" stroke="#fbfbf9" stroke-width="1.5"/>
+<rect x="326.0" y="117.4" width="8" height="3" rx="1.5" fill="#dca6bd"/>
+<text x="337.0" y="118.9" font-size="12" font-weight="600" fill="#4d5260" dominant-baseline="middle">101</text>
+</g>
+</svg>
