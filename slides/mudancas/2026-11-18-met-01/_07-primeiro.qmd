@@ -1,0 +1,37 @@
+## O 1º sucesso mede a descoberta, mas é quase só sorte: com a mesma regra, as seeds diferem até {{< fato met.fs_gap_max >}} episódios {.sol fonte="entrada 62 · resultado_lote2.py (agent.out: o 1º episódio com sucesso) · código fe25a75"}
+
+::: eb
+Candidata · quando aprendeu?
+:::
+
+<div class="body" style="gap:40px">
+<div class="col" style="flex:1.3">
+<div class="dots" style="--cols:1">
+<div></div><div class="dh">episódio do 1º sucesso, na mesma seed</div>
+<div class="ds">s1</div><div class="dtr"><i class="dseg" style="left:{{< fato met.l_fs_s1 >}};width:{{< fato met.w_fs_s1 >}}"></i><i class="d base" style="left:{{< fato met.x_fs_base_s1 >}}"></i><i class="d novo dentro" style="left:{{< fato met.x_fs_ten_s1 >}}"></i></div>
+<div class="ds">s2</div><div class="dtr"><i class="dseg" style="left:{{< fato met.l_fs_s2 >}};width:{{< fato met.w_fs_s2 >}}"></i><i class="d base" style="left:{{< fato met.x_fs_base_s2 >}}"></i><i class="d novo dentro" style="left:{{< fato met.x_fs_ten_s2 >}}"></i></div>
+<div class="ds">s3</div><div class="dtr"><i class="dseg" style="left:{{< fato met.l_fs_s3 >}};width:{{< fato met.w_fs_s3 >}}"></i><i class="d base" style="left:{{< fato met.x_fs_base_s3 >}}"></i><i class="d novo dentro" style="left:{{< fato met.x_fs_ten_s3 >}}"></i></div>
+<div class="ds">s4</div><div class="dtr"><i class="dseg" style="left:{{< fato met.l_fs_s4 >}};width:{{< fato met.w_fs_s4 >}}"></i><i class="d base" style="left:{{< fato met.x_fs_base_s4 >}}"></i><i class="d novo dentro" style="left:{{< fato met.x_fs_ten_s4 >}}"></i></div>
+<div class="ds">s5</div><div class="dtr"><i class="dseg" style="left:{{< fato met.l_fs_s5 >}};width:{{< fato met.w_fs_s5 >}}"></i><i class="d base" style="left:{{< fato met.x_fs_base_s5 >}}"></i><i class="d novo dentro" style="left:{{< fato met.x_fs_ten_s5 >}}"></i></div>
+<div class="ds">s6</div><div class="dtr"><i class="dseg" style="left:{{< fato met.l_fs_s6 >}};width:{{< fato met.w_fs_s6 >}}"></i><i class="d base" style="left:{{< fato met.x_fs_base_s6 >}}"></i><i class="d novo dentro" style="left:{{< fato met.x_fs_ten_s6 >}}"></i></div>
+<div class="ds">s7</div><div class="dtr"><i class="dseg" style="left:{{< fato met.l_fs_s7 >}};width:{{< fato met.w_fs_s7 >}}"></i><i class="d base" style="left:{{< fato met.x_fs_base_s7 >}}"></i><i class="d novo dentro" style="left:{{< fato met.x_fs_ten_s7 >}}"></i></div>
+<div class="ds">s8</div><div class="dtr"><i class="dseg" style="left:{{< fato met.l_fs_s8 >}};width:{{< fato met.w_fs_s8 >}}"></i><i class="d base" style="left:{{< fato met.x_fs_base_s8 >}}"></i><i class="d novo dentro" style="left:{{< fato met.x_fs_ten_s8 >}}"></i></div>
+<div class="ds">s9</div><div class="dtr"><i class="dseg" style="left:{{< fato met.l_fs_s9 >}};width:{{< fato met.w_fs_s9 >}}"></i><i class="d base" style="left:{{< fato met.x_fs_base_s9 >}}"></i><i class="d novo dentro" style="left:{{< fato met.x_fs_ten_s9 >}}"></i></div>
+<div></div><div class="dax"><span style="left:0%">ep. 0</span><span style="left:50%">{{< fato met.fs_eixo_meio >}}</span><span style="left:100%">nunca</span></div>
+</div>
+<div class="leg"><span><i class="ponto" style="background:#9a9994"></i>base</span><span><i class="ponto" style="background:#2a78d6"></i>só tensão</span><span>a ponta da direita = sem sucesso em {{< fato met.n_eps >}} episódios</span></div>
+</div>
+<div class="col" style="justify-content:center;gap:12px">
+<div class="met-q"><b>Representa</b>quando o agente deixa de ser burro: a primeira vez que tudo dá certo.</div>
+<div class="met-q"><b>Por que escolher</b>é a M1 do BAS-01 e o "tempo até um patamar" de Taylor & Stone. A curva de Kaplan–Meier aceita seed que nunca acerta.</div>
+<div class="cause compacta" style="font-size:17px"><b class="k">!</b><div><b>Só com ela, passa:</b> antes do 1º sucesso, a tensão ainda não paga nada, e os dois braços são o mesmo agente. Mesmo assim, a distância típica é de {{< fato met.fs_gap_med >}} episódios. Para uma mudança que age depois, esta métrica é ruído.</div></div>
+</div>
+</div>
+
+::: notes
+**Por que os dois braços são o mesmo agente até ali?** A tensão só paga na descarga, que é o sucesso. Até o 1º sucesso de cada seed, não há crédito de tensão nenhum, e a regra de escolha é igual à da base. → spec TEN-01, R1; entrada 62.
+
+**A base nunca acertou em {{< fato met.fs_nunca_base >}} seeds; o só tensão acertou em todas. Não é efeito?** Pela mesma razão, não pode ser: até ali a regra é a mesma. É a variação da corrida ao vivo. → entrada 62.
+
+**Então descartamos a M1?** Para mudanças que agem antes do 1º sucesso (macros, crédito do reach), ela é a métrica certa. Para as que agem depois, só descreve. → spec BAS-01, M1.
+:::

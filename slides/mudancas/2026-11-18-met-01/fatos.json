@@ -1,0 +1,1798 @@
+{
+ "gerado_por": "python3 slides/mudancas/2026-11-18-met-01/fatos.py",
+ "fatos": {
+  "met.n_seeds": {
+   "valor": null,
+   "texto": "9",
+   "fonte": "spec TEN-01 (vault Rafael/Specs), Testing (seeds 1–9)",
+   "manual": true
+  },
+  "met.m2_ultimos": {
+   "valor": null,
+   "texto": "100",
+   "fonte": "spec BAS-01 (vault Rafael/Specs), Métricas do boletim: M2 final = os últimos 100 episódios da Fase 2",
+   "manual": true
+  },
+  "met.env_janela": {
+   "valor": null,
+   "texto": "500–999",
+   "fonte": "spec ENV-01 (vault Rafael/Specs), D7: as três condições lidas nos eps. 500–999 (depois, D12: 500–1999)",
+   "manual": true
+  },
+  "met.env_conds": {
+   "valor": null,
+   "texto": "3",
+   "fonte": "spec ENV-01 (vault Rafael/Specs), Testing: três condições",
+   "manual": true
+  },
+  "met.ten_conds": {
+   "valor": null,
+   "texto": "4",
+   "fonte": "spec TEN-01 (vault Rafael/Specs), Testing e D8: quatro condições",
+   "manual": true
+  },
+  "met.n_eps": {
+   "valor": null,
+   "texto": "2000",
+   "fonte": "spec TEN-01 (vault Rafael/Specs), Testing (até o ep. 2000)",
+   "manual": true
+  },
+  "met.grande": {
+   "valor": null,
+   "texto": "10",
+   "fonte": "escolha deste deck: uma seed \"aprendeu\" com 10 sucessos ou mais em 1000 episódios",
+   "manual": true
+  },
+  "met.armadilha_limiar": {
+   "valor": null,
+   "texto": "1",
+   "fonte": "armadilha_9.py (lote2 da TEN-01): passos de transporte com Effort >= 1.0",
+   "manual": true
+  },
+  "met.lim_passos": {
+   "valor": null,
+   "texto": "500",
+   "fonte": "run_live.py: limite de passos por episódio (nenhum episódio do agent.out passa de 500)",
+   "manual": true
+  },
+  "met.ledger_linhas": {
+   "valor": 3,
+   "texto": "3",
+   "fonte": "bench/ledger.csv: baterias de protocolo",
+   "manual": false
+  },
+  "met.ledger_ultima": {
+   "valor": "2026-10-28",
+   "texto": "28/10",
+   "fonte": "bench/ledger.csv: a última linha",
+   "manual": false
+  },
+  "met.janela": {
+   "valor": "1000-1999",
+   "texto": "1000–1999",
+   "fonte": "resultado.json (TEN-01, D8): a janela lida",
+   "manual": false
+  },
+  "met.janela_ini": {
+   "valor": 1000,
+   "texto": "1000",
+   "fonte": "resultado.json: início da janela",
+   "manual": false
+  },
+  "met.janela_tam": {
+   "valor": 1000,
+   "texto": "1.000",
+   "fonte": "resultado.json: tamanho da janela",
+   "manual": false
+  },
+  "met.x_jan_ten": {
+   "valor": 1000,
+   "texto": "50.0%",
+   "fonte": "resultado.json: início da janela no eixo 0–2000",
+   "manual": false
+  },
+  "met.w_jan_ten": {
+   "valor": 1000,
+   "texto": "50.0%",
+   "fonte": "resultado.json: largura da janela",
+   "manual": false
+  },
+  "met.x_jan_env": {
+   "valor": 500,
+   "texto": "25.0%",
+   "fonte": "spec ENV-01 (vault Rafael/Specs), D7: início da janela no eixo 0–2000",
+   "manual": false
+  },
+  "met.w_jan_env": {
+   "valor": 500,
+   "texto": "25.0%",
+   "fonte": "spec ENV-01 (vault Rafael/Specs), D7: largura da janela",
+   "manual": false
+  },
+  "met.lim_reach": {
+   "valor": 104.0,
+   "texto": "104",
+   "fonte": "resultado.json: a pior seed do gêmeo (reach)",
+   "manual": false
+  },
+  "met.lim_tr": {
+   "valor": 13.4,
+   "texto": "13,4",
+   "fonte": "resultado.json: a pior seed do gêmeo (transportes)",
+   "manual": false
+  },
+  "met.s9_reach_1": {
+   "valor": 119.0,
+   "texto": "119",
+   "fonte": "reach ticks, s9 dos dois, eps. 1000–1999",
+   "manual": false
+  },
+  "met.s9_tr_1": {
+   "valor": 8.1,
+   "texto": "8,1",
+   "fonte": "transportes a cada 100, s9 dos dois",
+   "manual": false
+  },
+  "met.s9_suc_1": {
+   "valor": 54,
+   "texto": "54",
+   "fonte": "sucessos, s9 dos dois, eps. 1000–1999",
+   "manual": false
+  },
+  "met.s9_marca_1": {
+   "valor": false,
+   "texto": "✗",
+   "fonte": "condição 3 da TEN-01 na s9",
+   "manual": false
+  },
+  "met.s9_cls_1": {
+   "valor": false,
+   "texto": "no",
+   "fonte": "classe CSS da marca",
+   "manual": false
+  },
+  "met.s9_reach_cls_1": {
+   "valor": false,
+   "texto": "no",
+   "fonte": "classe CSS",
+   "manual": false
+  },
+  "met.s9_tr_cls_1": {
+   "valor": false,
+   "texto": "no",
+   "fonte": "classe CSS",
+   "manual": false
+  },
+  "met.s5_suc_1": {
+   "valor": 62,
+   "texto": "62",
+   "fonte": "sucessos, s5 dos dois",
+   "manual": false
+  },
+  "met.s9_reach_2": {
+   "valor": 102.0,
+   "texto": "102",
+   "fonte": "reach ticks, s9 dos dois, eps. 1000–1999",
+   "manual": false
+  },
+  "met.s9_tr_2": {
+   "valor": 25.5,
+   "texto": "25,5",
+   "fonte": "transportes a cada 100, s9 dos dois",
+   "manual": false
+  },
+  "met.s9_suc_2": {
+   "valor": 200,
+   "texto": "200",
+   "fonte": "sucessos, s9 dos dois, eps. 1000–1999",
+   "manual": false
+  },
+  "met.s9_marca_2": {
+   "valor": true,
+   "texto": "✓",
+   "fonte": "condição 3 da TEN-01 na s9",
+   "manual": false
+  },
+  "met.s9_cls_2": {
+   "valor": true,
+   "texto": "ok",
+   "fonte": "classe CSS da marca",
+   "manual": false
+  },
+  "met.s9_reach_cls_2": {
+   "valor": true,
+   "texto": "ok",
+   "fonte": "classe CSS",
+   "manual": false
+  },
+  "met.s9_tr_cls_2": {
+   "valor": true,
+   "texto": "ok",
+   "fonte": "classe CSS",
+   "manual": false
+  },
+  "met.s5_suc_2": {
+   "valor": 63,
+   "texto": "63",
+   "fonte": "sucessos, s5 dos dois",
+   "manual": false
+  },
+  "met.s9_razao": {
+   "valor": 3.7037037037037037,
+   "texto": "3,7×",
+   "fonte": "sucessos da s9: de novo / 1ª vez",
+   "manual": false
+  },
+  "met.s5_rec_1": {
+   "valor": 171,
+   "texto": "171",
+   "fonte": "cara.json: s5 dos dois larga o cubo no recover",
+   "manual": false
+  },
+  "met.s5_rec_2": {
+   "valor": 1,
+   "texto": "1",
+   "fonte": "cara_repete.json: o mesmo, na repetição",
+   "manual": false
+  },
+  "met.s5_quedas_1": {
+   "valor": 5,
+   "texto": "5",
+   "fonte": "resultado.json: quedas no transporte (condição 2), s5 dos dois",
+   "manual": false
+  },
+  "met.w_s5_quedas": {
+   "valor": 5,
+   "texto": "2.9%",
+   "fonte": "largura da barra",
+   "manual": false
+  },
+  "met.w_s5_rec": {
+   "valor": 171,
+   "texto": "100.0%",
+   "fonte": "largura da barra",
+   "manual": false
+  },
+  "met.soma_osd": {
+   "valor": 1153,
+   "texto": "1.153",
+   "fonte": "resultado.json / resultado_lote2.json (agent.out: episódios com sucesso, eps. 1000–1999)",
+   "manual": false
+  },
+  "met.h_soma_osd": {
+   "valor": 1153,
+   "texto": "100.0%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "met.soma_esq": {
+   "valor": 839,
+   "texto": "839",
+   "fonte": "resultado.json / resultado_lote2.json (agent.out: episódios com sucesso, eps. 1000–1999)",
+   "manual": false
+  },
+  "met.h_soma_esq": {
+   "valor": 839,
+   "texto": "72.8%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "met.soma_ten": {
+   "valor": 172,
+   "texto": "172",
+   "fonte": "resultado.json / resultado_lote2.json (agent.out: episódios com sucesso, eps. 1000–1999)",
+   "manual": false
+  },
+  "met.h_soma_ten": {
+   "valor": 172,
+   "texto": "14.9%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "met.soma_base": {
+   "valor": 69,
+   "texto": "69",
+   "fonte": "resultado.json / resultado_lote2.json (agent.out: episódios com sucesso, eps. 1000–1999)",
+   "manual": false
+  },
+  "met.h_soma_base": {
+   "valor": 69,
+   "texto": "6.0%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "met.s45_ten": {
+   "valor": 161,
+   "texto": "161",
+   "fonte": "resultado.json / resultado_lote2.json (agent.out: episódios com sucesso, eps. 1000–1999): s4 + s5 do só tensão",
+   "manual": false
+  },
+  "met.s45_pct": {
+   "valor": 0.936046511627907,
+   "texto": "94%",
+   "fonte": "parte do total do só tensão",
+   "manual": false
+  },
+  "met.ten_razao": {
+   "valor": 2.4927536231884058,
+   "texto": "2,5×",
+   "fonte": "soma do só tensão / soma da base",
+   "manual": false
+  },
+  "met.suc_ten_s1": {
+   "valor": 0,
+   "texto": "0",
+   "fonte": "resultado.json / resultado_lote2.json (agent.out: episódios com sucesso, eps. 1000–1999)",
+   "manual": false
+  },
+  "met.h_suc_ten_s1": {
+   "valor": 0,
+   "texto": "0.0%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "met.suc_base_s1": {
+   "valor": 0,
+   "texto": "0",
+   "fonte": "resultado.json / resultado_lote2.json (agent.out: episódios com sucesso, eps. 1000–1999)",
+   "manual": false
+  },
+  "met.h_suc_base_s1": {
+   "valor": 0,
+   "texto": "0.0%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "met.suc_ten_s2": {
+   "valor": 0,
+   "texto": "0",
+   "fonte": "resultado.json / resultado_lote2.json (agent.out: episódios com sucesso, eps. 1000–1999)",
+   "manual": false
+  },
+  "met.h_suc_ten_s2": {
+   "valor": 0,
+   "texto": "0.0%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "met.suc_base_s2": {
+   "valor": 0,
+   "texto": "0",
+   "fonte": "resultado.json / resultado_lote2.json (agent.out: episódios com sucesso, eps. 1000–1999)",
+   "manual": false
+  },
+  "met.h_suc_base_s2": {
+   "valor": 0,
+   "texto": "0.0%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "met.suc_ten_s3": {
+   "valor": 0,
+   "texto": "0",
+   "fonte": "resultado.json / resultado_lote2.json (agent.out: episódios com sucesso, eps. 1000–1999)",
+   "manual": false
+  },
+  "met.h_suc_ten_s3": {
+   "valor": 0,
+   "texto": "0.0%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "met.suc_base_s3": {
+   "valor": 10,
+   "texto": "10",
+   "fonte": "resultado.json / resultado_lote2.json (agent.out: episódios com sucesso, eps. 1000–1999)",
+   "manual": false
+  },
+  "met.h_suc_base_s3": {
+   "valor": 10,
+   "texto": "9.8%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "met.suc_ten_s4": {
+   "valor": 59,
+   "texto": "59",
+   "fonte": "resultado.json / resultado_lote2.json (agent.out: episódios com sucesso, eps. 1000–1999)",
+   "manual": false
+  },
+  "met.h_suc_ten_s4": {
+   "valor": 59,
+   "texto": "57.8%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "met.suc_base_s4": {
+   "valor": 0,
+   "texto": "0",
+   "fonte": "resultado.json / resultado_lote2.json (agent.out: episódios com sucesso, eps. 1000–1999)",
+   "manual": false
+  },
+  "met.h_suc_base_s4": {
+   "valor": 0,
+   "texto": "0.0%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "met.suc_ten_s5": {
+   "valor": 102,
+   "texto": "102",
+   "fonte": "resultado.json / resultado_lote2.json (agent.out: episódios com sucesso, eps. 1000–1999)",
+   "manual": false
+  },
+  "met.h_suc_ten_s5": {
+   "valor": 102,
+   "texto": "100.0%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "met.suc_base_s5": {
+   "valor": 1,
+   "texto": "1",
+   "fonte": "resultado.json / resultado_lote2.json (agent.out: episódios com sucesso, eps. 1000–1999)",
+   "manual": false
+  },
+  "met.h_suc_base_s5": {
+   "valor": 1,
+   "texto": "1.0%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "met.suc_ten_s6": {
+   "valor": 6,
+   "texto": "6",
+   "fonte": "resultado.json / resultado_lote2.json (agent.out: episódios com sucesso, eps. 1000–1999)",
+   "manual": false
+  },
+  "met.h_suc_ten_s6": {
+   "valor": 6,
+   "texto": "5.9%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "met.suc_base_s6": {
+   "valor": 4,
+   "texto": "4",
+   "fonte": "resultado.json / resultado_lote2.json (agent.out: episódios com sucesso, eps. 1000–1999)",
+   "manual": false
+  },
+  "met.h_suc_base_s6": {
+   "valor": 4,
+   "texto": "3.9%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "met.suc_ten_s7": {
+   "valor": 0,
+   "texto": "0",
+   "fonte": "resultado.json / resultado_lote2.json (agent.out: episódios com sucesso, eps. 1000–1999)",
+   "manual": false
+  },
+  "met.h_suc_ten_s7": {
+   "valor": 0,
+   "texto": "0.0%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "met.suc_base_s7": {
+   "valor": 0,
+   "texto": "0",
+   "fonte": "resultado.json / resultado_lote2.json (agent.out: episódios com sucesso, eps. 1000–1999)",
+   "manual": false
+  },
+  "met.h_suc_base_s7": {
+   "valor": 0,
+   "texto": "0.0%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "met.suc_ten_s8": {
+   "valor": 2,
+   "texto": "2",
+   "fonte": "resultado.json / resultado_lote2.json (agent.out: episódios com sucesso, eps. 1000–1999)",
+   "manual": false
+  },
+  "met.h_suc_ten_s8": {
+   "valor": 2,
+   "texto": "2.0%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "met.suc_base_s8": {
+   "valor": 0,
+   "texto": "0",
+   "fonte": "resultado.json / resultado_lote2.json (agent.out: episódios com sucesso, eps. 1000–1999)",
+   "manual": false
+  },
+  "met.h_suc_base_s8": {
+   "valor": 0,
+   "texto": "0.0%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "met.suc_ten_s9": {
+   "valor": 3,
+   "texto": "3",
+   "fonte": "resultado.json / resultado_lote2.json (agent.out: episódios com sucesso, eps. 1000–1999)",
+   "manual": false
+  },
+  "met.h_suc_ten_s9": {
+   "valor": 3,
+   "texto": "2.9%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "met.suc_base_s9": {
+   "valor": 54,
+   "texto": "54",
+   "fonte": "resultado.json / resultado_lote2.json (agent.out: episódios com sucesso, eps. 1000–1999)",
+   "manual": false
+  },
+  "met.h_suc_base_s9": {
+   "valor": 54,
+   "texto": "52.9%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "met.med_ten": {
+   "valor": 2,
+   "texto": "2",
+   "fonte": "mediana das 9 seeds",
+   "manual": false
+  },
+  "met.iqm_ten": {
+   "valor": 2.2,
+   "texto": "2,2",
+   "fonte": "IQM das 9 seeds (média das 5 do meio)",
+   "manual": false
+  },
+  "met.grandes_ten": {
+   "valor": 2,
+   "texto": "2",
+   "fonte": "seeds com 10 sucessos ou mais",
+   "manual": false
+  },
+  "met.med_base": {
+   "valor": 0,
+   "texto": "0",
+   "fonte": "mediana das 9 seeds",
+   "manual": false
+  },
+  "met.iqm_base": {
+   "valor": 1.0,
+   "texto": "1,0",
+   "fonte": "IQM das 9 seeds (média das 5 do meio)",
+   "manual": false
+  },
+  "met.grandes_base": {
+   "valor": 2,
+   "texto": "2",
+   "fonte": "seeds com 10 sucessos ou mais",
+   "manual": false
+  },
+  "met.iqm_corta": {
+   "valor": 2,
+   "texto": "2",
+   "fonte": "trim_mean 25%: seeds cortadas em cada ponta",
+   "manual": false
+  },
+  "met.iqm_meio": {
+   "valor": 5,
+   "texto": "5",
+   "fonte": "seeds que ficam no meio",
+   "manual": false
+  },
+  "met.pmelhora_ten": {
+   "valor": 0.5802469135802469,
+   "texto": "58%",
+   "fonte": "probabilidade de melhora (rliable): ten × base",
+   "manual": false
+  },
+  "met.med_osd": {
+   "valor": 131,
+   "texto": "131",
+   "fonte": "mediana das 9 seeds",
+   "manual": false
+  },
+  "met.iqm_osd": {
+   "valor": 132.8,
+   "texto": "132,8",
+   "fonte": "IQM das 9 seeds (média das 5 do meio)",
+   "manual": false
+  },
+  "met.grandes_osd": {
+   "valor": 9,
+   "texto": "9",
+   "fonte": "seeds com 10 sucessos ou mais",
+   "manual": false
+  },
+  "met.med_esq": {
+   "valor": 106,
+   "texto": "106",
+   "fonte": "mediana das 9 seeds",
+   "manual": false
+  },
+  "met.iqm_esq": {
+   "valor": 91.4,
+   "texto": "91,4",
+   "fonte": "IQM das 9 seeds (média das 5 do meio)",
+   "manual": false
+  },
+  "met.grandes_esq": {
+   "valor": 9,
+   "texto": "9",
+   "fonte": "seeds com 10 sucessos ou mais",
+   "manual": false
+  },
+  "met.pmelhora_osd": {
+   "valor": 0.6851851851851852,
+   "texto": "69%",
+   "fonte": "probabilidade de melhora (rliable): osd × esq",
+   "manual": false
+  },
+  "met.fs_ten_s1": {
+   "valor": 125,
+   "texto": "125",
+   "fonte": "resultado_lote2.json: 1º sucesso (episódio)",
+   "manual": false
+  },
+  "met.x_fs_ten_s1": {
+   "valor": 6.25,
+   "texto": "6.2%",
+   "fonte": "posição no eixo (0–2000; nunca = 2000)",
+   "manual": false
+  },
+  "met.fs_base_s1": {
+   "valor": null,
+   "texto": "nunca",
+   "fonte": "resultado_lote2.json: 1º sucesso (episódio)",
+   "manual": false
+  },
+  "met.x_fs_base_s1": {
+   "valor": 100.0,
+   "texto": "100.0%",
+   "fonte": "posição no eixo (0–2000; nunca = 2000)",
+   "manual": false
+  },
+  "met.l_fs_s1": {
+   "valor": 125,
+   "texto": "6.2%",
+   "fonte": "início do segmento",
+   "manual": false
+  },
+  "met.w_fs_s1": {
+   "valor": 1875,
+   "texto": "93.8%",
+   "fonte": "largura do segmento",
+   "manual": false
+  },
+  "met.fs_ten_s2": {
+   "valor": 134,
+   "texto": "134",
+   "fonte": "resultado_lote2.json: 1º sucesso (episódio)",
+   "manual": false
+  },
+  "met.x_fs_ten_s2": {
+   "valor": 6.7,
+   "texto": "6.7%",
+   "fonte": "posição no eixo (0–2000; nunca = 2000)",
+   "manual": false
+  },
+  "met.fs_base_s2": {
+   "valor": 203,
+   "texto": "203",
+   "fonte": "resultado_lote2.json: 1º sucesso (episódio)",
+   "manual": false
+  },
+  "met.x_fs_base_s2": {
+   "valor": 10.15,
+   "texto": "10.2%",
+   "fonte": "posição no eixo (0–2000; nunca = 2000)",
+   "manual": false
+  },
+  "met.l_fs_s2": {
+   "valor": 134,
+   "texto": "6.7%",
+   "fonte": "início do segmento",
+   "manual": false
+  },
+  "met.w_fs_s2": {
+   "valor": 69,
+   "texto": "3.5%",
+   "fonte": "largura do segmento",
+   "manual": false
+  },
+  "met.fs_ten_s3": {
+   "valor": 193,
+   "texto": "193",
+   "fonte": "resultado_lote2.json: 1º sucesso (episódio)",
+   "manual": false
+  },
+  "met.x_fs_ten_s3": {
+   "valor": 9.65,
+   "texto": "9.7%",
+   "fonte": "posição no eixo (0–2000; nunca = 2000)",
+   "manual": false
+  },
+  "met.fs_base_s3": {
+   "valor": 630,
+   "texto": "630",
+   "fonte": "resultado_lote2.json: 1º sucesso (episódio)",
+   "manual": false
+  },
+  "met.x_fs_base_s3": {
+   "valor": 31.5,
+   "texto": "31.5%",
+   "fonte": "posição no eixo (0–2000; nunca = 2000)",
+   "manual": false
+  },
+  "met.l_fs_s3": {
+   "valor": 193,
+   "texto": "9.7%",
+   "fonte": "início do segmento",
+   "manual": false
+  },
+  "met.w_fs_s3": {
+   "valor": 437,
+   "texto": "21.9%",
+   "fonte": "largura do segmento",
+   "manual": false
+  },
+  "met.fs_ten_s4": {
+   "valor": 403,
+   "texto": "403",
+   "fonte": "resultado_lote2.json: 1º sucesso (episódio)",
+   "manual": false
+  },
+  "met.x_fs_ten_s4": {
+   "valor": 20.15,
+   "texto": "20.1%",
+   "fonte": "posição no eixo (0–2000; nunca = 2000)",
+   "manual": false
+  },
+  "met.fs_base_s4": {
+   "valor": 378,
+   "texto": "378",
+   "fonte": "resultado_lote2.json: 1º sucesso (episódio)",
+   "manual": false
+  },
+  "met.x_fs_base_s4": {
+   "valor": 18.9,
+   "texto": "18.9%",
+   "fonte": "posição no eixo (0–2000; nunca = 2000)",
+   "manual": false
+  },
+  "met.l_fs_s4": {
+   "valor": 378,
+   "texto": "18.9%",
+   "fonte": "início do segmento",
+   "manual": false
+  },
+  "met.w_fs_s4": {
+   "valor": 25,
+   "texto": "1.2%",
+   "fonte": "largura do segmento",
+   "manual": false
+  },
+  "met.fs_ten_s5": {
+   "valor": 735,
+   "texto": "735",
+   "fonte": "resultado_lote2.json: 1º sucesso (episódio)",
+   "manual": false
+  },
+  "met.x_fs_ten_s5": {
+   "valor": 36.75,
+   "texto": "36.8%",
+   "fonte": "posição no eixo (0–2000; nunca = 2000)",
+   "manual": false
+  },
+  "met.fs_base_s5": {
+   "valor": 225,
+   "texto": "225",
+   "fonte": "resultado_lote2.json: 1º sucesso (episódio)",
+   "manual": false
+  },
+  "met.x_fs_base_s5": {
+   "valor": 11.25,
+   "texto": "11.2%",
+   "fonte": "posição no eixo (0–2000; nunca = 2000)",
+   "manual": false
+  },
+  "met.l_fs_s5": {
+   "valor": 225,
+   "texto": "11.2%",
+   "fonte": "início do segmento",
+   "manual": false
+  },
+  "met.w_fs_s5": {
+   "valor": 510,
+   "texto": "25.5%",
+   "fonte": "largura do segmento",
+   "manual": false
+  },
+  "met.fs_ten_s6": {
+   "valor": 152,
+   "texto": "152",
+   "fonte": "resultado_lote2.json: 1º sucesso (episódio)",
+   "manual": false
+  },
+  "met.x_fs_ten_s6": {
+   "valor": 7.6,
+   "texto": "7.6%",
+   "fonte": "posição no eixo (0–2000; nunca = 2000)",
+   "manual": false
+  },
+  "met.fs_base_s6": {
+   "valor": 60,
+   "texto": "60",
+   "fonte": "resultado_lote2.json: 1º sucesso (episódio)",
+   "manual": false
+  },
+  "met.x_fs_base_s6": {
+   "valor": 3.0,
+   "texto": "3.0%",
+   "fonte": "posição no eixo (0–2000; nunca = 2000)",
+   "manual": false
+  },
+  "met.l_fs_s6": {
+   "valor": 60,
+   "texto": "3.0%",
+   "fonte": "início do segmento",
+   "manual": false
+  },
+  "met.w_fs_s6": {
+   "valor": 92,
+   "texto": "4.6%",
+   "fonte": "largura do segmento",
+   "manual": false
+  },
+  "met.fs_ten_s7": {
+   "valor": 39,
+   "texto": "39",
+   "fonte": "resultado_lote2.json: 1º sucesso (episódio)",
+   "manual": false
+  },
+  "met.x_fs_ten_s7": {
+   "valor": 1.95,
+   "texto": "1.9%",
+   "fonte": "posição no eixo (0–2000; nunca = 2000)",
+   "manual": false
+  },
+  "met.fs_base_s7": {
+   "valor": 58,
+   "texto": "58",
+   "fonte": "resultado_lote2.json: 1º sucesso (episódio)",
+   "manual": false
+  },
+  "met.x_fs_base_s7": {
+   "valor": 2.9,
+   "texto": "2.9%",
+   "fonte": "posição no eixo (0–2000; nunca = 2000)",
+   "manual": false
+  },
+  "met.l_fs_s7": {
+   "valor": 39,
+   "texto": "1.9%",
+   "fonte": "início do segmento",
+   "manual": false
+  },
+  "met.w_fs_s7": {
+   "valor": 19,
+   "texto": "0.9%",
+   "fonte": "largura do segmento",
+   "manual": false
+  },
+  "met.fs_ten_s8": {
+   "valor": 73,
+   "texto": "73",
+   "fonte": "resultado_lote2.json: 1º sucesso (episódio)",
+   "manual": false
+  },
+  "met.x_fs_ten_s8": {
+   "valor": 3.65,
+   "texto": "3.6%",
+   "fonte": "posição no eixo (0–2000; nunca = 2000)",
+   "manual": false
+  },
+  "met.fs_base_s8": {
+   "valor": null,
+   "texto": "nunca",
+   "fonte": "resultado_lote2.json: 1º sucesso (episódio)",
+   "manual": false
+  },
+  "met.x_fs_base_s8": {
+   "valor": 100.0,
+   "texto": "100.0%",
+   "fonte": "posição no eixo (0–2000; nunca = 2000)",
+   "manual": false
+  },
+  "met.l_fs_s8": {
+   "valor": 73,
+   "texto": "3.6%",
+   "fonte": "início do segmento",
+   "manual": false
+  },
+  "met.w_fs_s8": {
+   "valor": 1927,
+   "texto": "96.3%",
+   "fonte": "largura do segmento",
+   "manual": false
+  },
+  "met.fs_ten_s9": {
+   "valor": 1565,
+   "texto": "1.565",
+   "fonte": "resultado_lote2.json: 1º sucesso (episódio)",
+   "manual": false
+  },
+  "met.x_fs_ten_s9": {
+   "valor": 78.25,
+   "texto": "78.2%",
+   "fonte": "posição no eixo (0–2000; nunca = 2000)",
+   "manual": false
+  },
+  "met.fs_base_s9": {
+   "valor": 986,
+   "texto": "986",
+   "fonte": "resultado_lote2.json: 1º sucesso (episódio)",
+   "manual": false
+  },
+  "met.x_fs_base_s9": {
+   "valor": 49.3,
+   "texto": "49.3%",
+   "fonte": "posição no eixo (0–2000; nunca = 2000)",
+   "manual": false
+  },
+  "met.l_fs_s9": {
+   "valor": 986,
+   "texto": "49.3%",
+   "fonte": "início do segmento",
+   "manual": false
+  },
+  "met.w_fs_s9": {
+   "valor": 579,
+   "texto": "28.9%",
+   "fonte": "largura do segmento",
+   "manual": false
+  },
+  "met.fs_nunca_ten": {
+   "valor": 0,
+   "texto": "0",
+   "fonte": "seeds sem sucesso em 2000 eps, só tensão",
+   "manual": false
+  },
+  "met.fs_nunca_base": {
+   "valor": 2,
+   "texto": "2",
+   "fonte": "seeds sem sucesso em 2000 eps, base",
+   "manual": false
+  },
+  "met.fs_gap_med": {
+   "valor": 92,
+   "texto": "92",
+   "fonte": "mediana da distância entre os dois 1os sucessos, seeds com os dois",
+   "manual": false
+  },
+  "met.fs_gap_max": {
+   "valor": 579,
+   "texto": "579",
+   "fonte": "a maior distância",
+   "manual": false
+  },
+  "met.fs_eixo_meio": {
+   "valor": 1000,
+   "texto": "1.000",
+   "fonte": "eixo",
+   "manual": false
+  },
+  "met.fs_eixo_fim": {
+   "valor": 2000,
+   "texto": "2.000",
+   "fonte": "eixo",
+   "manual": false
+  },
+  "met.s9_ten_fs": {
+   "valor": 1565,
+   "texto": "1.565",
+   "fonte": "resultado_lote2.json: 1º sucesso da s9, só tensão",
+   "manual": false
+  },
+  "met.s9_base_fs": {
+   "valor": 986,
+   "texto": "986",
+   "fonte": "resultado_lote2.json: 1º sucesso da s9, base",
+   "manual": false
+  },
+  "met.s9_ten_fase2": {
+   "valor": 434,
+   "texto": "434",
+   "fonte": "episódios da janela depois do 1º sucesso (1999 − 1º sucesso)",
+   "manual": false
+  },
+  "met.bloco_osd_0": {
+   "valor": 117,
+   "texto": "117",
+   "fonte": "resultado.json: sucessos no bloco, soma das seeds",
+   "manual": false
+  },
+  "met.h_bloco_osd_0": {
+   "valor": 117,
+   "texto": "16.9%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "met.bloco_osd_1": {
+   "valor": 311,
+   "texto": "311",
+   "fonte": "resultado.json: sucessos no bloco, soma das seeds",
+   "manual": false
+  },
+  "met.h_bloco_osd_1": {
+   "valor": 311,
+   "texto": "45.0%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "met.bloco_osd_2": {
+   "valor": 462,
+   "texto": "462",
+   "fonte": "resultado.json: sucessos no bloco, soma das seeds",
+   "manual": false
+  },
+  "met.h_bloco_osd_2": {
+   "valor": 462,
+   "texto": "66.9%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "met.bloco_osd_3": {
+   "valor": 691,
+   "texto": "691",
+   "fonte": "resultado.json: sucessos no bloco, soma das seeds",
+   "manual": false
+  },
+  "met.h_bloco_osd_3": {
+   "valor": 691,
+   "texto": "100.0%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "met.bloco_esq_0": {
+   "valor": 28,
+   "texto": "28",
+   "fonte": "resultado.json: sucessos no bloco, soma das seeds",
+   "manual": false
+  },
+  "met.h_bloco_esq_0": {
+   "valor": 28,
+   "texto": "4.1%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "met.bloco_esq_1": {
+   "valor": 159,
+   "texto": "159",
+   "fonte": "resultado.json: sucessos no bloco, soma das seeds",
+   "manual": false
+  },
+  "met.h_bloco_esq_1": {
+   "valor": 159,
+   "texto": "23.0%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "met.bloco_esq_2": {
+   "valor": 313,
+   "texto": "313",
+   "fonte": "resultado.json: sucessos no bloco, soma das seeds",
+   "manual": false
+  },
+  "met.h_bloco_esq_2": {
+   "valor": 313,
+   "texto": "45.3%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "met.bloco_esq_3": {
+   "valor": 526,
+   "texto": "526",
+   "fonte": "resultado.json: sucessos no bloco, soma das seeds",
+   "manual": false
+  },
+  "met.h_bloco_esq_3": {
+   "valor": 526,
+   "texto": "76.1%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "met.bloco_eixo_0": {
+   "valor": "0-499",
+   "texto": "0–499",
+   "fonte": "bloco de 500 episódios",
+   "manual": false
+  },
+  "met.bloco_eixo_1": {
+   "valor": "500-999",
+   "texto": "500–999",
+   "fonte": "bloco de 500 episódios",
+   "manual": false
+  },
+  "met.bloco_eixo_2": {
+   "valor": "1000-1499",
+   "texto": "1000–1499",
+   "fonte": "bloco de 500 episódios",
+   "manual": false
+  },
+  "met.bloco_eixo_3": {
+   "valor": "1500-1999",
+   "texto": "1500–1999",
+   "fonte": "bloco de 500 episódios",
+   "manual": false
+  },
+  "met.bloco_tam": {
+   "valor": 500,
+   "texto": "500",
+   "fonte": "tamanho do bloco",
+   "manual": false
+  },
+  "met.area_osd": {
+   "valor": 1581,
+   "texto": "1.581",
+   "fonte": "sucessos nos eps. 0–1999, soma das seeds (área sob a curva)",
+   "manual": false
+  },
+  "met.area_esq": {
+   "valor": 1026,
+   "texto": "1.026",
+   "fonte": "sucessos nos eps. 0–1999, soma das seeds (área sob a curva)",
+   "manual": false
+  },
+  "met.base_tr_s1": {
+   "valor": 66.5,
+   "texto": "66,5",
+   "fonte": "resultado_lote2.json: transportes a cada 100 (macro_report)",
+   "manual": false
+  },
+  "met.h_base_tr_s1": {
+   "valor": 66.5,
+   "texto": "100.0%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "met.base_suc_s1": {
+   "valor": 0.0,
+   "texto": "0,0",
+   "fonte": "sucessos a cada 100, eps. 1000–1999",
+   "manual": false
+  },
+  "met.h_base_suc_s1": {
+   "valor": 0.0,
+   "texto": "0.0%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "met.base_tr_s2": {
+   "valor": 4.8,
+   "texto": "4,8",
+   "fonte": "resultado_lote2.json: transportes a cada 100 (macro_report)",
+   "manual": false
+  },
+  "met.h_base_tr_s2": {
+   "valor": 4.8,
+   "texto": "7.2%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "met.base_suc_s2": {
+   "valor": 0.0,
+   "texto": "0,0",
+   "fonte": "sucessos a cada 100, eps. 1000–1999",
+   "manual": false
+  },
+  "met.h_base_suc_s2": {
+   "valor": 0.0,
+   "texto": "0.0%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "met.base_tr_s3": {
+   "valor": 13.6,
+   "texto": "13,6",
+   "fonte": "resultado_lote2.json: transportes a cada 100 (macro_report)",
+   "manual": false
+  },
+  "met.h_base_tr_s3": {
+   "valor": 13.6,
+   "texto": "20.5%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "met.base_suc_s3": {
+   "valor": 1.0,
+   "texto": "1,0",
+   "fonte": "sucessos a cada 100, eps. 1000–1999",
+   "manual": false
+  },
+  "met.h_base_suc_s3": {
+   "valor": 1.0,
+   "texto": "1.5%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "met.base_tr_s4": {
+   "valor": 8.0,
+   "texto": "8,0",
+   "fonte": "resultado_lote2.json: transportes a cada 100 (macro_report)",
+   "manual": false
+  },
+  "met.h_base_tr_s4": {
+   "valor": 8.0,
+   "texto": "12.0%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "met.base_suc_s4": {
+   "valor": 0.0,
+   "texto": "0,0",
+   "fonte": "sucessos a cada 100, eps. 1000–1999",
+   "manual": false
+  },
+  "met.h_base_suc_s4": {
+   "valor": 0.0,
+   "texto": "0.0%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "met.base_tr_s5": {
+   "valor": 33.9,
+   "texto": "33,9",
+   "fonte": "resultado_lote2.json: transportes a cada 100 (macro_report)",
+   "manual": false
+  },
+  "met.h_base_tr_s5": {
+   "valor": 33.9,
+   "texto": "51.0%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "met.base_suc_s5": {
+   "valor": 0.1,
+   "texto": "0,1",
+   "fonte": "sucessos a cada 100, eps. 1000–1999",
+   "manual": false
+  },
+  "met.h_base_suc_s5": {
+   "valor": 0.1,
+   "texto": "0.2%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "met.base_tr_s6": {
+   "valor": 13.8,
+   "texto": "13,8",
+   "fonte": "resultado_lote2.json: transportes a cada 100 (macro_report)",
+   "manual": false
+  },
+  "met.h_base_tr_s6": {
+   "valor": 13.8,
+   "texto": "20.8%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "met.base_suc_s6": {
+   "valor": 0.4,
+   "texto": "0,4",
+   "fonte": "sucessos a cada 100, eps. 1000–1999",
+   "manual": false
+  },
+  "met.h_base_suc_s6": {
+   "valor": 0.4,
+   "texto": "0.6%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "met.base_tr_s7": {
+   "valor": 10.6,
+   "texto": "10,6",
+   "fonte": "resultado_lote2.json: transportes a cada 100 (macro_report)",
+   "manual": false
+  },
+  "met.h_base_tr_s7": {
+   "valor": 10.6,
+   "texto": "15.9%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "met.base_suc_s7": {
+   "valor": 0.0,
+   "texto": "0,0",
+   "fonte": "sucessos a cada 100, eps. 1000–1999",
+   "manual": false
+  },
+  "met.h_base_suc_s7": {
+   "valor": 0.0,
+   "texto": "0.0%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "met.base_tr_s8": {
+   "valor": 13.8,
+   "texto": "13,8",
+   "fonte": "resultado_lote2.json: transportes a cada 100 (macro_report)",
+   "manual": false
+  },
+  "met.h_base_tr_s8": {
+   "valor": 13.8,
+   "texto": "20.8%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "met.base_suc_s8": {
+   "valor": 0.0,
+   "texto": "0,0",
+   "fonte": "sucessos a cada 100, eps. 1000–1999",
+   "manual": false
+  },
+  "met.h_base_suc_s8": {
+   "valor": 0.0,
+   "texto": "0.0%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "met.base_tr_s9": {
+   "valor": 55.1,
+   "texto": "55,1",
+   "fonte": "resultado_lote2.json: transportes a cada 100 (macro_report)",
+   "manual": false
+  },
+  "met.h_base_tr_s9": {
+   "valor": 55.1,
+   "texto": "82.9%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "met.base_suc_s9": {
+   "valor": 5.4,
+   "texto": "5,4",
+   "fonte": "sucessos a cada 100, eps. 1000–1999",
+   "manual": false
+  },
+  "met.h_base_suc_s9": {
+   "valor": 5.4,
+   "texto": "8.1%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "met.base_tr_sem_suc": {
+   "valor": 3,
+   "texto": "3",
+   "fonte": "seeds da base com 10+ transportes a cada 100 e nenhum sucesso",
+   "manual": false
+  },
+  "met.base_quedas": {
+   "valor": 0,
+   "texto": "0",
+   "fonte": "resultado_lote2.json: quedas no transporte, base, 9 seeds, eps. 1000–1999",
+   "manual": false
+  },
+  "met.base_aberturas": {
+   "valor": 4,
+   "texto": "4",
+   "fonte": "resultado_lote2.json: aberturas no release, base, eps. 1000–1999",
+   "manual": false
+  },
+  "met.passos_osd_s1": {
+   "valor": 303,
+   "texto": "303",
+   "fonte": "agent.out: mediana de passos dos episódios com sucesso, eps. 1000–1999",
+   "manual": false
+  },
+  "met.h_passos_osd_s1": {
+   "valor": 303,
+   "texto": "60.6%",
+   "fonte": "altura da barra (topo = limite do episódio)",
+   "manual": false
+  },
+  "met.passos_osd_s2": {
+   "valor": 384,
+   "texto": "384",
+   "fonte": "agent.out: mediana de passos dos episódios com sucesso, eps. 1000–1999",
+   "manual": false
+  },
+  "met.h_passos_osd_s2": {
+   "valor": 384,
+   "texto": "76.8%",
+   "fonte": "altura da barra (topo = limite do episódio)",
+   "manual": false
+  },
+  "met.passos_osd_s3": {
+   "valor": 313,
+   "texto": "313",
+   "fonte": "agent.out: mediana de passos dos episódios com sucesso, eps. 1000–1999",
+   "manual": false
+  },
+  "met.h_passos_osd_s3": {
+   "valor": 313,
+   "texto": "62.6%",
+   "fonte": "altura da barra (topo = limite do episódio)",
+   "manual": false
+  },
+  "met.passos_osd_s4": {
+   "valor": 293.0,
+   "texto": "293",
+   "fonte": "agent.out: mediana de passos dos episódios com sucesso, eps. 1000–1999",
+   "manual": false
+  },
+  "met.h_passos_osd_s4": {
+   "valor": 293.0,
+   "texto": "58.6%",
+   "fonte": "altura da barra (topo = limite do episódio)",
+   "manual": false
+  },
+  "met.passos_osd_s5": {
+   "valor": 387.0,
+   "texto": "387",
+   "fonte": "agent.out: mediana de passos dos episódios com sucesso, eps. 1000–1999",
+   "manual": false
+  },
+  "met.h_passos_osd_s5": {
+   "valor": 387.0,
+   "texto": "77.4%",
+   "fonte": "altura da barra (topo = limite do episódio)",
+   "manual": false
+  },
+  "met.passos_osd_s6": {
+   "valor": 369,
+   "texto": "369",
+   "fonte": "agent.out: mediana de passos dos episódios com sucesso, eps. 1000–1999",
+   "manual": false
+  },
+  "met.h_passos_osd_s6": {
+   "valor": 369,
+   "texto": "73.8%",
+   "fonte": "altura da barra (topo = limite do episódio)",
+   "manual": false
+  },
+  "met.passos_osd_s7": {
+   "valor": 341.5,
+   "texto": "342",
+   "fonte": "agent.out: mediana de passos dos episódios com sucesso, eps. 1000–1999",
+   "manual": false
+  },
+  "met.h_passos_osd_s7": {
+   "valor": 341.5,
+   "texto": "68.3%",
+   "fonte": "altura da barra (topo = limite do episódio)",
+   "manual": false
+  },
+  "met.passos_osd_s8": {
+   "valor": 337,
+   "texto": "337",
+   "fonte": "agent.out: mediana de passos dos episódios com sucesso, eps. 1000–1999",
+   "manual": false
+  },
+  "met.h_passos_osd_s8": {
+   "valor": 337,
+   "texto": "67.4%",
+   "fonte": "altura da barra (topo = limite do episódio)",
+   "manual": false
+  },
+  "met.passos_osd_s9": {
+   "valor": 364.0,
+   "texto": "364",
+   "fonte": "agent.out: mediana de passos dos episódios com sucesso, eps. 1000–1999",
+   "manual": false
+  },
+  "met.h_passos_osd_s9": {
+   "valor": 364.0,
+   "texto": "72.8%",
+   "fonte": "altura da barra (topo = limite do episódio)",
+   "manual": false
+  },
+  "met.passos_esq_s1": {
+   "valor": 382,
+   "texto": "382",
+   "fonte": "agent.out: mediana de passos dos episódios com sucesso, eps. 1000–1999",
+   "manual": false
+  },
+  "met.h_passos_esq_s1": {
+   "valor": 382,
+   "texto": "76.4%",
+   "fonte": "altura da barra (topo = limite do episódio)",
+   "manual": false
+  },
+  "met.passos_esq_s2": {
+   "valor": 308,
+   "texto": "308",
+   "fonte": "agent.out: mediana de passos dos episódios com sucesso, eps. 1000–1999",
+   "manual": false
+  },
+  "met.h_passos_esq_s2": {
+   "valor": 308,
+   "texto": "61.6%",
+   "fonte": "altura da barra (topo = limite do episódio)",
+   "manual": false
+  },
+  "met.passos_esq_s3": {
+   "valor": 350,
+   "texto": "350",
+   "fonte": "agent.out: mediana de passos dos episódios com sucesso, eps. 1000–1999",
+   "manual": false
+  },
+  "met.h_passos_esq_s3": {
+   "valor": 350,
+   "texto": "70.0%",
+   "fonte": "altura da barra (topo = limite do episódio)",
+   "manual": false
+  },
+  "met.passos_esq_s4": {
+   "valor": 300,
+   "texto": "300",
+   "fonte": "agent.out: mediana de passos dos episódios com sucesso, eps. 1000–1999",
+   "manual": false
+  },
+  "met.h_passos_esq_s4": {
+   "valor": 300,
+   "texto": "60.0%",
+   "fonte": "altura da barra (topo = limite do episódio)",
+   "manual": false
+  },
+  "met.passos_esq_s5": {
+   "valor": 249.0,
+   "texto": "249",
+   "fonte": "agent.out: mediana de passos dos episódios com sucesso, eps. 1000–1999",
+   "manual": false
+  },
+  "met.h_passos_esq_s5": {
+   "valor": 249.0,
+   "texto": "49.8%",
+   "fonte": "altura da barra (topo = limite do episódio)",
+   "manual": false
+  },
+  "met.passos_esq_s6": {
+   "valor": 330.5,
+   "texto": "330",
+   "fonte": "agent.out: mediana de passos dos episódios com sucesso, eps. 1000–1999",
+   "manual": false
+  },
+  "met.h_passos_esq_s6": {
+   "valor": 330.5,
+   "texto": "66.1%",
+   "fonte": "altura da barra (topo = limite do episódio)",
+   "manual": false
+  },
+  "met.passos_esq_s7": {
+   "valor": 316.0,
+   "texto": "316",
+   "fonte": "agent.out: mediana de passos dos episódios com sucesso, eps. 1000–1999",
+   "manual": false
+  },
+  "met.h_passos_esq_s7": {
+   "valor": 316.0,
+   "texto": "63.2%",
+   "fonte": "altura da barra (topo = limite do episódio)",
+   "manual": false
+  },
+  "met.passos_esq_s8": {
+   "valor": 308.0,
+   "texto": "308",
+   "fonte": "agent.out: mediana de passos dos episódios com sucesso, eps. 1000–1999",
+   "manual": false
+  },
+  "met.h_passos_esq_s8": {
+   "valor": 308.0,
+   "texto": "61.6%",
+   "fonte": "altura da barra (topo = limite do episódio)",
+   "manual": false
+  },
+  "met.passos_esq_s9": {
+   "valor": 280,
+   "texto": "280",
+   "fonte": "agent.out: mediana de passos dos episódios com sucesso, eps. 1000–1999",
+   "manual": false
+  },
+  "met.h_passos_esq_s9": {
+   "valor": 280,
+   "texto": "56.0%",
+   "fonte": "altura da barra (topo = limite do episódio)",
+   "manual": false
+  },
+  "met.passos_sem_ten": {
+   "valor": 4,
+   "texto": "4",
+   "fonte": "seeds do só tensão sem nenhum sucesso nos eps. 1000–1999 (sem valor)",
+   "manual": false
+  },
+  "met.passos_base_faixa": {
+   "valor": [
+    401.0,
+    467,
+    473.5,
+    421.0
+   ],
+   "texto": "401–474",
+   "fonte": "agent.out: seeds da base com sucesso",
+   "manual": false
+  },
+  "met.passos_base_um": {
+   "valor": 1,
+   "texto": "1",
+   "fonte": "seeds da base com 1 sucesso só (a mediana é um episódio)",
+   "manual": false
+  },
+  "met.armadilha_osd": {
+   "valor": 0.22847496738262613,
+   "texto": "23%",
+   "fonte": "armadilha_9.json: passos de transporte com Effort ≥ 1, as 9 seeds juntas",
+   "manual": false
+  },
+  "met.armadilha_esq": {
+   "valor": 0.21310324725925134,
+   "texto": "21%",
+   "fonte": "armadilha_9.json: passos de transporte com Effort ≥ 1, as 9 seeds juntas",
+   "manual": false
+  },
+  "met.armadilha_ten": {
+   "valor": 0.4127100445539038,
+   "texto": "41%",
+   "fonte": "armadilha_9.json: passos de transporte com Effort ≥ 1, as 9 seeds juntas",
+   "manual": false
+  },
+  "met.armadilha_base": {
+   "valor": 0.2848883803349926,
+   "texto": "28%",
+   "fonte": "armadilha_9.json: passos de transporte com Effort ≥ 1, as 9 seeds juntas",
+   "manual": false
+  },
+  "met.mec_agiu": {
+   "valor": 2,
+   "texto": "2",
+   "fonte": "resultado_lote2.json: seeds do só tensão com crédito de tensão > 0 no abrir (condição 4)",
+   "manual": false
+  },
+  "met.mec_agiu_seeds": {
+   "valor": [
+    "4",
+    "5"
+   ],
+   "texto": "s4 e s5",
+   "fonte": "as seeds",
+   "manual": false
+  },
+  "met.mec_valor": {
+   "valor": [
+    0.4067285030106752,
+    0.4270962412907369
+   ],
+   "texto": "0,41–0,43",
+   "fonte": "o crédito de tensão do abrir nessas seeds",
+   "manual": false
+  },
+  "met.mec_suc_dentro": {
+   "valor": 161,
+   "texto": "161",
+   "fonte": "sucessos dessas seeds, eps. 1000–1999",
+   "manual": false
+  },
+  "met.mec_suc_fora_max": {
+   "valor": 6,
+   "texto": "6",
+   "fonte": "o máximo de sucessos entre as outras seeds",
+   "manual": false
+  },
+  "met.mec_nao_agiu": {
+   "valor": 7,
+   "texto": "7",
+   "fonte": "seeds em que o crédito ficou 0",
+   "manual": false
+  },
+  "met.mec_cor_s1": {
+   "valor": false,
+   "texto": "#b9b8b2",
+   "fonte": "azul: a tensão pagou o abrir; cinza: 0",
+   "manual": false
+  },
+  "met.mec_cred_s1": {
+   "valor": 0,
+   "texto": "0,00",
+   "fonte": "crédito de tensão do abrir (release|h1), checkpoint final",
+   "manual": false
+  },
+  "met.mec_cor_s2": {
+   "valor": false,
+   "texto": "#b9b8b2",
+   "fonte": "azul: a tensão pagou o abrir; cinza: 0",
+   "manual": false
+  },
+  "met.mec_cred_s2": {
+   "valor": 0,
+   "texto": "0,00",
+   "fonte": "crédito de tensão do abrir (release|h1), checkpoint final",
+   "manual": false
+  },
+  "met.mec_cor_s3": {
+   "valor": false,
+   "texto": "#b9b8b2",
+   "fonte": "azul: a tensão pagou o abrir; cinza: 0",
+   "manual": false
+  },
+  "met.mec_cred_s3": {
+   "valor": 0,
+   "texto": "0,00",
+   "fonte": "crédito de tensão do abrir (release|h1), checkpoint final",
+   "manual": false
+  },
+  "met.mec_cor_s4": {
+   "valor": true,
+   "texto": "#2a78d6",
+   "fonte": "azul: a tensão pagou o abrir; cinza: 0",
+   "manual": false
+  },
+  "met.mec_cred_s4": {
+   "valor": 0.4067285030106752,
+   "texto": "0,41",
+   "fonte": "crédito de tensão do abrir (release|h1), checkpoint final",
+   "manual": false
+  },
+  "met.mec_cor_s5": {
+   "valor": true,
+   "texto": "#2a78d6",
+   "fonte": "azul: a tensão pagou o abrir; cinza: 0",
+   "manual": false
+  },
+  "met.mec_cred_s5": {
+   "valor": 0.4270962412907369,
+   "texto": "0,43",
+   "fonte": "crédito de tensão do abrir (release|h1), checkpoint final",
+   "manual": false
+  },
+  "met.mec_cor_s6": {
+   "valor": false,
+   "texto": "#b9b8b2",
+   "fonte": "azul: a tensão pagou o abrir; cinza: 0",
+   "manual": false
+  },
+  "met.mec_cred_s6": {
+   "valor": 0,
+   "texto": "0,00",
+   "fonte": "crédito de tensão do abrir (release|h1), checkpoint final",
+   "manual": false
+  },
+  "met.mec_cor_s7": {
+   "valor": false,
+   "texto": "#b9b8b2",
+   "fonte": "azul: a tensão pagou o abrir; cinza: 0",
+   "manual": false
+  },
+  "met.mec_cred_s7": {
+   "valor": 0,
+   "texto": "0,00",
+   "fonte": "crédito de tensão do abrir (release|h1), checkpoint final",
+   "manual": false
+  },
+  "met.mec_cor_s8": {
+   "valor": false,
+   "texto": "#b9b8b2",
+   "fonte": "azul: a tensão pagou o abrir; cinza: 0",
+   "manual": false
+  },
+  "met.mec_cred_s8": {
+   "valor": 0,
+   "texto": "0,00",
+   "fonte": "crédito de tensão do abrir (release|h1), checkpoint final",
+   "manual": false
+  },
+  "met.mec_cor_s9": {
+   "valor": false,
+   "texto": "#b9b8b2",
+   "fonte": "azul: a tensão pagou o abrir; cinza: 0",
+   "manual": false
+  },
+  "met.mec_cred_s9": {
+   "valor": 0,
+   "texto": "0,00",
+   "fonte": "crédito de tensão do abrir (release|h1), checkpoint final",
+   "manual": false
+  }
+ }
+}

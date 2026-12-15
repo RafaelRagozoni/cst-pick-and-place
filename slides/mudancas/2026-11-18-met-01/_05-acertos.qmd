@@ -1,0 +1,29 @@
+## Acertos na janela medem o próprio objetivo, mas a soma pode vir de duas seeds só {.sol fonte="entradas 61 e 62 · resultado.py, resultado_lote2.py (agent.out: episódios com sucesso) · código fe25a75"}
+
+::: eb
+Candidata · acerta?
+:::
+
+<div class="body" style="gap:40px">
+<div class="col" style="flex:1.1">
+<div class="small muted" style="margin-bottom:30px">acertos nos eps. {{< fato met.janela >}}, somando as {{< fato met.n_seeds >}} seeds</div>
+<div class="gchart" style="height:290px;gap:60px">
+<div class="grp"><div class="b" style="height:{{< fato met.h_soma_base >}};background:#9a9994"><span class="v">{{< fato met.soma_base >}}</span></div><div class="b" style="height:{{< fato met.h_soma_ten >}};background:#2a78d6"><span class="v">{{< fato met.soma_ten >}}</span></div></div>
+<div class="grp"><div class="b" style="height:{{< fato met.h_soma_esq >}};background:#9a9994"><span class="v">{{< fato met.soma_esq >}}</span></div><div class="b" style="height:{{< fato met.h_soma_osd >}};background:#2a78d6"><span class="v">{{< fato met.soma_osd >}}</span></div></div>
+</div>
+<div class="gxl"><span>base → só tensão</span><span>só esquecimento → os dois</span></div>
+<div class="leg"><span><i style="background:#9a9994"></i>sem a tensão</span><span><i style="background:#2a78d6"></i>com a tensão</span></div>
+</div>
+<div class="col" style="justify-content:center;gap:12px">
+<div class="met-q"><b>Representa</b>se o agente já é competente, depois que o aprendizado assentou.</div>
+<div class="met-q"><b>Por que escolher</b>é o objetivo da tarefa. Com {{< fato met.janela_tam >}} episódios, oscila menos que os {{< fato met.m2_ultimos >}} da M2 final. Já foi a primeira condição da TEN-01.</div>
+<div class="cause compacta" style="font-size:17px"><b class="k">!</b><div><b>Só com ela, passa:</b> no só tensão, {{< fato met.s45_pct >}} dos acertos ({{< fato met.s45_ten >}} de {{< fato met.soma_ten >}}) vêm da s4 e da s5. A soma subiu {{< fato met.ten_razao >}}, e ninguém vê que a s9 caiu de {{< fato met.suc_base_s9 >}} para {{< fato met.suc_ten_s9 >}}.</div></div>
+</div>
+</div>
+<div class="legend"><b>O que é:</b> episódios em que o cubo terminou parado sobre o pad (o teste estrito do BAS-01), contados numa janela fixa de episódios.</div>
+
+::: notes
+**Por que a janela começa no ep. {{< fato met.janela_ini >}}?** A tensão age depois do 1º sucesso; antes do ep. {{< fato met.janela_ini >}}, os braços ainda são quase iguais. Foi a escolha da D8 da TEN-01. A janela é uma das escolhas em aberto (slide da curva). → spec TEN-01, D8.
+
+**Somar não é o que os artigos fazem?** Em RL, o comum é a média das seeds, que é a soma dividida por {{< fato met.n_seeds >}}: tem o mesmo problema. Por isso o próximo slide. → rliable.
+:::

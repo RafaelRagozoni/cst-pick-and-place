@@ -1,0 +1,25 @@
+## Uma proposta: uma métrica decide, as guardas protegem, e cada ponto cego fica coberto por outra {.sol fonte="este deck · desenho de métrica de sucesso e guardas dos testes A/B do Spotify (Schultzberg et al. 2024)"}
+
+::: eb
+Proposta · o placar fixo, calculado igual para toda bateria
+:::
+
+<table class="met-t compacta" style="font-size:16px">
+<tr><th>papel</th><th>métrica</th><th>o que ela deixa passar</th><th>quem cobre</th></tr>
+<tr><td class="pp" style="color:var(--sol)">decide</td><td><b>acertos na janela</b>, resumidos pelas seeds</td><td>a soma vem de poucas seeds; a mediana ignora o tamanho</td><td>os dois resumos lado a lado + a probabilidade de melhora</td></tr>
+<tr><td class="pp" style="color:#a86c08">guarda</td><td><b>etapas:</b> chegar ao cubo, pegar, levar ao pad</td><td>levar não é acertar</td><td>os acertos</td></tr>
+<tr><td class="pp" style="color:#a86c08">guarda</td><td><b>erros:</b> quedas (transporte e recover) e colisões</td><td>zero pode ser não tentar</td><td>as etapas e as aberturas</td></tr>
+<tr><td class="pp muted">descreve</td><td><b>1º sucesso</b></td><td>é quase só sorte</td><td>a curva</td></tr>
+<tr><td class="pp muted">descreve</td><td><b>curva por bloco</b> e área</td><td>a janela fixa dá Fase 2 diferente a cada seed</td><td>a escolha da janela (B)</td></tr>
+<tr><td class="pp muted">descreve</td><td><b>passos do acerto</b> e armadilha</td><td>sem acerto, não existe</td><td>os acertos</td></tr>
+<tr><td class="pp muted">na spec</td><td><b>a peça agiu?</b></td><td>não fala da tarefa</td><td>o placar inteiro</td></tr>
+</table>
+<div class="plan" style="margin-top:10px;font-size:18px"><b>Como roda:</b> o <code>bench.py</code> calcula o placar de qualquer bateria e escreve uma linha no ledger; nenhum <code>resultado.py</code> novo por spec.</div>
+
+::: notes
+**Por que uma métrica só decide?** Com várias decidindo, alguma passa por acaso, e a escolha de qual olhar vira escolha depois de ver o resultado. Uma só, escrita antes, mais guardas com margem, é o que os testes A/B fazem. → Schultzberg et al. 2024.
+
+**O que muda para as specs?** As condições de cada spec passam a ser: a métrica que decide melhora, nenhuma guarda piora além da margem, e a peça agiu. A janela e as margens deixam de ser escolhidas a cada spec. → spec BAS-01 (a ser emendada) ou uma spec nova.
+
+**E o protocolo que recusa as flags?** Faz parte: o placar só vale se o `run_live.py` aceitar `--forgetting` e `--tension` no modo protocolo. → entrada 62, "Não feito".
+:::

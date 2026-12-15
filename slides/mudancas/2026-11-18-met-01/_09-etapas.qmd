@@ -1,0 +1,36 @@
+## As etapas mostram até onde o agente chega quando falha, mas levar ao pad não é acertar {.sol fonte="entrada 62 · resultado_lote2.py (macro_report --window 1000 1999; agent.out) · código fe25a75"}
+
+::: eb
+Candidata · até onde chega quando falha?
+:::
+
+<div class="body" style="gap:40px">
+<div class="col" style="flex:1.3">
+<div class="small muted" style="margin-bottom:28px">a base (sem esquecimento nem tensão), a cada 100 episódios, eps. {{< fato met.janela >}}</div>
+<div class="gchart miudo" style="height:250px;gap:14px">
+<div class="grp"><div class="b" style="height:{{< fato met.h_base_tr_s1 >}};background:#b9b8b2"><span class="v">{{< fato met.base_tr_s1 >}}</span></div><div class="b" style="height:{{< fato met.h_base_suc_s1 >}};background:#2a78d6"><span class="v">{{< fato met.base_suc_s1 >}}</span></div></div>
+<div class="grp"><div class="b" style="height:{{< fato met.h_base_tr_s2 >}};background:#b9b8b2"><span class="v">{{< fato met.base_tr_s2 >}}</span></div><div class="b" style="height:{{< fato met.h_base_suc_s2 >}};background:#2a78d6"><span class="v">{{< fato met.base_suc_s2 >}}</span></div></div>
+<div class="grp"><div class="b" style="height:{{< fato met.h_base_tr_s3 >}};background:#b9b8b2"><span class="v">{{< fato met.base_tr_s3 >}}</span></div><div class="b" style="height:{{< fato met.h_base_suc_s3 >}};background:#2a78d6"><span class="v">{{< fato met.base_suc_s3 >}}</span></div></div>
+<div class="grp"><div class="b" style="height:{{< fato met.h_base_tr_s4 >}};background:#b9b8b2"><span class="v">{{< fato met.base_tr_s4 >}}</span></div><div class="b" style="height:{{< fato met.h_base_suc_s4 >}};background:#2a78d6"><span class="v">{{< fato met.base_suc_s4 >}}</span></div></div>
+<div class="grp"><div class="b" style="height:{{< fato met.h_base_tr_s5 >}};background:#b9b8b2"><span class="v">{{< fato met.base_tr_s5 >}}</span></div><div class="b" style="height:{{< fato met.h_base_suc_s5 >}};background:#2a78d6"><span class="v">{{< fato met.base_suc_s5 >}}</span></div></div>
+<div class="grp"><div class="b" style="height:{{< fato met.h_base_tr_s6 >}};background:#b9b8b2"><span class="v">{{< fato met.base_tr_s6 >}}</span></div><div class="b" style="height:{{< fato met.h_base_suc_s6 >}};background:#2a78d6"><span class="v">{{< fato met.base_suc_s6 >}}</span></div></div>
+<div class="grp"><div class="b" style="height:{{< fato met.h_base_tr_s7 >}};background:#b9b8b2"><span class="v">{{< fato met.base_tr_s7 >}}</span></div><div class="b" style="height:{{< fato met.h_base_suc_s7 >}};background:#2a78d6"><span class="v">{{< fato met.base_suc_s7 >}}</span></div></div>
+<div class="grp"><div class="b" style="height:{{< fato met.h_base_tr_s8 >}};background:#b9b8b2"><span class="v">{{< fato met.base_tr_s8 >}}</span></div><div class="b" style="height:{{< fato met.h_base_suc_s8 >}};background:#2a78d6"><span class="v">{{< fato met.base_suc_s8 >}}</span></div></div>
+<div class="grp"><div class="b" style="height:{{< fato met.h_base_tr_s9 >}};background:#b9b8b2"><span class="v">{{< fato met.base_tr_s9 >}}</span></div><div class="b" style="height:{{< fato met.h_base_suc_s9 >}};background:#2a78d6"><span class="v">{{< fato met.base_suc_s9 >}}</span></div></div>
+</div>
+<div class="gxl"><span>s1</span><span>s2</span><span>s3</span><span>s4</span><span>s5</span><span>s6</span><span>s7</span><span>s8</span><span>s9</span></div> <!-- número digitado: nomes das seeds -->
+<div class="leg"><span><i style="background:#b9b8b2"></i>levou o cubo ao pad</span><span><i style="background:#2a78d6"></i>acertou</span></div>
+</div>
+<div class="col" style="justify-content:center;gap:12px">
+<div class="met-q"><b>Representa</b>o progresso parcial: em quantos passos chega ao cubo, quantas vezes pega e quantas leva ao pad.</div>
+<div class="met-q"><b>Por que escolher</b>tem gradação quando o acerto é raro e mostra em que etapa quebra. Foi a terceira condição da TEN-01.</div>
+<div class="cause compacta" style="font-size:17px"><b class="k">!</b><div><b>Só com ela, passa:</b> a s1 da base levou o cubo ao pad {{< fato met.base_tr_s1 >}} vezes a cada 100 episódios e não acertou nenhuma. Em {{< fato met.base_tr_sem_suc >}} seeds, leva {{< fato met.grande >}} ou mais vezes e nunca acerta: o agente parou de abrir a garra sobre o pad.</div></div>
+</div>
+</div>
+<div class="legend"><b>Levar ao pad:</b> transportes completos (o cubo na mão chegou ao pad), contados pelo <code>macro_report</code>. <b>Chegar ao cubo:</b> a mediana de passos do início do episódio até o reach.</div>
+
+::: notes
+**Por que a base leva e não solta?** Sem o esquecimento, um quique no começo deixa o abrir com valor negativo, e ele nunca mais é tentado. É o problema que o ENV-01 e a TEN-01 atacaram. → entradas 52 e 59.
+
+**Então etapas não servem para decidir?** Servem como guarda: uma mudança que acerta mais, mas chega ao cubo bem mais devagar, tem um custo escondido. Não servem como a métrica que decide. → spec TEN-01, a terceira condição.
+:::
