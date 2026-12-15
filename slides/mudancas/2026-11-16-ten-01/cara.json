@@ -1,0 +1,99 @@
+{
+ "window": "1000-1999",
+ "batches": {
+  "os_dois": "runs/2026-11-16_1815_C4_ucb-0.1_lp_forget0.999-0.001-10_tension_ten01-os-dois",
+  "so_esquecimento": "runs/2026-11-13_1327_C4_ucb-0.1_lp_forget0.999-0.001-10_env01-so-esquecimento-s4-9"
+ },
+ "arms": {
+  "os_dois": {
+   "5": {
+    "episodes": 1000,
+    "grasp_goal_median": 108.0,
+    "hold_median": 293.0,
+    "grasped": 381,
+    "carried": 93,
+    "timed_out_holding": 210,
+    "recover_letgo_episodes": 122,
+    "recover_letgo_events": 171,
+    "recover_letgo_collision": 148,
+    "open_in_recover": {
+     "agedCount": 95.5824721523118,
+     "count": 355,
+     "mean": {
+      "curiosity": 0.0026155244655215824,
+      "task": -0.17601269767258645,
+      "safety": 0.9543157672224556,
+      "effort": -0.09998021170567922,
+      "tension": 0.0
+     }
+    }
+   },
+   "9": {
+    "episodes": 1000,
+    "grasp_goal_median": 113.0,
+    "hold_median": 298.5,
+    "grasped": 296,
+    "carried": 81,
+    "timed_out_holding": 207,
+    "recover_letgo_episodes": 0,
+    "recover_letgo_events": 0,
+    "recover_letgo_collision": 0,
+    "open_in_recover": {
+     "agedCount": 0.0,
+     "count": 0,
+     "mean": {
+      "curiosity": null,
+      "task": null,
+      "safety": null,
+      "effort": null,
+      "tension": null
+     }
+    }
+   }
+  },
+  "so_esquecimento": {
+   "5": {
+    "episodes": 1000,
+    "grasp_goal_median": 99.0,
+    "hold_median": 194.5,
+    "grasped": 330,
+    "carried": 221,
+    "timed_out_holding": 104,
+    "recover_letgo_episodes": 0,
+    "recover_letgo_events": 0,
+    "recover_letgo_collision": 0,
+    "open_in_recover": {
+     "agedCount": 1.41691742019986,
+     "count": 2,
+     "mean": {
+      "curiosity": -0.029337445669008935,
+      "task": -0.018690871507466445,
+      "safety": 0.004597540123195005,
+      "effort": -0.03881665876635358
+     }
+    }
+   },
+   "9": {
+    "episodes": 1000,
+    "grasp_goal_median": 95.0,
+    "hold_median": 234.0,
+    "grasped": 386,
+    "carried": 203,
+    "timed_out_holding": 176,
+    "recover_letgo_episodes": 0,
+    "recover_letgo_events": 0,
+    "recover_letgo_collision": 0,
+    "open_in_recover": {
+     "agedCount": 1.9910359161258742,
+     "count": 3,
+     "mean": {
+      "curiosity": 0.041048442169041945,
+      "task": -0.2665044895832198,
+      "safety": 0.21860930559118716,
+      "effort": -0.08840404547478564
+     }
+    }
+   }
+  }
+ }
+}

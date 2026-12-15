@@ -1,0 +1,329 @@
+{
+ "os_dois s5": {
+  "held steps": 55790,
+  "goal share while held": {
+   "transport": 0.952,
+   "recover": 0.046,
+   "release": 0.002,
+   "reach": 0.001
+  },
+  "transport steps per ep (eps with any), median": 116,
+  "top habits in transport": [
+   [
+    "move_j5_pos",
+    0.215
+   ],
+   [
+    "move_j0_pos",
+    0.207
+   ],
+   [
+    "move_j5_neg",
+    0.158
+   ],
+   [
+    "move_j1_pos",
+    0.088
+   ],
+   [
+    "move_j4_pos",
+    0.085
+   ],
+   [
+    "move_j1_neg",
+    0.072
+   ]
+  ],
+  "per step: closer/farther/still": [
+   0.566,
+   0.276,
+   0.152
+  ],
+  "mean dpad per transport step (mm)": -1.808,
+  "spread median (transport)": 0.035,
+  "curiosity median": 0.1866,
+  "tension median": 0.5005,
+  "task median": 0.5099,
+  "executionsHere median": 4.2985,
+  "min joint margin median (rad)": 0.4793,
+  "eps ending held away from pad": 210,
+  "their cube-to-pad xy q25/q50/q75": [
+   0.142,
+   0.2,
+   0.378
+  ],
+  "their height q50": 0.052
+ },
+ "repete s5": {
+  "held steps": 86819,
+  "goal share while held": {
+   "transport": 0.868,
+   "recover": 0.131,
+   "release": 0.001
+  },
+  "transport steps per ep (eps with any), median": 178.5,
+  "top habits in transport": [
+   [
+    "move_j5_neg",
+    0.176
+   ],
+   [
+    "move_j1_neg",
+    0.139
+   ],
+   [
+    "move_j0_pos",
+    0.135
+   ],
+   [
+    "move_j5_pos",
+    0.105
+   ],
+   [
+    "move_j4_pos",
+    0.09
+   ],
+   [
+    "move_j1_pos",
+    0.088
+   ]
+  ],
+  "per step: closer/farther/still": [
+   0.526,
+   0.346,
+   0.123
+  ],
+  "mean dpad per transport step (mm)": -1.074,
+  "spread median (transport)": 0.0203,
+  "curiosity median": 0.2011,
+  "tension median": 0.4678,
+  "task median": 0.5345,
+  "executionsHere median": 3.9447,
+  "min joint margin median (rad)": 0.5013,
+  "eps ending held away from pad": 340,
+  "their cube-to-pad xy q25/q50/q75": [
+   0.2,
+   0.335,
+   0.503
+  ],
+  "their height q50": 0.043
+ },
+ "so_tensao s5": {
+  "held steps": 39153,
+  "goal share while held": {
+   "transport": 0.94,
+   "recover": 0.055,
+   "release": 0.005
+  },
+  "transport steps per ep (eps with any), median": 100.0,
+  "top habits in transport": [
+   [
+    "move_j0_pos",
+    0.217
+   ],
+   [
+    "move_j5_neg",
+    0.19
+   ],
+   [
+    "move_j4_pos",
+    0.145
+   ],
+   [
+    "grab_close",
+    0.121
+   ],
+   [
+    "move_j1_pos",
+    0.113
+   ],
+   [
+    "move_j3_neg",
+    0.094
+   ]
+  ],
+  "per step: closer/farther/still": [
+   0.602,
+   0.218,
+   0.175
+  ],
+  "mean dpad per transport step (mm)": -2.499,
+  "spread median (transport)": 0.0252,
+  "curiosity median": 0.1955,
+  "tension median": 0.4866,
+  "task median": 0.5142,
+  "executionsHere median": 10.0,
+  "min joint margin median (rad)": 0.5434,
+  "eps ending held away from pad": 140,
+  "their cube-to-pad xy q25/q50/q75": [
+   0.179,
+   0.309,
+   0.416
+  ],
+  "their height q50": 0.2
+ },
+ "so_esq s5": {
+  "held steps": 52123,
+  "goal share while held": {
+   "transport": 0.758,
+   "release": 0.19,
+   "recover": 0.05,
+   "reach": 0.002
+  },
+  "transport steps per ep (eps with any), median": 89.5,
+  "top habits in transport": [
+   [
+    "move_j0_pos",
+    0.348
+   ],
+   [
+    "move_j5_pos",
+    0.135
+   ],
+   [
+    "move_j1_pos",
+    0.117
+   ],
+   [
+    "move_j1_neg",
+    0.1
+   ],
+   [
+    "move_j4_pos",
+    0.081
+   ],
+   [
+    "move_j5_neg",
+    0.075
+   ]
+  ],
+  "per step: closer/farther/still": [
+   0.645,
+   0.254,
+   0.093
+  ],
+  "mean dpad per transport step (mm)": -2.938,
+  "spread median (transport)": 0.023,
+  "curiosity median": 0.1662,
+  "tension median": 0,
+  "task median": 0.4987,
+  "executionsHere median": 4.5967,
+  "min joint margin median (rad)": 0.4896,
+  "eps ending held away from pad": 114,
+  "their cube-to-pad xy q25/q50/q75": [
+   0.12,
+   0.203,
+   0.334
+  ],
+  "their height q50": 0.057
+ },
+ "base s5": {
+  "held steps": 71165,
+  "goal share while held": {
+   "transport": 0.504,
+   "release": 0.48,
+   "recover": 0.016
+  },
+  "transport steps per ep (eps with any), median": 60.0,
+  "top habits in transport": [
+   [
+    "move_j0_pos",
+    0.511
+   ],
+   [
+    "move_j5_pos",
+    0.077
+   ],
+   [
+    "move_j4_pos",
+    0.072
+   ],
+   [
+    "move_j1_pos",
+    0.068
+   ],
+   [
+    "move_j2_pos",
+    0.067
+   ],
+   [
+    "move_j5_neg",
+    0.062
+   ]
+  ],
+  "per step: closer/farther/still": [
+   0.763,
+   0.154,
+   0.071
+  ],
+  "mean dpad per transport step (mm)": -4.818,
+  "spread median (transport)": 0.0182,
+  "curiosity median": 0.1125,
+  "tension median": 0.0,
+  "task median": 0.5054,
+  "executionsHere median": 65.0,
+  "min joint margin median (rad)": 0.4764,
+  "eps ending held away from pad": 152,
+  "their cube-to-pad xy q25/q50/q75": [
+   0.117,
+   0.196,
+   0.363
+  ],
+  "their height q50": 0.059
+ },
+ "repete s9": {
+  "held steps": 55768,
+  "goal share while held": {
+   "transport": 0.918,
+   "recover": 0.077,
+   "release": 0.005,
+   "reach": 0.0
+  },
+  "transport steps per ep (eps with any), median": 104,
+  "top habits in transport": [
+   [
+    "move_j0_pos",
+    0.287
+   ],
+   [
+    "move_j5_pos",
+    0.142
+   ],
+   [
+    "move_j4_pos",
+    0.111
+   ],
+   [
+    "move_j5_neg",
+    0.103
+   ],
+   [
+    "move_j1_pos",
+    0.091
+   ],
+   [
+    "move_j1_neg",
+    0.089
+   ]
+  ],
+  "per step: closer/farther/still": [
+   0.629,
+   0.261,
+   0.104
+  ],
+  "mean dpad per transport step (mm)": -2.741,
+  "spread median (transport)": 0.0274,
+  "curiosity median": 0.1725,
+  "tension median": 0.5076,
+  "task median": 0.4975,
+  "executionsHere median": 5,
+  "min joint margin median (rad)": 0.4581,
+  "eps ending held away from pad": 139,
+  "their cube-to-pad xy q25/q50/q75": [
+   0.121,
+   0.205,
+   0.341
+  ],
+  "their height q50": 0.049
+ }
+}

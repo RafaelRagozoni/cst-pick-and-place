@@ -1,0 +1,26 @@
+## Na seed 6, o gêmeo leva o cubo ao pad e não solta; com a tensão, o agente solta e acerta {.res fonte="entrada 61 · midia.sh (replay do log) · resultado.py (agent.out; macro_report: transportes)"}
+
+::: eb
+Resultado · o que muda, em vídeo
+:::
+
+<div class="body" style="gap:28px">
+<div class="col">
+<video src="../mudancas/2026-11-16-ten-01/media/esq_s6_ultimo_pad.mp4" controls preload="metadata"></video>
+<div class="kv" style="margin:10px 0 0;padding:8px 16px"><div class="what"><b>gêmeo</b> · nos episódios {{< fato tenr.janela >}}, levou o cubo ao pad / acertou</div><div class="to no" style="font-size:32px">{{< fato tenr.s6_pad_esq >}} / {{< fato tenr.suc_esq_s6 >}}</div></div>
+<figcaption>gêmeo, seed 6, {{< fato tenr.pad_video_esq_ep >}}: {{< fato tenr.pad_video_esq_regra >}} · segura o cubo sobre o pad até o fim do episódio</figcaption>
+</div>
+<div class="col">
+<video src="../mudancas/2026-11-16-ten-01/media/osd_s6_sucesso.mp4" controls preload="metadata"></video>
+<div class="kv" style="margin:10px 0 0;padding:8px 16px"><div class="what"><b>os dois</b> · nos episódios {{< fato tenr.janela >}}, levou o cubo ao pad / acertou</div><div class="to ok" style="font-size:32px">{{< fato tenr.s6_pad_osd >}} / {{< fato tenr.suc_osd_s6 >}}</div></div>
+<figcaption>os dois, seed 6, {{< fato tenr.video_ep >}}: {{< fato tenr.video_regra >}} · abre a {{< fato tenr.video_altura >}} da mesa e acerta</figcaption>
+</div>
+</div>
+
+::: notes
+**Os vídeos foram escolhidos a dedo?** Por regra, escrita na legenda. O do gêmeo é o último episódio da corrida que leva o cubo ao pad; o dos dois, o sucesso de menor energia. Os números embaixo dizem quanto cada um é típico: o gêmeo acerta poucas vezes depois de chegar ao pad, os dois acertam na maioria. → midia.sh; entrada 61.
+
+**Por que o gêmeo não solta?** Abrir sobre o pad, para ele, vale {{< fato ten.ganho >}} quando acerta e {{< fato ten.perda >}} quando quica: depois de alguns quiques, o valor fica negativo e ele para de abrir. Com a tensão, o acerto paga também a descarga. → entradas 52 e 59; spec TEN-01.
+
+**E o último episódio dos dois que chega ao pad?** Abre e o cubo quica para fora; está no slide de previsto × aconteceu. → midia.sh.
+:::

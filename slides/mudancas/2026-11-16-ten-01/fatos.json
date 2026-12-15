@@ -808,6 +808,3210 @@
    "texto": "7",
    "fonte": "Config.lambda 0.5, traceFloor 0.01: o 1º n com λ^n abaixo do piso",
    "manual": false
+  },
+  "tenr.n_seeds": {
+   "valor": 9,
+   "texto": "9",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json",
+   "manual": false
+  },
+  "tenr.janela": {
+   "valor": "1000-1999",
+   "texto": "1000–1999",
+   "fonte": "spec TEN-01 (vault Rafael/Specs), D8",
+   "manual": false
+  },
+  "tenr.n_eps_janela": {
+   "valor": 1000,
+   "texto": "1000",
+   "fonte": "spec TEN-01 (vault Rafael/Specs), D8: eps. 1000–1999",
+   "manual": false
+  },
+  "tenr.c1_ganhou": {
+   "valor": 6,
+   "texto": "6 de 9",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json: seeds com mais sucessos",
+   "manual": false
+  },
+  "tenr.c1_perdeu": {
+   "valor": [
+    "3",
+    "5",
+    "7"
+   ],
+   "texto": "s3, s5, s7",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json: seeds com menos",
+   "manual": false
+  },
+  "tenr.c1_marca": {
+   "valor": true,
+   "texto": "✓",
+   "fonte": "spec TEN-01 (vault Rafael/Specs), D8: 6 de 9",
+   "manual": false
+  },
+  "tenr.soma_osd_suc": {
+   "valor": 1153,
+   "texto": "1.153",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json: sucessos somados nas seeds",
+   "manual": false
+  },
+  "tenr.soma_esq_suc": {
+   "valor": 839,
+   "texto": "839",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json: sucessos somados nas seeds",
+   "manual": false
+  },
+  "tenr.ganho_pct": {
+   "valor": 0.37425506555423116,
+   "texto": "37%",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json: soma os dois / soma gêmeo − 1",
+   "manual": false
+  },
+  "tenr.media_osd_suc": {
+   "valor": 128.11111111111111,
+   "texto": "128",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json",
+   "manual": false
+  },
+  "tenr.media_esq_suc": {
+   "valor": 93.22222222222223,
+   "texto": "93",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json",
+   "manual": false
+  },
+  "tenr.c2_limite": {
+   "valor": 0.8,
+   "texto": "0,8",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json: pior seed do gêmeo, quedas a cada 100 eps",
+   "manual": false
+  },
+  "tenr.c2_pior_osd": {
+   "valor": 0.6,
+   "texto": "0,6",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json",
+   "manual": false
+  },
+  "tenr.c2_acima": {
+   "valor": [],
+   "texto": "nenhuma",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json",
+   "manual": false
+  },
+  "tenr.c2_marca": {
+   "valor": true,
+   "texto": "✓",
+   "fonte": "spec TEN-01 (vault Rafael/Specs), D8",
+   "manual": false
+  },
+  "tenr.media_osd_drops": {
+   "valor": 0.48888888888888893,
+   "texto": "0,5",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json",
+   "manual": false
+  },
+  "tenr.media_esq_drops": {
+   "valor": 0.5666666666666667,
+   "texto": "0,6",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json",
+   "manual": false
+  },
+  "tenr.drops_total": {
+   "valor": 95,
+   "texto": "95",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json: quedas nos dois braços, eps. 1000-1999",
+   "manual": false
+  },
+  "tenr.c3_reach_limite": {
+   "valor": 104.0,
+   "texto": "104",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json: pior seed do gêmeo",
+   "manual": false
+  },
+  "tenr.c3_reach_piores": {
+   "valor": [
+    "5",
+    "9"
+   ],
+   "texto": "s5 (111), s9 (119)",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json",
+   "manual": false
+  },
+  "tenr.c3_reach_marca": {
+   "valor": false,
+   "texto": "✗",
+   "fonte": "spec TEN-01 (vault Rafael/Specs), D8",
+   "manual": false
+  },
+  "tenr.media_osd_reach": {
+   "valor": 101.0,
+   "texto": "101",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json (média das seeds)",
+   "manual": false
+  },
+  "tenr.media_esq_reach": {
+   "valor": 98.33333333333333,
+   "texto": "98",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json (média das seeds)",
+   "manual": false
+  },
+  "tenr.c3_grasps_limite": {
+   "valor": 27.5,
+   "texto": "27,5",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json: pior seed do gêmeo",
+   "manual": false
+  },
+  "tenr.c3_grasps_piores": {
+   "valor": [],
+   "texto": "nenhuma",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json",
+   "manual": false
+  },
+  "tenr.c3_grasps_marca": {
+   "valor": true,
+   "texto": "✓",
+   "fonte": "spec TEN-01 (vault Rafael/Specs), D8",
+   "manual": false
+  },
+  "tenr.media_osd_grasps": {
+   "valor": 35.62222222222223,
+   "texto": "35,6",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json (média das seeds)",
+   "manual": false
+  },
+  "tenr.media_esq_grasps": {
+   "valor": 38.355555555555554,
+   "texto": "38,4",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json (média das seeds)",
+   "manual": false
+  },
+  "tenr.c3_transports_limite": {
+   "valor": 13.4,
+   "texto": "13,4",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json: pior seed do gêmeo",
+   "manual": false
+  },
+  "tenr.c3_transports_piores": {
+   "valor": [
+    "5",
+    "9"
+   ],
+   "texto": "s5 (9,3), s9 (8,1)",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json",
+   "manual": false
+  },
+  "tenr.c3_transports_marca": {
+   "valor": false,
+   "texto": "✗",
+   "fonte": "spec TEN-01 (vault Rafael/Specs), D8",
+   "manual": false
+  },
+  "tenr.media_osd_transports": {
+   "valor": 16.955555555555556,
+   "texto": "17,0",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json (média das seeds)",
+   "manual": false
+  },
+  "tenr.media_esq_transports": {
+   "valor": 19.766666666666666,
+   "texto": "19,8",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json (média das seeds)",
+   "manual": false
+  },
+  "tenr.c3_marca": {
+   "valor": false,
+   "texto": "✗",
+   "fonte": "spec TEN-01 (vault Rafael/Specs), D8",
+   "manual": false
+  },
+  "tenr.c4_faixa": {
+   "valor": {
+    "1": 0.5246099255834168,
+    "2": 0.566164745913609,
+    "3": 0.6647824928817543,
+    "4": 0.627920462508513,
+    "5": 0.5120148801935206,
+    "6": 0.46585764114918404,
+    "7": 0.5875553674749274,
+    "8": 0.5817889225081897,
+    "9": 0.5451114687494216
+   },
+   "texto": "+0,47 a +0,66",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json: grab_open em release|h1, tensão, soma / agedCount, checkpoint do ep. 1999",
+   "manual": false
+  },
+  "tenr.c4_positivas": {
+   "valor": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+   ],
+   "texto": "9 de 9",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json",
+   "manual": false
+  },
+  "tenr.c4_marca": {
+   "valor": true,
+   "texto": "✓",
+   "fonte": "spec TEN-01 (vault Rafael/Specs), D8",
+   "manual": false
+  },
+  "tenr.c4_task_faixa": {
+   "valor": [
+    -0.0032887396452160886,
+    0.027116757701353633,
+    0.11696081271817639,
+    0.0830229966881516,
+    -0.028503644433297816,
+    -0.067431735419157,
+    0.03331273830432185,
+    0.044093994072004705,
+    -0.0023897598830898703
+   ],
+   "texto": "−0,07 a +0,12",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json: o mesmo, componente da Task",
+   "manual": false
+  },
+  "tenr.passou": {
+   "valor": 3,
+   "texto": "3 das 4",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json",
+   "manual": false
+  },
+  "tenr.suc_osd_s1": {
+   "valor": 109,
+   "texto": "109",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json",
+   "manual": false
+  },
+  "tenr.h_suc_osd_s1": {
+   "valor": 109,
+   "texto": "52.4%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "tenr.suc_esq_s1": {
+   "valor": 47,
+   "texto": "47",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json",
+   "manual": false
+  },
+  "tenr.h_suc_esq_s1": {
+   "valor": 47,
+   "texto": "22.6%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "tenr.suc_osd_s2": {
+   "valor": 139,
+   "texto": "139",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json",
+   "manual": false
+  },
+  "tenr.h_suc_osd_s2": {
+   "valor": 139,
+   "texto": "66.8%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "tenr.suc_esq_s2": {
+   "valor": 109,
+   "texto": "109",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json",
+   "manual": false
+  },
+  "tenr.h_suc_esq_s2": {
+   "valor": 109,
+   "texto": "52.4%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "tenr.suc_osd_s3": {
+   "valor": 131,
+   "texto": "131",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json",
+   "manual": false
+  },
+  "tenr.h_suc_osd_s3": {
+   "valor": 131,
+   "texto": "63.0%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "tenr.suc_esq_s3": {
+   "valor": 143,
+   "texto": "143",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json",
+   "manual": false
+  },
+  "tenr.h_suc_esq_s3": {
+   "valor": 143,
+   "texto": "68.8%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "tenr.suc_osd_s4": {
+   "valor": 196,
+   "texto": "196",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json",
+   "manual": false
+  },
+  "tenr.h_suc_osd_s4": {
+   "valor": 196,
+   "texto": "94.2%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "tenr.suc_esq_s4": {
+   "valor": 53,
+   "texto": "53",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json",
+   "manual": false
+  },
+  "tenr.h_suc_esq_s4": {
+   "valor": 53,
+   "texto": "25.5%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "tenr.suc_osd_s5": {
+   "valor": 62,
+   "texto": "62",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json",
+   "manual": false
+  },
+  "tenr.h_suc_osd_s5": {
+   "valor": 62,
+   "texto": "29.8%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "tenr.suc_esq_s5": {
+   "valor": 142,
+   "texto": "142",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json",
+   "manual": false
+  },
+  "tenr.h_suc_esq_s5": {
+   "valor": 142,
+   "texto": "68.3%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "tenr.suc_osd_s6": {
+   "valor": 155,
+   "texto": "155",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json",
+   "manual": false
+  },
+  "tenr.h_suc_osd_s6": {
+   "valor": 155,
+   "texto": "74.5%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "tenr.suc_esq_s6": {
+   "valor": 12,
+   "texto": "12",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json",
+   "manual": false
+  },
+  "tenr.h_suc_esq_s6": {
+   "valor": 12,
+   "texto": "5.8%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "tenr.suc_osd_s7": {
+   "valor": 130,
+   "texto": "130",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json",
+   "manual": false
+  },
+  "tenr.h_suc_osd_s7": {
+   "valor": 130,
+   "texto": "62.5%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "tenr.suc_esq_s7": {
+   "valor": 208,
+   "texto": "208",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json",
+   "manual": false
+  },
+  "tenr.h_suc_esq_s7": {
+   "valor": 208,
+   "texto": "100.0%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "tenr.suc_osd_s8": {
+   "valor": 177,
+   "texto": "177",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json",
+   "manual": false
+  },
+  "tenr.h_suc_osd_s8": {
+   "valor": 177,
+   "texto": "85.1%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "tenr.suc_esq_s8": {
+   "valor": 106,
+   "texto": "106",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json",
+   "manual": false
+  },
+  "tenr.h_suc_esq_s8": {
+   "valor": 106,
+   "texto": "51.0%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "tenr.suc_osd_s9": {
+   "valor": 54,
+   "texto": "54",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json",
+   "manual": false
+  },
+  "tenr.h_suc_osd_s9": {
+   "valor": 54,
+   "texto": "26.0%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "tenr.suc_esq_s9": {
+   "valor": 19,
+   "texto": "19",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json",
+   "manual": false
+  },
+  "tenr.h_suc_esq_s9": {
+   "valor": 19,
+   "texto": "9.1%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "tenr.bloco_tam": {
+   "valor": 500,
+   "texto": "500",
+   "fonte": "resultado.py: janelas de 500 episódios",
+   "manual": false
+  },
+  "tenr.bloco_eixo_0": {
+   "valor": "0-499",
+   "texto": "0–499",
+   "fonte": "janela",
+   "manual": false
+  },
+  "tenr.bloco_osd_0": {
+   "valor": 117,
+   "texto": "117",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json, eps. 0-499",
+   "manual": false
+  },
+  "tenr.h_bloco_osd_0": {
+   "valor": 117,
+   "texto": "16.9%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "tenr.bloco_esq_0": {
+   "valor": 28,
+   "texto": "28",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json, eps. 0-499",
+   "manual": false
+  },
+  "tenr.h_bloco_esq_0": {
+   "valor": 28,
+   "texto": "4.1%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "tenr.bloco_eixo_1": {
+   "valor": "500-999",
+   "texto": "500–999",
+   "fonte": "janela",
+   "manual": false
+  },
+  "tenr.bloco_osd_1": {
+   "valor": 311,
+   "texto": "311",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json, eps. 500-999",
+   "manual": false
+  },
+  "tenr.h_bloco_osd_1": {
+   "valor": 311,
+   "texto": "45.0%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "tenr.bloco_esq_1": {
+   "valor": 159,
+   "texto": "159",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json, eps. 500-999",
+   "manual": false
+  },
+  "tenr.h_bloco_esq_1": {
+   "valor": 159,
+   "texto": "23.0%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "tenr.bloco_eixo_2": {
+   "valor": "1000-1499",
+   "texto": "1000–1499",
+   "fonte": "janela",
+   "manual": false
+  },
+  "tenr.bloco_osd_2": {
+   "valor": 462,
+   "texto": "462",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json, eps. 1000-1499",
+   "manual": false
+  },
+  "tenr.h_bloco_osd_2": {
+   "valor": 462,
+   "texto": "66.9%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "tenr.bloco_esq_2": {
+   "valor": 313,
+   "texto": "313",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json, eps. 1000-1499",
+   "manual": false
+  },
+  "tenr.h_bloco_esq_2": {
+   "valor": 313,
+   "texto": "45.3%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "tenr.bloco_eixo_3": {
+   "valor": "1500-1999",
+   "texto": "1500–1999",
+   "fonte": "janela",
+   "manual": false
+  },
+  "tenr.bloco_osd_3": {
+   "valor": 691,
+   "texto": "691",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json, eps. 1500-1999",
+   "manual": false
+  },
+  "tenr.h_bloco_osd_3": {
+   "valor": 691,
+   "texto": "100.0%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "tenr.bloco_esq_3": {
+   "valor": 526,
+   "texto": "526",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json, eps. 1500-1999",
+   "manual": false
+  },
+  "tenr.h_bloco_esq_3": {
+   "valor": 526,
+   "texto": "76.1%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "tenr.conv_osd": {
+   "valor": 0.755570117955439,
+   "texto": "~76%",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json: sucessos / episódios com transporte (transportes a cada 100 × 10), eps. 1000-1999",
+   "manual": false
+  },
+  "tenr.conv_esq": {
+   "valor": 0.4716132658797077,
+   "texto": "~47%",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json: sucessos / episódios com transporte (transportes a cada 100 × 10), eps. 1000-1999",
+   "manual": false
+  },
+  "tenr.aberturas_osd": {
+   "valor": 1583,
+   "texto": "1.583",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json: solturas no release por grab_open",
+   "manual": false
+  },
+  "tenr.aberturas_cedo_osd": {
+   "valor": 109,
+   "texto": "109",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json: o mesmo, eps. 0–499",
+   "manual": false
+  },
+  "tenr.quiques_por_suc_osd": {
+   "valor": 0.3741319444444444,
+   "texto": "0,37",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json: (solturas no release − acertos) / acertos",
+   "manual": false
+  },
+  "tenr.altura_osd": {
+   "valor": 7.098988354987198,
+   "texto": "7,1 cm",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json: altura do cubo ao abrir, média das seeds",
+   "manual": false
+  },
+  "tenr.aberturas_esq": {
+   "valor": 1055,
+   "texto": "1.055",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json: solturas no release por grab_open",
+   "manual": false
+  },
+  "tenr.aberturas_cedo_esq": {
+   "valor": 26,
+   "texto": "26",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json: o mesmo, eps. 0–499",
+   "manual": false
+  },
+  "tenr.quiques_por_suc_esq": {
+   "valor": 0.26045400238948624,
+   "texto": "0,26",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json: (solturas no release − acertos) / acertos",
+   "manual": false
+  },
+  "tenr.altura_esq": {
+   "valor": 7.922609803249145,
+   "texto": "7,9 cm",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json: altura do cubo ao abrir, média das seeds",
+   "manual": false
+  },
+  "tenr.altura_mais_baixa": {
+   "valor": [
+    "1",
+    "2",
+    "4",
+    "6",
+    "7",
+    "9"
+   ],
+   "texto": "6 de 9",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json",
+   "manual": false
+  },
+  "tenr.prev_abre_marca": {
+   "valor": true,
+   "texto": "✓",
+   "fonte": "mais aberturas, e mais nos eps. 0–499",
+   "manual": false
+  },
+  "tenr.prev_altura_marca": {
+   "valor": false,
+   "texto": "✗",
+   "fonte": "altura média maior",
+   "manual": false
+  },
+  "tenr.prev_quiques_marca": {
+   "valor": true,
+   "texto": "✓",
+   "fonte": "quiques por sucesso maiores",
+   "manual": false
+  },
+  "tenr.outras_min": {
+   "valor": 62,
+   "texto": "62",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json: a seed mais baixa fora a s6 e a s9",
+   "manual": false
+  },
+  "tenr.outras_faixa": {
+   "valor": [
+    62,
+    109,
+    130,
+    131,
+    139,
+    177,
+    196
+   ],
+   "texto": "62–196",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json",
+   "manual": false
+  },
+  "tenr.prev_s6_marca": {
+   "valor": true,
+   "texto": "✓",
+   "fonte": "chega à faixa das outras seeds",
+   "manual": false
+  },
+  "tenr.prev_s9_marca": {
+   "valor": false,
+   "texto": "✗",
+   "fonte": "chega à faixa das outras seeds",
+   "manual": false
+  },
+  "tenr.prev_comeco_marca": {
+   "valor": false,
+   "texto": "✗",
+   "fonte": "nenhuma seed pior que o gêmeo no começo",
+   "manual": false
+  },
+  "tenr.prev_suc_marca": {
+   "valor": true,
+   "texto": "✓",
+   "fonte": "a condição 1",
+   "manual": false
+  },
+  "tenr.s5_antes_janela": {
+   "valor": 213,
+   "texto": "0–213",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json: até o 1º sucesso do os dois",
+   "manual": false
+  },
+  "tenr.s5_primeiro": {
+   "valor": 214,
+   "texto": "214",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json",
+   "manual": false
+  },
+  "tenr.s5_antes_osd_reach": {
+   "valor": 228.0,
+   "texto": "228",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json: eps. 0–213",
+   "manual": false
+  },
+  "tenr.s5_antes_osd_transports": {
+   "valor": 5.6,
+   "texto": "5,6",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json: eps. 0–213",
+   "manual": false
+  },
+  "tenr.s5_osd_reach_0": {
+   "valor": 147.0,
+   "texto": "147",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json, eps. 0-499",
+   "manual": false
+  },
+  "tenr.s5_osd_transports_0": {
+   "valor": 7.8,
+   "texto": "7,8",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json, eps. 0-499",
+   "manual": false
+  },
+  "tenr.s5_osd_reach_1": {
+   "valor": 106.0,
+   "texto": "106",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json, eps. 500-999",
+   "manual": false
+  },
+  "tenr.s5_osd_transports_1": {
+   "valor": 6.4,
+   "texto": "6,4",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json, eps. 500-999",
+   "manual": false
+  },
+  "tenr.s5_osd_reach_2": {
+   "valor": 109.0,
+   "texto": "109",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json, eps. 1000-1499",
+   "manual": false
+  },
+  "tenr.s5_osd_transports_2": {
+   "valor": 7.6,
+   "texto": "7,6",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json, eps. 1000-1499",
+   "manual": false
+  },
+  "tenr.s5_osd_reach_3": {
+   "valor": 112.0,
+   "texto": "112",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json, eps. 1500-1999",
+   "manual": false
+  },
+  "tenr.s5_osd_transports_3": {
+   "valor": 11.0,
+   "texto": "11,0",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json, eps. 1500-1999",
+   "manual": false
+  },
+  "tenr.s5_antes_esq_reach": {
+   "valor": 188.0,
+   "texto": "188",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json: eps. 0–213",
+   "manual": false
+  },
+  "tenr.s5_antes_esq_transports": {
+   "valor": 10.7,
+   "texto": "10,7",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json: eps. 0–213",
+   "manual": false
+  },
+  "tenr.s5_esq_reach_0": {
+   "valor": 129.0,
+   "texto": "129",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json, eps. 0-499",
+   "manual": false
+  },
+  "tenr.s5_esq_transports_0": {
+   "valor": 10.2,
+   "texto": "10,2",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json, eps. 0-499",
+   "manual": false
+  },
+  "tenr.s5_esq_reach_1": {
+   "valor": 105.0,
+   "texto": "105",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json, eps. 500-999",
+   "manual": false
+  },
+  "tenr.s5_esq_transports_1": {
+   "valor": 12.4,
+   "texto": "12,4",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json, eps. 500-999",
+   "manual": false
+  },
+  "tenr.s5_esq_reach_2": {
+   "valor": 101.0,
+   "texto": "101",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json, eps. 1000-1499",
+   "manual": false
+  },
+  "tenr.s5_esq_transports_2": {
+   "valor": 22.0,
+   "texto": "22,0",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json, eps. 1000-1499",
+   "manual": false
+  },
+  "tenr.s5_esq_reach_3": {
+   "valor": 97.0,
+   "texto": "97",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json, eps. 1500-1999",
+   "manual": false
+  },
+  "tenr.s5_esq_transports_3": {
+   "valor": 22.2,
+   "texto": "22,2",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json, eps. 1500-1999",
+   "manual": false
+  },
+  "tenr.s9_antes_janela": {
+   "valor": 230,
+   "texto": "0–230",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json: até o 1º sucesso do os dois",
+   "manual": false
+  },
+  "tenr.s9_primeiro": {
+   "valor": 231,
+   "texto": "231",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json",
+   "manual": false
+  },
+  "tenr.s9_antes_osd_reach": {
+   "valor": 164.0,
+   "texto": "164",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json: eps. 0–230",
+   "manual": false
+  },
+  "tenr.s9_antes_osd_transports": {
+   "valor": 0.9,
+   "texto": "0,9",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json: eps. 0–230",
+   "manual": false
+  },
+  "tenr.s9_osd_reach_0": {
+   "valor": 131.0,
+   "texto": "131",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json, eps. 0-499",
+   "manual": false
+  },
+  "tenr.s9_osd_transports_0": {
+   "valor": 5.0,
+   "texto": "5,0",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json, eps. 0-499",
+   "manual": false
+  },
+  "tenr.s9_osd_reach_1": {
+   "valor": 106.0,
+   "texto": "106",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json, eps. 500-999",
+   "manual": false
+  },
+  "tenr.s9_osd_transports_1": {
+   "valor": 6.6,
+   "texto": "6,6",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json, eps. 500-999",
+   "manual": false
+  },
+  "tenr.s9_osd_reach_2": {
+   "valor": 120.0,
+   "texto": "120",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json, eps. 1000-1499",
+   "manual": false
+  },
+  "tenr.s9_osd_transports_2": {
+   "valor": 6.2,
+   "texto": "6,2",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json, eps. 1000-1499",
+   "manual": false
+  },
+  "tenr.s9_osd_reach_3": {
+   "valor": 118.0,
+   "texto": "118",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json, eps. 1500-1999",
+   "manual": false
+  },
+  "tenr.s9_osd_transports_3": {
+   "valor": 10.0,
+   "texto": "10,0",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json, eps. 1500-1999",
+   "manual": false
+  },
+  "tenr.s9_antes_esq_reach": {
+   "valor": 141.0,
+   "texto": "141",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json: eps. 0–230",
+   "manual": false
+  },
+  "tenr.s9_antes_esq_transports": {
+   "valor": 10.4,
+   "texto": "10,4",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json: eps. 0–230",
+   "manual": false
+  },
+  "tenr.s9_esq_reach_0": {
+   "valor": 131.0,
+   "texto": "131",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json, eps. 0-499",
+   "manual": false
+  },
+  "tenr.s9_esq_transports_0": {
+   "valor": 11.2,
+   "texto": "11,2",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json, eps. 0-499",
+   "manual": false
+  },
+  "tenr.s9_esq_reach_1": {
+   "valor": 100.0,
+   "texto": "100",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json, eps. 500-999",
+   "manual": false
+  },
+  "tenr.s9_esq_transports_1": {
+   "valor": 13.4,
+   "texto": "13,4",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json, eps. 500-999",
+   "manual": false
+  },
+  "tenr.s9_esq_reach_2": {
+   "valor": 98.0,
+   "texto": "98",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json, eps. 1000-1499",
+   "manual": false
+  },
+  "tenr.s9_esq_transports_2": {
+   "valor": 20.8,
+   "texto": "20,8",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json, eps. 1000-1499",
+   "manual": false
+  },
+  "tenr.s9_esq_reach_3": {
+   "valor": 98.0,
+   "texto": "98",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json, eps. 1500-1999",
+   "manual": false
+  },
+  "tenr.s9_esq_transports_3": {
+   "valor": 19.8,
+   "texto": "19,8",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json, eps. 1500-1999",
+   "manual": false
+  },
+  "tenr.r5_open_faixa": {
+   "valor": [
+    0.8744441487005512,
+    0.8563124777959706,
+    0.9096904235251891,
+    0.980849424524414,
+    0.9023097158948059,
+    0.9036028169917133,
+    0.9180816553715753,
+    0.959397004700899,
+    0.9367813680235427
+   ],
+   "texto": "86–98%",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json: parte da tensão (soma do checkpoint final) que está no grab_open",
+   "manual": false
+  },
+  "tenr.r5_reach": {
+   "valor": 0.0,
+   "texto": "0",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json: tensão em contextos reach, grasp e transport, 9 seeds",
+   "manual": false
+  },
+  "tenr.base_lenta_seed": {
+   "valor": "8",
+   "texto": "s8",
+   "fonte": "ENV-01, resultado_2000.json: a seed da base mais lenta em toda janela",
+   "manual": false
+  },
+  "tenr.base_lenta_faixa": {
+   "valor": [
+    120.0,
+    108.0,
+    110.0
+   ],
+   "texto": "108–120",
+   "fonte": "ENV-01, resultado_2000.json: reach dela nos eps. 500–1999, janelas de 500",
+   "manual": false
+  },
+  "tenr.video_ep": {
+   "valor": 1276,
+   "texto": "ep. 1276",
+   "fonte": "media/osd_s6_sucesso.mp4.json (midia.sh)",
+   "manual": false
+  },
+  "tenr.video_regra": {
+   "valor": "o sucesso de menor energia depois do 1º acerto",
+   "texto": "o sucesso de menor energia depois do 1º acerto",
+   "fonte": "media/osd_s6_sucesso.mp4.json (midia.sh)",
+   "manual": false
+  },
+  "tenr.video_descarga": {
+   "valor": 0.7812355138108567,
+   "texto": "+0,78",
+   "fonte": "runs/2026-11-16_1815_C4_ucb-0.1_lp_forget0.999-0.001-10_tension_ten01-os-dois/s6, ep. 1276: a tensão do log antes do sucesso",
+   "manual": false
+  },
+  "tenr.video_altura": {
+   "valor": 0.06363956307811303,
+   "texto": "6 cm",
+   "fonte": "runs/2026-11-16_1815_C4_ucb-0.1_lp_forget0.999-0.001-10_tension_ten01-os-dois/s6, ep. 1276: altura do cubo ao soltar",
+   "manual": false
+  },
+  "tenr.video_seg": {
+   "valor": 7.0,
+   "texto": "7,0 s",
+   "fonte": "media/osd_s6_sucesso.mp4.json",
+   "manual": false
+  },
+  "tenr.d_drops_lo": {
+   "valor": 0,
+   "texto": "0,0",
+   "fonte": "eixo",
+   "manual": false
+  },
+  "tenr.d_drops_hi": {
+   "valor": 1.5,
+   "texto": "1,5",
+   "fonte": "eixo",
+   "manual": false
+  },
+  "tenr.d_drops_lim_x": {
+   "valor": 0.8,
+   "texto": "53.3%",
+   "fonte": "posição do limite",
+   "manual": false
+  },
+  "tenr.d_drops_s1_esq": {
+   "valor": 0.5,
+   "texto": "33.3%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_drops_s1_osd": {
+   "valor": 0.5,
+   "texto": "33.3%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_drops_s1_l": {
+   "valor": 0.5,
+   "texto": "33.3%",
+   "fonte": "início do segmento",
+   "manual": false
+  },
+  "tenr.d_drops_s1_w": {
+   "valor": 0.0,
+   "texto": "0.0%",
+   "fonte": "largura do segmento",
+   "manual": false
+  },
+  "tenr.d_drops_s1_cls": {
+   "valor": false,
+   "texto": "dentro",
+   "fonte": "pior que o limite?",
+   "manual": false
+  },
+  "tenr.d_drops_s1_v": {
+   "valor": 0.5,
+   "texto": "0,5",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json (o tema só mostra o rótulo fora do limite)",
+   "manual": false
+  },
+  "tenr.d_drops_s2_esq": {
+   "valor": 0.5,
+   "texto": "33.3%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_drops_s2_osd": {
+   "valor": 0.5,
+   "texto": "33.3%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_drops_s2_l": {
+   "valor": 0.5,
+   "texto": "33.3%",
+   "fonte": "início do segmento",
+   "manual": false
+  },
+  "tenr.d_drops_s2_w": {
+   "valor": 0.0,
+   "texto": "0.0%",
+   "fonte": "largura do segmento",
+   "manual": false
+  },
+  "tenr.d_drops_s2_cls": {
+   "valor": false,
+   "texto": "dentro",
+   "fonte": "pior que o limite?",
+   "manual": false
+  },
+  "tenr.d_drops_s2_v": {
+   "valor": 0.5,
+   "texto": "0,5",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json (o tema só mostra o rótulo fora do limite)",
+   "manual": false
+  },
+  "tenr.d_drops_s3_esq": {
+   "valor": 0.5,
+   "texto": "33.3%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_drops_s3_osd": {
+   "valor": 0.4,
+   "texto": "26.7%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_drops_s3_l": {
+   "valor": 0.4,
+   "texto": "26.7%",
+   "fonte": "início do segmento",
+   "manual": false
+  },
+  "tenr.d_drops_s3_w": {
+   "valor": 0.09999999999999998,
+   "texto": "6.7%",
+   "fonte": "largura do segmento",
+   "manual": false
+  },
+  "tenr.d_drops_s3_cls": {
+   "valor": false,
+   "texto": "dentro",
+   "fonte": "pior que o limite?",
+   "manual": false
+  },
+  "tenr.d_drops_s3_v": {
+   "valor": 0.4,
+   "texto": "0,4",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json (o tema só mostra o rótulo fora do limite)",
+   "manual": false
+  },
+  "tenr.d_drops_s4_esq": {
+   "valor": 0.6000000000000001,
+   "texto": "40.0%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_drops_s4_osd": {
+   "valor": 0.5,
+   "texto": "33.3%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_drops_s4_l": {
+   "valor": 0.5,
+   "texto": "33.3%",
+   "fonte": "início do segmento",
+   "manual": false
+  },
+  "tenr.d_drops_s4_w": {
+   "valor": 0.10000000000000009,
+   "texto": "6.7%",
+   "fonte": "largura do segmento",
+   "manual": false
+  },
+  "tenr.d_drops_s4_cls": {
+   "valor": false,
+   "texto": "dentro",
+   "fonte": "pior que o limite?",
+   "manual": false
+  },
+  "tenr.d_drops_s4_v": {
+   "valor": 0.5,
+   "texto": "0,5",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json (o tema só mostra o rótulo fora do limite)",
+   "manual": false
+  },
+  "tenr.d_drops_s5_esq": {
+   "valor": 0.8,
+   "texto": "53.3%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_drops_s5_osd": {
+   "valor": 0.5,
+   "texto": "33.3%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_drops_s5_l": {
+   "valor": 0.5,
+   "texto": "33.3%",
+   "fonte": "início do segmento",
+   "manual": false
+  },
+  "tenr.d_drops_s5_w": {
+   "valor": 0.30000000000000004,
+   "texto": "20.0%",
+   "fonte": "largura do segmento",
+   "manual": false
+  },
+  "tenr.d_drops_s5_cls": {
+   "valor": false,
+   "texto": "dentro",
+   "fonte": "pior que o limite?",
+   "manual": false
+  },
+  "tenr.d_drops_s5_v": {
+   "valor": 0.5,
+   "texto": "0,5",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json (o tema só mostra o rótulo fora do limite)",
+   "manual": false
+  },
+  "tenr.d_drops_s6_esq": {
+   "valor": 0.5,
+   "texto": "33.3%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_drops_s6_osd": {
+   "valor": 0.4,
+   "texto": "26.7%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_drops_s6_l": {
+   "valor": 0.4,
+   "texto": "26.7%",
+   "fonte": "início do segmento",
+   "manual": false
+  },
+  "tenr.d_drops_s6_w": {
+   "valor": 0.09999999999999998,
+   "texto": "6.7%",
+   "fonte": "largura do segmento",
+   "manual": false
+  },
+  "tenr.d_drops_s6_cls": {
+   "valor": false,
+   "texto": "dentro",
+   "fonte": "pior que o limite?",
+   "manual": false
+  },
+  "tenr.d_drops_s6_v": {
+   "valor": 0.4,
+   "texto": "0,4",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json (o tema só mostra o rótulo fora do limite)",
+   "manual": false
+  },
+  "tenr.d_drops_s7_esq": {
+   "valor": 0.4,
+   "texto": "26.7%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_drops_s7_osd": {
+   "valor": 0.5,
+   "texto": "33.3%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_drops_s7_l": {
+   "valor": 0.4,
+   "texto": "26.7%",
+   "fonte": "início do segmento",
+   "manual": false
+  },
+  "tenr.d_drops_s7_w": {
+   "valor": 0.09999999999999998,
+   "texto": "6.7%",
+   "fonte": "largura do segmento",
+   "manual": false
+  },
+  "tenr.d_drops_s7_cls": {
+   "valor": false,
+   "texto": "dentro",
+   "fonte": "pior que o limite?",
+   "manual": false
+  },
+  "tenr.d_drops_s7_v": {
+   "valor": 0.5,
+   "texto": "0,5",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json (o tema só mostra o rótulo fora do limite)",
+   "manual": false
+  },
+  "tenr.d_drops_s8_esq": {
+   "valor": 0.5,
+   "texto": "33.3%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_drops_s8_osd": {
+   "valor": 0.5,
+   "texto": "33.3%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_drops_s8_l": {
+   "valor": 0.5,
+   "texto": "33.3%",
+   "fonte": "início do segmento",
+   "manual": false
+  },
+  "tenr.d_drops_s8_w": {
+   "valor": 0.0,
+   "texto": "0.0%",
+   "fonte": "largura do segmento",
+   "manual": false
+  },
+  "tenr.d_drops_s8_cls": {
+   "valor": false,
+   "texto": "dentro",
+   "fonte": "pior que o limite?",
+   "manual": false
+  },
+  "tenr.d_drops_s8_v": {
+   "valor": 0.5,
+   "texto": "0,5",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json (o tema só mostra o rótulo fora do limite)",
+   "manual": false
+  },
+  "tenr.d_drops_s9_esq": {
+   "valor": 0.8,
+   "texto": "53.3%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_drops_s9_osd": {
+   "valor": 0.6000000000000001,
+   "texto": "40.0%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_drops_s9_l": {
+   "valor": 0.6000000000000001,
+   "texto": "40.0%",
+   "fonte": "início do segmento",
+   "manual": false
+  },
+  "tenr.d_drops_s9_w": {
+   "valor": 0.19999999999999996,
+   "texto": "13.3%",
+   "fonte": "largura do segmento",
+   "manual": false
+  },
+  "tenr.d_drops_s9_cls": {
+   "valor": false,
+   "texto": "dentro",
+   "fonte": "pior que o limite?",
+   "manual": false
+  },
+  "tenr.d_drops_s9_v": {
+   "valor": 0.6000000000000001,
+   "texto": "0,6",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json (o tema só mostra o rótulo fora do limite)",
+   "manual": false
+  },
+  "tenr.d_reach_lo": {
+   "valor": 85,
+   "texto": "85",
+   "fonte": "eixo",
+   "manual": false
+  },
+  "tenr.d_reach_hi": {
+   "valor": 125,
+   "texto": "125",
+   "fonte": "eixo",
+   "manual": false
+  },
+  "tenr.d_reach_lim_x": {
+   "valor": 104.0,
+   "texto": "47.5%",
+   "fonte": "posição do limite",
+   "manual": false
+  },
+  "tenr.d_reach_s1_esq": {
+   "valor": 97.0,
+   "texto": "30.0%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_reach_s1_osd": {
+   "valor": 102.0,
+   "texto": "42.5%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_reach_s1_l": {
+   "valor": 97.0,
+   "texto": "30.0%",
+   "fonte": "início do segmento",
+   "manual": false
+  },
+  "tenr.d_reach_s1_w": {
+   "valor": 5.0,
+   "texto": "12.5%",
+   "fonte": "largura do segmento",
+   "manual": false
+  },
+  "tenr.d_reach_s1_cls": {
+   "valor": false,
+   "texto": "dentro",
+   "fonte": "pior que o limite?",
+   "manual": false
+  },
+  "tenr.d_reach_s1_v": {
+   "valor": 102.0,
+   "texto": "102",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json (o tema só mostra o rótulo fora do limite)",
+   "manual": false
+  },
+  "tenr.d_reach_s2_esq": {
+   "valor": 95.0,
+   "texto": "25.0%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_reach_s2_osd": {
+   "valor": 98.0,
+   "texto": "32.5%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_reach_s2_l": {
+   "valor": 95.0,
+   "texto": "25.0%",
+   "fonte": "início do segmento",
+   "manual": false
+  },
+  "tenr.d_reach_s2_w": {
+   "valor": 3.0,
+   "texto": "7.5%",
+   "fonte": "largura do segmento",
+   "manual": false
+  },
+  "tenr.d_reach_s2_cls": {
+   "valor": false,
+   "texto": "dentro",
+   "fonte": "pior que o limite?",
+   "manual": false
+  },
+  "tenr.d_reach_s2_v": {
+   "valor": 98.0,
+   "texto": "98",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json (o tema só mostra o rótulo fora do limite)",
+   "manual": false
+  },
+  "tenr.d_reach_s3_esq": {
+   "valor": 104.0,
+   "texto": "47.5%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_reach_s3_osd": {
+   "valor": 95.0,
+   "texto": "25.0%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_reach_s3_l": {
+   "valor": 95.0,
+   "texto": "25.0%",
+   "fonte": "início do segmento",
+   "manual": false
+  },
+  "tenr.d_reach_s3_w": {
+   "valor": 9.0,
+   "texto": "22.5%",
+   "fonte": "largura do segmento",
+   "manual": false
+  },
+  "tenr.d_reach_s3_cls": {
+   "valor": false,
+   "texto": "dentro",
+   "fonte": "pior que o limite?",
+   "manual": false
+  },
+  "tenr.d_reach_s3_v": {
+   "valor": 95.0,
+   "texto": "95",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json (o tema só mostra o rótulo fora do limite)",
+   "manual": false
+  },
+  "tenr.d_reach_s4_esq": {
+   "valor": 95.0,
+   "texto": "25.0%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_reach_s4_osd": {
+   "valor": 94.0,
+   "texto": "22.5%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_reach_s4_l": {
+   "valor": 94.0,
+   "texto": "22.5%",
+   "fonte": "início do segmento",
+   "manual": false
+  },
+  "tenr.d_reach_s4_w": {
+   "valor": 1.0,
+   "texto": "2.5%",
+   "fonte": "largura do segmento",
+   "manual": false
+  },
+  "tenr.d_reach_s4_cls": {
+   "valor": false,
+   "texto": "dentro",
+   "fonte": "pior que o limite?",
+   "manual": false
+  },
+  "tenr.d_reach_s4_v": {
+   "valor": 94.0,
+   "texto": "94",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json (o tema só mostra o rótulo fora do limite)",
+   "manual": false
+  },
+  "tenr.d_reach_s5_esq": {
+   "valor": 99.0,
+   "texto": "35.0%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_reach_s5_osd": {
+   "valor": 111.0,
+   "texto": "65.0%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_reach_s5_l": {
+   "valor": 99.0,
+   "texto": "35.0%",
+   "fonte": "início do segmento",
+   "manual": false
+  },
+  "tenr.d_reach_s5_w": {
+   "valor": 12.0,
+   "texto": "30.0%",
+   "fonte": "largura do segmento",
+   "manual": false
+  },
+  "tenr.d_reach_s5_cls": {
+   "valor": true,
+   "texto": "fora",
+   "fonte": "pior que o limite?",
+   "manual": false
+  },
+  "tenr.d_reach_s5_v": {
+   "valor": 111.0,
+   "texto": "111",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json (o tema só mostra o rótulo fora do limite)",
+   "manual": false
+  },
+  "tenr.d_reach_s6_esq": {
+   "valor": 99.0,
+   "texto": "35.0%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_reach_s6_osd": {
+   "valor": 101.0,
+   "texto": "40.0%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_reach_s6_l": {
+   "valor": 99.0,
+   "texto": "35.0%",
+   "fonte": "início do segmento",
+   "manual": false
+  },
+  "tenr.d_reach_s6_w": {
+   "valor": 2.0,
+   "texto": "5.0%",
+   "fonte": "largura do segmento",
+   "manual": false
+  },
+  "tenr.d_reach_s6_cls": {
+   "valor": false,
+   "texto": "dentro",
+   "fonte": "pior que o limite?",
+   "manual": false
+  },
+  "tenr.d_reach_s6_v": {
+   "valor": 101.0,
+   "texto": "101",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json (o tema só mostra o rótulo fora do limite)",
+   "manual": false
+  },
+  "tenr.d_reach_s7_esq": {
+   "valor": 102.0,
+   "texto": "42.5%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_reach_s7_osd": {
+   "valor": 96.0,
+   "texto": "27.5%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_reach_s7_l": {
+   "valor": 96.0,
+   "texto": "27.5%",
+   "fonte": "início do segmento",
+   "manual": false
+  },
+  "tenr.d_reach_s7_w": {
+   "valor": 6.0,
+   "texto": "15.0%",
+   "fonte": "largura do segmento",
+   "manual": false
+  },
+  "tenr.d_reach_s7_cls": {
+   "valor": false,
+   "texto": "dentro",
+   "fonte": "pior que o limite?",
+   "manual": false
+  },
+  "tenr.d_reach_s7_v": {
+   "valor": 96.0,
+   "texto": "96",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json (o tema só mostra o rótulo fora do limite)",
+   "manual": false
+  },
+  "tenr.d_reach_s8_esq": {
+   "valor": 96.0,
+   "texto": "27.5%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_reach_s8_osd": {
+   "valor": 93.0,
+   "texto": "20.0%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_reach_s8_l": {
+   "valor": 93.0,
+   "texto": "20.0%",
+   "fonte": "início do segmento",
+   "manual": false
+  },
+  "tenr.d_reach_s8_w": {
+   "valor": 3.0,
+   "texto": "7.5%",
+   "fonte": "largura do segmento",
+   "manual": false
+  },
+  "tenr.d_reach_s8_cls": {
+   "valor": false,
+   "texto": "dentro",
+   "fonte": "pior que o limite?",
+   "manual": false
+  },
+  "tenr.d_reach_s8_v": {
+   "valor": 93.0,
+   "texto": "93",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json (o tema só mostra o rótulo fora do limite)",
+   "manual": false
+  },
+  "tenr.d_reach_s9_esq": {
+   "valor": 98.0,
+   "texto": "32.5%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_reach_s9_osd": {
+   "valor": 119.0,
+   "texto": "85.0%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_reach_s9_l": {
+   "valor": 98.0,
+   "texto": "32.5%",
+   "fonte": "início do segmento",
+   "manual": false
+  },
+  "tenr.d_reach_s9_w": {
+   "valor": 21.0,
+   "texto": "52.5%",
+   "fonte": "largura do segmento",
+   "manual": false
+  },
+  "tenr.d_reach_s9_cls": {
+   "valor": true,
+   "texto": "fora",
+   "fonte": "pior que o limite?",
+   "manual": false
+  },
+  "tenr.d_reach_s9_v": {
+   "valor": 119.0,
+   "texto": "119",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json (o tema só mostra o rótulo fora do limite)",
+   "manual": false
+  },
+  "tenr.d_grasps_lo": {
+   "valor": 20,
+   "texto": "20",
+   "fonte": "eixo",
+   "manual": false
+  },
+  "tenr.d_grasps_hi": {
+   "valor": 65,
+   "texto": "65",
+   "fonte": "eixo",
+   "manual": false
+  },
+  "tenr.d_grasps_lim_x": {
+   "valor": 27.5,
+   "texto": "16.7%",
+   "fonte": "posição do limite",
+   "manual": false
+  },
+  "tenr.d_grasps_s1_esq": {
+   "valor": 39.1,
+   "texto": "42.4%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_grasps_s1_osd": {
+   "valor": 35.5,
+   "texto": "34.4%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_grasps_s1_l": {
+   "valor": 35.5,
+   "texto": "34.4%",
+   "fonte": "início do segmento",
+   "manual": false
+  },
+  "tenr.d_grasps_s1_w": {
+   "valor": 3.6000000000000014,
+   "texto": "8.0%",
+   "fonte": "largura do segmento",
+   "manual": false
+  },
+  "tenr.d_grasps_s1_cls": {
+   "valor": false,
+   "texto": "dentro",
+   "fonte": "pior que o limite?",
+   "manual": false
+  },
+  "tenr.d_grasps_s1_v": {
+   "valor": 35.5,
+   "texto": "35,5",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json (o tema só mostra o rótulo fora do limite)",
+   "manual": false
+  },
+  "tenr.d_grasps_s2_esq": {
+   "valor": 42.4,
+   "texto": "49.8%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_grasps_s2_osd": {
+   "valor": 37.6,
+   "texto": "39.1%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_grasps_s2_l": {
+   "valor": 37.6,
+   "texto": "39.1%",
+   "fonte": "início do segmento",
+   "manual": false
+  },
+  "tenr.d_grasps_s2_w": {
+   "valor": 4.799999999999997,
+   "texto": "10.7%",
+   "fonte": "largura do segmento",
+   "manual": false
+  },
+  "tenr.d_grasps_s2_cls": {
+   "valor": false,
+   "texto": "dentro",
+   "fonte": "pior que o limite?",
+   "manual": false
+  },
+  "tenr.d_grasps_s2_v": {
+   "valor": 37.6,
+   "texto": "37,6",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json (o tema só mostra o rótulo fora do limite)",
+   "manual": false
+  },
+  "tenr.d_grasps_s3_esq": {
+   "valor": 41.6,
+   "texto": "48.0%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_grasps_s3_osd": {
+   "valor": 34.4,
+   "texto": "32.0%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_grasps_s3_l": {
+   "valor": 34.4,
+   "texto": "32.0%",
+   "fonte": "início do segmento",
+   "manual": false
+  },
+  "tenr.d_grasps_s3_w": {
+   "valor": 7.200000000000003,
+   "texto": "16.0%",
+   "fonte": "largura do segmento",
+   "manual": false
+  },
+  "tenr.d_grasps_s3_cls": {
+   "valor": false,
+   "texto": "dentro",
+   "fonte": "pior que o limite?",
+   "manual": false
+  },
+  "tenr.d_grasps_s3_v": {
+   "valor": 34.4,
+   "texto": "34,4",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json (o tema só mostra o rótulo fora do limite)",
+   "manual": false
+  },
+  "tenr.d_grasps_s4_esq": {
+   "valor": 37.7,
+   "texto": "39.3%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_grasps_s4_osd": {
+   "valor": 41.3,
+   "texto": "47.3%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_grasps_s4_l": {
+   "valor": 37.7,
+   "texto": "39.3%",
+   "fonte": "início do segmento",
+   "manual": false
+  },
+  "tenr.d_grasps_s4_w": {
+   "valor": 3.5999999999999943,
+   "texto": "8.0%",
+   "fonte": "largura do segmento",
+   "manual": false
+  },
+  "tenr.d_grasps_s4_cls": {
+   "valor": false,
+   "texto": "dentro",
+   "fonte": "pior que o limite?",
+   "manual": false
+  },
+  "tenr.d_grasps_s4_v": {
+   "valor": 41.3,
+   "texto": "41,3",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json (o tema só mostra o rótulo fora do limite)",
+   "manual": false
+  },
+  "tenr.d_grasps_s5_esq": {
+   "valor": 33.0,
+   "texto": "28.9%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_grasps_s5_osd": {
+   "valor": 38.1,
+   "texto": "40.2%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_grasps_s5_l": {
+   "valor": 33.0,
+   "texto": "28.9%",
+   "fonte": "início do segmento",
+   "manual": false
+  },
+  "tenr.d_grasps_s5_w": {
+   "valor": 5.100000000000001,
+   "texto": "11.3%",
+   "fonte": "largura do segmento",
+   "manual": false
+  },
+  "tenr.d_grasps_s5_cls": {
+   "valor": false,
+   "texto": "dentro",
+   "fonte": "pior que o limite?",
+   "manual": false
+  },
+  "tenr.d_grasps_s5_v": {
+   "valor": 38.1,
+   "texto": "38,1",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json (o tema só mostra o rótulo fora do limite)",
+   "manual": false
+  },
+  "tenr.d_grasps_s6_esq": {
+   "valor": 30.0,
+   "texto": "22.2%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_grasps_s6_osd": {
+   "valor": 37.0,
+   "texto": "37.8%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_grasps_s6_l": {
+   "valor": 30.0,
+   "texto": "22.2%",
+   "fonte": "início do segmento",
+   "manual": false
+  },
+  "tenr.d_grasps_s6_w": {
+   "valor": 7.0,
+   "texto": "15.6%",
+   "fonte": "largura do segmento",
+   "manual": false
+  },
+  "tenr.d_grasps_s6_cls": {
+   "valor": false,
+   "texto": "dentro",
+   "fonte": "pior que o limite?",
+   "manual": false
+  },
+  "tenr.d_grasps_s6_v": {
+   "valor": 37.0,
+   "texto": "37,0",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json (o tema só mostra o rótulo fora do limite)",
+   "manual": false
+  },
+  "tenr.d_grasps_s7_esq": {
+   "valor": 55.3,
+   "texto": "78.4%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_grasps_s7_osd": {
+   "valor": 33.2,
+   "texto": "29.3%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_grasps_s7_l": {
+   "valor": 33.2,
+   "texto": "29.3%",
+   "fonte": "início do segmento",
+   "manual": false
+  },
+  "tenr.d_grasps_s7_w": {
+   "valor": 22.099999999999994,
+   "texto": "49.1%",
+   "fonte": "largura do segmento",
+   "manual": false
+  },
+  "tenr.d_grasps_s7_cls": {
+   "valor": false,
+   "texto": "dentro",
+   "fonte": "pior que o limite?",
+   "manual": false
+  },
+  "tenr.d_grasps_s7_v": {
+   "valor": 33.2,
+   "texto": "33,2",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json (o tema só mostra o rótulo fora do limite)",
+   "manual": false
+  },
+  "tenr.d_grasps_s8_esq": {
+   "valor": 27.5,
+   "texto": "16.7%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_grasps_s8_osd": {
+   "valor": 33.9,
+   "texto": "30.9%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_grasps_s8_l": {
+   "valor": 27.5,
+   "texto": "16.7%",
+   "fonte": "início do segmento",
+   "manual": false
+  },
+  "tenr.d_grasps_s8_w": {
+   "valor": 6.399999999999999,
+   "texto": "14.2%",
+   "fonte": "largura do segmento",
+   "manual": false
+  },
+  "tenr.d_grasps_s8_cls": {
+   "valor": false,
+   "texto": "dentro",
+   "fonte": "pior que o limite?",
+   "manual": false
+  },
+  "tenr.d_grasps_s8_v": {
+   "valor": 33.9,
+   "texto": "33,9",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json (o tema só mostra o rótulo fora do limite)",
+   "manual": false
+  },
+  "tenr.d_grasps_s9_esq": {
+   "valor": 38.6,
+   "texto": "41.3%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_grasps_s9_osd": {
+   "valor": 29.6,
+   "texto": "21.3%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_grasps_s9_l": {
+   "valor": 29.6,
+   "texto": "21.3%",
+   "fonte": "início do segmento",
+   "manual": false
+  },
+  "tenr.d_grasps_s9_w": {
+   "valor": 9.0,
+   "texto": "20.0%",
+   "fonte": "largura do segmento",
+   "manual": false
+  },
+  "tenr.d_grasps_s9_cls": {
+   "valor": false,
+   "texto": "dentro",
+   "fonte": "pior que o limite?",
+   "manual": false
+  },
+  "tenr.d_grasps_s9_v": {
+   "valor": 29.6,
+   "texto": "29,6",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json (o tema só mostra o rótulo fora do limite)",
+   "manual": false
+  },
+  "tenr.d_transports_lo": {
+   "valor": 0,
+   "texto": "0",
+   "fonte": "eixo",
+   "manual": false
+  },
+  "tenr.d_transports_hi": {
+   "valor": 35,
+   "texto": "35",
+   "fonte": "eixo",
+   "manual": false
+  },
+  "tenr.d_transports_lim_x": {
+   "valor": 13.4,
+   "texto": "38.3%",
+   "fonte": "posição do limite",
+   "manual": false
+  },
+  "tenr.d_transports_s1_esq": {
+   "valor": 19.6,
+   "texto": "56.0%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_transports_s1_osd": {
+   "valor": 14.8,
+   "texto": "42.3%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_transports_s1_l": {
+   "valor": 14.8,
+   "texto": "42.3%",
+   "fonte": "início do segmento",
+   "manual": false
+  },
+  "tenr.d_transports_s1_w": {
+   "valor": 4.800000000000001,
+   "texto": "13.7%",
+   "fonte": "largura do segmento",
+   "manual": false
+  },
+  "tenr.d_transports_s1_cls": {
+   "valor": false,
+   "texto": "dentro",
+   "fonte": "pior que o limite?",
+   "manual": false
+  },
+  "tenr.d_transports_s1_v": {
+   "valor": 14.8,
+   "texto": "14,8",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json (o tema só mostra o rótulo fora do limite)",
+   "manual": false
+  },
+  "tenr.d_transports_s2_esq": {
+   "valor": 21.1,
+   "texto": "60.3%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_transports_s2_osd": {
+   "valor": 18.1,
+   "texto": "51.7%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_transports_s2_l": {
+   "valor": 18.1,
+   "texto": "51.7%",
+   "fonte": "início do segmento",
+   "manual": false
+  },
+  "tenr.d_transports_s2_w": {
+   "valor": 3.0,
+   "texto": "8.6%",
+   "fonte": "largura do segmento",
+   "manual": false
+  },
+  "tenr.d_transports_s2_cls": {
+   "valor": false,
+   "texto": "dentro",
+   "fonte": "pior que o limite?",
+   "manual": false
+  },
+  "tenr.d_transports_s2_v": {
+   "valor": 18.1,
+   "texto": "18,1",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json (o tema só mostra o rótulo fora do limite)",
+   "manual": false
+  },
+  "tenr.d_transports_s3_esq": {
+   "valor": 19.4,
+   "texto": "55.4%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_transports_s3_osd": {
+   "valor": 14.9,
+   "texto": "42.6%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_transports_s3_l": {
+   "valor": 14.9,
+   "texto": "42.6%",
+   "fonte": "início do segmento",
+   "manual": false
+  },
+  "tenr.d_transports_s3_w": {
+   "valor": 4.499999999999998,
+   "texto": "12.9%",
+   "fonte": "largura do segmento",
+   "manual": false
+  },
+  "tenr.d_transports_s3_cls": {
+   "valor": false,
+   "texto": "dentro",
+   "fonte": "pior que o limite?",
+   "manual": false
+  },
+  "tenr.d_transports_s3_v": {
+   "valor": 14.9,
+   "texto": "14,9",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json (o tema só mostra o rótulo fora do limite)",
+   "manual": false
+  },
+  "tenr.d_transports_s4_esq": {
+   "valor": 13.4,
+   "texto": "38.3%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_transports_s4_osd": {
+   "valor": 24.0,
+   "texto": "68.6%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_transports_s4_l": {
+   "valor": 13.4,
+   "texto": "38.3%",
+   "fonte": "início do segmento",
+   "manual": false
+  },
+  "tenr.d_transports_s4_w": {
+   "valor": 10.6,
+   "texto": "30.3%",
+   "fonte": "largura do segmento",
+   "manual": false
+  },
+  "tenr.d_transports_s4_cls": {
+   "valor": false,
+   "texto": "dentro",
+   "fonte": "pior que o limite?",
+   "manual": false
+  },
+  "tenr.d_transports_s4_v": {
+   "valor": 24.0,
+   "texto": "24,0",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json (o tema só mostra o rótulo fora do limite)",
+   "manual": false
+  },
+  "tenr.d_transports_s5_esq": {
+   "valor": 22.1,
+   "texto": "63.1%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_transports_s5_osd": {
+   "valor": 9.3,
+   "texto": "26.6%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_transports_s5_l": {
+   "valor": 9.3,
+   "texto": "26.6%",
+   "fonte": "início do segmento",
+   "manual": false
+  },
+  "tenr.d_transports_s5_w": {
+   "valor": 12.8,
+   "texto": "36.6%",
+   "fonte": "largura do segmento",
+   "manual": false
+  },
+  "tenr.d_transports_s5_cls": {
+   "valor": true,
+   "texto": "fora",
+   "fonte": "pior que o limite?",
+   "manual": false
+  },
+  "tenr.d_transports_s5_v": {
+   "valor": 9.3,
+   "texto": "9,3",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json (o tema só mostra o rótulo fora do limite)",
+   "manual": false
+  },
+  "tenr.d_transports_s6_esq": {
+   "valor": 16.9,
+   "texto": "48.3%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_transports_s6_osd": {
+   "valor": 24.1,
+   "texto": "68.9%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_transports_s6_l": {
+   "valor": 16.9,
+   "texto": "48.3%",
+   "fonte": "início do segmento",
+   "manual": false
+  },
+  "tenr.d_transports_s6_w": {
+   "valor": 7.200000000000003,
+   "texto": "20.6%",
+   "fonte": "largura do segmento",
+   "manual": false
+  },
+  "tenr.d_transports_s6_cls": {
+   "valor": false,
+   "texto": "dentro",
+   "fonte": "pior que o limite?",
+   "manual": false
+  },
+  "tenr.d_transports_s6_v": {
+   "valor": 24.1,
+   "texto": "24,1",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json (o tema só mostra o rótulo fora do limite)",
+   "manual": false
+  },
+  "tenr.d_transports_s7_esq": {
+   "valor": 27.7,
+   "texto": "79.1%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_transports_s7_osd": {
+   "valor": 16.7,
+   "texto": "47.7%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_transports_s7_l": {
+   "valor": 16.7,
+   "texto": "47.7%",
+   "fonte": "início do segmento",
+   "manual": false
+  },
+  "tenr.d_transports_s7_w": {
+   "valor": 11.0,
+   "texto": "31.4%",
+   "fonte": "largura do segmento",
+   "manual": false
+  },
+  "tenr.d_transports_s7_cls": {
+   "valor": false,
+   "texto": "dentro",
+   "fonte": "pior que o limite?",
+   "manual": false
+  },
+  "tenr.d_transports_s7_v": {
+   "valor": 16.7,
+   "texto": "16,7",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json (o tema só mostra o rótulo fora do limite)",
+   "manual": false
+  },
+  "tenr.d_transports_s8_esq": {
+   "valor": 17.4,
+   "texto": "49.7%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_transports_s8_osd": {
+   "valor": 22.6,
+   "texto": "64.6%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_transports_s8_l": {
+   "valor": 17.4,
+   "texto": "49.7%",
+   "fonte": "início do segmento",
+   "manual": false
+  },
+  "tenr.d_transports_s8_w": {
+   "valor": 5.200000000000003,
+   "texto": "14.9%",
+   "fonte": "largura do segmento",
+   "manual": false
+  },
+  "tenr.d_transports_s8_cls": {
+   "valor": false,
+   "texto": "dentro",
+   "fonte": "pior que o limite?",
+   "manual": false
+  },
+  "tenr.d_transports_s8_v": {
+   "valor": 22.6,
+   "texto": "22,6",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json (o tema só mostra o rótulo fora do limite)",
+   "manual": false
+  },
+  "tenr.d_transports_s9_esq": {
+   "valor": 20.3,
+   "texto": "58.0%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_transports_s9_osd": {
+   "valor": 8.1,
+   "texto": "23.1%",
+   "fonte": "posição",
+   "manual": false
+  },
+  "tenr.d_transports_s9_l": {
+   "valor": 8.1,
+   "texto": "23.1%",
+   "fonte": "início do segmento",
+   "manual": false
+  },
+  "tenr.d_transports_s9_w": {
+   "valor": 12.200000000000001,
+   "texto": "34.9%",
+   "fonte": "largura do segmento",
+   "manual": false
+  },
+  "tenr.d_transports_s9_cls": {
+   "valor": true,
+   "texto": "fora",
+   "fonte": "pior que o limite?",
+   "manual": false
+  },
+  "tenr.d_transports_s9_v": {
+   "valor": 8.1,
+   "texto": "8,1",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json (o tema só mostra o rótulo fora do limite)",
+   "manual": false
+  },
+  "tenr.c3_seeds": {
+   "valor": [
+    "5",
+    "9"
+   ],
+   "texto": "s5 e s9",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json: seeds fora de algum limite da condição 3",
+   "manual": false
+  },
+  "tenr.c4_ten_s1": {
+   "valor": 0.5246099255834168,
+   "texto": "+0,52",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json: grab_open em release|h1, soma / agedCount",
+   "manual": false
+  },
+  "tenr.h_c4_ten_s1": {
+   "valor": 0.5246099255834168,
+   "texto": "78.9%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "tenr.c4_task_s1": {
+   "valor": -0.0032887396452160886,
+   "texto": "0,00",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json: grab_open em release|h1, soma / agedCount",
+   "manual": false
+  },
+  "tenr.h_c4_task_s1": {
+   "valor": -0.0032887396452160886,
+   "texto": "0.0%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "tenr.c4_ten_s2": {
+   "valor": 0.566164745913609,
+   "texto": "+0,57",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json: grab_open em release|h1, soma / agedCount",
+   "manual": false
+  },
+  "tenr.h_c4_ten_s2": {
+   "valor": 0.566164745913609,
+   "texto": "85.2%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "tenr.c4_task_s2": {
+   "valor": 0.027116757701353633,
+   "texto": "+0,03",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json: grab_open em release|h1, soma / agedCount",
+   "manual": false
+  },
+  "tenr.h_c4_task_s2": {
+   "valor": 0.027116757701353633,
+   "texto": "4.1%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "tenr.c4_ten_s3": {
+   "valor": 0.6647824928817543,
+   "texto": "+0,66",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json: grab_open em release|h1, soma / agedCount",
+   "manual": false
+  },
+  "tenr.h_c4_ten_s3": {
+   "valor": 0.6647824928817543,
+   "texto": "100.0%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "tenr.c4_task_s3": {
+   "valor": 0.11696081271817639,
+   "texto": "+0,12",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json: grab_open em release|h1, soma / agedCount",
+   "manual": false
+  },
+  "tenr.h_c4_task_s3": {
+   "valor": 0.11696081271817639,
+   "texto": "17.6%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "tenr.c4_ten_s4": {
+   "valor": 0.627920462508513,
+   "texto": "+0,63",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json: grab_open em release|h1, soma / agedCount",
+   "manual": false
+  },
+  "tenr.h_c4_ten_s4": {
+   "valor": 0.627920462508513,
+   "texto": "94.5%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "tenr.c4_task_s4": {
+   "valor": 0.0830229966881516,
+   "texto": "+0,08",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json: grab_open em release|h1, soma / agedCount",
+   "manual": false
+  },
+  "tenr.h_c4_task_s4": {
+   "valor": 0.0830229966881516,
+   "texto": "12.5%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "tenr.c4_ten_s5": {
+   "valor": 0.5120148801935206,
+   "texto": "+0,51",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json: grab_open em release|h1, soma / agedCount",
+   "manual": false
+  },
+  "tenr.h_c4_ten_s5": {
+   "valor": 0.5120148801935206,
+   "texto": "77.0%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "tenr.c4_task_s5": {
+   "valor": -0.028503644433297816,
+   "texto": "−0,03",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json: grab_open em release|h1, soma / agedCount",
+   "manual": false
+  },
+  "tenr.h_c4_task_s5": {
+   "valor": -0.028503644433297816,
+   "texto": "0.0%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "tenr.c4_ten_s6": {
+   "valor": 0.46585764114918404,
+   "texto": "+0,47",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json: grab_open em release|h1, soma / agedCount",
+   "manual": false
+  },
+  "tenr.h_c4_ten_s6": {
+   "valor": 0.46585764114918404,
+   "texto": "70.1%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "tenr.c4_task_s6": {
+   "valor": -0.067431735419157,
+   "texto": "−0,07",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json: grab_open em release|h1, soma / agedCount",
+   "manual": false
+  },
+  "tenr.h_c4_task_s6": {
+   "valor": -0.067431735419157,
+   "texto": "0.0%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "tenr.c4_ten_s7": {
+   "valor": 0.5875553674749274,
+   "texto": "+0,59",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json: grab_open em release|h1, soma / agedCount",
+   "manual": false
+  },
+  "tenr.h_c4_ten_s7": {
+   "valor": 0.5875553674749274,
+   "texto": "88.4%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "tenr.c4_task_s7": {
+   "valor": 0.03331273830432185,
+   "texto": "+0,03",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json: grab_open em release|h1, soma / agedCount",
+   "manual": false
+  },
+  "tenr.h_c4_task_s7": {
+   "valor": 0.03331273830432185,
+   "texto": "5.0%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "tenr.c4_ten_s8": {
+   "valor": 0.5817889225081897,
+   "texto": "+0,58",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json: grab_open em release|h1, soma / agedCount",
+   "manual": false
+  },
+  "tenr.h_c4_ten_s8": {
+   "valor": 0.5817889225081897,
+   "texto": "87.5%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "tenr.c4_task_s8": {
+   "valor": 0.044093994072004705,
+   "texto": "+0,04",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json: grab_open em release|h1, soma / agedCount",
+   "manual": false
+  },
+  "tenr.h_c4_task_s8": {
+   "valor": 0.044093994072004705,
+   "texto": "6.6%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "tenr.c4_ten_s9": {
+   "valor": 0.5451114687494216,
+   "texto": "+0,55",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json: grab_open em release|h1, soma / agedCount",
+   "manual": false
+  },
+  "tenr.h_c4_ten_s9": {
+   "valor": 0.5451114687494216,
+   "texto": "82.0%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "tenr.c4_task_s9": {
+   "valor": -0.0023897598830898703,
+   "texto": "0,00",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json: grab_open em release|h1, soma / agedCount",
+   "manual": false
+  },
+  "tenr.h_c4_task_s9": {
+   "valor": -0.0023897598830898703,
+   "texto": "0.0%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "tenr.h_s5_antes_osd_reach": {
+   "valor": 228.0,
+   "texto": "100.0%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "tenr.h_s5_antes_esq_reach": {
+   "valor": 188.0,
+   "texto": "82.5%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "tenr.h_s9_antes_osd_reach": {
+   "valor": 164.0,
+   "texto": "71.9%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "tenr.h_s9_antes_esq_reach": {
+   "valor": 141.0,
+   "texto": "61.8%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "tenr.h_s5_antes_osd_transports": {
+   "valor": 5.6,
+   "texto": "52.3%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "tenr.h_s5_antes_esq_transports": {
+   "valor": 10.7,
+   "texto": "100.0%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "tenr.h_s9_antes_osd_transports": {
+   "valor": 0.9,
+   "texto": "8.4%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "tenr.h_s9_antes_esq_transports": {
+   "valor": 10.4,
+   "texto": "97.2%",
+   "fonte": "altura da barra",
+   "manual": false
+  },
+  "tenr.s6_pad_osd": {
+   "valor": 241,
+   "texto": "241",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json: episódios da s6 com transporte (a cada 100 × 10)",
+   "manual": false
+  },
+  "tenr.s6_pad_esq": {
+   "valor": 169,
+   "texto": "169",
+   "fonte": "code_notes entrada 61 · resultado.py → resultado.json: episódios da s6 com transporte (a cada 100 × 10)",
+   "manual": false
+  },
+  "tenr.pad_video_esq_ep": {
+   "valor": 1998,
+   "texto": "ep. 1998",
+   "fonte": "esq_s6_ultimo_pad.mp4.json (midia.sh)",
+   "manual": false
+  },
+  "tenr.pad_video_esq_regra": {
+   "valor": "o último episódio deste seed que chegou a 'levar ao pad'",
+   "texto": "o último episódio deste seed que chegou a 'levar ao pad'",
+   "fonte": "esq_s6_ultimo_pad.mp4.json (midia.sh)",
+   "manual": false
+  },
+  "tenr.pad_video_osd_ep": {
+   "valor": 1995,
+   "texto": "ep. 1995",
+   "fonte": "osd_s6_ultimo_pad.mp4.json (midia.sh)",
+   "manual": false
+  },
+  "tenr.pad_video_osd_regra": {
+   "valor": "o último episódio deste seed que chegou a 'levar ao pad'",
+   "texto": "o último episódio deste seed que chegou a 'levar ao pad'",
+   "fonte": "osd_s6_ultimo_pad.mp4.json (midia.sh)",
+   "manual": false
+  },
+  "tenr.c1_cls": {
+   "valor": true,
+   "texto": "ok",
+   "fonte": "classe da marca",
+   "manual": false
+  },
+  "tenr.c2_cls": {
+   "valor": true,
+   "texto": "ok",
+   "fonte": "classe da marca",
+   "manual": false
+  },
+  "tenr.c3_reach_cls": {
+   "valor": false,
+   "texto": "no",
+   "fonte": "classe da marca",
+   "manual": false
+  },
+  "tenr.c3_grasps_cls": {
+   "valor": true,
+   "texto": "ok",
+   "fonte": "classe da marca",
+   "manual": false
+  },
+  "tenr.c3_transports_cls": {
+   "valor": false,
+   "texto": "no",
+   "fonte": "classe da marca",
+   "manual": false
+  },
+  "tenr.c3_cls": {
+   "valor": false,
+   "texto": "no",
+   "fonte": "classe da marca",
+   "manual": false
+  },
+  "tenr.c4_cls": {
+   "valor": true,
+   "texto": "ok",
+   "fonte": "classe da marca",
+   "manual": false
+  },
+  "tenr.prev_abre_cls": {
+   "valor": true,
+   "texto": "ok",
+   "fonte": "classe da marca",
+   "manual": false
+  },
+  "tenr.prev_altura_cls": {
+   "valor": false,
+   "texto": "no",
+   "fonte": "classe da marca",
+   "manual": false
+  },
+  "tenr.prev_quiques_cls": {
+   "valor": true,
+   "texto": "ok",
+   "fonte": "classe da marca",
+   "manual": false
+  },
+  "tenr.prev_s6_cls": {
+   "valor": true,
+   "texto": "ok",
+   "fonte": "classe da marca",
+   "manual": false
+  },
+  "tenr.prev_s9_cls": {
+   "valor": false,
+   "texto": "no",
+   "fonte": "classe da marca",
+   "manual": false
+  },
+  "tenr.prev_comeco_cls": {
+   "valor": false,
+   "texto": "no",
+   "fonte": "classe da marca",
+   "manual": false
+  },
+  "tenr.prev_suc_cls": {
+   "valor": true,
+   "texto": "ok",
+   "fonte": "classe da marca",
+   "manual": false
+  },
+  "tenr.passos_ep": {
+   "valor": 500,
+   "texto": "500",
+   "fonte": "runs/2026-11-16_1815_C4_ucb-0.1_lp_forget0.999-0.001-10_tension_ten01-os-dois/s5/agent.json: bridge.stepLimit",
+   "manual": false
+  },
+  "tenr.cara_s5_osd_chega": {
+   "valor": 108.0,
+   "texto": "108",
+   "fonte": "code_notes entrada 61 · cara.py → cara.json, eps. 1000–1999: passo em que o goal vira grasp (mediana)",
+   "manual": false
+  },
+  "tenr.cara_s5_osd_segura": {
+   "valor": 293.0,
+   "texto": "293",
+   "fonte": "code_notes entrada 61 · cara.py → cara.json, eps. 1000–1999: 1º passo com o cubo na mão (mediana)",
+   "manual": false
+  },
+  "tenr.cara_s5_osd_sobra": {
+   "valor": 207.0,
+   "texto": "207",
+   "fonte": "code_notes entrada 61 · cara.py → cara.json, eps. 1000–1999: passos que sobram depois de segurar",
+   "manual": false
+  },
+  "tenr.cara_s5_osd_tl_a": {
+   "valor": 108.0,
+   "texto": "21.6%",
+   "fonte": "largura do trecho",
+   "manual": false
+  },
+  "tenr.cara_s5_osd_tl_b": {
+   "valor": 185.0,
+   "texto": "37.0%",
+   "fonte": "largura do trecho",
+   "manual": false
+  },
+  "tenr.cara_s5_osd_tl_c": {
+   "valor": 207.0,
+   "texto": "41.4%",
+   "fonte": "largura do trecho",
+   "manual": false
+  },
+  "tenr.cara_s5_osd_grasped": {
+   "valor": 381,
+   "texto": "381",
+   "fonte": "code_notes entrada 61 · cara.py → cara.json, eps. 1000–1999",
+   "manual": false
+  },
+  "tenr.cara_s5_osd_carried": {
+   "valor": 93,
+   "texto": "93",
+   "fonte": "code_notes entrada 61 · cara.py → cara.json, eps. 1000–1999",
+   "manual": false
+  },
+  "tenr.cara_s5_osd_timed_out_holding": {
+   "valor": 210,
+   "texto": "210",
+   "fonte": "code_notes entrada 61 · cara.py → cara.json, eps. 1000–1999",
+   "manual": false
+  },
+  "tenr.cara_s5_osd_recover_letgo_events": {
+   "valor": 171,
+   "texto": "171",
+   "fonte": "code_notes entrada 61 · cara.py → cara.json, eps. 1000–1999",
+   "manual": false
+  },
+  "tenr.cara_s5_osd_recover_letgo_episodes": {
+   "valor": 122,
+   "texto": "122",
+   "fonte": "code_notes entrada 61 · cara.py → cara.json, eps. 1000–1999",
+   "manual": false
+  },
+  "tenr.cara_s5_osd_recover_letgo_collision": {
+   "valor": 148,
+   "texto": "148",
+   "fonte": "code_notes entrada 61 · cara.py → cara.json, eps. 1000–1999",
+   "manual": false
+  },
+  "tenr.cara_s5_esq_chega": {
+   "valor": 99.0,
+   "texto": "99",
+   "fonte": "code_notes entrada 61 · cara.py → cara.json, eps. 1000–1999: passo em que o goal vira grasp (mediana)",
+   "manual": false
+  },
+  "tenr.cara_s5_esq_segura": {
+   "valor": 194.5,
+   "texto": "194",
+   "fonte": "code_notes entrada 61 · cara.py → cara.json, eps. 1000–1999: 1º passo com o cubo na mão (mediana)",
+   "manual": false
+  },
+  "tenr.cara_s5_esq_sobra": {
+   "valor": 305.5,
+   "texto": "306",
+   "fonte": "code_notes entrada 61 · cara.py → cara.json, eps. 1000–1999: passos que sobram depois de segurar",
+   "manual": false
+  },
+  "tenr.cara_s5_esq_tl_a": {
+   "valor": 99.0,
+   "texto": "19.8%",
+   "fonte": "largura do trecho",
+   "manual": false
+  },
+  "tenr.cara_s5_esq_tl_b": {
+   "valor": 95.5,
+   "texto": "19.1%",
+   "fonte": "largura do trecho",
+   "manual": false
+  },
+  "tenr.cara_s5_esq_tl_c": {
+   "valor": 305.5,
+   "texto": "61.1%",
+   "fonte": "largura do trecho",
+   "manual": false
+  },
+  "tenr.cara_s5_esq_grasped": {
+   "valor": 330,
+   "texto": "330",
+   "fonte": "code_notes entrada 61 · cara.py → cara.json, eps. 1000–1999",
+   "manual": false
+  },
+  "tenr.cara_s5_esq_carried": {
+   "valor": 221,
+   "texto": "221",
+   "fonte": "code_notes entrada 61 · cara.py → cara.json, eps. 1000–1999",
+   "manual": false
+  },
+  "tenr.cara_s5_esq_timed_out_holding": {
+   "valor": 104,
+   "texto": "104",
+   "fonte": "code_notes entrada 61 · cara.py → cara.json, eps. 1000–1999",
+   "manual": false
+  },
+  "tenr.cara_s5_esq_recover_letgo_events": {
+   "valor": 0,
+   "texto": "0",
+   "fonte": "code_notes entrada 61 · cara.py → cara.json, eps. 1000–1999",
+   "manual": false
+  },
+  "tenr.cara_s5_esq_recover_letgo_episodes": {
+   "valor": 0,
+   "texto": "0",
+   "fonte": "code_notes entrada 61 · cara.py → cara.json, eps. 1000–1999",
+   "manual": false
+  },
+  "tenr.cara_s5_esq_recover_letgo_collision": {
+   "valor": 0,
+   "texto": "0",
+   "fonte": "code_notes entrada 61 · cara.py → cara.json, eps. 1000–1999",
+   "manual": false
+  },
+  "tenr.cara_s9_osd_chega": {
+   "valor": 113.0,
+   "texto": "113",
+   "fonte": "code_notes entrada 61 · cara.py → cara.json, eps. 1000–1999: passo em que o goal vira grasp (mediana)",
+   "manual": false
+  },
+  "tenr.cara_s9_osd_segura": {
+   "valor": 298.5,
+   "texto": "298",
+   "fonte": "code_notes entrada 61 · cara.py → cara.json, eps. 1000–1999: 1º passo com o cubo na mão (mediana)",
+   "manual": false
+  },
+  "tenr.cara_s9_osd_sobra": {
+   "valor": 201.5,
+   "texto": "202",
+   "fonte": "code_notes entrada 61 · cara.py → cara.json, eps. 1000–1999: passos que sobram depois de segurar",
+   "manual": false
+  },
+  "tenr.cara_s9_osd_tl_a": {
+   "valor": 113.0,
+   "texto": "22.6%",
+   "fonte": "largura do trecho",
+   "manual": false
+  },
+  "tenr.cara_s9_osd_tl_b": {
+   "valor": 185.5,
+   "texto": "37.1%",
+   "fonte": "largura do trecho",
+   "manual": false
+  },
+  "tenr.cara_s9_osd_tl_c": {
+   "valor": 201.5,
+   "texto": "40.3%",
+   "fonte": "largura do trecho",
+   "manual": false
+  },
+  "tenr.cara_s9_osd_grasped": {
+   "valor": 296,
+   "texto": "296",
+   "fonte": "code_notes entrada 61 · cara.py → cara.json, eps. 1000–1999",
+   "manual": false
+  },
+  "tenr.cara_s9_osd_carried": {
+   "valor": 81,
+   "texto": "81",
+   "fonte": "code_notes entrada 61 · cara.py → cara.json, eps. 1000–1999",
+   "manual": false
+  },
+  "tenr.cara_s9_osd_timed_out_holding": {
+   "valor": 207,
+   "texto": "207",
+   "fonte": "code_notes entrada 61 · cara.py → cara.json, eps. 1000–1999",
+   "manual": false
+  },
+  "tenr.cara_s9_osd_recover_letgo_events": {
+   "valor": 0,
+   "texto": "0",
+   "fonte": "code_notes entrada 61 · cara.py → cara.json, eps. 1000–1999",
+   "manual": false
+  },
+  "tenr.cara_s9_osd_recover_letgo_episodes": {
+   "valor": 0,
+   "texto": "0",
+   "fonte": "code_notes entrada 61 · cara.py → cara.json, eps. 1000–1999",
+   "manual": false
+  },
+  "tenr.cara_s9_osd_recover_letgo_collision": {
+   "valor": 0,
+   "texto": "0",
+   "fonte": "code_notes entrada 61 · cara.py → cara.json, eps. 1000–1999",
+   "manual": false
+  },
+  "tenr.cara_s9_esq_chega": {
+   "valor": 95.0,
+   "texto": "95",
+   "fonte": "code_notes entrada 61 · cara.py → cara.json, eps. 1000–1999: passo em que o goal vira grasp (mediana)",
+   "manual": false
+  },
+  "tenr.cara_s9_esq_segura": {
+   "valor": 234.0,
+   "texto": "234",
+   "fonte": "code_notes entrada 61 · cara.py → cara.json, eps. 1000–1999: 1º passo com o cubo na mão (mediana)",
+   "manual": false
+  },
+  "tenr.cara_s9_esq_sobra": {
+   "valor": 266.0,
+   "texto": "266",
+   "fonte": "code_notes entrada 61 · cara.py → cara.json, eps. 1000–1999: passos que sobram depois de segurar",
+   "manual": false
+  },
+  "tenr.cara_s9_esq_tl_a": {
+   "valor": 95.0,
+   "texto": "19.0%",
+   "fonte": "largura do trecho",
+   "manual": false
+  },
+  "tenr.cara_s9_esq_tl_b": {
+   "valor": 139.0,
+   "texto": "27.8%",
+   "fonte": "largura do trecho",
+   "manual": false
+  },
+  "tenr.cara_s9_esq_tl_c": {
+   "valor": 266.0,
+   "texto": "53.2%",
+   "fonte": "largura do trecho",
+   "manual": false
+  },
+  "tenr.cara_s9_esq_grasped": {
+   "valor": 386,
+   "texto": "386",
+   "fonte": "code_notes entrada 61 · cara.py → cara.json, eps. 1000–1999",
+   "manual": false
+  },
+  "tenr.cara_s9_esq_carried": {
+   "valor": 203,
+   "texto": "203",
+   "fonte": "code_notes entrada 61 · cara.py → cara.json, eps. 1000–1999",
+   "manual": false
+  },
+  "tenr.cara_s9_esq_timed_out_holding": {
+   "valor": 176,
+   "texto": "176",
+   "fonte": "code_notes entrada 61 · cara.py → cara.json, eps. 1000–1999",
+   "manual": false
+  },
+  "tenr.cara_s9_esq_recover_letgo_events": {
+   "valor": 0,
+   "texto": "0",
+   "fonte": "code_notes entrada 61 · cara.py → cara.json, eps. 1000–1999",
+   "manual": false
+  },
+  "tenr.cara_s9_esq_recover_letgo_episodes": {
+   "valor": 0,
+   "texto": "0",
+   "fonte": "code_notes entrada 61 · cara.py → cara.json, eps. 1000–1999",
+   "manual": false
+  },
+  "tenr.cara_s9_esq_recover_letgo_collision": {
+   "valor": 0,
+   "texto": "0",
+   "fonte": "code_notes entrada 61 · cara.py → cara.json, eps. 1000–1999",
+   "manual": false
+  },
+  "tenr.cara_s5_abrir_seg": {
+   "valor": 0.9543157672224556,
+   "texto": "+0,95",
+   "fonte": "code_notes entrada 61 · cara.json: grab_open em recover com o cubo, Segurança, soma / agedCount, checkpoint final",
+   "manual": false
+  },
+  "tenr.cara_s5_abrir_ten": {
+   "valor": 0.0,
+   "texto": "0,00",
+   "fonte": "o mesmo, tensão",
+   "manual": false
+  },
+  "tenr.cara_s5_abrir_task": {
+   "valor": -0.17601269767258645,
+   "texto": "−0,18",
+   "fonte": "o mesmo, Task",
+   "manual": false
+  },
+  "tenr.cara_s5_esq_abrir_n": {
+   "valor": 2,
+   "texto": "2",
+   "fonte": "cara.json: execuções do mesmo abrir no gêmeo, a corrida toda",
+   "manual": false
+  },
+  "tenr.cara_video_s5_ep": {
+   "valor": 1502,
+   "texto": "ep. 1502",
+   "fonte": "osd_s5_larga.mp4.json (midia.sh)",
+   "manual": false
+  },
+  "tenr.cara_video_s5_regra": {
+   "valor": "o 1º episódio a partir do 1500 em que o cubo é pego e largado longe do pad",
+   "texto": "o 1º episódio a partir do 1500 em que o cubo é pego e largado longe do pad",
+   "fonte": "osd_s5_larga.mp4.json (midia.sh)",
+   "manual": false
+  },
+  "tenr.cara_video_s5_fim_pad": {
+   "valor": 0.11394640510201268,
+   "texto": "11 cm",
+   "fonte": "distância do cubo ao pad no fim do episódio",
+   "manual": false
+  },
+  "tenr.cara_video_s9_segura": {
+   "valor": 404,
+   "texto": "404",
+   "fonte": "/home/rafael-ragozoni/Mestrado/Simulation/.worktrees/apr-01-slides/slides/mudancas/2026-11-16-ten-01/media/osd_s9_tarde.mp4.json: 1º passo com o cubo na mão",
+   "manual": false
+  },
+  "tenr.cara_video_s9_ep": {
+   "valor": 1509,
+   "texto": "ep. 1509",
+   "fonte": "osd_s9_tarde.mp4.json (midia.sh)",
+   "manual": false
+  },
+  "tenr.cara_video_s9_regra": {
+   "valor": "o 1º episódio a partir do 1500 em que o cubo é pego e não chega ao pad",
+   "texto": "o 1º episódio a partir do 1500 em que o cubo é pego e não chega ao pad",
+   "fonte": "osd_s9_tarde.mp4.json (midia.sh)",
+   "manual": false
+  },
+  "tenr.cara_video_s9_fim_pad": {
+   "valor": 0.3661969783509901,
+   "texto": "37 cm",
+   "fonte": "distância do cubo ao pad no fim do episódio",
+   "manual": false
   }
  }
 }

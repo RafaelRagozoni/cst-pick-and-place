@@ -1,0 +1,29 @@
+## Com a tensão, o agente acerta {{< fato tenr.ganho_pct >}} mais, e fica à frente em toda janela de {{< fato tenr.bloco_tam >}} episódios {.res fonte="entrada 61 · resultado.py (agent.out: episódios com sucesso) · código fe25a75"}
+
+::: eb
+Resultado · primeira condição: funciona?
+:::
+
+<div class="body" style="gap:44px">
+<div class="col" style="flex:1.7">
+<div class="small muted" style="margin-bottom:30px">sucessos a cada {{< fato tenr.bloco_tam >}} episódios, somando as {{< fato tenr.n_seeds >}} seeds</div>
+<div class="gchart" style="height:300px">
+<div class="grp"><div class="b" style="height:{{< fato tenr.h_bloco_esq_0 >}};background:#9a9994"><span class="v">{{< fato tenr.bloco_esq_0 >}}</span></div><div class="b" style="height:{{< fato tenr.h_bloco_osd_0 >}};background:#2a78d6"><span class="v">{{< fato tenr.bloco_osd_0 >}}</span></div></div>
+<div class="grp"><div class="b" style="height:{{< fato tenr.h_bloco_esq_1 >}};background:#9a9994"><span class="v">{{< fato tenr.bloco_esq_1 >}}</span></div><div class="b" style="height:{{< fato tenr.h_bloco_osd_1 >}};background:#2a78d6"><span class="v">{{< fato tenr.bloco_osd_1 >}}</span></div></div>
+<div class="grp"><div class="b" style="height:{{< fato tenr.h_bloco_esq_2 >}};background:#9a9994"><span class="v">{{< fato tenr.bloco_esq_2 >}}</span></div><div class="b" style="height:{{< fato tenr.h_bloco_osd_2 >}};background:#2a78d6"><span class="v">{{< fato tenr.bloco_osd_2 >}}</span></div></div>
+<div class="grp"><div class="b" style="height:{{< fato tenr.h_bloco_esq_3 >}};background:#9a9994"><span class="v">{{< fato tenr.bloco_esq_3 >}}</span></div><div class="b" style="height:{{< fato tenr.h_bloco_osd_3 >}};background:#2a78d6"><span class="v">{{< fato tenr.bloco_osd_3 >}}</span></div></div>
+</div>
+<div class="gxl"><span>eps. {{< fato tenr.bloco_eixo_0 >}}</span><span>{{< fato tenr.bloco_eixo_1 >}}</span><span>{{< fato tenr.bloco_eixo_2 >}}</span><span>{{< fato tenr.bloco_eixo_3 >}}</span></div>
+<div class="leg"><span><i style="background:#9a9994"></i>gêmeo: só esquecimento</span><span><i style="background:#2a78d6"></i>os dois: esquecimento + tensão</span></div>
+</div>
+<div class="col" style="justify-content:center;gap:14px">
+<div class="kv" style="flex-direction:column;align-items:flex-start;gap:4px;margin:0"><div class="what">sucessos nos episódios {{< fato tenr.janela >}}, somando as seeds</div><div><span class="from">{{< fato tenr.soma_esq_suc >}} →</span> <span class="to ok">{{< fato tenr.soma_osd_suc >}}</span></div></div>
+<div class="legend" style="margin-top:0"><b>Sucesso:</b> o cubo levado até o pad e solto, parado em cima dele.</div>
+</div>
+</div>
+
+::: notes
+**Por que a diferença já aparece no começo?** A tensão age a partir do 1º sucesso de cada seed. Depois dele, o abrir sobre o pad passa a ser pago, e o agente volta a abrir logo, em vez de largar o hábito depois de um quique. → entrada 61; spec TEN-01, R1.
+
+**A soma não esconde seeds ruins?** Esconde. Por isso a condição pede seed a seed (próximo slide). → spec TEN-01, D8.
+:::

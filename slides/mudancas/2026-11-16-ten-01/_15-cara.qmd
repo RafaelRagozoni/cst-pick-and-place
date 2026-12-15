@@ -1,0 +1,32 @@
+## A s5 larga o cubo quando colide; a s9 demora a pegá-lo; nas duas, o tempo acaba antes do pad {.res fonte="entrada 61 · cara.py → cara.json (log e checkpoint final, eps. 1000–1999) · midia.sh (replay do log)"}
+
+::: eb
+Resultado · a cara das duas seeds que falham
+:::
+
+<div class="body" style="gap:28px">
+<div class="col">
+<video src="../mudancas/2026-11-16-ten-01/media/osd_s5_larga.mp4" controls preload="metadata" style="width:72%;margin:0 auto"></video>
+<figcaption style="margin-top:2px">os dois, seed 5, {{< fato tenr.cara_video_s5_ep >}}: {{< fato tenr.cara_video_s5_regra >}}</figcaption>
+<div class="tiny muted" style="margin-top:6px">um episódio típico (mediana dos que pegam o cubo), em passos:</div>
+<div class="tlr"><span class="tll">gêmeo</span><div class="tl"><div class="seg" style="width:{{< fato tenr.cara_s5_esq_tl_a >}};background:#8aa9d0">chegar</div><div class="seg" style="width:{{< fato tenr.cara_s5_esq_tl_b >}};background:#e39a3b">pegar</div><div class="seg" style="width:{{< fato tenr.cara_s5_esq_tl_c >}};background:#5aa86a">sobram {{< fato tenr.cara_s5_esq_sobra >}}</div></div></div>
+<div class="tlr"><span class="tll">os dois</span><div class="tl"><div class="seg" style="width:{{< fato tenr.cara_s5_osd_tl_a >}};background:#8aa9d0">chegar</div><div class="seg" style="width:{{< fato tenr.cara_s5_osd_tl_b >}};background:#e39a3b">pegar</div><div class="seg" style="width:{{< fato tenr.cara_s5_osd_tl_c >}};background:#5aa86a">sobram {{< fato tenr.cara_s5_osd_sobra >}}</div></div></div>
+<div class="cause compacta" style="font-size:16px;margin-top:10px"><div><b>Larga o cubo ao recuar de uma colisão:</b> {{< fato tenr.cara_s5_osd_recover_letgo_events >}} vezes (gêmeo: {{< fato tenr.cara_s5_esq_recover_letgo_events >}}). Abrir a garra ali tira a colisão e ganha {{< fato tenr.cara_s5_abrir_seg >}} da Segurança; da tensão, {{< fato tenr.cara_s5_abrir_ten >}}.</div></div>
+</div>
+<div class="col">
+<video src="../mudancas/2026-11-16-ten-01/media/osd_s9_tarde.mp4" controls preload="metadata" style="width:72%;margin:0 auto"></video>
+<figcaption style="margin-top:2px">os dois, seed 9, {{< fato tenr.cara_video_s9_ep >}}: {{< fato tenr.cara_video_s9_regra >}}</figcaption>
+<div class="tiny muted" style="margin-top:6px">um episódio típico (mediana dos que pegam o cubo), em passos:</div>
+<div class="tlr"><span class="tll">gêmeo</span><div class="tl"><div class="seg" style="width:{{< fato tenr.cara_s9_esq_tl_a >}};background:#8aa9d0">chegar</div><div class="seg" style="width:{{< fato tenr.cara_s9_esq_tl_b >}};background:#e39a3b">pegar</div><div class="seg" style="width:{{< fato tenr.cara_s9_esq_tl_c >}};background:#5aa86a">sobram {{< fato tenr.cara_s9_esq_sobra >}}</div></div></div>
+<div class="tlr"><span class="tll">os dois</span><div class="tl"><div class="seg" style="width:{{< fato tenr.cara_s9_osd_tl_a >}};background:#8aa9d0">chegar</div><div class="seg" style="width:{{< fato tenr.cara_s9_osd_tl_b >}};background:#e39a3b">pegar</div><div class="seg" style="width:{{< fato tenr.cara_s9_osd_tl_c >}};background:#5aa86a">sobram {{< fato tenr.cara_s9_osd_sobra >}}</div></div></div>
+<div class="cause compacta" style="font-size:16px;margin-top:10px"><div><b>Pega tarde e não dá tempo:</b> pega o cubo em {{< fato tenr.cara_s9_osd_grasped >}} episódios e leva ao pad em {{< fato tenr.cara_s9_osd_carried >}} (gêmeo: {{< fato tenr.cara_s9_esq_grasped >}} e {{< fato tenr.cara_s9_esq_carried >}}). Em {{< fato tenr.cara_s9_osd_timed_out_holding >}}, o episódio acaba com o cubo na mão.</div></div>
+</div>
+</div>
+
+::: notes
+**O que se vê no vídeo da s5?** Pega o cubo, vai levando, colide, abre a garra e o cubo cai, a {{< fato tenr.cara_video_s5_fim_pad >}} do pad no fim. Depois pega de novo, e o tempo acaba antes de chegar. Das {{< fato tenr.cara_s5_osd_recover_letgo_events >}} vezes em que larga assim, {{< fato tenr.cara_s5_osd_recover_letgo_collision >}} são com o braço colidindo. → cara.py; entrada 61.
+
+**Por que a Segurança paga o abrir?** A Segurança vai ao máximo em qualquer colisão. Se o cubo está raspando na mesa, abrir a garra acaba com a colisão, e a Segurança cai quase tudo. O crédito do abrir nesse lugar é {{< fato tenr.cara_s5_abrir_seg >}} de Segurança e {{< fato tenr.cara_s5_abrir_task >}} de Task. No gêmeo da s5, esse abrir só aconteceu {{< fato tenr.cara_s5_esq_abrir_n >}} vezes na corrida inteira. É o mesmo tipo de queda que o CRE-01 viu na s1 da exploratória, não a tensão. → DriveGeneratorCodelet; spec CRE-01, Riscos.
+
+**E a s9, por que pega tarde?** Ainda não sei. Ela segura o cubo no passo {{< fato tenr.cara_s9_osd_segura >}} (mediana), contra {{< fato tenr.cara_s9_esq_segura >}} no gêmeo, e a tensão não dá crédito nenhum no pegar. No vídeo, ela só segura no passo {{< fato tenr.cara_video_s9_segura >}}, e o tempo acaba a {{< fato tenr.cara_video_s9_fim_pad >}} do pad. → cara.py.
+:::

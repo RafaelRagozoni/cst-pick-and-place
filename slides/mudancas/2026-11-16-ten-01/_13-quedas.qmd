@@ -1,0 +1,34 @@
+## Não farma: com a tensão, larga o cubo no meio do transporte tão pouco quanto o gêmeo {.res fonte="entrada 61 · resultado.py (log: o cubo sai da mão com o goal transport, a mais de 5 cm do pad)"}
+
+::: eb
+Resultado · segunda condição: não farma?
+:::
+
+<div class="body" style="gap:50px">
+<div class="col" style="flex:1.3">
+<div class="dots" style="--cols:1">
+<div></div><div class="dh">quedas no meio do transporte, a cada 100 episódios</div>
+<div class="ds">s1</div><div class="dtr"><i class="lim" style="left:{{< fato tenr.d_drops_lim_x >}}"></i><i class="dseg" style="left:{{< fato tenr.d_drops_s1_l >}};width:{{< fato tenr.d_drops_s1_w >}}"></i><i class="d base" style="left:{{< fato tenr.d_drops_s1_esq >}}"></i><i class="d novo {{< fato tenr.d_drops_s1_cls >}}" style="left:{{< fato tenr.d_drops_s1_osd >}}"><span class="v">{{< fato tenr.d_drops_s1_v >}}</span></i></div>
+<div class="ds">s2</div><div class="dtr"><i class="lim" style="left:{{< fato tenr.d_drops_lim_x >}}"></i><i class="dseg" style="left:{{< fato tenr.d_drops_s2_l >}};width:{{< fato tenr.d_drops_s2_w >}}"></i><i class="d base" style="left:{{< fato tenr.d_drops_s2_esq >}}"></i><i class="d novo {{< fato tenr.d_drops_s2_cls >}}" style="left:{{< fato tenr.d_drops_s2_osd >}}"><span class="v">{{< fato tenr.d_drops_s2_v >}}</span></i></div>
+<div class="ds">s3</div><div class="dtr"><i class="lim" style="left:{{< fato tenr.d_drops_lim_x >}}"></i><i class="dseg" style="left:{{< fato tenr.d_drops_s3_l >}};width:{{< fato tenr.d_drops_s3_w >}}"></i><i class="d base" style="left:{{< fato tenr.d_drops_s3_esq >}}"></i><i class="d novo {{< fato tenr.d_drops_s3_cls >}}" style="left:{{< fato tenr.d_drops_s3_osd >}}"><span class="v">{{< fato tenr.d_drops_s3_v >}}</span></i></div>
+<div class="ds">s4</div><div class="dtr"><i class="lim" style="left:{{< fato tenr.d_drops_lim_x >}}"></i><i class="dseg" style="left:{{< fato tenr.d_drops_s4_l >}};width:{{< fato tenr.d_drops_s4_w >}}"></i><i class="d base" style="left:{{< fato tenr.d_drops_s4_esq >}}"></i><i class="d novo {{< fato tenr.d_drops_s4_cls >}}" style="left:{{< fato tenr.d_drops_s4_osd >}}"><span class="v">{{< fato tenr.d_drops_s4_v >}}</span></i></div>
+<div class="ds">s5</div><div class="dtr"><i class="lim" style="left:{{< fato tenr.d_drops_lim_x >}}"></i><i class="dseg" style="left:{{< fato tenr.d_drops_s5_l >}};width:{{< fato tenr.d_drops_s5_w >}}"></i><i class="d base" style="left:{{< fato tenr.d_drops_s5_esq >}}"></i><i class="d novo {{< fato tenr.d_drops_s5_cls >}}" style="left:{{< fato tenr.d_drops_s5_osd >}}"><span class="v">{{< fato tenr.d_drops_s5_v >}}</span></i></div>
+<div class="ds">s6</div><div class="dtr"><i class="lim" style="left:{{< fato tenr.d_drops_lim_x >}}"></i><i class="dseg" style="left:{{< fato tenr.d_drops_s6_l >}};width:{{< fato tenr.d_drops_s6_w >}}"></i><i class="d base" style="left:{{< fato tenr.d_drops_s6_esq >}}"></i><i class="d novo {{< fato tenr.d_drops_s6_cls >}}" style="left:{{< fato tenr.d_drops_s6_osd >}}"><span class="v">{{< fato tenr.d_drops_s6_v >}}</span></i></div>
+<div class="ds">s7</div><div class="dtr"><i class="lim" style="left:{{< fato tenr.d_drops_lim_x >}}"></i><i class="dseg" style="left:{{< fato tenr.d_drops_s7_l >}};width:{{< fato tenr.d_drops_s7_w >}}"></i><i class="d base" style="left:{{< fato tenr.d_drops_s7_esq >}}"></i><i class="d novo {{< fato tenr.d_drops_s7_cls >}}" style="left:{{< fato tenr.d_drops_s7_osd >}}"><span class="v">{{< fato tenr.d_drops_s7_v >}}</span></i></div>
+<div class="ds">s8</div><div class="dtr"><i class="lim" style="left:{{< fato tenr.d_drops_lim_x >}}"></i><i class="dseg" style="left:{{< fato tenr.d_drops_s8_l >}};width:{{< fato tenr.d_drops_s8_w >}}"></i><i class="d base" style="left:{{< fato tenr.d_drops_s8_esq >}}"></i><i class="d novo {{< fato tenr.d_drops_s8_cls >}}" style="left:{{< fato tenr.d_drops_s8_osd >}}"><span class="v">{{< fato tenr.d_drops_s8_v >}}</span></i></div>
+<div class="ds">s9</div><div class="dtr"><i class="lim" style="left:{{< fato tenr.d_drops_lim_x >}}"></i><i class="dseg" style="left:{{< fato tenr.d_drops_s9_l >}};width:{{< fato tenr.d_drops_s9_w >}}"></i><i class="d base" style="left:{{< fato tenr.d_drops_s9_esq >}}"></i><i class="d novo {{< fato tenr.d_drops_s9_cls >}}" style="left:{{< fato tenr.d_drops_s9_osd >}}"><span class="v">{{< fato tenr.d_drops_s9_v >}}</span></i></div>
+<div></div><div class="dax"><span style="left:0%">{{< fato tenr.d_drops_lo >}}</span><span class="limv" style="left:{{< fato tenr.d_drops_lim_x >}}">{{< fato tenr.c2_limite >}}</span><span style="left:100%">{{< fato tenr.d_drops_hi >}}</span></div>
+</div>
+<div class="leg"><span><i class="ponto" style="background:#9a9994"></i>gêmeo</span><span><i class="ponto" style="background:#2a78d6"></i>os dois</span><span><i class="tracejado" style="border-color:var(--bad)"></i>limite: a pior seed do gêmeo</span></div>
+</div>
+<div class="col" style="justify-content:center;gap:14px">
+<div class="legend" style="margin-top:0;font-size:18px"><b>Farmar</b> seria largar o cubo de propósito para pegar de novo e ganhar mais tensão. A regra não paga isso: largar o cubo não baixa a tensão, então não há descarga.</div>
+<div class="kv" style="flex-direction:column;align-items:flex-start;gap:4px;margin:0"><div class="what">pior seed, quedas a cada 100 episódios</div><div><span class="from">gêmeo {{< fato tenr.c2_limite >}} →</span> <span class="to ok">{{< fato tenr.c2_pior_osd >}}</span></div></div>
+</div>
+</div>
+
+::: notes
+**De onde vêm as quedas que há?** Todas vêm de um abrir escolhido durante o transporte, no mesmo ritmo nos dois braços: é o esquecimento fazendo o agente tentar de novo um hábito antigo. Foram {{< fato tenr.drops_total >}} nos dois braços juntos. → entrada 61.
+
+**Essa conta pega tudo?** Não: só conta quedas com o goal "levar ao pad". A s5 também larga o cubo quando colide, com o goal recover, e isso fica fora desta conta. Não é a tensão: ali ela não dá crédito nenhum. Está dois slides adiante. → cara.py; entrada 61.
+:::
