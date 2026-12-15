@@ -108,9 +108,9 @@ Comparação · como ler
 ::: notes
 **Por que essas quatro estratégias?** São as quatro da TEN-01: a base, o esquecimento sozinho, a tensão sozinha e os dois juntos, todas com as mesmas {{< fato cmp.n_seeds >}} seeds até o fim da corrida. → spec TEN-01, Testing; entradas 58, 61 e 62.
 
-**Rodaram no mesmo código?** Não exatamente: a base e o só esquecimento rodaram no código do ENV-01, e a tensão no da TEN-01. Desligada, a tensão não muda nada (o golden master do só esquecimento passa sem ser regravado). base e só esquecimento: código do ENV-01 (5e7d22d; base s1–s3 em d1b4c3d); só tensão e os dois: código da TEN-01 (fe25a75). Medido por medidas.py e fatos.py deste deck. → entrada 60.
+**Rodaram no mesmo código?** Não exatamente: a base e o só esquecimento rodaram no código do ENV-01, e a tensão no da TEN-01. Desligada, a tensão não muda nada (o golden master do só esquecimento passa sem ser regravado). base e só esquecimento: código do ENV-01 (5e7d22d; base s1–s3 em d1b4c3d); só tensão e os dois: código da TEN-01 (fe25a75). Medido por tools/comparison_measures.py e tools/comparison_facts.py. → entrada 60.
 
 **De quais pastas?** {{< fato cmp.runs_base >}} · {{< fato cmp.runs_so_esquecimento >}} · {{< fato cmp.runs_so_tensao >}} · {{< fato cmp.runs_os_dois >}}.
 
-**Como destacar uma estratégia?** Em qualquer slide de gráfico, clique no nome dela na legenda. → `gerar_slides.py`.
+**Como destacar uma estratégia?** Em qualquer slide de gráfico, clique no nome dela na legenda. → `tools/comparison_slides.py`.
 :::

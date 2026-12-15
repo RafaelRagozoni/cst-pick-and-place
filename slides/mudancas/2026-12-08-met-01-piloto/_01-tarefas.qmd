@@ -222,12 +222,12 @@ Comparação · Tarefa
 :::
 
 ::: notes
-**Como foi medido?** O cubo levado até o pad e solto, parado em cima dele (o teste de sucesso estrito do BAS-01). Cada seed é lida no próprio log, episódio a episódio. → `medidas.py` (definições na docstring) e `fatos.py` deste deck.
+**Como foi medido?** O cubo levado até o pad e solto, parado em cima dele (o teste de sucesso estrito do BAS-01). Cada seed é lida no próprio log, episódio a episódio. → `tools/comparison_measures.py` (definições na docstring) e `tools/comparison_facts.py`.
 
 **Por que não há gráfico da média?** Com as mesmas {{< fato cmp.n_seeds >}} seeds em toda estratégia, a média é a soma dividida por {{< fato cmp.n_seeds >}}: a mesma linha em outra escala. → padrão de comparação de 08/12.
 
 **Como destacar uma estratégia?** Clique no nome dela na legenda: as outras apagam. Clicar de novo volta.
 
-**O que é a linha tracejada?** Quando aparece, é a janela a partir da qual todas as estratégias ficam a até {{< fato cmp.settle_pct >}} da mediana do resto da corrida, por pelo menos {{< fato cmp.settle_min >}} janelas. O número ao lado de cada linha é o valor da última janela. → `fatos.py`, `settle`.
+**O que é a linha tracejada?** Quando aparece, é a janela a partir da qual todas as estratégias ficam a até {{< fato cmp.settle_pct >}} da mediana do resto da corrida, por pelo menos {{< fato cmp.settle_min >}} janelas. O número ao lado de cada linha é o valor da última janela. → `tools/comparison_facts.py`, `settle`.
 
 :::

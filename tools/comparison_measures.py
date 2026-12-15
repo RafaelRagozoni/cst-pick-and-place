@@ -1,13 +1,14 @@
-"""What every episode of the four TEN-01 arms did, one row per episode: the input of the comparison
-deck (MET-01 pilot). Reading the 36 logs takes minutes; everything after this reads episodios.json.gz.
+"""What every episode of every strategy did, one row per episode: the input of a comparison deck (the
+standard of 08/12, code_notes entry 64). Reading the logs takes minutes; everything after this reads
+the deck's episodios.json.gz.
 
-    cd ~/Mestrado/Simulation && python3 slides/mudancas/2026-12-08-met-01-piloto/medidas.py
+    cd ~/Mestrado/Simulation && python3 tools/comparison_measures.py slides/mudancas/<deck>
 
-Arms (vault spec TEN-01, Testing; ENV-01 for the two arms without tension), seeds 1-9, eps. 0-1999:
-  base              neither forgetting nor tension (ENV-01's control)
-  so_esquecimento   forgetting 0.999,0.001,10 (ENV-01)
-  so_tensao         --tension (TEN-01, batch 2)
-  os_dois           forgetting + tension (TEN-01, batch 1)
+The strategies, and the batches each one's seeds come from, are in the deck's estrategias.json
+(tools/comparison_facts.py reads the same file):
+    {"estrategias": [{"chave": "os_dois", "nome": "os dois", "cor": "#3b2390",
+                      "descricao": "...", "baterias": ["runs/<batch>", ...]}, ...], ...}
+Every seed folder (s*, with a run.json) of every batch is read.
 
 Per episode, from the log (a record holds the observation seen before its action, so a change seen in
 record i is charged to the goal of record i-1, as tools/carry_report.py does):
@@ -28,9 +29,11 @@ record i is charged to the goal of record i-1, as tools/carry_report.py does):
 
 Known risk (user, 08/12): no test covers these definitions. They were checked once, against TEN-01's
 resultado.json (successes, releases, hits) and macro_report (collisions, reach steps, grasps), equal in
-all 36 seeds. A change in the log (field names, the record convention, goal names) can break them
-quietly; the next comparisons will show whether they survive. If one breaks, write the test then.
+all 36 seeds of the pilot. A change in the log (field names, the record convention, goal names) can
+break them quietly; the next comparisons will show whether they survive. If one breaks, write the
+test then.
 """
+import argparse
 import glob
 import gzip
 import json
@@ -39,36 +42,37 @@ import sys
 import zlib
 from multiprocessing import Pool
 
-SIM = os.path.expanduser('~/Mestrado/Simulation')
-sys.path.insert(0, os.path.join(SIM, 'tools'))
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
 import runlog                                   # noqa: E402
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, 'episodios.json.gz')
-BATCHES = {
-    'base': ['runs/2026-11-10_1003_C4_ucb-0.1_lp_env01-controle',
-             'runs/2026-11-10_1725_C4_ucb-0.1_lp_env01-controle-s456',
-             'runs/2026-11-10_2302_C4_ucb-0.1_lp_env01-controle-s789'],
-    'so_esquecimento': ['runs/2026-11-10_2342_C4_ucb-0.1_lp_forget0.999-0.001-10_env01-so-esquecimento',
-                        'runs/2026-11-13_1327_C4_ucb-0.1_lp_forget0.999-0.001-10_env01-so-esquecimento-s4-9'],
-    'so_tensao': ['runs/2026-11-17_2036_C4_ucb-0.1_lp_tension_ten01-so-tensao'],
-    'os_dois': ['runs/2026-11-16_1815_C4_ucb-0.1_lp_forget0.999-0.001-10_tension_ten01-os-dois'],
-}
+SIM = os.path.expanduser('~/Mestrado/Simulation')
+STRATEGIES_FILE = 'estrategias.json'
+EPISODES_FILE = 'episodios.json.gz'
 STAGES = ['reach', 'grasp', 'transport', 'release']
 NEAR_PAD_XY = 0.05                               # m; goals.py's transport and success radius
 DROP_GOALS = ('transport', 'recover')
 
 
-def seed_runs():
-    """[(arm, seed, run folder)], every seed of every arm's batches."""
+def read_strategies(deck_dir):
+    """The deck's estrategias.json."""
+    with open(os.path.join(deck_dir, STRATEGIES_FILE), encoding='utf-8') as f:
+        return json.load(f)
+
+
+def seed_runs(strategies):
+    """[(strategy key, seed, run folder)], every seed of every strategy's batches."""
     out = []
-    for arm, batches in BATCHES.items():
-        for batch in batches:
-            for d in sorted(glob.glob(os.path.join(SIM, batch, 's*'))):
+    for strategy in strategies['estrategias']:
+        for batch in strategy['baterias']:
+            folders = sorted(glob.glob(os.path.join(SIM, batch, 's*')))
+            if not folders:
+                raise SystemExit('%s: no seed folders in %s' % (strategy['chave'], batch))
+            for d in folders:
                 if os.path.exists(os.path.join(d, 'run.json')):
                     with open(os.path.join(d, 'run.json')) as f:
                         meta = json.load(f)
-                    out.append((arm, meta['seed'], d))
+                    out.append((strategy['chave'], meta['seed'], d))
     return out
 
 
@@ -133,22 +137,33 @@ def scan(job):
         meta = json.load(f)
     fingerprint = meta.get('fingerprint') or {}
     return arm, seed, {'run': os.path.relpath(run, SIM), 'firstSuccess': first,
-                       'commit': (fingerprint.get('commit') or '')[:7],
+                       'commit': (fingerprint.get('commit') or meta.get('commit') or '')[:7],
                        'episodes': [episodes[e] for e in sorted(episodes)]}
 
 
-def main():
-    jobs = seed_runs()
+def measure(deck_dir):
+    """Scans every seed of the deck's strategies and writes its episodios.json.gz."""
+    strategies = read_strategies(deck_dir)
+    jobs = seed_runs(strategies)
     with Pool(min(12, len(jobs))) as pool:
         scans = pool.map(scan, jobs)
     data = {'stages': STAGES, 'arms': {}}
+    for strategy in strategies['estrategias']:
+        data['arms'][strategy['chave']] = {}
     for arm, seed, d in scans:
-        data['arms'].setdefault(arm, {})[str(seed)] = d
-    with gzip.open(OUT, 'wt', encoding='utf-8') as f:
+        data['arms'][arm][str(seed)] = d
+    out = os.path.join(deck_dir, EPISODES_FILE)
+    with gzip.open(out, 'wt', encoding='utf-8') as f:
         json.dump(data, f, separators=(',', ':'))
     for arm, seeds in data['arms'].items():
         print(arm, {s: len(d['episodes']) for s, d in sorted(seeds.items(), key=lambda kv: int(kv[0]))})
-    print('wrote', OUT)
+    print('wrote', out)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
+    parser.add_argument('deck', help='the deck folder, with its estrategias.json')
+    measure(os.path.abspath(parser.parse_args().deck))
 
 
 if __name__ == '__main__':

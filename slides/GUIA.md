@@ -107,11 +107,12 @@ mudancas/<data>-<id>/
 | Ferramenta | Para quê |
 |---|---|
 | `tools/slide_facts.py` | formato pt-BR (`fmt_percent`, `fmt_number_range`…), `FactSheet`, leitores do ledger, scorecard, `carry_ranges` (linhas "all" do `carry_report`), `success_after_first` |
-| `tools/episode_pick.py` | escolhe o episódio por regra: `every:N`, `first-success`, `last-with-stage:STAGE`, `min-energy-success`, `first-drop-away:START`, `first-release-miss:START`, `first-reach-not-grasped:START` |
+| `tools/episode_pick.py` | escolhe o episódio por regra: `every:N`, `first-success`, `last-with-stage:STAGE`, `min-energy-success`, `first-drop-away:START`, `first-release-miss:START`, `first-grasp-not-carried:START`, `first-reach-not-grasped:START` |
 | `tools/video.py episode` | vídeo legendado de um episódio + quadros: `--stills grasp-40,drop+40,last` (âncoras, nada de número de passo digitado) |
 | `tools/video.py learning` | um episódio a cada N com as taxas do bloco ao lado; `--epilogue first-success`; `--estimate` |
 | `tools/slides.py` | `review`, `build`, `capture`, `send`, `archive` |
 | `tools/slide_lint.py` | acusa número digitado; uma linha com `<!-- número digitado: motivo -->` passa, com o motivo à vista |
+| `tools/comparison_measures.py`, `comparison_facts.py`, `comparison_slides.py` | o deck de comparação (padrão de 08/12, entrada 64): as estratégias ficam no `estrategias.json` da pasta (chave, nome, cor, descrição, baterias); `measures` lê os logs (`episodios.json.gz`), `facts` desenha os gráficos e escreve os fatos `cmp.*`, `slides` escreve os slides. Slides próprios do deck entram por `slides_antes`/`slides_depois`; um `fatos.py` do deck chama `comparison_facts.build()` e soma os seus fatos. Exemplos: `mudancas/2026-12-08-met-01-piloto/` (só o padrão) e `mudancas/2026-12-10-val-01-resultado/` (com slides próprios) |
 
 ## Componentes (exemplos prontos para copiar)
 

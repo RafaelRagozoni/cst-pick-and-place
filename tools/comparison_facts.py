@@ -1,13 +1,19 @@
-"""Facts and charts of the comparison pilot (MET-01 pilot, 08/12): the four TEN-01 strategies, nine
-seeds each, episodes 0-1999, every target value per window of 100 episodes.
+"""Facts and charts of a comparison deck (the standard of 08/12, code_notes entry 64): the deck's
+strategies, nine seeds each, episodes 0-1999, every target value per window of 100 episodes.
 
-    cd ~/Mestrado/Simulation && python3 slides/mudancas/2026-12-08-met-01-piloto/medidas.py   # once
-    python3 slides/mudancas/2026-12-08-met-01-piloto/fatos.py                                  # here
-    python3 slides/mudancas/2026-12-08-met-01-piloto/gerar_slides.py
+    cd ~/Mestrado/Simulation
+    python3 tools/comparison_measures.py slides/mudancas/<deck>    # once: the logs -> episodios.json.gz
+    python3 tools/comparison_facts.py slides/mudancas/<deck>       # fatos.json and graficos/*.svg
+    python3 tools/comparison_slides.py slides/mudancas/<deck>      # the slides
 
-Reads episodios.json.gz (medidas.py: one row per episode) and writes fatos.json and graficos/*.svg,
-which gerar_slides.py puts inline in the slides (inline, so a click on the legend can fade lines).
-Every number on a chart and in a fact comes from that file or from each seed's run.json.
+The strategies (key, name, colour, what it is, batches) come from the deck's estrategias.json. A deck
+with slides of its own keeps a fatos.py that calls build() and adds its facts to the same sheet
+before writing it (one fatos.json per deck).
+
+Reads episodios.json.gz (comparison_measures.py: one row per episode) and writes fatos.json and
+graficos/*.svg, which comparison_slides.py puts inline in the slides (inline, so a click on the
+legend can fade lines). Every number on a chart and in a fact comes from that file or from each
+seed's run.json.
 
 The standard, as the user set it on 08/12 (vault memory run-comparison-standard):
   counts   (tasks completed, stages completed, collisions, drops, bounces) per window of 100 per seed;
@@ -24,7 +30,12 @@ The standard, as the user set it on 08/12 (vault memory run-comparison-standard)
 Every line ends in a label with its last window's value. A dashed line marks where a panel's lines
 settle: the first window from which every strategy stays within 15% of the median of the rest of its
 run, for at least 5 windows (soma, mediana and media panels only).
+
+Colours: each strategy keeps its colour from deck to deck (base orange, os dois purple, ...); a new
+one gets a hue checked against the others under protan/deutan/tritan simulation (the dataviz
+validator, --pairs all) before it goes into estrategias.json.
 """
+import argparse
 import gzip
 import json
 import math
@@ -33,29 +44,27 @@ import statistics
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-TOOLS = os.path.join(HERE, '..', '..', '..', 'tools')
-sys.path.insert(0, TOOLS)
+sys.path.insert(0, HERE)
+import comparison_measures as measures          # noqa: E402
 import slide_facts as sf                        # noqa: E402
 
-SIM = os.path.expanduser('~/Mestrado/Simulation')
-EPISODES = os.path.join(HERE, 'episodios.json.gz')
-CHARTS = os.path.join(HERE, 'graficos')
-CHANGE = os.path.basename(HERE)
+SIM = measures.SIM                              # the runs' checkout (main)
+SIM_CHECKOUT = os.path.dirname(HERE)            # this checkout, where the slides are
+CHARTS_FOLDER = 'graficos'
+FACTS_FILE = 'fatos.json'
 N_SEEDS, N_EPISODES, WINDOW = 9, 2000, 100
 N_WINDOWS = N_EPISODES // WINDOW
 SETTLE_TOL, SETTLE_MIN = 0.15, 5
-SRC = 'medidas.py → episodios.json.gz (logs das 4 estratégias), agregado por fatos.py'
+SRC = ('comparison_measures.py → episodios.json.gz (logs das estratégias), agregado por '
+       'comparison_facts.py')
 
-# key, name on the slides, colour, and what it is. The colours: the user's (08/12: forgetting blue,
-# no forgetting orange, tension only green, tension + forgetting purple), stepped so every pair stays
-# apart under protan/deutan/tritan simulation (OKLab dE x100: worst 12.9, normal vision worst 31.0).
-ARMS = [
-    ('base', 'base', '#f47230', 'sem esquecimento e sem tensão (controle do ENV-01)'),
-    ('so_esquecimento', 'só esquecimento', '#519ced', 'esquecimento {{< fato cmp.esquecimento >}} (ENV-01)'),
-    ('so_tensao', 'só tensão', '#006c10', 'tensão de terminar (TEN-01)'),
-    ('os_dois', 'os dois', '#3b2390', 'esquecimento + tensão (TEN-01)'),
-]
-ARM_NAME = {a: n for a, n, _, _ in ARMS}
+
+def strategies_of(deck_dir):
+    """[(key, name, colour, what it is)], in the deck's order."""
+    return [(s['chave'], s['nome'], s['cor'], s['descricao'])
+            for s in measures.read_strategies(deck_dir)['estrategias']]
+
+
 SURFACE, GRID, INK, INK2, INK3 = '#fbfbf9', '#e4e3de', '#141a26', '#4d5260', '#7b7f8a'
 
 
@@ -157,7 +166,7 @@ def per_seed(data, t, subset='all'):
     """{arm: {seed: [value per window]}}: a count's sum, or a value's median (None: no episode)."""
     keep = SUBSETS[subset]
     out = {}
-    for arm, _, _, _ in ARMS:
+    for arm in data['arms']:
         out[arm] = {}
         for seed, d in data['arms'][arm].items():
             buckets = [[] for _ in range(N_WINDOWS)]
@@ -187,7 +196,7 @@ def across(values, better, kind):
 def panels_of(seeds, t):
     """{arm: {panel: [value per window]}}."""
     out = {}
-    for arm, _, _, _ in ARMS:
+    for arm in seeds:
         cols = [across([seeds[arm][s][i] for s in seeds[arm]], t['better'], t['kind'])
                 for i in range(N_WINDOWS)]
         out[arm] = {p: [c[p] for c in cols] for p in cols[0]}
@@ -347,20 +356,42 @@ def svg_panel(lines, top, height, decimals, marker=None):
     return '\n'.join(out)
 
 
-def svg_bars(values, decimals, cap=None):
+LABEL_ONE_LINE = 16                             # characters; a longer name goes on two lines
+
+
+def label_lines(name):
+    """A strategy's name as the bars write it: one line, or two cut at the space nearest the
+    middle when it is longer than LABEL_ONE_LINE."""
+    spaces = [i for i, c in enumerate(name) if c == ' ']
+    if len(name) <= LABEL_ONE_LINE or not spaces:
+        return [name]
+    cut = min(spaces, key=lambda i: abs(i - len(name) / 2))
+    return [name[:cut], name[cut + 1:]]
+
+
+def svg_bars(arms, values, decimals, cap=None):
     """The run's box: a bar per strategy, its value (and the most it could be) at the end."""
     width, row, bar, left = 352, 34, 20, 118
-    height = row * len(ARMS) + 2
+    if any(len(label_lines(name)) > 1 for _, name, _, _ in arms):
+        left = 128
+    height = row * len(arms) + 2
     top = nice_top(max(v for v in values.values() if v is not None) or 1)
     out = ['<svg xmlns="http://www.w3.org/2000/svg" class="cmp-svg" width="%d" height="%d" '
            'viewBox="0 0 %d %d" font-family="Inter, system-ui, sans-serif">' % (width, height, width, height)]
     span = width - left - (112 if cap else 52)
-    for i, (arm, name, colour, _) in enumerate(ARMS):
+    for i, (arm, name, colour, _) in enumerate(arms):
         yy = 6 + i * row
         v = values[arm]
         out.append('<g class="bar arm-%s">' % arm)
-        out.append('<text x="%d" y="%.1f" font-size="13.5" fill="%s" text-anchor="end" '
-                   'dominant-baseline="middle">%s</text>' % (left - 8, yy + bar / 2, INK2, name))
+        lines = label_lines(name)
+        if len(lines) == 1:
+            out.append('<text x="%d" y="%.1f" font-size="13.5" fill="%s" text-anchor="end" '
+                       'dominant-baseline="middle">%s</text>' % (left - 8, yy + bar / 2, INK2, name))
+        else:
+            out.append('<text x="%d" y="%.1f" font-size="12.5" fill="%s" text-anchor="end" '
+                       'dominant-baseline="middle"><tspan x="%d" dy="-7">%s</tspan>'
+                       '<tspan x="%d" dy="14">%s</tspan></text>'
+                       % (left - 8, yy + bar / 2, INK2, left - 8, lines[0], left - 8, lines[1]))
         if v is None:
             out.append('<text x="%d" y="%.1f" font-size="13.5" fill="%s" dominant-baseline="middle">'
                        'sem valor</text>' % (left, yy + bar / 2, INK3))
@@ -377,8 +408,8 @@ def svg_bars(values, decimals, cap=None):
     return '\n'.join(out)
 
 
-def write(name, svg):
-    with open(os.path.join(CHARTS, name + '.svg'), 'w', encoding='utf-8') as f:
+def write(charts, name, svg):
+    with open(os.path.join(charts, name + '.svg'), 'w', encoding='utf-8') as f:
         f.write(svg + '\n')
 
 
@@ -388,28 +419,37 @@ def fmt(v, decimals=0):
 
 
 def run_settings(data):
-    """forgetting (the two arms with it) and stepLimit (every seed), from each seed's run.json."""
+    """forgetting (the strategies with it) and stepLimit (every seed), from each seed's run.json;
+    None for the forgetting if no strategy forgets."""
     forgetting, limits = set(), set()
-    for arm, seeds in data['arms'].items():
+    for seeds in data['arms'].values():
         for d in seeds.values():
             with open(os.path.join(SIM, d['run'], 'run.json')) as f:
                 meta = json.load(f)
             limits.add(meta['stepLimit'])
-            if arm in ('so_esquecimento', 'os_dois'):
+            if meta.get('forgetting'):
                 forgetting.add(meta['forgetting'])
-    if len(forgetting) != 1 or len(limits) != 1:
+    if len(forgetting) > 1 or len(limits) != 1:
         raise SystemExit('the seeds ran with different settings: %s %s' % (forgetting, limits))
-    return forgetting.pop(), limits.pop()
+    return (forgetting.pop() if forgetting else None), limits.pop()
 
 
-def main():
-    with gzip.open(EPISODES, 'rt', encoding='utf-8') as f:
+def build(deck_dir):
+    """The deck's charts (graficos/*.svg, redrawn) and its comparison facts (cmp.*): a FactSheet,
+    not yet written, so a deck's own fatos.py can add to it."""
+    arms = strategies_of(deck_dir)
+    arm_name = {a: n for a, n, _, _ in arms}
+    charts = os.path.join(deck_dir, CHARTS_FOLDER)
+    with gzip.open(os.path.join(deck_dir, measures.EPISODES_FILE), 'rt', encoding='utf-8') as f:
         data = json.load(f)
-    os.makedirs(CHARTS, exist_ok=True)
-    for old in os.listdir(CHARTS):
+    if list(data['arms']) != [a for a, _, _, _ in arms]:
+        raise SystemExit('episodios.json.gz has %s, estrategias.json %s: run comparison_measures.py again'
+                         % (list(data['arms']), [a for a, _, _, _ in arms]))
+    os.makedirs(charts, exist_ok=True)
+    for old in os.listdir(charts):
         if old.endswith('.svg'):
-            os.remove(os.path.join(CHARTS, old))
-    for arm, _, _, _ in ARMS:
+            os.remove(os.path.join(charts, old))
+    for arm, _, _, _ in arms:
         if len(data['arms'][arm]) != N_SEEDS:
             raise SystemExit('%s has %d seeds, not %d' % (arm, len(data['arms'][arm]), N_SEEDS))
     forgetting, step_limit = run_settings(data)
@@ -421,16 +461,17 @@ def main():
     facts.add(P + 'tudo', [0, N_EPISODES - 1], sf.fmt_number_range(0, N_EPISODES - 1), SRC)
     facts.add(P + 'max_seed', WINDOW, sf.fmt_number(WINDOW), SRC + ': um por episódio da janela')
     facts.add(P + 'max_soma', N_SEEDS * WINDOW, sf.fmt_number(N_SEEDS * WINDOW), SRC + ': 9 seeds × a janela')
-    facts.add(P + 'settle_pct', SETTLE_TOL, sf.fmt_percent(SETTLE_TOL), 'fatos.py: SETTLE_TOL')
-    facts.add(P + 'settle_min', SETTLE_MIN, sf.fmt_number(SETTLE_MIN), 'fatos.py: SETTLE_MIN')
+    facts.add(P + 'settle_pct', SETTLE_TOL, sf.fmt_percent(SETTLE_TOL), 'comparison_facts.py: SETTLE_TOL')
+    facts.add(P + 'settle_min', SETTLE_MIN, sf.fmt_number(SETTLE_MIN), 'comparison_facts.py: SETTLE_MIN')
     facts.add_manual(P + 'raio', '5 cm', 'coppelia_environment/goals.py: EPS_TASK e TRANSPORT_XY = 0.05 m, o raio do sucesso e do transporte',
                      valor=0.05)
     facts.add(P + 'limite', step_limit, sf.fmt_number(step_limit), 'run.json de cada seed: stepLimit')
-    facts.add(P + 'esquecimento', forgetting,
-              ' · '.join(sf.fmt_number(float(x), 3).rstrip('0').rstrip(',') if '.' in x else x
-                         for x in forgetting.split(',')),
-              'run.json de cada seed (forgetting) das estratégias só esquecimento e os dois')
-    for arm, name, _, _ in ARMS:
+    if forgetting:
+        facts.add(P + 'esquecimento', forgetting,
+                  ' · '.join(sf.fmt_number(float(x), 3).rstrip('0').rstrip(',') if '.' in x else x
+                             for x in forgetting.split(',')),
+                  'run.json de cada seed (forgetting) das estratégias com esquecimento')
+    for arm, name, _, _ in arms:
         runs = sorted({os.path.dirname(d['run']) for d in data['arms'][arm].values()})
         facts.add(P + 'runs_' + arm, runs,
                   '%s: %s' % (name, ', '.join(os.path.basename(r) for r in runs)), SRC)
@@ -446,13 +487,13 @@ def main():
                 split[sub] = panels_of(per_seed(data, t, sub), t)
         names = panel_names(t)
         for p in names:
-            series = [panels[a][p] for a, _, _, _ in ARMS]
-            series += [split[s][a][p] for s in split for a, _, _, _ in ARMS]
+            series = [panels[a][p] for a, _, _, _ in arms]
+            series += [split[s][a][p] for s in split for a, _, _, _ in arms]
             vals = [v for s in series for v in s if v is not None]
             if p == 'soma':
                 top = nice_top(max(vals) if vals else 1)
             else:                               # the seed panels share one scale
-                shared = [v for q in names if q != 'soma' for a, _, _, _ in ARMS
+                shared = [v for q in names if q != 'soma' for a, _, _, _ in arms
                           for src in [panels] + list(split.values()) for v in src[a][q] if v is not None]
                 top = nice_top(max(shared) if shared else 1)
             if t['cap']:                        # the axis stops at the most it could be
@@ -461,41 +502,41 @@ def main():
                     top = cap
             marker = None
             if p in ('soma', 'mediana', 'media'):
-                found = [settle(panels[a][p]) for a, _, _, _ in ARMS]
+                found = [settle(panels[a][p]) for a, _, _, _ in arms]
                 if all(s is not None for s in found) and max(found) > 0:
                     marker = max(found)
-            lines = [dict(arm=a, sub='all', colour=c, values=panels[a][p]) for a, _, c, _ in ARMS]
-            for a, _, c, _ in ARMS:
+            lines = [dict(arm=a, sub='all', colour=c, values=panels[a][p]) for a, _, c, _ in arms]
+            for a, _, c, _ in arms:
                 if split:
                     lines.append(dict(arm=a, sub='ok', colour=c, values=split['ok'][a][p]))
                     lines.append(dict(arm=a, sub='fail', colour=tint(c), values=split['fail'][a][p]))
-            write('%s_%s' % (key, p), svg_panel(lines, top, height, dec, marker))
-        whole = {arm: whole_run(data, t, arm) for arm, _, _, _ in ARMS}
+            write(charts, '%s_%s' % (key, p), svg_panel(lines, top, height, dec, marker))
+        whole = {arm: whole_run(data, t, arm) for arm, _, _, _ in arms}
         if t['kind'] == 'count':
             totals = {arm: sum(whole[arm].values()) for arm in whole}
             cap = N_SEEDS * N_EPISODES if t['cap'] == 'window' else None
-            write('%s_total' % key, svg_bars(totals, 0, cap))
+            write(charts, '%s_total' % key, svg_bars(arms, totals, 0, cap))
         else:
             run_medians = {}
             for arm in whole:
                 present = [v for v in whole[arm].values() if v is not None]
                 run_medians[arm] = statistics.median(present) if present else None
-            write('%s_total' % key, svg_bars(run_medians, dec))
+            write(charts, '%s_total' % key, svg_bars(arms, run_medians, dec))
             never = {}
-            for arm, _, _, _ in ARMS:
+            for arm, _, _, _ in arms:
                 never[arm] = [s for s in sorted(seeds[arm], key=int)
                               if all(v is None for v in seeds[arm][s])]
-            text = '; '.join('%s: %s' % (ARM_NAME[a], ', '.join('s' + s for s in out))
+            text = '; '.join('%s: %s' % (arm_name[a], ', '.join('s' + s for s in out))
                              for a, out in never.items() if out)
             facts.add(P + '%s.fora' % key, never, text, SRC)
         if t['cap']:
             facts.add(P + '%s.max' % key, caps[t['cap']],
                       sf.fmt_number(caps[t['cap']]) + (' ' + t['unit'] if t['cap'] != 'window' else ''),
                       SRC)
-        for arm, _, _, _ in ARMS:
+        for arm, _, _, _ in arms:
             for s, v in whole[arm].items():
                 facts.add(P + 'seed.%s.%s.%s' % (key, arm, s), v, fmt(v, dec), SRC)
-    for arm, _, _, _ in ARMS:
+    for arm, _, _, _ in arms:
         for s, d in data['arms'][arm].items():
             facts.add(P + 'seed.primeiro.%s.%s' % (arm, s), d['firstSuccess'], fmt(d['firstSuccess']), SRC)
             eps = [r for r in d['episodes'] if r['ep'] < N_EPISODES]
@@ -505,9 +546,27 @@ def main():
             total = sum(r['drops_' + goal] for d in data['arms'][arm].values()
                         for r in d['episodes'] if r['ep'] < N_EPISODES)
             facts.add(P + 'quedas.%s_%s' % (goal, arm), total, sf.fmt_number(total), SRC)
-    path = os.path.join(HERE, 'fatos.json')
-    facts.write(path, 'python3 slides/mudancas/%s/fatos.py' % CHANGE)
-    print('wrote', path, 'and', len(os.listdir(CHARTS)), 'charts in', CHARTS)
+    print(len(os.listdir(charts)), 'charts in', charts)
+    return facts
+
+
+def write_facts(deck_dir, facts, command):
+    """fatos.json in the deck folder, naming the command that wrote it."""
+    path = os.path.join(deck_dir, FACTS_FILE)
+    facts.write(path, command)
+    print('wrote', path)
+
+
+def deck_path(deck_dir):
+    """The deck folder as the slides name it: slides/mudancas/<deck>."""
+    return os.path.relpath(os.path.abspath(deck_dir), SIM_CHECKOUT)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=(__doc__ or '').split('\n\n')[0])
+    parser.add_argument('deck', help='the deck folder, with its estrategias.json and episodios.json.gz')
+    deck_dir = os.path.abspath(parser.parse_args().deck)
+    write_facts(deck_dir, build(deck_dir), 'python3 tools/comparison_facts.py %s' % deck_path(deck_dir))
 
 
 if __name__ == '__main__':

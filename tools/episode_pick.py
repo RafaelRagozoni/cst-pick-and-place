@@ -224,6 +224,17 @@ def min_energy_success_batch(batch_dir, cache_dir=None):
     return label, Pick(episode, rule)
 
 
+def first_grasp_not_carried(summaries, start):
+    """The first episode from `start` where the cube is grasped but never reaches the pad (the
+    grasp stage is done and the transport stage is not): the slow seeds of TEN-01 (entry 61)."""
+    rule = 'o 1º episódio a partir do %d em que o cubo é pego e não chega ao pad' % start
+    for summary in summaries:
+        if (summary['episode'] >= start and 'grasp' in summary['goals']
+                and 'transport' not in summary['goals']):
+            return Pick(summary['episode'], rule)
+    raise no_match(rule, 'os resumos')
+
+
 def first_reach_not_grasped(summaries, start):
     """The first episode from `start` where the hand reaches the cube but never grasps it (the reach
     stage is done and the grasp stage is not): the stage-2 stall of VAL-01 (entry 65)."""
@@ -277,7 +288,8 @@ def first_release_miss(log, start):
 
 
 RULE_NAMES = ('every:N', 'first-success', 'last-with-stage:STAGE', 'min-energy-success',
-              'first-drop-away:START', 'first-release-miss:START', 'first-reach-not-grasped:START')
+              'first-drop-away:START', 'first-release-miss:START', 'first-grasp-not-carried:START',
+              'first-reach-not-grasped:START')
 
 
 def picks_for_rule(log, rule_spec, cache_dir=None):
@@ -295,6 +307,8 @@ def picks_for_rule(log, rule_spec, cache_dir=None):
         return [first_drop_away(log, int(argument))]
     if name == 'first-release-miss':
         return [first_release_miss(log, int(argument))]
+    if name == 'first-grasp-not-carried':
+        return [first_grasp_not_carried(episode_summaries(log, cache_dir), int(argument))]
     if name == 'first-reach-not-grasped':
         return [first_reach_not_grasped(episode_summaries(log, cache_dir), int(argument))]
     raise ValueError('unknown rule %r; rules: %s' % (rule_spec, ' | '.join(RULE_NAMES)))

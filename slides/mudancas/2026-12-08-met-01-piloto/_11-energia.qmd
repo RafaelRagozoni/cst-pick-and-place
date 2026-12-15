@@ -224,12 +224,12 @@ Comparação · Eficiência · Energia
 :::
 
 ::: notes
-**Como foi medido?** A energia gasta pelas juntas no episódio (jointEnergy), nos episódios com tarefa completa. Cada seed é lida no próprio log, episódio a episódio. → `medidas.py` (definições na docstring) e `fatos.py` deste deck.
+**Como foi medido?** A energia gasta pelas juntas no episódio (jointEnergy), nos episódios com tarefa completa. Cada seed é lida no próprio log, episódio a episódio. → `tools/comparison_measures.py` (definições na docstring) e `tools/comparison_facts.py`.
 
 **Por que a melhor e a pior pulam seeds?** Uma seed sem episódio com o valor na janela fica de fora daquela janela; cada seed entra com a mediana dos seus episódios. → padrão de comparação de 08/12.
 
 **Como destacar uma estratégia?** Clique no nome dela na legenda: as outras apagam. Clicar de novo volta.
 
-**O que é a linha tracejada?** Quando aparece, é a janela a partir da qual todas as estratégias ficam a até {{< fato cmp.settle_pct >}} da mediana do resto da corrida, por pelo menos {{< fato cmp.settle_min >}} janelas. O número ao lado de cada linha é o valor da última janela. → `fatos.py`, `settle`.
+**O que é a linha tracejada?** Quando aparece, é a janela a partir da qual todas as estratégias ficam a até {{< fato cmp.settle_pct >}} da mediana do resto da corrida, por pelo menos {{< fato cmp.settle_min >}} janelas. O número ao lado de cada linha é o valor da última janela. → `tools/comparison_facts.py`, `settle`.
 
 :::

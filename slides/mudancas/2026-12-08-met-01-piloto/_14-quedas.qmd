@@ -222,14 +222,14 @@ Comparação · Erros · Quedas
 :::
 
 ::: notes
-**Como foi medido?** O cubo sai da garra com o goal em transport ou recover, a mais de {{< fato cmp.raio >}} do centro do pad. Cada seed é lida no próprio log, episódio a episódio. → `medidas.py` (definições na docstring) e `fatos.py` deste deck.
+**Como foi medido?** O cubo sai da garra com o goal em transport ou recover, a mais de {{< fato cmp.raio >}} do centro do pad. Cada seed é lida no próprio log, episódio a episódio. → `tools/comparison_measures.py` (definições na docstring) e `tools/comparison_facts.py`.
 
 **Por que não há gráfico da média?** Com as mesmas {{< fato cmp.n_seeds >}} seeds em toda estratégia, a média é a soma dividida por {{< fato cmp.n_seeds >}}: a mesma linha em outra escala. → padrão de comparação de 08/12.
 
 **Como destacar uma estratégia?** Clique no nome dela na legenda: as outras apagam. Clicar de novo volta.
 
-**O que é a linha tracejada?** Quando aparece, é a janela a partir da qual todas as estratégias ficam a até {{< fato cmp.settle_pct >}} da mediana do resto da corrida, por pelo menos {{< fato cmp.settle_min >}} janelas. O número ao lado de cada linha é o valor da última janela. → `fatos.py`, `settle`.
+**O que é a linha tracejada?** Quando aparece, é a janela a partir da qual todas as estratégias ficam a até {{< fato cmp.settle_pct >}} da mediana do resto da corrida, por pelo menos {{< fato cmp.settle_min >}} janelas. O número ao lado de cada linha é o valor da última janela. → `tools/comparison_facts.py`, `settle`.
 
-**Onde caem, na corrida inteira?** base: {{< fato cmp.quedas.transport_base >}} no transport e {{< fato cmp.quedas.recover_base >}} no recover · só esquecimento: {{< fato cmp.quedas.transport_so_esquecimento >}} no transport e {{< fato cmp.quedas.recover_so_esquecimento >}} no recover · só tensão: {{< fato cmp.quedas.transport_so_tensao >}} no transport e {{< fato cmp.quedas.recover_so_tensao >}} no recover · os dois: {{< fato cmp.quedas.transport_os_dois >}} no transport e {{< fato cmp.quedas.recover_os_dois >}} no recover. A condição de quedas da TEN-01 só contava o transport; o recover entrou aqui (item em aberto da spec). → `medidas.py`.
+**Onde caem, na corrida inteira?** base: {{< fato cmp.quedas.transport_base >}} no transport e {{< fato cmp.quedas.recover_base >}} no recover · só esquecimento: {{< fato cmp.quedas.transport_so_esquecimento >}} no transport e {{< fato cmp.quedas.recover_so_esquecimento >}} no recover · só tensão: {{< fato cmp.quedas.transport_so_tensao >}} no transport e {{< fato cmp.quedas.recover_so_tensao >}} no recover · os dois: {{< fato cmp.quedas.transport_os_dois >}} no transport e {{< fato cmp.quedas.recover_os_dois >}} no recover. A condição de quedas da TEN-01 só contava o transport; o recover entrou aqui (item em aberto da spec). → `tools/comparison_measures.py`.
 
 :::

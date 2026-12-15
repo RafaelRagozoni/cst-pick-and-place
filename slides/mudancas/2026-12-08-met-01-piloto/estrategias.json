@@ -1,0 +1,24 @@
+{
+  "fonte": "logs do ENV-01 e da TEN-01 (pastas e commits nas notas do 1º slide)",
+  "notas_abertura": [
+    ["Por que essas quatro estratégias?", "São as quatro da TEN-01: a base, o esquecimento sozinho, a tensão sozinha e os dois juntos, todas com as mesmas {{< fato cmp.n_seeds >}} seeds até o fim da corrida. → spec TEN-01, Testing; entradas 58, 61 e 62."],
+    ["Rodaram no mesmo código?", "Não exatamente: a base e o só esquecimento rodaram no código do ENV-01, e a tensão no da TEN-01. Desligada, a tensão não muda nada (o golden master do só esquecimento passa sem ser regravado). base e só esquecimento: código do ENV-01 (5e7d22d; base s1–s3 em d1b4c3d); só tensão e os dois: código da TEN-01 (fe25a75). Medido por tools/comparison_measures.py e tools/comparison_facts.py. → entrada 60."]
+  ],
+  "estrategias": [
+    {"chave": "base", "nome": "base", "cor": "#f47230",
+     "descricao": "sem esquecimento e sem tensão (controle do ENV-01)",
+     "baterias": ["runs/2026-11-10_1003_C4_ucb-0.1_lp_env01-controle",
+                  "runs/2026-11-10_1725_C4_ucb-0.1_lp_env01-controle-s456",
+                  "runs/2026-11-10_2302_C4_ucb-0.1_lp_env01-controle-s789"]},
+    {"chave": "so_esquecimento", "nome": "só esquecimento", "cor": "#519ced",
+     "descricao": "esquecimento {{< fato cmp.esquecimento >}} (ENV-01)",
+     "baterias": ["runs/2026-11-10_2342_C4_ucb-0.1_lp_forget0.999-0.001-10_env01-so-esquecimento",
+                  "runs/2026-11-13_1327_C4_ucb-0.1_lp_forget0.999-0.001-10_env01-so-esquecimento-s4-9"]},
+    {"chave": "so_tensao", "nome": "só tensão", "cor": "#006c10",
+     "descricao": "tensão de terminar (TEN-01)",
+     "baterias": ["runs/2026-11-17_2036_C4_ucb-0.1_lp_tension_ten01-so-tensao"]},
+    {"chave": "os_dois", "nome": "os dois", "cor": "#3b2390",
+     "descricao": "esquecimento + tensão (TEN-01)",
+     "baterias": ["runs/2026-11-16_1815_C4_ucb-0.1_lp_forget0.999-0.001-10_tension_ten01-os-dois"]}
+  ]
+}

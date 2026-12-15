@@ -22,7 +22,7 @@ Comparação · seed a seed
 </table>
 
 ::: notes
-**Por que a corrida inteira, e não o fim?** A tabela resume cada seed nos {{< fato cmp.n_eps >}} episódios; a evolução está nos gráficos. "—": a seed não teve o valor (por exemplo, nenhuma tarefa completa). → `fatos.py`.
+**Por que a corrida inteira, e não o fim?** A tabela resume cada seed nos {{< fato cmp.n_eps >}} episódios; a evolução está nos gráficos. "—": a seed não teve o valor (por exemplo, nenhuma tarefa completa). → `tools/comparison_facts.py`.
 
 **Onde estão os gráficos por seed?** Ficam fora por padrão; saem quando pedidos. → padrão de comparação de 08/12.
 :::
