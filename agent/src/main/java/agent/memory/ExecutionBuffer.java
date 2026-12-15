@@ -1,6 +1,8 @@
 package agent.memory;
 
 import agent.habit.Command;
+import agent.habit.HabitIdeas;
+import agent.sim.StepCompletion;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -9,7 +11,7 @@ import java.util.List;
 /**
  * The content of ExecutionBuffer (cap4 4.3.3): every executed habit step, and a mark at every goal
  * completion. Written only by the PlanTracker; Credit Assignment reads the steps, the HabitLearner
- * reads the stretch between goal marks to build macros (WP3).
+ * reads the stretch between Task goal marks to build macros (vault spec MAC-01).
  *
  * <p>Entries carry a sequence number so a reader can take what is new since it last looked. The
  * buffer is bounded; a reader that falls further behind than {@code capacity} entries loses the
@@ -26,10 +28,58 @@ public final class ExecutionBuffer {
      * whose observation ended it ({@code endCycle}). {@code outcome} is StepCompletion's (done,
      * stalled, timeout) or why it was cut short: preempted (another habit took over), closed (the
      * goal was met mid-step), interrupted (the episode ended).
+     *
+     * <p>{@code commands} are the step's records as commanded; {@code executedCommands} the same
+     * records with each MOVE's angle replaced by the angle its joint actually turned, which is what a
+     * step cut short did (vault spec MAC-01: a macro built from it repeats that, not the whole
+     * command). For a step that ended done they agree within StepCompletion.ANGLE_TOL.
+     *
+     * <p>{@code holdingBefore} and {@code holdingAfter}: whether the hand held the cube when the
+     * step started and when it ended, as observed. The sum rule keeps a gripper command only where
+     * they differ (vault spec MAC-01, emenda 1, E1). The context cannot tell: every step of a macro
+     * carries the context its plan was chosen in.
      */
     public record Step(long seq, String habit, long instance, int stepIndex, int nSteps,
-                       List<Command> commands, long startCycle, long endCycle, String outcome,
-                       String goal, long goalId, String context, int episode) implements Entry {
+                       List<Command> commands, List<Command> executedCommands, long startCycle,
+                       long endCycle, String outcome, String goal, long goalId, String context,
+                       int episode, boolean holdingBefore, boolean holdingAfter) implements Entry {
+
+        /**
+         * Whether the step ran until its commands were done, so a macro may repeat them as commanded
+         * (MAC-01 D8). A stalled step is not: its joint stopped short of the angle, and a macro
+         * repeats what it turned (emenda 1, E6). Cut short and timed out ones are not either.
+         */
+        public boolean ranToItsEnd() {
+            return StepCompletion.DONE.equals(outcome);
+        }
+
+        /**
+         * The step's duration in units (vault spec MAC-01, emenda 1, E2 and E4): the decisions the
+         * agent without macros would spend on it. A primitive's step is one. A macro's step is the
+         * ticks its joints turn -- the largest turn at its speed, in ticks, at least one -- plus one
+         * per gripper command, whatever the gripper's own time: closing is the grasp itself, as a
+         * primitive grab is one decision. From the turns executed, so a step cut short counts what
+         * it ran.
+         */
+        public double units() {
+            if (!HabitIdeas.isMacroId(habit)) {
+                return 1.0;
+            }
+            double turningTicks = 0.0;
+            boolean turns = false;
+            int gripperCommands = 0;
+            for (Command command : executedCommands) {
+                if (command.isMove() && command.speed() != 0.0) {
+                    turns = true;
+                    turningTicks = Math.max(turningTicks, Math.abs(command.angle())
+                            / Math.abs(command.speed()) / StepCompletion.TICK_SECONDS);
+                } else if (command.isGrab()) {
+                    gripperCommands++;
+                }
+            }
+            double units = (turns ? Math.max(1.0, Math.ceil(turningTicks)) : 0.0) + gripperCommands;
+            return units > 0.0 ? units : 1.0;
+        }
     }
 
     /** The goal {@code goal} (id {@code goalId}) was achieved on {@code cycle}. */
@@ -46,12 +96,30 @@ public final class ExecutionBuffer {
     }
 
     public Step addStep(String habit, long instance, int stepIndex, int nSteps, List<Command> commands,
-                        long startCycle, long endCycle, String outcome, String goal, long goalId,
-                        String context, int episode) {
+                        List<Command> executedCommands, long startCycle, long endCycle,
+                        String outcome, String goal, long goalId, String context, int episode,
+                        boolean holdingBefore, boolean holdingAfter) {
         Step s = new Step(nextSeq++, habit, instance, stepIndex, nSteps, List.copyOf(commands),
-                startCycle, endCycle, outcome, goal, goalId, context, episode);
+                List.copyOf(executedCommands), startCycle, endCycle, outcome, goal, goalId, context,
+                episode, holdingBefore, holdingAfter);
         push(s);
         return s;
+    }
+
+    /** A step during which the hand held nothing: what tests that build a buffer by hand need. */
+    public Step addStep(String habit, long instance, int stepIndex, int nSteps, List<Command> commands,
+                        List<Command> executedCommands, long startCycle, long endCycle,
+                        String outcome, String goal, long goalId, String context, int episode) {
+        return addStep(habit, instance, stepIndex, nSteps, commands, executedCommands, startCycle,
+                endCycle, outcome, goal, goalId, context, episode, false, false);
+    }
+
+    /** A step that turned exactly what it commanded: what tests that build a buffer by hand need. */
+    public Step addStep(String habit, long instance, int stepIndex, int nSteps, List<Command> commands,
+                        long startCycle, long endCycle, String outcome, String goal, long goalId,
+                        String context, int episode) {
+        return addStep(habit, instance, stepIndex, nSteps, commands, commands, startCycle, endCycle,
+                outcome, goal, goalId, context, episode);
     }
 
     public GoalMark addGoalMark(String goal, long goalId, String source, long cycle, int episode) {

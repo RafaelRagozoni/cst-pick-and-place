@@ -56,6 +56,7 @@ public final class PlanTrackerCodelet extends AgentCodelet {
     private int stepIndex;
     private StepCompletion stepCompletion;
     private long stepStartCycle;
+    private boolean stepStartHolding;
     private long loadedPlanSerial = -1;
     private Goal trackedGoal;
     private long lastMetGoalId = -1;
@@ -106,6 +107,7 @@ public final class PlanTrackerCodelet extends AgentCodelet {
                 } else {
                     stepCompletion = new StepCompletion(planSteps.get(stepIndex), observation);
                     stepStartCycle = observation.cycle();
+                    stepStartHolding = observation.holding();
                 }
             }
         }
@@ -151,6 +153,7 @@ public final class PlanTrackerCodelet extends AgentCodelet {
         stepIndex = 0;
         stepCompletion = new StepCompletion(planSteps.get(0), observation);
         stepStartCycle = observation.cycle();
+        stepStartHolding = observation.holding();
     }
 
     /** Append the current step. A step cut on the cycle it started never ran, so it is not kept. */
@@ -159,8 +162,9 @@ public final class PlanTrackerCodelet extends AgentCodelet {
             return;
         }
         executionBuffer.addStep(HabitIdeas.id(plan.habit()), plan.serial(), stepIndex, planSteps.size(),
-                stepCompletion.records(), stepStartCycle, observation.cycle(), stepOutcome, plan.goal(),
-                plan.goalId(), plan.context(), observation.episode());
+                stepCompletion.records(), stepCompletion.executed(observation), stepStartCycle,
+                observation.cycle(), stepOutcome, plan.goal(), plan.goalId(), plan.context(),
+                observation.episode(), stepStartHolding, observation.holding());
     }
 
     private TrackerState state(Observation observation) {

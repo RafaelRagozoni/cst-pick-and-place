@@ -3,6 +3,7 @@ package agent.codelets;
 import agent.Checkpoint;
 import agent.Config;
 import agent.credit.CreditTable;
+import agent.habit.HabitIdeas;
 import agent.memory.CreditUpdate;
 import agent.memory.ExecutionBuffer;
 import agent.motivation.Drives;
@@ -219,8 +220,14 @@ public final class CreditAssignmentCodelet extends AgentCodelet {
                 traceIterator.remove();
                 continue;
             }
-            boolean countsAsExecution = tracedHabit.equals(step.habit()) && step.stepIndex() == 0;
-            creditTable.add(tracedHabit, trace.context(), stepChange, traceWeight, countsAsExecution);
+            boolean ownStep = tracedHabit.equals(step.habit());
+            boolean countsAsExecution = ownStep && step.stepIndex() == 0;
+            // A macro's own steps bring their units, what its mean divides by (vault spec MAC-01,
+            // emenda 1, E2); a primitive's execution is one unit, as before.
+            double units = !ownStep ? 0.0
+                    : HabitIdeas.isMacroId(step.habit()) ? step.units() : countsAsExecution ? 1.0 : 0.0;
+            creditTable.add(tracedHabit, trace.context(), stepChange, traceWeight, countsAsExecution,
+                    units);
         }
     }
 }
