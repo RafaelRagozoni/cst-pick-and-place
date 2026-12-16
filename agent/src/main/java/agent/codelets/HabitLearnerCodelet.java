@@ -12,6 +12,7 @@ import agent.memory.CreditUpdate;
 import agent.memory.ExecutionBuffer;
 import agent.memory.Goal;
 import agent.motivation.Drives;
+import agent.task.TaskStages;
 import br.unicamp.cst.core.entities.Memory;
 import br.unicamp.cst.core.entities.MemoryContainer;
 import br.unicamp.cst.core.entities.MemoryObject;
@@ -69,6 +70,9 @@ import java.util.Set;
  * its tenth use the one that completed the stage more often stays, a tie going to the credit without
  * Curiosity (D9); the loser is retired and remembered, fading with the visits to the starting point
  * (D7, D8, D10). Only current macros count toward the cap (D11). See {@link ChallengerSlot}.
+ * With the duel's next stage on as well (MAC-02 amendment 1, {@code Config.duelNextStage}), a use that
+ * completed its stage waits until the end of its episode for the next stage, and a tie on the stage
+ * goes to the next stage before the credit (E1, E2).
  *
  * <p>What it does not do yet (WP3): mutation, parallel fusion, culling.
  *
@@ -142,6 +146,11 @@ public final class HabitLearnerCodelet extends AgentCodelet {
     private final Forgetting loserForgetting;
     /** MAC-02: the execution of a current macro or challenger being followed, or null. */
     private MacroUse openUse;
+    /**
+     * MAC-02 amendment 1 (duelo E+1): uses that completed their stage and wait for the next one,
+     * until a Task mark of it in the same episode (met) or an entry of another episode (not met).
+     */
+    private final List<MacroUse> awaitingNextStage = new ArrayList<>();
     private Memory driveMO;
 
     /** One execution of a slot's macro, from its first step until another plan's step. */
@@ -434,6 +443,9 @@ public final class HabitLearnerCodelet extends AgentCodelet {
      * the starting point (D7).
      */
     private void followSlots(ExecutionBuffer.Entry entry) {
+        if (!awaitingNextStage.isEmpty()) {
+            followNextStage(entry);
+        }
         if (entry instanceof ExecutionBuffer.Step step) {
             if (openUse != null && (step.instance() != openUse.instance
                     || step.episode() != openUse.episode)) {
@@ -472,11 +484,57 @@ public final class HabitLearnerCodelet extends AgentCodelet {
     private void closeUse(int episode) {
         MacroUse use = openUse;
         openUse = null;
+        if (!cfg.duelNextStage) {
+            record(use, use.completed, null, episode);
+        } else if (use.completed && nextStageOf(goalOf(use.initiation)) != null) {
+            awaitingNextStage.add(use);                 // E2: decided by the end of its episode
+        } else {
+            record(use, use.completed, false, episode);
+        }
+    }
+
+    /**
+     * Amendment 1, E2: a Task mark of the next stage in the episode of a waiting use means it was met,
+     * by whatever plan; any entry of another episode means that episode ended without it.
+     */
+    private void followNextStage(ExecutionBuffer.Entry entry) {
+        int episode = entry instanceof ExecutionBuffer.Step step ? step.episode()
+                : ((ExecutionBuffer.GoalMark) entry).episode();
+        String metGoal = entry instanceof ExecutionBuffer.GoalMark goalMark
+                && Goal.TASK.equals(goalMark.source()) ? goalMark.goal() : null;
+        List<MacroUse> resolved = new ArrayList<>();
+        List<Boolean> met = new ArrayList<>();
+        for (MacroUse use : awaitingNextStage) {
+            if (use.episode != episode) {
+                resolved.add(use);
+                met.add(false);
+            } else if (metGoal != null && metGoal.equals(nextStageOf(goalOf(use.initiation)))) {
+                resolved.add(use);
+                met.add(true);
+            }
+        }
+        awaitingNextStage.removeAll(resolved);
+        for (int i = 0; i < resolved.size(); i++) {
+            record(resolved.get(i), true, met.get(i), episode);
+        }
+    }
+
+    /** The stage after {@code goal} in the task (E4: after transport, release, the task's end). */
+    private static String nextStageOf(String goal) {
+        int index = TaskStages.index(goal);
+        return index + 1 < TaskStages.STAGES.length ? TaskStages.STAGES[index + 1] : null;
+    }
+
+    /** One use counted for its slot; the challenger's tenth decides the duel (D9). */
+    private void record(MacroUse use, boolean completed, Boolean nextStage, int episode) {
         ChallengerSlot slot = slotsByInitiation.get(use.initiation);
+        if (slot == null) {
+            return;
+        }
         if (use.macroId.equals(slot.currentMacroId)) {
-            slot.recordCurrentUse(use.completed);
+            slot.recordCurrentUse(completed, nextStage);
         } else if (use.macroId.equals(slot.challengerMacroId)) {
-            slot.challengerOutcomes.add(use.completed);
+            slot.recordChallengerUse(completed, nextStage);
             if (slot.challengerOutcomes.size() >= ChallengerSlot.USES_PER_DUEL) {
                 duel(slot, use.initiation, episode);
             }
@@ -534,13 +592,15 @@ public final class HabitLearnerCodelet extends AgentCodelet {
         Idea current = habitsById.get(slot.currentMacroId);
         List<Boolean> challengerUses = new ArrayList<>(slot.challengerOutcomes);
         List<Boolean> currentUses = slot.currentSample();
+        List<Boolean> challengerNext = cfg.duelNextStage ? new ArrayList<>(slot.challengerNextStage) : null;
+        List<Boolean> currentNext = cfg.duelNextStage ? slot.currentNextStageSample() : null;
         double[] driveLevels = driveLevels();
         double[] challengerCredit = creditHere(challenger, initiation, episode);
         double[] currentCredit = creditHere(current, initiation, episode);
         double challengerScore = scoreWithoutCuriosity(challengerCredit, driveLevels);
         double currentScore = scoreWithoutCuriosity(currentCredit, driveLevels);
         ChallengerSlot.DuelOutcome outcome = ChallengerSlot.decide(challengerUses, currentUses,
-                challengerScore, currentScore);
+                challengerNext, currentNext, challengerScore, currentScore);
         Idea winner = outcome.challengerWins() ? challenger : current;
         Idea loser = outcome.challengerWins() ? current : challenger;
         HabitIdeas.retire(loser);
@@ -557,6 +617,11 @@ public final class HabitLearnerCodelet extends AgentCodelet {
         detail.addProperty("challengerUses", outcome.challengerUses());
         detail.addProperty("currentCompleted", outcome.currentCompletions());
         detail.addProperty("currentUses", outcome.currentUses());
+        if (cfg.duelNextStage) {
+            detail.addProperty("challengerNextStage", outcome.challengerNextStage());
+            detail.addProperty("currentNextStage", outcome.currentNextStage());
+            detail.addProperty("currentNextStageUses", currentNext.size());
+        }
         detail.add("challengerCredit", byDrive(challengerCredit));
         detail.add("currentCredit", byDrive(currentCredit));
         detail.add("driveLevels", byDrive(driveLevels));
@@ -689,6 +754,18 @@ public final class HabitLearnerCodelet extends AgentCodelet {
                 useJson.addProperty("lastEntryWasMine", openUse.lastEntryWasMine);
                 stateJson.add("openUse", useJson);
             }
+            if (!awaitingNextStage.isEmpty()) {
+                JsonArray awaitingJson = new JsonArray();
+                for (MacroUse use : awaitingNextStage) {
+                    JsonObject useJson = new JsonObject();
+                    useJson.addProperty("initiation", use.initiation);
+                    useJson.addProperty("macro", use.macroId);
+                    useJson.addProperty("instance", use.instance);
+                    useJson.addProperty("episode", use.episode);
+                    awaitingJson.add(useJson);
+                }
+                stateJson.add("awaitingNextStage", awaitingJson);
+            }
         }
         return stateJson;
     }
@@ -741,6 +818,16 @@ public final class HabitLearnerCodelet extends AgentCodelet {
                     useJson.get("episode").getAsInt());
             openUse.completed = useJson.get("completed").getAsBoolean();
             openUse.lastEntryWasMine = useJson.get("lastEntryWasMine").getAsBoolean();
+        }
+        if (stateJson.has("awaitingNextStage")) {
+            for (JsonElement element : stateJson.getAsJsonArray("awaitingNextStage")) {
+                JsonObject useJson = element.getAsJsonObject();
+                MacroUse use = new MacroUse(useJson.get("initiation").getAsString(),
+                        useJson.get("macro").getAsString(), useJson.get("instance").getAsLong(),
+                        useJson.get("episode").getAsInt());
+                use.completed = true;
+                awaitingNextStage.add(use);
+            }
         }
     }
 }

@@ -48,8 +48,10 @@ class MacroChallengerTest {
     }
 
     private HabitLearnerCodelet learner() {
-        Config config = new Config().withMacroRule("sum");
-        config.macroChallenger = true;
+        return learner(configOn());
+    }
+
+    private HabitLearnerCodelet learner(Config config) {
         HabitLearnerCodelet learner = new HabitLearnerCodelet(config, mind);
         learner.addInput(creditMO);
         learner.addInput(executionMO);
@@ -88,6 +90,24 @@ class MacroChallengerTest {
         }
         learner.notifyCodelet();
         return new ArrayList<>(learner.macroEvents());
+    }
+
+    /**
+     * One use of {@code macroId} that completes the stage, alone in its episode; the next stage
+     * (transport) is met later in the same episode when {@code nextStage}, after another plan's step.
+     */
+    private List<HabitLearnerCodelet.MacroEvent> useThenNext(HabitLearnerCodelet learner, String macroId,
+                                                            boolean nextStage) {
+        List<HabitLearnerCodelet.MacroEvent> events = new ArrayList<>(use(learner, macroId, true));
+        buffer().addStep("move_j2_pos", cycle, 0, 1, List.of(turn(2, 1)), cycle, cycle + 1, "done",
+                "transport", 1, "transport|cube", episode);
+        cycle++;
+        if (nextStage) {
+            buffer().addGoalMark("transport", 2, Goal.TASK, cycle, episode);
+        }
+        learner.notifyCodelet();
+        events.addAll(learner.macroEvents());
+        return events;
     }
 
     private static HabitLearnerCodelet.MacroEvent only(List<HabitLearnerCodelet.MacroEvent> events,
@@ -197,7 +217,7 @@ class MacroChallengerTest {
         for (int duel = 0; duel <= ChallengerSlot.MAX_LOSERS; duel++) {
             slot.challengerMacroId = "macro_grasp_" + (duel + 2);
             ChallengerSlot.DuelOutcome currentKeeps = new ChallengerSlot.DuelOutcome(false, "stage", 0,
-                    10, 10, 10);
+                    10, 10, 10, -1, -1);
             pushedOut = slot.settle(currentKeeps, List.of(turn(1, duel + 1)));
             if (duel < ChallengerSlot.MAX_LOSERS) {
                 assertNull(pushedOut);
@@ -268,6 +288,61 @@ class MacroChallengerTest {
         assertEquals(current, slot.currentMacroId);
         assertNotNull(slot.waiting);
         assertEquals(1, slot.losers.size());
+    }
+
+    @Test
+    void withTheNextStageATieOnTheStageGoesToWhoAlsoTransports() {
+        Config config = configOn();
+        config.duelNextStage = true;
+        HabitLearnerCodelet learner = learner(config);
+        String current = only(stretchOf(learner, "move_j0_pos", 0, 3), HabitLearnerCodelet.CREATED)
+                .macro();
+        String challenger = only(stretchOf(learner, "move_j1_pos", 1, 2), HabitLearnerCodelet.CHALLENGER)
+                .macro();
+        List<HabitLearnerCodelet.MacroEvent> events = new ArrayList<>();
+        for (int i = 0; i < 10; i++) {
+            events.addAll(useThenNext(learner, current, i < 2));        // grasps 10/10, transports 2
+            events.addAll(useThenNext(learner, challenger, i >= 2));    // grasps 10/10, transports 8
+        }
+        HabitLearnerCodelet.MacroEvent duel = only(events, HabitLearnerCodelet.DUEL);
+        assertEquals("next-stage", duel.detail().get("decidedBy").getAsString());
+        assertEquals(challenger, duel.macro(), "the one that leads to the transport wins");
+        assertEquals(10, duel.detail().get("challengerCompleted").getAsInt());
+        assertEquals(10, duel.detail().get("currentCompleted").getAsInt());
+        assertEquals(8, duel.detail().get("challengerNextStage").getAsInt());
+        assertEquals(2, duel.detail().get("currentNextStage").getAsInt());
+    }
+
+    @Test
+    void aUseWaitsForTheNextStageUntilItsEpisodeEndsAndSurvivesACheckpoint() {
+        Config config = configOn();
+        config.duelNextStage = true;
+        HabitLearnerCodelet learner = learner(config);
+        only(stretchOf(learner, "move_j0_pos", 0, 3), HabitLearnerCodelet.CREATED);
+        String challenger = only(stretchOf(learner, "move_j1_pos", 1, 2), HabitLearnerCodelet.CHALLENGER)
+                .macro();
+        use(learner, challenger, true);                                  // waits: no transport yet
+        ChallengerSlot slot = learner.slots().get(START);
+        assertEquals(0, slot.challengerOutcomes.size(), "not counted while it waits");
+
+        Mind otherMind = new Mind();
+        HabitLearnerCodelet restored = new HabitLearnerCodelet(config, otherMind);
+        restored.addInput(otherMind.createMemoryObject("CreditMO"));
+        restored.addInput(otherMind.createMemoryObject("ExecutionBuffer", new ExecutionBuffer(10)));
+        restored.addOutput(otherMind.createMemoryContainer("HabitPoolMC"));
+        restored.seed(List.of(
+                HabitIdeas.create("move_j0_pos", HabitIdeas.PRIMITIVE, List.of(), List.of(turn(0, 1))),
+                HabitIdeas.create("move_j1_pos", HabitIdeas.PRIMITIVE, List.of(), List.of(turn(1, 1))),
+                HabitIdeas.create("move_j2_pos", HabitIdeas.PRIMITIVE, List.of(), List.of(turn(2, 1)))));
+        restored.restore(learner.state());
+        assertEquals(learner.state(), restored.state(), "the waiting use is in the checkpoint");
+
+        use(learner, challenger, false);                                 // the next episode starts
+        assertEquals(List.of(true), slot.challengerOutcomes);
+        assertEquals(List.of(false), slot.challengerNextStage, "its episode ended without the transport");
+        use(learner, challenger, false);                                 // closes the one that failed
+        assertEquals(List.of(true, false), slot.challengerOutcomes);
+        assertEquals(List.of(false, false), slot.challengerNextStage, "no grasp: no next stage either");
     }
 
     private static Config configOn() {

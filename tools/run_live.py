@@ -166,6 +166,7 @@ def run_seed(a, seed, batch, agent_bin, fp, lock, resume):
             + (['--macro', meta['macro']] if 'macro' in meta else [])
             # Only batches that set it (MAC-02's) have this key.
             + (['--macro-challenger', 'on'] if meta.get('macroChallenger') else [])
+            + (['--duel-next-stage', 'on'] if meta.get('duelNextStage') else [])
             # Only batches that set them (ENV-01's exploratory runs) have these keys.
             + (['--forgetting', meta['forgetting']] if 'forgetting' in meta else [])
             + (['--borrowed-weight-capped', 'true'] if meta.get('borrowedWeightCapped') else [])
@@ -217,7 +218,8 @@ def ten01_given(a):
 
 def mac02_given(a):
     """Vault spec MAC-02's switch, as a batch records it: only when given."""
-    return {'macroChallenger': True} if a.macro_challenger else {}
+    return {**({'macroChallenger': True} if a.macro_challenger else {}),
+            **({'duelNextStage': True} if a.duel_next_stage else {})}
 
 
 def val01_given(a):
@@ -288,6 +290,9 @@ def main():
     ap.add_argument('--macro-challenger', action='store_const', const=True, default=None,
                     help='every starting point gets a challenger\'s slot, so a new macro competes with '
                          'the current one (vault spec MAC-02); needs --macro; default the agent\'s, off')
+    ap.add_argument('--duel-next-stage', action='store_const', const=True, default=None,
+                    help='a duel tied on the stage is decided by the next stage met in the episode, '
+                         'before the credit (vault spec MAC-02, amendment 1); needs --macro-challenger')
     ap.add_argument('--forgetting', metavar='START,STEP,EVERY',
                     help='the memory of an unused habit fades (vault spec ENV-01, D1), e.g. '
                          '0.999,0.001,10; default the agent\'s, none')
@@ -368,6 +373,7 @@ def main():
                           (('stage', a.task_stage_weight), ('prior', a.context_prior_weight))
                           if v is not None) + ('_macro-' + a.macro if a.macro else '') \
             + ('_challenger' if a.macro_challenger else '') \
+            + ('-e1' if a.duel_next_stage else '') \
             + ('_forget' + a.forgetting.replace(',', '-') if a.forgetting else '') \
             + ('_capped' if a.borrowed_weight_capped else '') \
             + ('_tension' if a.tension else '') \

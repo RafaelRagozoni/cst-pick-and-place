@@ -256,6 +256,12 @@ public final class Config {
      * on the command line (D12: off by default, the agent of MAC-01).
      */
     public boolean macroChallenger = false;
+    /**
+     * Amendment 1 of vault spec MAC-02, "duelo E+1": a duel tied on the stage is decided by the next
+     * stage met in the same episode before the credit. Needs macroChallenger. --duel-next-stage on
+     * the command line (off by default: the duel of MAC-02).
+     */
+    public boolean duelNextStage = false;
 
     // --- buffers -------------------------------------------------------------------
     public int executionBufferSize = 4096;
@@ -277,6 +283,10 @@ public final class Config {
         if (macroChallenger && macroRule.equals("none")) {
             throw new IllegalArgumentException("the challenger's slot (MAC-02) needs a macro rule: "
                     + "set --macro copy or sum");
+        }
+        if (duelNextStage && !macroChallenger) {
+            throw new IllegalArgumentException("the duel's next stage (MAC-02, amendment 1) needs the "
+                    + "challenger's slot: set --macro-challenger on");
         }
         if (maxActiveMacros < 0) {
             throw new IllegalArgumentException("maxActiveMacros needs >= 0, got " + maxActiveMacros);

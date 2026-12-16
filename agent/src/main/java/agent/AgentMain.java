@@ -39,7 +39,8 @@ import java.util.Set;
  * sum; default none) picks how a Task goal's steps become a macro (vault spec MAC-01,
  * Config.macroRule); C2, C4 and C6 refuse any but none. {@code --macro-challenger on} (off by default)
  * gives every starting point a challenger's slot, so a new macro competes with the current one
- * (vault spec MAC-02, Config.macroChallenger). {@code --forgetting START,STEP,EVERY} (or
+ * (vault spec MAC-02, Config.macroChallenger), and {@code --duel-next-stage on} lets the next stage
+ * break a duel's tie before the credit (its amendment 1, Config.duelNextStage). {@code --forgetting START,STEP,EVERY} (or
  * none, the default) makes the memory of an unused habit fade, and {@code --borrowed-weight-capped
  * true} caps the borrowed weight by what the lender knows (vault spec ENV-01, Config.forgetting and
  * borrowedWeightCapped). {@code --tension true} turns on the tension of finishing, a fifth drive
@@ -85,6 +86,9 @@ public final class AgentMain {
         }
         if (a.containsKey("macro-challenger")) {
             cfg.macroChallenger = parseOnOff(a.get("macro-challenger"));
+        }
+        if (a.containsKey("duel-next-stage")) {
+            cfg.duelNextStage = parseOnOff(a.get("duel-next-stage"));
         }
         if (a.containsKey("forgetting")) {
             Forgetting.byName(a.get("forgetting"));
@@ -234,7 +238,7 @@ public final class AgentMain {
 
     /** Every flag main() reads. A name outside it is a typo, refused rather than ignored. */
     static final Set<String> FLAGS = Set.of("host", "port", "condition", "selection", "curiosity",
-            "task-stage-weight", "context-prior-weight", "macro", "macro-challenger", "forgetting", "borrowed-weight-capped",
+            "task-stage-weight", "context-prior-weight", "macro", "macro-challenger", "duel-next-stage", "forgetting", "borrowed-weight-capped",
             "tension", "gripper-in-context", "context-value-discount", "seed", "emax", "eref",
             "checkpoint",
             "keep-every", "describe", "resume", "shutdown");

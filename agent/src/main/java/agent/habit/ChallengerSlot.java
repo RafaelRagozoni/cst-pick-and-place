@@ -47,9 +47,14 @@ public final class ChallengerSlot {
         }
     }
 
-    /** Who won a duel and why: "stage" (more completions) or "credit" (a tie broken by credit). */
+    /**
+     * Who won a duel and why: "stage" (more completions), "next-stage" (a tie on the stage broken by
+     * the next stage, amendment 1) or "credit" (a tie broken by credit). The next-stage counts are -1
+     * when the duel did not follow the next stage.
+     */
     public record DuelOutcome(boolean challengerWins, String decidedBy, int challengerCompletions,
-                              int challengerUses, int currentCompletions, int currentUses) {
+                              int challengerUses, int currentCompletions, int currentUses,
+                              int challengerNextStage, int currentNextStage) {
     }
 
     public String currentMacroId;
@@ -65,6 +70,13 @@ public final class ChallengerSlot {
     public final List<Boolean> currentOutcomesDuringDuel = new ArrayList<>();
     /** The current macro's last uses outside a duel, at most USES_PER_DUEL, oldest first. */
     public final Deque<Boolean> currentRecentOutcomes = new ArrayDeque<>();
+    /*
+     * Amendment 1 (duelo E+1): whether each use also saw the next stage met in its episode, kept
+     * beside the lists above, use for use, only when the duel follows the next stage; empty otherwise.
+     */
+    public final List<Boolean> challengerNextStage = new ArrayList<>();
+    public final List<Boolean> currentNextStageDuringDuel = new ArrayList<>();
+    public final Deque<Boolean> currentRecentNextStage = new ArrayDeque<>();
 
     public ChallengerSlot(String currentMacroId) {
         this.currentMacroId = currentMacroId;
@@ -77,17 +89,39 @@ public final class ChallengerSlot {
 
     /** One use of the current macro, wherever it falls (during a duel or not). */
     public void recordCurrentUse(boolean completed) {
+        recordCurrentUse(completed, null);
+    }
+
+    /** The same, with the next stage (amendment 1); {@code nextStage} null when not followed. */
+    public void recordCurrentUse(boolean completed, Boolean nextStage) {
         if (challengerMacroId != null) {
             currentOutcomesDuringDuel.add(completed);
+            if (nextStage != null) {
+                currentNextStageDuringDuel.add(nextStage);
+            }
         } else {
-            pushRecent(completed);
+            pushRecent(completed, nextStage);
         }
     }
 
-    private void pushRecent(boolean completed) {
+    /** One use of the challenger; {@code nextStage} null when the next stage is not followed. */
+    public void recordChallengerUse(boolean completed, Boolean nextStage) {
+        challengerOutcomes.add(completed);
+        if (nextStage != null) {
+            challengerNextStage.add(nextStage);
+        }
+    }
+
+    private void pushRecent(boolean completed, Boolean nextStage) {
         currentRecentOutcomes.addLast(completed);
         while (currentRecentOutcomes.size() > USES_PER_DUEL) {
             currentRecentOutcomes.removeFirst();
+        }
+        if (nextStage != null) {
+            currentRecentNextStage.addLast(nextStage);
+            while (currentRecentNextStage.size() > USES_PER_DUEL) {
+                currentRecentNextStage.removeFirst();
+            }
         }
     }
 
@@ -104,6 +138,16 @@ public final class ChallengerSlot {
         return sample;
     }
 
+    /** The next-stage side of {@link #currentSample()}, use for use (amendment 1). */
+    public List<Boolean> currentNextStageSample() {
+        List<Boolean> sample = new ArrayList<>(currentNextStageDuringDuel);
+        List<Boolean> before = new ArrayList<>(currentRecentNextStage);
+        for (int i = before.size() - 1; i >= 0 && sample.size() < USES_PER_DUEL; i--) {
+            sample.add(0, before.get(i));
+        }
+        return sample;
+    }
+
     /**
      * D9: the share of uses that completed the stage decides; within TIE_MARGIN, or when the current
      * macro has no use to compare, the credit without Curiosity decides, the current macro keeping
@@ -111,18 +155,43 @@ public final class ChallengerSlot {
      */
     public static DuelOutcome decide(List<Boolean> challengerUses, List<Boolean> currentUses,
                                      double challengerCredit, double currentCredit) {
+        return decide(challengerUses, currentUses, null, null, challengerCredit, currentCredit);
+    }
+
+    /**
+     * Amendment 1 (duelo E+1, E1): the stage first; on a tie, the share of uses that also saw the next
+     * stage met in their episode, with the same margin; on a second tie, the credit. The next-stage
+     * lists are null when the duel does not follow the next stage (the D9 duel above).
+     */
+    public static DuelOutcome decide(List<Boolean> challengerUses, List<Boolean> currentUses,
+                                     List<Boolean> challengerNext, List<Boolean> currentNext,
+                                     double challengerCredit, double currentCredit) {
         int challengerCompleted = completions(challengerUses);
         int currentCompleted = completions(currentUses);
+        boolean followsNext = challengerNext != null && currentNext != null;
+        int challengerNextCount = followsNext ? completions(challengerNext) : -1;
+        int currentNextCount = followsNext ? completions(currentNext) : -1;
         if (!currentUses.isEmpty() && !challengerUses.isEmpty()) {
             double challengerRate = (double) challengerCompleted / challengerUses.size();
             double currentRate = (double) currentCompleted / currentUses.size();
             if (Math.abs(challengerRate - currentRate) > TIE_MARGIN + 1e-9) {
                 return new DuelOutcome(challengerRate > currentRate, "stage", challengerCompleted,
-                        challengerUses.size(), currentCompleted, currentUses.size());
+                        challengerUses.size(), currentCompleted, currentUses.size(),
+                        challengerNextCount, currentNextCount);
+            }
+            if (followsNext && !challengerNext.isEmpty() && !currentNext.isEmpty()) {
+                double challengerNextRate = (double) challengerNextCount / challengerNext.size();
+                double currentNextRate = (double) currentNextCount / currentNext.size();
+                if (Math.abs(challengerNextRate - currentNextRate) > TIE_MARGIN + 1e-9) {
+                    return new DuelOutcome(challengerNextRate > currentNextRate, "next-stage",
+                            challengerCompleted, challengerUses.size(), currentCompleted,
+                            currentUses.size(), challengerNextCount, currentNextCount);
+                }
             }
         }
         return new DuelOutcome(challengerCredit > currentCredit, "credit", challengerCompleted,
-                challengerUses.size(), currentCompleted, currentUses.size());
+                challengerUses.size(), currentCompleted, currentUses.size(),
+                challengerNextCount, currentNextCount);
     }
 
     private static int completions(List<Boolean> uses) {
@@ -143,6 +212,8 @@ public final class ChallengerSlot {
         String loserId = outcome.challengerWins() ? currentMacroId : challengerMacroId;
         List<Boolean> winnerOutcomes = outcome.challengerWins() ? new ArrayList<>(challengerOutcomes)
                 : currentSampleAndDuel();
+        List<Boolean> winnerNextStage = outcome.challengerWins() ? new ArrayList<>(challengerNextStage)
+                : currentNextStageAndDuel();
         if (outcome.challengerWins()) {
             currentMacroId = challengerMacroId;
         }
@@ -150,7 +221,13 @@ public final class ChallengerSlot {
         challengerOutcomes.clear();
         currentOutcomesDuringDuel.clear();
         currentRecentOutcomes.clear();
-        winnerOutcomes.forEach(this::pushRecent);
+        challengerNextStage.clear();
+        currentNextStageDuringDuel.clear();
+        currentRecentNextStage.clear();
+        for (int i = 0; i < winnerOutcomes.size(); i++) {
+            pushRecent(winnerOutcomes.get(i), winnerNextStage.size() == winnerOutcomes.size()
+                    ? winnerNextStage.get(i) : null);
+        }
         cooldownVisitsLeft = COOLDOWN_VISITS;
         losers.add(new Loser(loserId, loserCommands, 0));
         return losers.size() > MAX_LOSERS ? losers.remove(0) : null;
@@ -159,6 +236,12 @@ public final class ChallengerSlot {
     private List<Boolean> currentSampleAndDuel() {
         List<Boolean> all = new ArrayList<>(currentRecentOutcomes);
         all.addAll(currentOutcomesDuringDuel);
+        return all;
+    }
+
+    private List<Boolean> currentNextStageAndDuel() {
+        List<Boolean> all = new ArrayList<>(currentRecentNextStage);
+        all.addAll(currentNextStageDuringDuel);
         return all;
     }
 
@@ -202,6 +285,12 @@ public final class ChallengerSlot {
         slotJson.add("challengerOutcomes", booleans(challengerOutcomes));
         slotJson.add("currentOutcomesDuringDuel", booleans(currentOutcomesDuringDuel));
         slotJson.add("currentRecentOutcomes", booleans(currentRecentOutcomes));
+        if (!challengerNextStage.isEmpty() || !currentNextStageDuringDuel.isEmpty()
+                || !currentRecentNextStage.isEmpty()) {
+            slotJson.add("challengerNextStage", booleans(challengerNextStage));
+            slotJson.add("currentNextStageDuringDuel", booleans(currentNextStageDuringDuel));
+            slotJson.add("currentRecentNextStage", booleans(currentRecentNextStage));
+        }
         return slotJson;
     }
 
@@ -233,6 +322,14 @@ public final class ChallengerSlot {
                 .forEach(use -> slot.currentOutcomesDuringDuel.add(use.getAsBoolean()));
         slotJson.getAsJsonArray("currentRecentOutcomes")
                 .forEach(use -> slot.currentRecentOutcomes.add(use.getAsBoolean()));
+        if (slotJson.has("challengerNextStage")) {
+            slotJson.getAsJsonArray("challengerNextStage")
+                    .forEach(use -> slot.challengerNextStage.add(use.getAsBoolean()));
+            slotJson.getAsJsonArray("currentNextStageDuringDuel")
+                    .forEach(use -> slot.currentNextStageDuringDuel.add(use.getAsBoolean()));
+            slotJson.getAsJsonArray("currentRecentNextStage")
+                    .forEach(use -> slot.currentRecentNextStage.add(use.getAsBoolean()));
+        }
         return slot;
     }
 
