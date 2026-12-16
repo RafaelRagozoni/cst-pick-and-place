@@ -19,6 +19,13 @@ import java.util.List;
  * value is split by units (D9): each execution gets the value times its units over the set's units,
  * so every habit in the set gains the same on its mean, which is per unit.
  *
+ * <p>A visit to a stage of at most {@code briefVisitTicks} ticks between two stretches of one same
+ * stage does not count (amendment 1 to D4, 16/12): the three become one attempt. The agent's stage
+ * flickers at a stage's border -- the hand 5 cm from the cube, the cube at the pad's edge -- and each
+ * flicker would start a new attempt, leaving the chain's payment to the last sliver: in the smoke run
+ * of 16/12, seed 2's paid reach sets had a median of 1 unit, and in seed 3's first success the
+ * transport set, 300 ticks of work, was paid nothing because of one tick in release.
+ *
  * <p>This is what happened in the episode, paid at its end, also when it failed: equivalent to paying
  * each conclusion when it happens and taking it back when the stage is undone, with no farming and
  * no rule like "only the first conclusion" (D4). The per-cycle credit and the eligibility trace stay
@@ -48,6 +55,21 @@ public final class StageChain {
         Attempt(int stage, long startCycle) {
             this.stage = stage;
             this.startCycle = startCycle;
+        }
+    }
+
+    /** An attempt as paid: one recorded attempt, or brief visits merged with what surrounds them. */
+    private static final class Stretch {
+        final int stage;
+        final long startCycle;
+        /** The cycle the next stretch starts at; Long.MAX_VALUE for the last one. */
+        long endCycle;
+        final List<Member> members = new ArrayList<>();
+
+        Stretch(int stage, long startCycle, long endCycle) {
+            this.stage = stage;
+            this.startCycle = startCycle;
+            this.endCycle = endCycle;
         }
     }
 
@@ -102,18 +124,49 @@ public final class StageChain {
     }
 
     /**
-     * The attempts of the chain that stayed standing, by stage (null where none): an attempt stands
-     * when every later attempt is of a later stage. Scanning back from the last attempt, that is one
-     * whose stage is below every stage seen after it.
+     * The attempts as paid: a visit of at most {@code briefVisitTicks} ticks between two stretches of
+     * one same stage is merged with them, with its steps (amendment 1 to D4). Merging as the list is
+     * built also merges a flicker that repeats: reach, a tick of grasp, reach, a tick of grasp, reach
+     * is one reach.
      */
-    private Attempt[] standingAttempts() {
-        Attempt[] standing = new Attempt[TaskStages.DONE + 1];
-        int lowestStageAfter = Integer.MAX_VALUE;
-        for (int i = attempts.size() - 1; i >= 0; i--) {
+    private List<Stretch> withBriefVisitsMerged(int briefVisitTicks) {
+        List<Stretch> stretches = new ArrayList<>();
+        for (int i = 0; i < attempts.size(); i++) {
             Attempt attempt = attempts.get(i);
-            if (attempt.stage < lowestStageAfter) {
-                standing[attempt.stage] = attempt;
-                lowestStageAfter = attempt.stage;
+            long endCycle = i + 1 < attempts.size() ? attempts.get(i + 1).startCycle : Long.MAX_VALUE;
+            Stretch stretch = new Stretch(attempt.stage, attempt.startCycle, endCycle);
+            stretch.members.addAll(attempt.members);
+            stretches.add(stretch);
+            while (stretches.size() >= 3) {
+                Stretch after = stretches.get(stretches.size() - 1);
+                Stretch visit = stretches.get(stretches.size() - 2);
+                Stretch before = stretches.get(stretches.size() - 3);
+                if (after.stage != before.stage || visit.endCycle - visit.startCycle > briefVisitTicks) {
+                    break;
+                }
+                before.members.addAll(visit.members);
+                before.members.addAll(after.members);
+                before.endCycle = after.endCycle;
+                stretches.remove(stretches.size() - 1);
+                stretches.remove(stretches.size() - 1);
+            }
+        }
+        return stretches;
+    }
+
+    /**
+     * The stretches of the chain that stayed standing, by stage (null where none): a stretch stands
+     * when every later one is of a later stage. Scanning back from the last, that is one whose stage
+     * is below every stage seen after it.
+     */
+    private static Stretch[] standing(List<Stretch> stretches) {
+        Stretch[] standing = new Stretch[TaskStages.DONE + 1];
+        int lowestStageAfter = Integer.MAX_VALUE;
+        for (int i = stretches.size() - 1; i >= 0; i--) {
+            Stretch stretch = stretches.get(i);
+            if (stretch.stage < lowestStageAfter) {
+                standing[stretch.stage] = stretch;
+                lowestStageAfter = stretch.stage;
             }
         }
         return standing;
@@ -124,19 +177,22 @@ public final class StageChain {
         return attempts.isEmpty() ? 0 : attempts.get(attempts.size() - 1).stage;
     }
 
-    /** What each execution of the standing chain receives at the episode's end (D4, D8, D9). */
-    public List<Payment> payments(double stageStep, double passFraction) {
+    /**
+     * What each execution of the standing chain receives at the episode's end (D4 with its amendment
+     * 1, D8, D9).
+     */
+    public List<Payment> payments(double stageStep, double passFraction, int briefVisitTicks) {
         List<Payment> payments = new ArrayList<>();
-        for (Attempt attempt : standingAttempts()) {
-            if (attempt == null) {
+        for (Stretch stretch : standing(withBriefVisitsMerged(briefVisitTicks))) {
+            if (stretch == null) {
                 continue;
             }
-            double value = setValue(attempt.stage, finalStage(), stageStep, passFraction);
-            double setUnits = unitsOf(attempt);
+            double value = setValue(stretch.stage, finalStage(), stageStep, passFraction);
+            double setUnits = unitsOf(stretch.members);
             if (value <= 0.0 || setUnits <= 0.0) {
                 continue;
             }
-            for (Member member : attempt.members) {
+            for (Member member : stretch.members) {
                 if (member.units > 0.0) {
                     payments.add(new Payment(member.habit, member.context,
                             value * member.units / setUnits));
@@ -147,23 +203,24 @@ public final class StageChain {
     }
 
     /** Per stage, what its standing set received, for the agent's per-episode line. */
-    public List<StagePaid> paidByStage(double stageStep, double passFraction) {
+    public List<StagePaid> paidByStage(double stageStep, double passFraction, int briefVisitTicks) {
         List<StagePaid> paid = new ArrayList<>();
-        for (Attempt attempt : standingAttempts()) {
-            if (attempt == null) {
+        for (Stretch stretch : standing(withBriefVisitsMerged(briefVisitTicks))) {
+            if (stretch == null) {
                 continue;
             }
-            double value = setValue(attempt.stage, finalStage(), stageStep, passFraction);
+            double value = setValue(stretch.stage, finalStage(), stageStep, passFraction);
             if (value > 0.0) {
-                paid.add(new StagePaid(attempt.stage, value, unitsOf(attempt), attempt.members.size()));
+                paid.add(new StagePaid(stretch.stage, value, unitsOf(stretch.members),
+                        stretch.members.size()));
             }
         }
         return paid;
     }
 
-    private static double unitsOf(Attempt attempt) {
+    private static double unitsOf(List<Member> members) {
         double units = 0.0;
-        for (Member member : attempt.members) {
+        for (Member member : members) {
             units += member.units;
         }
         return units;

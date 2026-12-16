@@ -26,6 +26,7 @@ class ChainCreditTest {
 
     private static final double STAGE_STEP = 0.2;      // d (D6, D11)
     private static final double PASS_FRACTION = 0.5;   // f (D10)
+    private static final int BRIEF_VISIT_TICKS = 2;   // amendment 1 to D4
     private static final int REACH = 0;
     private static final int GRASP = 1;
     private static final int TRANSPORT = 2;
@@ -66,7 +67,7 @@ class ChainCreditTest {
         chain.taskStepRan(RELEASE, 86, "grab_open", "release|a", 1);
         chain.stageAt(87, TaskStages.DONE);
 
-        Map<String, Double> paid = byHabitAndContext(chain.payments(STAGE_STEP, PASS_FRACTION));
+        Map<String, Double> paid = byHabitAndContext(chain.payments(STAGE_STEP, PASS_FRACTION, BRIEF_VISIT_TICKS));
         assertEquals(0.175, paid.get("macro_reach_9 reach|a"), 1e-12);
         assertEquals(0.05, paid.get("grab_open grasp|a"), 1e-12, "0.15 x 1/3");
         assertEquals(0.10, paid.get("macro_grasp_6 grasp|b"), 1e-12, "0.15 x 2/3");
@@ -91,7 +92,7 @@ class ChainCreditTest {
         chain.stageAt(40, TRANSPORT);
         chain.taskStepRan(TRANSPORT, 40, "carry", "transport|a", 1);   // the episode ends here
 
-        Map<String, Double> paid = byHabitAndContext(chain.payments(STAGE_STEP, PASS_FRACTION));
+        Map<String, Double> paid = byHabitAndContext(chain.payments(STAGE_STEP, PASS_FRACTION, BRIEF_VISIT_TICKS));
         assertPaid(Map.of("secondReach reach|a", 0.1), paid,
                 "a failed episode pays its standing chain: the reach, for the grasp concluded");
     }
@@ -109,8 +110,8 @@ class ChainCreditTest {
         chain.stageAt(30, RELEASE);
         chain.taskStepRan(RELEASE, 30, "openAndBounce", "release|a", 1);
         chain.stageAt(31, REACH);
-        assertTrue(chain.payments(STAGE_STEP, PASS_FRACTION).isEmpty());
-        assertTrue(chain.paidByStage(STAGE_STEP, PASS_FRACTION).isEmpty());
+        assertTrue(chain.payments(STAGE_STEP, PASS_FRACTION, BRIEF_VISIT_TICKS).isEmpty());
+        assertTrue(chain.paidByStage(STAGE_STEP, PASS_FRACTION, BRIEF_VISIT_TICKS).isEmpty());
     }
 
     /**
@@ -127,7 +128,7 @@ class ChainCreditTest {
         chain.taskStepRan(REACH, 20, "reachAgain", "reach|a", 1);
         chain.stageAt(30, TRANSPORT);                               // reach and grasp in one cycle
         chain.stageAt(40, RELEASE);
-        Map<String, Double> paid = byHabitAndContext(chain.payments(STAGE_STEP, PASS_FRACTION));
+        Map<String, Double> paid = byHabitAndContext(chain.payments(STAGE_STEP, PASS_FRACTION, BRIEF_VISIT_TICKS));
         assertPaid(Map.of("reachAgain reach|a", 0.15), paid,
                 "grasp and transport concluded after it: 0.1 + 0.05; the old grasp gets nothing");
     }
@@ -144,7 +145,75 @@ class ChainCreditTest {
         chain.stageAt(30, GRASP);
         chain.stageAt(40, TRANSPORT);
         assertPaid(Map.of("startedInTheSecond reach|a", 0.1),
-                byHabitAndContext(chain.payments(STAGE_STEP, PASS_FRACTION)), "the second attempt's");
+                byHabitAndContext(chain.payments(STAGE_STEP, PASS_FRACTION, BRIEF_VISIT_TICKS)), "the second attempt's");
+    }
+
+    // --- brief visits (amendment 1 to D4) ------------------------------------------------------------
+    /**
+     * Seed 3's first success in the smoke run of 16/12 (episode 64): transport concluded at tick 356,
+     * one tick in release, back to transport until ~430. Without the amendment the standing transport
+     * set was the last sliver and got nothing of its 300 ticks of work; with it, the tick in release is
+     * no attempt, and its step joins the stretch.
+     */
+    @Test
+    void aOneTickVisitDoesNotSplitTheAttempt() {
+        StageChain chain = new StageChain();
+        chain.stageAt(0, REACH);
+        chain.taskStepRan(REACH, 0, "reachMove", "reach|a", 1);
+        chain.stageAt(20, GRASP);
+        chain.taskStepRan(GRASP, 20, "close", "grasp|a", 1);
+        chain.stageAt(51, TRANSPORT);
+        chain.taskStepRan(TRANSPORT, 51, "carry", "transport|a", 1);
+        chain.stageAt(356, RELEASE);
+        chain.taskStepRan(RELEASE, 356, "flicker", "release|a", 1);
+        chain.stageAt(357, TRANSPORT);
+        chain.taskStepRan(TRANSPORT, 358, "carryOn", "transport|a", 1);
+        chain.stageAt(430, RELEASE);
+        chain.taskStepRan(RELEASE, 430, "open", "release|a", 1);
+        chain.stageAt(453, TaskStages.DONE);
+        Map<String, Double> paid = byHabitAndContext(chain.payments(STAGE_STEP, PASS_FRACTION,
+                BRIEF_VISIT_TICKS));
+        assertEquals(0.1 / 3, paid.get("carry transport|a"), 1e-12, "the whole transport is paid");
+        assertEquals(0.1 / 3, paid.get("carryOn transport|a"), 1e-12);
+        assertEquals(0.1 / 3, paid.get("flicker release|a"), 1e-12, "the visit's step ran in it");
+        Map<String, Double> withoutTheAmendment = byHabitAndContext(chain.payments(STAGE_STEP,
+                PASS_FRACTION, 0));
+        assertEquals(0.1, withoutTheAmendment.get("carryOn transport|a"), 1e-12, "the last sliver");
+        assertFalse(withoutTheAmendment.containsKey("carry transport|a"));
+    }
+
+    /** Three ticks back is a real return with a tolerance of two: the attempt before it is undone. */
+    @Test
+    void aVisitLongerThanTheToleranceStillSplits() {
+        StageChain chain = new StageChain();
+        chain.stageAt(0, REACH);
+        chain.taskStepRan(REACH, 0, "firstReach", "reach|a", 1);
+        chain.stageAt(10, GRASP);
+        chain.stageAt(13, REACH);
+        chain.taskStepRan(REACH, 13, "secondReach", "reach|a", 1);
+        chain.stageAt(30, GRASP);
+        chain.stageAt(40, TRANSPORT);
+        assertPaid(Map.of("secondReach reach|a", 0.1),
+                byHabitAndContext(chain.payments(STAGE_STEP, PASS_FRACTION, BRIEF_VISIT_TICKS)),
+                "3 ticks in grasp > 2: the first reach was undone");
+    }
+
+    /** A flicker that repeats is merged as it repeats: reach, grasp, reach, grasp, reach is one reach. */
+    @Test
+    void aRepeatedFlickerIsOneAttempt() {
+        StageChain chain = new StageChain();
+        chain.stageAt(0, REACH);
+        chain.taskStepRan(REACH, 0, "macroThatCloses", "reach|a", 3);
+        chain.stageAt(5, GRASP);
+        chain.stageAt(6, REACH);
+        chain.stageAt(8, GRASP);
+        chain.stageAt(10, REACH);
+        chain.taskStepRan(REACH, 10, "lastNudge", "reach|a", 1);
+        chain.stageAt(20, GRASP);
+        chain.stageAt(30, TRANSPORT);
+        assertPaid(Map.of("macroThatCloses reach|a", 0.075, "lastNudge reach|a", 0.025),
+                byHabitAndContext(chain.payments(STAGE_STEP, PASS_FRACTION, BRIEF_VISIT_TICKS)),
+                "the macro gets its units' share, not the nudge alone");
     }
 
     // --- who is in a set (D12) -----------------------------------------------------------------------
@@ -258,9 +327,14 @@ class ChainCreditTest {
         tooMuch.chainCredit = true;
         tooMuch.chainCreditPassFraction = 1.5;
         assertThrows(IllegalArgumentException.class, tooMuch::validate);
+        Config negativeTolerance = new Config();
+        negativeTolerance.chainCredit = true;
+        negativeTolerance.chainCreditBriefVisitTicks = -1;
+        assertThrows(IllegalArgumentException.class, negativeTolerance::validate);
         Config fine = new Config();
         fine.chainCredit = true;
         fine.validate();
+        assertEquals(2, fine.chainCreditBriefVisitTicks, "amendment 1 to D4: two ticks");
     }
 
     /** The same executions paid, each the same up to rounding. */

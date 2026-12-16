@@ -283,12 +283,13 @@ public final class CreditAssignmentCodelet extends AgentCodelet {
      */
     private void payTheStandingChain() {
         for (StageChain.Payment payment : stageChain.payments(cfg.chainCreditStageStep,
-                cfg.chainCreditPassFraction)) {
+                cfg.chainCreditPassFraction, cfg.chainCreditBriefVisitTicks)) {
             double[] taskCredit = new double[Drives.N];
             taskCredit[Drives.TASK] = payment.taskCredit();
             creditTable.add(payment.habit(), payment.context(), taskCredit, 1.0, false, 0.0);
         }
-        lastChainPaid = stageChain.paidByStage(cfg.chainCreditStageStep, cfg.chainCreditPassFraction);
+        lastChainPaid = stageChain.paidByStage(cfg.chainCreditStageStep, cfg.chainCreditPassFraction,
+                cfg.chainCreditBriefVisitTicks);
     }
 
     /**

@@ -281,6 +281,12 @@ public final class Config {
      * before gets d * f, the one before it d * f^2. The spec plans runs with 0.25 and 0.125 (item 10).
      */
     public double chainCreditPassFraction = 0.5;
+    /**
+     * A visit to a stage of at most this many ticks, between two stretches of one same stage, does
+     * not split the attempt (COR-01, amendment 1 to D4): the agent's stage flickers at a stage's
+     * border. 2 covers 37-47% of such visits in the reference batch, and 3 or 4 paid the same.
+     */
+    public int chainCreditBriefVisitTicks = 2;
 
     // --- buffers -------------------------------------------------------------------
     public int executionBufferSize = 4096;
@@ -314,6 +320,10 @@ public final class Config {
         if (chainCredit && !(chainCreditStageStep > 0)) {
             throw new IllegalArgumentException("chainCreditStageStep needs > 0 with the chain credit "
                     + "on, got " + chainCreditStageStep);
+        }
+        if (chainCredit && chainCreditBriefVisitTicks < 0) {
+            throw new IllegalArgumentException("chainCreditBriefVisitTicks needs >= 0, got "
+                    + chainCreditBriefVisitTicks);
         }
         if (chainCredit && !(chainCreditPassFraction > 0 && chainCreditPassFraction <= 1)) {
             throw new IllegalArgumentException("chainCreditPassFraction needs 0 < f <= 1, got "
