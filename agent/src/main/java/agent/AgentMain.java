@@ -40,7 +40,10 @@ import java.util.Set;
  * Config.macroRule); C2, C4 and C6 refuse any but none. {@code --macro-challenger on} (off by default)
  * gives every starting point a challenger's slot, so a new macro competes with the current one
  * (vault spec MAC-02, Config.macroChallenger), and {@code --duel-next-stage on} lets the next stage
- * break a duel's tie before the credit (its amendment 1, Config.duelNextStage). {@code --forgetting START,STEP,EVERY} (or
+ * break a duel's tie before the credit (its amendment 1, Config.duelNextStage). {@code --chain-credit
+ * on} (off by default) pays, when an episode ends, the chain of stage attempts that stayed standing,
+ * each concluded stage paying the sets of the stages before it (vault spec COR-01,
+ * Config.chainCredit). {@code --forgetting START,STEP,EVERY} (or
  * none, the default) makes the memory of an unused habit fade, and {@code --borrowed-weight-capped
  * true} caps the borrowed weight by what the lender knows (vault spec ENV-01, Config.forgetting and
  * borrowedWeightCapped). {@code --tension true} turns on the tension of finishing, a fifth drive
@@ -90,6 +93,9 @@ public final class AgentMain {
         if (a.containsKey("duel-next-stage")) {
             cfg.duelNextStage = parseOnOff(a.get("duel-next-stage"));
         }
+        if (a.containsKey("chain-credit")) {
+            cfg.chainCredit = parseOnOff(a.get("chain-credit"));
+        }
         if (a.containsKey("forgetting")) {
             Forgetting.byName(a.get("forgetting"));
             cfg.forgetting = a.get("forgetting");
@@ -124,10 +130,12 @@ public final class AgentMain {
             AgentMind m = new AgentMind(cfg, bridge, seed);
             System.out.printf("agent %s seed %d selection %s curiosity %s macro %s forgetting %s "
                     + "borrowed weight capped %s tension %s gripper in context %s context value "
-                    + "discount %s: %d habits, step limit %d, log %s%n",
+                    + "discount %s chain credit %s: %d habits, step limit %d, log %s%n",
                     cfg.condition, seed, cfg.selection, cfg.curiosityYield, cfg.macroRule,
                     cfg.forgetting, cfg.borrowedWeightCapped, cfg.tension, cfg.gripperInContext,
                     cfg.contextValueOn() ? cfg.contextValueDiscount : "off",
+                    cfg.chainCredit ? "d " + cfg.chainCreditStageStep + " f "
+                            + cfg.chainCreditPassFraction : "off",
                     m.pool.getAllMemories().size(),
                     info.get("stepLimit").getAsInt(), str(info.get("log")));
 
@@ -151,7 +159,8 @@ public final class AgentMain {
                 if (r.success()) {
                     first = episode;
                 }
-                print("bootstrap", r, save(m, seed, episode, first, checkpoint, keepEvery));
+                print("bootstrap", r, save(m, seed, episode, first, checkpoint, keepEvery),
+                        m.credit.lastChainPaidSummary());
             }
             if (first == null) {
                 System.out.printf("no success within E_max = %d episodes: no refinement phase%n", emax);
@@ -163,7 +172,8 @@ public final class AgentMain {
                 }
                 for (; episode <= first + eref; episode++) {
                     AgentMind.EpisodeResult r = m.runEpisode(seed, episode);
-                    print("refinement", r, save(m, seed, episode, first, checkpoint, keepEvery));
+                    print("refinement", r, save(m, seed, episode, first, checkpoint, keepEvery),
+                            m.credit.lastChainPaidSummary());
                 }
             }
             // The bridge finishes the run log only when it shuts down: a gzip left open is
@@ -226,10 +236,13 @@ public final class AgentMain {
         return (System.nanoTime() - t0) / 1_000_000;
     }
 
-    private static void print(String phase, AgentMind.EpisodeResult r, long checkpointMs) {
-        System.out.printf("  %-10s ep %3d  steps %4d  success %-5s  goals %s  pool %d%s%n", phase,
+    /** One line per episode; {@code chainPaid} is empty unless the chain credit is on (COR-01). */
+    private static void print(String phase, AgentMind.EpisodeResult r, long checkpointMs,
+                              String chainPaid) {
+        System.out.printf("  %-10s ep %3d  steps %4d  success %-5s  goals %s  pool %d%s%s%n", phase,
                 r.episode(), r.steps(), r.success(), r.goalsMet(), r.poolSize(),
-                checkpointMs < 0 ? "" : "  checkpoint " + checkpointMs + " ms");
+                checkpointMs < 0 ? "" : "  checkpoint " + checkpointMs + " ms",
+                chainPaid.isEmpty() ? "" : "  " + chainPaid);
     }
 
     private static String str(JsonElement e) {
@@ -238,7 +251,7 @@ public final class AgentMain {
 
     /** Every flag main() reads. A name outside it is a typo, refused rather than ignored. */
     static final Set<String> FLAGS = Set.of("host", "port", "condition", "selection", "curiosity",
-            "task-stage-weight", "context-prior-weight", "macro", "macro-challenger", "duel-next-stage", "forgetting", "borrowed-weight-capped",
+            "task-stage-weight", "context-prior-weight", "macro", "macro-challenger", "duel-next-stage", "chain-credit", "forgetting", "borrowed-weight-capped",
             "tension", "gripper-in-context", "context-value-discount", "seed", "emax", "eref",
             "checkpoint",
             "keep-every", "describe", "resume", "shutdown");

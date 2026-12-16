@@ -4,11 +4,14 @@ import agent.Checkpoint;
 import agent.Config;
 import agent.credit.CreditTable;
 import agent.credit.Forgetting;
+import agent.credit.StageChain;
 import agent.habit.HabitIdeas;
 import agent.memory.CreditUpdate;
 import agent.memory.ExecutionBuffer;
+import agent.memory.Goal;
 import agent.motivation.Drives;
 import agent.sim.Observation;
+import agent.task.TaskStages;
 import br.unicamp.cst.core.entities.Memory;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -20,6 +23,7 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 /**
@@ -58,8 +62,15 @@ import java.util.Map;
  * above, exactly, as it is in a run's first episode. It is how closing the gripper, whose grasp comes
  * ~16 ticks after its step ends, gets the grasp's worth: through the value of "closing".
  *
- * <p>Inputs: ExecutionBuffer, DriveMO, SensoryMO (cycle and episode boundaries); changes in
- * perception enter only through the drives. Output: CreditMO.
+ * <p>With the chain credit on (vault spec COR-01), the end of an episode adds one more payment: the
+ * chain of stage attempts that stayed standing is paid what happened, each concluded stage paying
+ * the sets of the stages before it, in the Task's part of the credit, split by units
+ * ({@link StageChain}). It is added after the episode's executions are closed, so it moves each
+ * habit's mean but not the spread of its samples. Everything above stays as it is.
+ *
+ * <p>Inputs: ExecutionBuffer, DriveMO, SensoryMO (cycle and episode boundaries), and GoalMO with the
+ * chain credit on (the stage the agent is in); changes in perception enter only through the drives.
+ * Output: CreditMO.
  */
 public final class CreditAssignmentCodelet extends AgentCodelet {
 
@@ -95,6 +106,12 @@ public final class CreditAssignmentCodelet extends AgentCodelet {
     private Memory driveMO;
     private Memory sensoryMO;
     private Memory creditMO;
+    /** The agent's goal, read for its stage while the chain credit is on (COR-01); else null. */
+    private Memory goalMO;
+    /** This episode's stage attempts and the Task executions in each (COR-01). */
+    private final StageChain stageChain = new StageChain();
+    /** What the last episode's chain paid, per stage, for the agent's per-episode line (COR-01). */
+    private List<StageChain.StagePaid> lastChainPaid = List.of();
     /** Per context (goal, state bin): the running mean change of each drive per step, any habit. */
     private final Map<String, double[]> contextBaselines = new HashMap<>();
     /** This episode's steps, oldest first, while the context value is on. */
@@ -148,6 +165,9 @@ public final class CreditAssignmentCodelet extends AgentCodelet {
             driveMO = in("DriveMO");
             sensoryMO = in("SensoryMO");
             creditMO = out("CreditMO");
+            if (cfg.chainCredit) {
+                goalMO = in("GoalMO");
+            }
         }
     }
 
@@ -163,6 +183,7 @@ public final class CreditAssignmentCodelet extends AgentCodelet {
             driveChangeByCycle.clear();
             recentTaskLevels.clear();
             episodeSteps.clear();
+            stageChain.clear();
         } else {
             double[] driveChange = new double[Drives.N];
             for (int drive = 0; drive < Drives.N; drive++) {
@@ -208,6 +229,14 @@ public final class CreditAssignmentCodelet extends AgentCodelet {
         previousDriveLevels = driveLevels;
         previousYieldFactor = drives.curiosityYield();
         previousTaskStage = drives.taskStage();
+        if (cfg.chainCredit) {
+            // The Goal Generator's stage, which goes on under the Safety's and the Curiosity's goals
+            // and goes back when a precondition fails: what an attempt is (COR-01, D4).
+            Goal goal = Goal.of(goalMO);
+            if (goal != null) {
+                stageChain.stageAt(observation.cycle(), goal.stage());
+            }
+        }
 
         ExecutionBuffer executionBuffer = (ExecutionBuffer) executionMO.getI();
         for (ExecutionBuffer.Entry entry : executionBuffer.since(nextUnreadSeq)) {
@@ -220,6 +249,9 @@ public final class CreditAssignmentCodelet extends AgentCodelet {
             eligibilityTraces.clear();
             creditTable.closeExecutions();
             valuesFromWhatFollowed();
+            if (cfg.chainCredit) {
+                payTheStandingChain();
+            }
         }
         creditMO.setI(new CreditUpdate(creditTable, creditTable.drainDirty(), observation.cycle()));
     }
@@ -242,6 +274,48 @@ public final class CreditAssignmentCodelet extends AgentCodelet {
             followed = sample;
         }
         episodeSteps.clear();
+    }
+
+    /**
+     * The episode ended: the chain of stage attempts that stayed standing is paid (vault spec COR-01).
+     * After closeExecutions, so the payment reaches each habit's mean and not the sample of an
+     * execution that happened to be the last one open; through no trace, so it brings no units.
+     */
+    private void payTheStandingChain() {
+        for (StageChain.Payment payment : stageChain.payments(cfg.chainCreditStageStep,
+                cfg.chainCreditPassFraction)) {
+            double[] taskCredit = new double[Drives.N];
+            taskCredit[Drives.TASK] = payment.taskCredit();
+            creditTable.add(payment.habit(), payment.context(), taskCredit, 1.0, false, 0.0);
+        }
+        lastChainPaid = stageChain.paidByStage(cfg.chainCreditStageStep, cfg.chainCreditPassFraction);
+    }
+
+    /**
+     * What the last episode's chain paid, as the agent's per-episode line shows it: per stage, the
+     * set's value, its units and its steps; empty while the chain credit is off (COR-01).
+     */
+    public String lastChainPaidSummary() {
+        if (!cfg.chainCredit) {
+            return "";
+        }
+        StringBuilder summary = new StringBuilder("chain");
+        if (lastChainPaid.isEmpty()) {
+            summary.append(" none");
+        }
+        for (StageChain.StagePaid paid : lastChainPaid) {
+            summary.append(String.format(Locale.ROOT, " %s %.3f over %.0f units in %d steps;",
+                    TaskStages.name(paid.stage()), paid.value(), paid.units(), paid.steps()));
+        }
+        return summary.toString();
+    }
+
+    /**
+     * The units a step brings to its own habit's mean: a macro's step its units (vault spec MAC-01,
+     * emenda 1, E2), a primitive's execution one.
+     */
+    private static double ownStepUnits(ExecutionBuffer.Step step) {
+        return HabitIdeas.isMacroId(step.habit()) ? step.units() : step.stepIndex() == 0 ? 1.0 : 0.0;
     }
 
     private void credit(ExecutionBuffer.Step step) {
@@ -292,6 +366,12 @@ public final class CreditAssignmentCodelet extends AgentCodelet {
             episodeSteps.add(new StepForValue(step.context(), changeForValue,
                     step.endCycle() - step.startCycle()));
         }
+        if (cfg.chainCredit && StageChain.isTaskStage(step.goal())) {
+            // Only what the Task chose joins a set (COR-01, D12): the Safety's "recover" and the
+            // Curiosity's "explore" stay out.
+            stageChain.taskStepRan(TaskStages.index(step.goal()), step.startCycle(), step.habit(),
+                    step.context(), ownStepUnits(step));
+        }
         eligibilityTraces.remove(step.habit());
         eligibilityTraces.put(step.habit(), new Trace(step.endCycle(), step.context()));
         Iterator<Map.Entry<String, Trace>> traceIterator = eligibilityTraces.entrySet().iterator();
@@ -308,8 +388,7 @@ public final class CreditAssignmentCodelet extends AgentCodelet {
             boolean countsAsExecution = ownStep && step.stepIndex() == 0;
             // A macro's own steps bring their units, what its mean divides by (vault spec MAC-01,
             // emenda 1, E2); a primitive's execution is one unit, as before.
-            double units = !ownStep ? 0.0
-                    : HabitIdeas.isMacroId(step.habit()) ? step.units() : countsAsExecution ? 1.0 : 0.0;
+            double units = ownStep ? ownStepUnits(step) : 0.0;
             creditTable.add(tracedHabit, trace.context(), ownStep ? ownTarget : tracedChange,
                     traceWeight, countsAsExecution, units);
         }

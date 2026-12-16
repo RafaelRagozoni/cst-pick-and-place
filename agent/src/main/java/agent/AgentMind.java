@@ -120,6 +120,7 @@ public final class AgentMind {
         credit.addInput(executionMO);
         credit.addInput(driveMO);
         credit.addInput(sensoryMO);
+        credit.addInput(goalMO);   // read only with the chain credit on (vault spec COR-01)
         credit.addOutput(creditMO);
 
         learner = new HabitLearnerCodelet(cfg, mind);

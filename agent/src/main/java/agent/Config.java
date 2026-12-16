@@ -262,6 +262,25 @@ public final class Config {
      * the command line (off by default: the duel of MAC-02).
      */
     public boolean duelNextStage = false;
+    /**
+     * Credit through the chain of stages (vault spec COR-01, of the bucket brigade's family): when an
+     * episode ends, the chain of stage attempts that stayed standing is paid, each concluded stage
+     * paying the sets of the stages before it, in the Task's part of the credit (agent.credit.
+     * StageChain). The per-cycle credit and the trace stay as they are. --chain-credit on the command
+     * line (off by default: the agent before it).
+     */
+    public boolean chainCredit = false;
+    /**
+     * d, what one concluded stage is worth to the stage before it (COR-01, D6 and D11): the Task's
+     * stage step, taskStageWeight / (taskStageWeight * 4 + 1), which is 0.2 at today's weight 1. Kept
+     * as its own number, not derived, because the spec plans runs with 0.1 and 0.4 (its open item 11).
+     */
+    public double chainCreditStageStep = 0.2;
+    /**
+     * f, the part of a conclusion that passes one stage further back (COR-01, D10): the stage just
+     * before gets d * f, the one before it d * f^2. The spec plans runs with 0.25 and 0.125 (item 10).
+     */
+    public double chainCreditPassFraction = 0.5;
 
     // --- buffers -------------------------------------------------------------------
     public int executionBufferSize = 4096;
@@ -287,6 +306,18 @@ public final class Config {
         if (duelNextStage && !macroChallenger) {
             throw new IllegalArgumentException("the duel's next stage (MAC-02, amendment 1) needs the "
                     + "challenger's slot: set --macro-challenger on");
+        }
+        if (chainCredit && gains[Drives.TASK] == 0.0) {
+            throw new IllegalArgumentException("the chain credit (COR-01) pays in the Task's part of "
+                    + "the credit, and " + condition + " has no Task (its gain is 0): set it off");
+        }
+        if (chainCredit && !(chainCreditStageStep > 0)) {
+            throw new IllegalArgumentException("chainCreditStageStep needs > 0 with the chain credit "
+                    + "on, got " + chainCreditStageStep);
+        }
+        if (chainCredit && !(chainCreditPassFraction > 0 && chainCreditPassFraction <= 1)) {
+            throw new IllegalArgumentException("chainCreditPassFraction needs 0 < f <= 1, got "
+                    + chainCreditPassFraction);
         }
         if (maxActiveMacros < 0) {
             throw new IllegalArgumentException("maxActiveMacros needs >= 0, got " + maxActiveMacros);
